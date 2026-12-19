@@ -244,6 +244,25 @@ void test_download_url_for() {
         GLib.CompareOperator.EQ, "https://example.com/2000.jpg");
 }
 
+// --- MetaCache --------------------------------------------------------
+
+// Saved images are found again whether or not the address ends in an extension
+void test_meta_cache_finds_saved_images() {
+    var cache = MetaCache.get_instance();
+    string[,] cases = {
+        { "https://a.example/cover.jpg", "image/jpeg" },
+        { "https://a.example/cover", "image/jpeg" },
+        { "https://a.example/photo.jpg", "image/png" }
+    };
+    for (int i = 0; i < cases.length[0]; i++) {
+        assert_null(cache.get_cached_path(cases[i, 0]));
+        cache.write_cache(cases[i, 0], { 1, 2, 3 }, null, null, cases[i, 1]);
+        string? path = cache.get_cached_path(cases[i, 0]);
+        assert_nonnull(path);
+        GLib.FileUtils.remove(path);
+    }
+}
+
 int main(string[] args) {
     GLib.Test.init(ref args);
     GLib.Test.add_func("/lru/evicts_lru", test_lru_evicts_least_recently_used);
@@ -266,5 +285,6 @@ int main(string[] args) {
     GLib.Test.add_func("/image_manager/upgraded_dimension", test_upgraded_dimension);
     GLib.Test.add_func("/image_manager/cache_key", test_cache_key_format);
     GLib.Test.add_func("/image_manager/download_url_for", test_download_url_for);
+    GLib.Test.add_func("/meta_cache/finds_saved_images", test_meta_cache_finds_saved_images);
     return GLib.Test.run();
 }

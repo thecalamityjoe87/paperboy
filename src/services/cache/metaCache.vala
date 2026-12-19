@@ -109,10 +109,9 @@ public class MetaCache : GLib.Object {
     // Return an existing cached image path (with a proper image extension) or
     // null if no cached image exists for the URL.
     private string? image_path_for(string url) {
-        string base_name = filename_for_url(url);
         string[] exts = { ".webp", ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff", ".avif" };
         foreach (var e in exts) {
-            string p = Path.build_filename(images_dir_path, base_name + e);
+            string p = image_write_path_for(url, e);
             if (FileUtils.test(p, FileTest.EXISTS)) return p;
         }
         return null;

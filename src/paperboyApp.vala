@@ -17,10 +17,12 @@
  */
 
 public class PaperboyApp : Adw.Application {
+    public const string APP_ID = "io.github.thecalamityjoe87.Paperboy";
+
     private Paperboy.PodcastMprisService? mpris = null;
 
     public PaperboyApp() {
-        GLib.Object(application_id: "io.github.thecalamityjoe87.Paperboy", flags: ApplicationFlags.FLAGS_NONE);
+        GLib.Object(application_id: APP_ID, flags: ApplicationFlags.FLAGS_NONE);
     }
 
     // Launches a fresh Paperboy process and quits this one. Looked up by

@@ -52,6 +52,9 @@ public static int main(string[] args) {
 
     Gst.init(ref args);
 
+    GLib.Environment.set_application_name("Paperboy"); // shown on its notifications
+    Managers.NotificationManager.choose_service(PaperboyApp.APP_ID);
+
     var app = new PaperboyApp();
     return app.run(args);
 }

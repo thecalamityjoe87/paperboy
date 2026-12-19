@@ -1,3 +1,13 @@
+paperboy (0.15.1a-1) unstable; urgency=low
+
+  * Fixed notifications being dropped on GNOME when no launcher named after the app ID is installed, as with the AppImage: use the freedesktop notification service there
+  * Notifications carry an icon: the feed's or outlet's logo in a circle, or the podcast's cover as a rounded square, matching the sidebar
+  * MetaCache: find saved images whose URL already ends in their file extension, which were downloaded again instead
+  * Set the application name, so notifications say "Paperboy"
+  * Add tests for the launcher check, icon shapes, outlet logos and saved image lookup
+
+ -- Isaac Joseph <calamityjoe87@gmail.com>  Sat, 19 Dec 2026 00:00:00 +0000
+
 paperboy (0.15.0a-1) unstable; urgency=low
 
   * Desktop notifications for new podcast episodes (on by default, can be muted per show) and RSS feeds (opt-in per feed), with one notification per feed or show

@@ -1,3 +1,9 @@
+# v0.15.1a - Notification Fix for the AppImage, and Notification Icons
+
+- Fixed notifications never appearing on GNOME when running Paperboy as an AppImage
+- Notifications now show where they came from: the feed's logo, the podcast's cover art, or the logo of the outlet reporting breaking news
+- Fixed many pictures, including most podcast covers, being downloaded again every time Paperboy started, even though they were already saved
+
 # v0.15.0a - Notifications, Breaking News, and Running in the Background
 
 - Paperboy can now show desktop notifications while you're using another window. Clicking one opens the article, feed, or podcast it's about

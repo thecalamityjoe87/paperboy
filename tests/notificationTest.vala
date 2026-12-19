@@ -213,6 +213,69 @@ void test_breaking_parse() {
     assert_cmpint(BreakingNewsWatcher.parse("not xml", "A").size, GLib.CompareOperator.EQ, 0);
 }
 
+// --- Delivery -----------------------------------------------------------
+
+void test_launcher_lookup() {
+    try {
+        string root = GLib.DirUtils.make_tmp("paperboy-launcher-XXXXXX");
+        string apps = GLib.Path.build_filename(root, "usr", "share", "applications");
+        GLib.DirUtils.create_with_parents(apps, 0755);
+        string[] dirs = { "/nonexistent", GLib.Path.build_filename(root, "usr", "share") };
+        assert_false(NotificationManager.has_launcher("a.b.App", dirs, null));
+
+        string launcher = GLib.Path.build_filename(apps, "a.b.App.desktop");
+        GLib.FileUtils.set_contents(launcher, "");
+        assert_true(NotificationManager.has_launcher("a.b.App", dirs, null));
+        assert_true(NotificationManager.has_launcher("a.b.App", dirs, "/tmp/.mount_other"));
+        // The AppImage's own copy doesn't count
+        assert_false(NotificationManager.has_launcher("a.b.App", dirs, root));
+
+        GLib.FileUtils.remove(launcher);
+        GLib.DirUtils.remove(apps);
+        GLib.DirUtils.remove(GLib.Path.build_filename(root, "usr", "share"));
+        GLib.DirUtils.remove(GLib.Path.build_filename(root, "usr"));
+        GLib.DirUtils.remove(root);
+    } catch (GLib.Error e) {
+        assert_no_error(e);
+    }
+}
+
+uint8 alpha_at(Gdk.Pixbuf image, int x, int y) {
+    unowned uint8[] pixels = image.get_pixels_with_length();
+    return pixels[y * image.rowstride + x * image.n_channels + 3];
+}
+
+void test_icon_shapes() {
+    string path = GLib.Path.build_filename(GLib.Environment.get_tmp_dir(), "paperboy-wide-logo.png");
+    try {
+        var wide = new Gdk.Pixbuf(Gdk.Colorspace.RGB, false, 8, 1600, 900);
+        wide.fill((uint32) 0xff0000ff);
+        wide.save(path, "png");
+    } catch (GLib.Error e) {
+        assert_no_error(e);
+    }
+    var logo = PixbufUtils.load_sidebar_style(path, 128, false);
+    var cover = PixbufUtils.load_sidebar_style(path, 128, true);
+    GLib.FileUtils.remove(path);
+    foreach (var image in new Gdk.Pixbuf[] { logo, cover }) {
+        assert_cmpint(image.width, GLib.CompareOperator.EQ, 128);
+        assert_cmpint(image.height, GLib.CompareOperator.EQ, 128);
+        assert_cmpint(alpha_at(image, 0, 0), GLib.CompareOperator.EQ, 0);
+        assert_cmpint(alpha_at(image, 64, 64), GLib.CompareOperator.EQ, 255);
+    }
+    // Outside a circle, but inside a rounded square
+    assert_cmpint(alpha_at(logo, 10, 10), GLib.CompareOperator.EQ, 0);
+    assert_cmpint(alpha_at(cover, 10, 10), GLib.CompareOperator.EQ, 255);
+    assert_null(PixbufUtils.load_sidebar_style("/nonexistent.png", 128, false));
+}
+
+// Breaking news finds its logo through the outlet's short name
+void test_breaking_outlets_resolve() {
+    foreach (unowned BuiltinSource s in BuiltinSources.ALL) {
+        assert_true(BuiltinSources.from_name(BuiltinSources.short_name(s.source)) == s.source);
+    }
+}
+
 int main(string[] args) {
     GLib.Test.init(ref args);
     GLib.Test.add_func("/notifications/store/first-fetch-silent", test_first_fetch_is_silent);
@@ -234,5 +297,8 @@ int main(string[] args) {
     GLib.Test.add_func("/notifications/breaking/announced", test_breaking_not_announced_twice);
     GLib.Test.add_func("/notifications/breaking/alert-log", test_breaking_alert_log);
     GLib.Test.add_func("/notifications/breaking/parse", test_breaking_parse);
+    GLib.Test.add_func("/notifications/delivery/launcher", test_launcher_lookup);
+    GLib.Test.add_func("/notifications/delivery/icon-shapes", test_icon_shapes);
+    GLib.Test.add_func("/notifications/delivery/outlet-logos", test_breaking_outlets_resolve);
     return GLib.Test.run();
 }

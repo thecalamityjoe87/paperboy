@@ -76,6 +76,41 @@ public class PixbufUtils {
         return result_pb;
     }
 
+    // An image file drawn the way the sidebar shows it, for places CSS can't reach: a logo
+    // whole on the light .circular-logo backing, cut to a circle, or podcast cover art
+    // filling a square with the corners of .sidebar-podcast-cover. Null if it can't be read.
+    public static Gdk.Pixbuf? load_sidebar_style(string path, int size, bool is_cover) {
+        Gdk.Pixbuf image;
+        try {
+            int w = 0, h = 0;
+            Gdk.Pixbuf.get_file_info(path, out w, out h);
+            // Fit the longer side for a logo, the shorter one for a cover.
+            bool fit_width = is_cover ? w <= h : w >= h;
+            image = new Gdk.Pixbuf.from_file_at_scale(path, fit_width ? size : -1, fit_width ? -1 : size, true);
+        } catch (GLib.Error e) {
+            debug("PixbufUtils: can't load %s: %s", path, e.message);
+            return null;
+        }
+
+        var surface = new ImageSurface(Format.ARGB32, size, size);
+        var cr = new Context(surface);
+        double radius = is_cover ? size * 4.0 / CategoryIconsUtils.SIDEBAR_SOURCE_ICON_SIZE : size / 2.0;
+        cr.new_sub_path();
+        cr.arc(size - radius, radius, radius, -Math.PI / 2, 0);
+        cr.arc(size - radius, size - radius, radius, 0, Math.PI / 2);
+        cr.arc(radius, size - radius, radius, Math.PI / 2, Math.PI);
+        cr.arc(radius, radius, radius, Math.PI, 3 * Math.PI / 2);
+        cr.close_path();
+        cr.clip();
+        if (!is_cover) {
+            cr.set_source_rgba(246 / 255.0, 243 / 255.0, 236 / 255.0, 0.92);
+            cr.paint();
+        }
+        Gdk.cairo_set_source_pixbuf(cr, image, (size - image.get_width()) / 2, (size - image.get_height()) / 2);
+        cr.paint();
+        return Gdk.pixbuf_get_from_surface(surface, 0, 0, size, size);
+    }
+
     // Render at this multiple of display_size and let GTK downsample, so
     // HiDPI screens get sharp scaling instead of upsampling a 1:1 texture.
     private const int LOGO_RENDER_SCALE = 3;
