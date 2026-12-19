@@ -4,7 +4,9 @@ src/managers/media/magazineLibraryManager.vala
 src/managers/media/podcastManager.vala
 src/managers/ui/headerManager.vala
 src/managers/ui/loadingStateManager.vala
+src/managers/ui/notificationManager.vala
 src/managers/ui/sidebarManager.vala
+src/managers/ui/trayManager.vala
 src/models/news/localArea.vala
 src/models/weather/weatherReport.vala
 src/processors/rssFeedProcessor.vala

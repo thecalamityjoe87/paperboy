@@ -77,6 +77,16 @@ public class NewsWindow : Adw.ApplicationWindow {
     public ArticleSheet article_sheet;
     public Gtk.Overlay root_overlay;
     public ToastManager? toast_manager;
+    public Managers.NotificationManager? notification_manager;
+    public Managers.TrayManager? tray_manager;
+
+    // Background mode: the window is hidden but Paperboy keeps running.
+    public bool in_background { get; private set; default = false; }
+    // Emitted just before the window hides, so anything playing in it can stop.
+    public signal void entering_background();
+    // Away this long, the page on show is refreshed when the window comes back.
+    private const int64 STALE_AFTER_SECONDS = 30 * 60;
+    private int64 background_since = 0;
     // Podcasts: owned once for the whole app session (not per-page) so
     // playback and the mini-player bar persist across navigating away from
     // the Podcasts page - see Managers.PodcastPlaybackManager's doc comment.
@@ -114,6 +124,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     public Managers.AnimationManager? animation_manager;
     // Manager instance for RSS feed updates
     public FeedUpdateManager? feed_updater;
+    private Managers.BreakingNewsWatcher? breaking_news_watcher;
     // Manager instance for search with debouncing
     public Managers.SearchManager? search_manager;
 
@@ -322,6 +333,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     menu.append(_("Manage Locations"), "app.manage-locations");
     menu.append(_("Show Welcome Tour"), "app.show-onboarding");
     menu.append(_("About Paperboy"), "app.about");
+    menu.append(_("Quit"), "app.quit");
 
     var menu_button = new Gtk.MenuButton();
     menu_button.set_icon_name(bundled_icon_name("open-menu-symbolic"));
@@ -398,6 +410,7 @@ public class NewsWindow : Adw.ApplicationWindow {
 
     // Create SidebarManager (logic only)
     sidebar_manager = new SidebarManager(this);
+    notification_manager = new Managers.NotificationManager(this, app);
 
     // When saved articles finish loading, refresh badge counts so the
     // "Saved" badge appears promptly on startup.
@@ -931,6 +944,10 @@ public class NewsWindow : Adw.ApplicationWindow {
             show_toast(message);
         });
 
+        breaking_news_watcher = new Managers.BreakingNewsWatcher(this);
+        if (notification_manager != null) notification_manager.watch_breaking_news(breaking_news_watcher);
+        breaking_news_watcher.start();
+
         // Create session with timeout (max_conns properties are read-only in libsoup3)
         session = new Soup.Session() {
             timeout = 10 // Default timeout in seconds (reduced for faster failure recovery)
@@ -1104,43 +1121,23 @@ public class NewsWindow : Adw.ApplicationWindow {
                 }
             }
 
-        // Clear only cached in-memory images on window close to free textures
-        // while preserving per-article metadata (e.g., viewed flags) on disk.
-        // Also persist window geometry into GSettings. We save on close (not on resize)
-        // so transient states (like maximized) don't become stored as normal sizes.
+        // Geometry is saved on close (not on resize) so transient states
+        // (like maximized) don't become stored as normal sizes.
         this.close_request.connect(() => {
-            SportsScoresController.stop_polling();
-            SportsScoresController.reset();
-            StocksTickerController.stop_polling();
-            StocksTickerController.reset();
-            if (market_status != null) market_status.stop();
-            if (podcast_playback != null) podcast_playback.flush_progress();
-            if (magazine_reader_sheet != null && magazine_reader_sheet.is_open()) magazine_reader_sheet.save_position();
-
-            // Clean up old cached articles (frontpage and RSS feeds)
-            var cache = Paperboy.RssArticleCache.get_instance();
-            cache.cleanup();
-
-            // Persist maximized state and size (only when not maximized)
-            if (settings != null) {
-                bool is_max = this.is_maximized();
-                settings.set_boolean("window-maximized", is_max);
-
-                if (!is_max) {
-                    int cw = 1400;
-                    int ch = 925;
-                    this.get_default_size(out cw, out ch);
-                    if (cw > 0 && ch > 0) {
-                        settings.set_int("window-width", cw);
-                        settings.set_int("window-height", ch);
-                    }
-                }
+            if (prefs.run_in_background) {
+                enter_background();
+                return true;
             }
-
-            if (image_cache != null) image_cache.clear();
-
+            clean_up_for_quit();
             return false; // allow default handler to run
         });
+
+        // However the window comes back: tray, notification, media controls or a second launch.
+        this.notify["visible"].connect(() => {
+            if (in_background && get_visible()) leave_background();
+        });
+
+        tray_manager = new Managers.TrayManager(this, app);
 
         // The hero carousel's crossfade animation can get stuck (blank
         // card) if the window is minimized/unfocused while a slide
@@ -1447,7 +1444,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     private void do_leak_cycle(int cycles_left) {
         if (cycles_left <= 0) {
             AppDebugger.log_if_enabled("/tmp/paperboy_mem_trace.log", "leak_test: done, quitting");
-            Timeout.add(500, () => { this.close(); return false; });
+            Timeout.add(500, () => { quit_app(); return false; });
             return;
         }
         AppDebugger.log_if_enabled("/tmp/paperboy_mem_trace.log", "leak_test: cycle start, %d left".printf(cycles_left));
@@ -1542,6 +1539,102 @@ public class NewsWindow : Adw.ApplicationWindow {
     // are handled separately and must not be treated as normal fetchable categories here.
     private void fetch_all_category_metadata_for_counts() {
         UnreadFetchService.fetch_all_category_metadata_for_counts(this);
+    }
+
+    // Refresh from outside the window (the tray): gets new Front Page articles and
+    // checks followed feeds, without reloading whatever other page is open.
+    public void refresh_quietly() {
+        bool searching = search_manager != null && search_manager.get_query().length > 0;
+        if (!in_background && prefs.category == "frontpage" && !searching) fetch_news();
+        else UnreadFetchService.refresh_front_page(this);
+        if (feed_updater != null) feed_updater.check_all_soon();
+    }
+
+    // ---- Closing and background mode ----
+
+    // Really quits, where closing the window may only hide it.
+    public void quit_app() {
+        clean_up_for_quit();
+        destroy();
+    }
+
+    private void clean_up_for_quit() {
+        // Already saved when the window was hidden, and it has no geometry now.
+        if (!in_background) save_state();
+        stop_page_pollers();
+        SportsScoresController.reset();
+        StocksTickerController.reset();
+        if (podcast_playback != null) podcast_playback.flush_progress();
+        if (notification_manager != null) notification_manager.withdraw_all();
+        if (tray_manager != null) tray_manager.hide();
+    }
+
+    private void enter_background() {
+        save_state();
+        entering_background();
+        in_background = true;
+        background_since = GLib.get_real_time() / 1000000;
+        stop_page_pollers();
+        if (podcast_playback != null) podcast_playback.flush_progress();
+        set_visible(false);
+        GLib.Idle.add(() => {
+            MemoryUtils.trim_heap();
+            return GLib.Source.REMOVE;
+        });
+    }
+
+    private void leave_background() {
+        in_background = false;
+        if (sports_live_indicator != null) {
+            // A check in flight when the window hid may have left a long timer behind.
+            sports_live_indicator.stop();
+            if (prefs.sports_live_indicator_enabled && prefs.sports_scores_enabled) sports_live_indicator.start();
+        }
+        if (market_status != null) market_status.start();
+
+        bool stale = GLib.get_real_time() / 1000000 - background_since >= STALE_AFTER_SECONDS;
+        bool searching = search_manager != null && search_manager.get_query().length > 0;
+        if (stale && !searching && prefs.update_interval != "manual") {
+            fetch_news();
+        } else if (prefs.category == "sports") {
+            SportsScoresController.load(this);
+        } else if (prefs.category == "business" && prefs.market_cards_enabled) {
+            StocksTickerController.load(this);
+        }
+    }
+
+    // Scores, quotes and the sidebar's live pills: only worth fetching when visible.
+    private void stop_page_pollers() {
+        SportsScoresController.stop_polling();
+        StocksTickerController.stop_polling();
+        if (sports_live_indicator != null) sports_live_indicator.stop();
+        if (market_status != null) market_status.stop();
+    }
+
+    private void save_state() {
+        if (magazine_reader_sheet != null && magazine_reader_sheet.is_open()) magazine_reader_sheet.save_position();
+
+        // Clean up old cached articles (frontpage and RSS feeds)
+        Paperboy.RssArticleCache.get_instance().cleanup();
+
+        // Persist maximized state and size (only when not maximized)
+        if (settings != null) {
+            bool is_max = this.is_maximized();
+            settings.set_boolean("window-maximized", is_max);
+
+            if (!is_max) {
+                int cw = 1400;
+                int ch = 925;
+                this.get_default_size(out cw, out ch);
+                if (cw > 0 && ch > 0) {
+                    settings.set_int("window-width", cw);
+                    settings.set_int("window-height", ch);
+                }
+            }
+        }
+
+        // Only the in-memory images; per-article metadata (e.g. viewed flags) stays on disk.
+        if (image_cache != null) image_cache.clear();
     }
 }
 

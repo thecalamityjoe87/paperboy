@@ -551,6 +551,7 @@ public class RssFeedProcessor {
                 }
 
                 sink.clear_items();
+                var loaded = new Gee.ArrayList<ArticleItem>();
                 foreach (var row in items) {
                     string title = row[0] ?? _("No title");
                     string url = row[1] ?? "";
@@ -559,6 +560,7 @@ public class RssFeedProcessor {
                     string item_source_name = source_name;
                     bool aggregated = category_id == "local_news" || source_name == GoogleNewsUtils.AGGREGATOR_NAME;
                     if (aggregated && row.size > 5 && row[5] != null) item_source_name = row[5];
+                    loaded.add(new ArticleItem(title, url, row[2], category_id, item_source_name, pub_date));
 
                     if (current_search_query.length > 0) {
                         string query_lower = current_search_query.down();
@@ -593,6 +595,7 @@ public class RssFeedProcessor {
                     string? row_snippet = row.size > 4 ? row[4] : null;
                     sink.add_item(title, url, row[2], category_id, item_source_name, pub_date, row_snippet);
                 }
+                if (feed_url != null && feed_url.length > 0) Paperboy.RssSourceStore.get_instance().report_items(feed_url, loaded);
 
                 return false;
             });

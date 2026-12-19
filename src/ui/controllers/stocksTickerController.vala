@@ -104,7 +104,7 @@ public class StocksTickerController : GLib.Object {
 
     private static void schedule_next_indices_poll() {
         ViewSession.remove_source(ref indices_timeout_id);
-        if (active_ctx == null) return;
+        if (active_ctx == null || active_window == null || active_window.in_background) return;
         indices_timeout_id = active_ctx.session.timeout_seconds(POLL_SECONDS, () => {
             indices_timeout_id = 0;
             if (active_window == null || active_ctx == null || !active_ctx.still_owns_view()) {
@@ -117,7 +117,7 @@ public class StocksTickerController : GLib.Object {
 
     private static void schedule_next_crypto_poll() {
         ViewSession.remove_source(ref crypto_timeout_id);
-        if (active_ctx == null) return;
+        if (active_ctx == null || active_window == null || active_window.in_background) return;
         crypto_timeout_id = active_ctx.session.timeout_seconds(POLL_SECONDS, () => {
             crypto_timeout_id = 0;
             if (active_window == null || active_ctx == null || !active_ctx.still_owns_view()) {

@@ -48,6 +48,14 @@ public class PaperboyApp : Adw.Application {
     }
 
     protected override void activate() {
+        // Launching Paperboy again, or clicking a notification, brings back the open window.
+        foreach (var existing in get_windows()) {
+            if (existing is NewsWindow) {
+                existing.present();
+                return;
+            }
+        }
+
         // Ensure global HttpClient is constructed on the main thread
         // before any other subsystem can spawn worker threads.
         Paperboy.HttpClientUtils.ensure_initialized();
@@ -103,6 +111,48 @@ public class PaperboyApp : Adw.Application {
             OnboardingDialog.show(win);
         });
         this.add_action(onboarding_action);
+
+        var quit_action = new SimpleAction("quit", null);
+        quit_action.activate.connect(() => { win.quit_app(); });
+        this.add_action(quit_action);
+        set_accels_for_action("app.quit", { "<Control>q" });
+
+        add_notification_actions(win);
+    }
+
+    // What clicking a notification or a tray headline does (see
+    // Managers.NotificationManager and Managers.TrayManager).
+    private void add_notification_actions(NewsWindow win) {
+        // (url, title, source name, published, category id); "" for anything unknown
+        var open_article_action = new SimpleAction("open-article", new GLib.VariantType("(sssss)"));
+        open_article_action.activate.connect((parameter) => {
+            string url, title, source_name, published, category_id;
+            parameter.get("(sssss)", out url, out title, out source_name, out published, out category_id);
+            win.present();
+            win.article_manager.open_article_in_app_if_online(url, null, source_name.length > 0 ? source_name : null,
+                title, null, published.length > 0 ? published : null, category_id.length > 0 ? category_id : null);
+        });
+        this.add_action(open_article_action);
+
+        var open_feed_action = new SimpleAction("open-feed", GLib.VariantType.STRING);
+        open_feed_action.activate.connect((parameter) => {
+            string key = parameter.get_string();
+            win.present();
+            foreach (var source in Paperboy.RssSourceStore.get_instance().get_all_sources()) {
+                if (Managers.NotificationManager.feed_key(source) != key) continue;
+                if (win.article_sheet != null) win.article_sheet.dismiss();
+                win.sidebar_manager.handle_item_activation("rssfeed:" + source.url, source.name);
+                return;
+            }
+        });
+        this.add_action(open_feed_action);
+
+        var open_podcast_action = new SimpleAction("open-podcast", GLib.VariantType.INT64);
+        open_podcast_action.activate.connect((parameter) => {
+            win.present();
+            win.sidebar_manager.handle_item_activation("podcastshow:" + parameter.get_int64().to_string(), "");
+        });
+        this.add_action(open_podcast_action);
     }
 
 }

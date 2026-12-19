@@ -219,7 +219,7 @@ public class SportsScoresController : GLib.Object {
     // callback lands) collapses down to one live timer instead of leaking.
     private static void schedule_next_poll(int seconds) {
         ViewSession.remove_source(ref timeout_id);
-        if (active_ctx == null) return;
+        if (active_ctx == null || active_window == null || active_window.in_background) return;
         timeout_id = active_ctx.session.timeout_seconds(seconds, () => {
             timeout_id = 0;
             if (active_window == null || active_ctx == null || !active_ctx.still_owns_view()) {
@@ -519,7 +519,7 @@ public class SportsScoresController : GLib.Object {
 
     private static void schedule_next_favorite_teams_poll(int seconds) {
         ViewSession.remove_source(ref favorite_teams_timeout_id);
-        if (active_ctx == null) return;
+        if (active_ctx == null || active_window == null || active_window.in_background) return;
         favorite_teams_timeout_id = active_ctx.session.timeout_seconds(seconds, () => {
             favorite_teams_timeout_id = 0;
             if (active_window == null || active_ctx == null || !active_ctx.still_owns_view()) {
@@ -684,7 +684,7 @@ public class SportsScoresController : GLib.Object {
 
     private static void schedule_next_highlights_poll() {
         ViewSession.remove_source(ref highlights_timeout_id);
-        if (active_ctx == null) return;
+        if (active_ctx == null || active_window == null || active_window.in_background) return;
         highlights_timeout_id = active_ctx.session.timeout_seconds(HIGHLIGHTS_POLL_SECONDS, () => {
             highlights_timeout_id = 0;
             if (active_window == null || active_ctx == null || !active_ctx.still_owns_view()) {

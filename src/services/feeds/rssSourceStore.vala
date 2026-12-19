@@ -30,6 +30,8 @@ namespace Paperboy {
         public signal void source_added(Paperboy.RssSource source);
         public signal void source_removed(Paperboy.RssSource source);
         public signal void source_updated(Paperboy.RssSource source);
+        // A followed feed was fetched and parsed, by any view or background refresh.
+        public signal void items_loaded(Paperboy.RssSource source, Gee.List<ArticleItem> items);
         private static RssSourceStore? instance = null;
         private Sqlite.Database? db = null;
         private string db_path;
@@ -647,6 +649,12 @@ namespace Paperboy {
         public void record_fetch_failure(string url) {
             if (db == null) return;
             run_schedule_update("UPDATE rss_sources SET failure_count = failure_count + 1, last_failure_at = ?1 WHERE url = ?2;", url);
+        }
+
+        // Emits items_loaded. Main thread only; a no-op for URLs that aren't followed sources.
+        public void report_items(string url, Gee.List<ArticleItem> items) {
+            var source = get_source_by_url(url);
+            if (source != null) items_loaded(source, items);
         }
 
         private void run_schedule_update(string sql, string url) {

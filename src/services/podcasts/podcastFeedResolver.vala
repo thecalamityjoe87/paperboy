@@ -87,7 +87,7 @@ namespace Paperboy {
 
         private string? fetch(string url, Soup.Session session) throws GLib.Error {
             var msg = new Soup.Message("GET", url);
-            msg.get_request_headers().append("User-Agent", "paperboy/0.8");
+            msg.get_request_headers().append("User-Agent", Paperboy.HttpClientUtils.USER_AGENT_DEFAULT);
             GLib.Bytes? response = session.send_and_read(msg, null);
             if (msg.get_status() != Soup.Status.OK || response == null) return null;
             return (string) response.get_data();

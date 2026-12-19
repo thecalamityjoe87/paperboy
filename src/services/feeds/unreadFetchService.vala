@@ -328,6 +328,19 @@ public class UnreadFetchService {
         });
     }
 
+    // Updates the Front Page's cached articles and badge without touching the page on show.
+    public static void refresh_front_page(NewsWindow win) {
+        _unread_window = win;
+        if (win.article_state_store != null) win.article_state_store.clear_category_articles("frontpage");
+        // The Front Page comes from the backend, whichever outlet is passed.
+        NewsService.fetch(NewsSource.UNKNOWN, "frontpage", "", get_metadata_session(), new FetchSink(null, (it) => {
+            global_metadata_add(it.title, it.url, it.thumbnail_url, it.category_id, it.source_name);
+        }, null, null, () => {
+            var w = _unread_window;
+            if (w != null && w.sidebar_manager != null) w.sidebar_manager.update_badge_for_category("frontpage");
+        }));
+    }
+
     // Refreshes one followed feed's unread tracking and badge (used by FeedUpdateManager's scheduler).
     public static void refresh_rss_source(NewsWindow win, Paperboy.RssSource source) {
         _unread_window = win;

@@ -1,3 +1,16 @@
+paperboy (0.15.0a-1) unstable; urgency=low
+
+  * Desktop notifications for new podcast episodes (on by default, can be muted per show) and RSS feeds (opt-in per feed), with one notification per feed or show
+  * Breaking news notifications, off by default: check 15 public feeds from 9 built-in outlets every 15 minutes and announce stories reported by at least 3 of them, up to 3 in 24 hours
+  * Quiet hours for notifications
+  * Optional background mode: closing the window keeps feed checks and podcast playback running
+  * Tray icon (StatusNotifierItem) while background mode is on, with unread headlines, podcast play/pause, refresh, open and quit, using a bundled symbolic icon
+  * Refreshing from the tray updates the Front Page and followed feeds without reloading whatever other page is open
+  * Set the version only in meson.build: the rest of the app now reads it from the generated config.vala
+  * Add tests for notifications, breaking news matching and the tray
+
+ -- Isaac Joseph <calamityjoe87@gmail.com>  Sat, 19 Dec 2026 00:00:00 +0000
+
 paperboy (0.14.2a-1) unstable; urgency=low
 
   * Atom feeds: use each entry's rel="alternate" link instead of the last <link>, which for WordPress was the comments feed

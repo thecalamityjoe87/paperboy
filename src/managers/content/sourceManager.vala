@@ -195,7 +195,7 @@ public delegate void RssFeedAddCallback(bool success, string feed_name);
                 if (final_name.length == 0) {
                     try {
                         var msg = new Soup.Message("GET", feed_url);
-                        msg.get_request_headers().append("User-Agent", "paperboy/0.5.1a");
+                        msg.get_request_headers().append("User-Agent", Paperboy.HttpClientUtils.USER_AGENT_DEFAULT);
 
                         GLib.Bytes? response = window.session.send_and_read(msg, null);
                         var status = msg.get_status();
@@ -249,7 +249,7 @@ public delegate void RssFeedAddCallback(bool success, string feed_name);
                     try {
                         string api_url = "https://paperboybackend.onrender.com/logos?domain=" + host;
                         var msg = new Soup.Message("GET", api_url);
-                        msg.get_request_headers().append("User-Agent", "paperboy/0.5.1a");
+                        msg.get_request_headers().append("User-Agent", Paperboy.HttpClientUtils.USER_AGENT_DEFAULT);
                         
                         GLib.Bytes? response = window.session.send_and_read(msg, null);
                         var status = msg.get_status();
@@ -457,7 +457,7 @@ public delegate void RssFeedAddCallback(bool success, string feed_name);
                     var headers = msg.get_request_headers();
                     headers.append("accept", "application/json");
                     headers.append("Content-Type", "application/json");
-                    headers.append("User-Agent", "paperboy/0.5.1a");
+                    headers.append("User-Agent", Paperboy.HttpClientUtils.USER_AGENT_DEFAULT);
 
                     string escaped_url = article_url.replace("\\", "\\\\").replace("\"", "\\\"");
                     string json_body = "{\"url\":\"" + escaped_url + "\",\"max_pages\":1}";

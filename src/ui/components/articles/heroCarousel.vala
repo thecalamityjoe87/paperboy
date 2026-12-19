@@ -380,6 +380,8 @@ public class HeroCarousel : GLib.Object {
         state.timeout_id = Timeout.add_seconds(seconds, () => {
             int total = state.widgets != null ? state.widgets.size : 0;
             if (total <= 1) return true;
+            // Off screen: stay on this slide rather than animate unseen.
+            if (state.current_slide != null && !state.current_slide.get_mapped()) return true;
             state.index = (state.index + 1) % total;
             do_show_slide(state, state.widgets.get(state.index), true);
             do_update_dots(state);

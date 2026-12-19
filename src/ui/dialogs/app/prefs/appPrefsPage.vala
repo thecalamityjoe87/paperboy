@@ -18,8 +18,8 @@
 using Gtk;
 using Adw;
 
-// Preferences "App" tab: appearance, update interval, caches, backup &
-// restore, factory reset and experimental features.
+// Preferences "App" tab: appearance, update interval, background mode,
+// notifications, caches, backup & restore, factory reset and experimental features.
 public class AppPrefsPage : Adw.PreferencesPage {
     private PrefsContext ctx;
 
@@ -39,6 +39,8 @@ public class AppPrefsPage : Adw.PreferencesPage {
 
         add(build_appearance_group());
         add(build_update_interval_group());
+        add(build_background_group());
+        add(build_notifications_group());
         add(build_data_group());
         add(build_backup_group());
         add(build_danger_group());
@@ -161,6 +163,113 @@ public class AppPrefsPage : Adw.PreferencesPage {
         group.add(manual_row);
         group.add(sync_row);
         return group;
+    }
+
+    // ========== BACKGROUND ==========
+
+    private Adw.PreferencesGroup build_background_group() {
+        var prefs = ctx.prefs;
+        var group = new Adw.PreferencesGroup();
+        group.set_title(_("Background"));
+
+        var row = new Adw.SwitchRow();
+        row.set_title(_("Keep running in the background"));
+        row.set_subtitle(_("Closing the window leaves Paperboy checking for news, with an icon in the system tray where available. To quit, use the tray icon or the main menu."));
+        row.set_active(prefs.run_in_background);
+        row.notify["active"].connect(() => {
+            if (!row.get_active()) {
+                prefs.run_in_background = false;
+                return;
+            }
+            if (prefs.run_in_background) return;
+            Paperboy.BackgroundPortal.request(ctx.win.application.get_dbus_connection(), _("Check for news and podcast episodes"), (allowed) => {
+                // Switched back off while the question was open.
+                if (!row.get_active()) return;
+                if (allowed) {
+                    prefs.run_in_background = true;
+                } else {
+                    row.set_active(false);
+                    ctx.dialog.add_toast(new Adw.Toast(_("Your system didn't allow Paperboy to run in the background")));
+                }
+            });
+        });
+        group.add(row);
+        return group;
+    }
+
+    // ========== NOTIFICATIONS ==========
+
+    private Adw.PreferencesGroup build_notifications_group() {
+        var prefs = ctx.prefs;
+        var group = new Adw.PreferencesGroup();
+        group.set_title(_("Notifications"));
+        group.set_description(_("Shown while Paperboy is running but you're using another window."));
+
+        var enabled_row = new Adw.SwitchRow();
+        enabled_row.set_title(_("Show notifications"));
+        enabled_row.set_active(prefs.notifications_enabled);
+        enabled_row.notify["active"].connect(() => { prefs.notifications_enabled = enabled_row.get_active(); });
+        group.add(enabled_row);
+
+        var breaking_row = new Adw.SwitchRow();
+        breaking_row.set_title(_("Breaking news"));
+        breaking_row.set_subtitle(_("When several major outlets report the same story, up to 3 times a day"));
+        breaking_row.set_active(prefs.notifications_breaking);
+        breaking_row.notify["active"].connect(() => { prefs.notifications_breaking = breaking_row.get_active(); });
+        group.add(breaking_row);
+
+        var podcasts_row = new Adw.SwitchRow();
+        podcasts_row.set_title(_("Podcasts"));
+        podcasts_row.set_subtitle(_("New episodes of your shows. Right-click a show in the sidebar to mute it."));
+        podcasts_row.set_active(prefs.notifications_podcasts);
+        podcasts_row.notify["active"].connect(() => { prefs.notifications_podcasts = podcasts_row.get_active(); });
+        group.add(podcasts_row);
+
+        var rss_row = new Adw.SwitchRow();
+        rss_row.set_title(_("RSS feeds"));
+        rss_row.set_subtitle(_("New articles in feeds you choose. Right-click a feed in the sidebar to turn it on."));
+        rss_row.set_active(prefs.notifications_rss);
+        rss_row.notify["active"].connect(() => { prefs.notifications_rss = rss_row.get_active(); });
+        group.add(rss_row);
+
+        // Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
+        var quiet_row = new Adw.SwitchRow();
+        quiet_row.set_title(_("Quiet hours"));
+        quiet_row.set_subtitle(_("Anything new during these hours only shows in the sidebar"));
+        quiet_row.set_active(prefs.notifications_quiet_hours);
+        quiet_row.notify["active"].connect(() => { prefs.notifications_quiet_hours = quiet_row.get_active(); });
+        group.add(quiet_row);
+
+        var start_row = build_hour_row(_("From"), prefs.notifications_quiet_start);
+        start_row.notify["selected"].connect(() => { prefs.notifications_quiet_start = (int) start_row.get_selected(); });
+        group.add(start_row);
+
+        var end_row = build_hour_row(_("To"), prefs.notifications_quiet_end);
+        end_row.notify["selected"].connect(() => { prefs.notifications_quiet_end = (int) end_row.get_selected(); });
+        group.add(end_row);
+
+        foreach (var row in new Gtk.Widget[] { start_row, end_row }) {
+            quiet_row.bind_property("active", row, "visible", GLib.BindingFlags.SYNC_CREATE);
+        }
+
+        foreach (var row in new Gtk.Widget[] { breaking_row, podcasts_row, rss_row, quiet_row, start_row, end_row }) {
+            enabled_row.bind_property("active", row, "sensitive", GLib.BindingFlags.SYNC_CREATE);
+        }
+        return group;
+    }
+
+    // A row choosing an hour of the day; the selected index is the hour.
+    private static Adw.ComboRow build_hour_row(string title, int hour) {
+        var labels = new Gtk.StringList(null);
+        string format = DateUtils.clock_time_format();
+        for (int h = 0; h < 24; h++) {
+            labels.append(new GLib.DateTime.utc(2000, 1, 1, h, 0, 0).format(format) ?? "%02d:00".printf(h));
+        }
+        var row = new Adw.ComboRow();
+        row.set_title(title);
+        row.set_model(labels);
+        row.set_selected((uint) hour);
+        return row;
     }
 
     // ========== DATA ==========

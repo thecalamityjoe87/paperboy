@@ -1,5 +1,5 @@
 project('paperboy', 'vala',
-  version : '0.14.2a',
+  version : '0.15.0a',
   meson_version : '>=0.59.0'
 )
 
@@ -14,6 +14,7 @@ config_vala = configure_file(
   configuration: {
     'GETTEXT_PACKAGE': GETTEXT_PACKAGE,
     'LOCALEDIR': LOCALEDIR,
+    'APP_VERSION': meson.project_version(),
   })
 # dgettext's generated C includes gi18n-lib.h, which #errors unless the
 # GETTEXT_PACKAGE macro is defined for the C compiler too.
@@ -119,6 +120,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/managers/content/placementManager.vala',
     'src/managers/content/categoryManager.vala',
     'src/managers/content/feedUpdateManager.vala',
+    'src/managers/content/breakingNewsWatcher.vala',
     'src/managers/content/imageManager.vala',
     'src/managers/content/searchManager.vala',
     'src/managers/content/sourceManager.vala',
@@ -132,8 +134,10 @@ paperboy_core = static_library('paperboy-core', [
     'src/managers/ui/headerManager.vala',
     'src/managers/ui/layoutManager.vala',
     'src/managers/ui/loadingStateManager.vala',
+    'src/managers/ui/notificationManager.vala',
     'src/managers/ui/sidebarManager.vala',
     'src/managers/ui/toastManager.vala',
+    'src/managers/ui/trayManager.vala',
     'src/managers/ui/viewStateManager.vala',
 
     # Services
@@ -146,6 +150,8 @@ paperboy_core = static_library('paperboy-core', [
     'src/services/articles/renderedPageFetcher.vala',
     'src/services/articles/thumbnailBackfillService.vala',
     'src/services/articles/readingTimePrefetchService.vala',
+    'src/services/background/backgroundPortal.vala',
+    'src/services/background/trayIcon.vala',
     'src/services/cache/articleReadingTimeCache.vala',
     'src/services/weather/weatherService.vala',
     'src/services/cache/discoveredThumbnailCache.vala',
@@ -182,6 +188,8 @@ paperboy_core = static_library('paperboy-core', [
     'src/services/magazines/magazineSourceScanner.vala',
     'src/services/notes/notesExportService.vala',
     'src/services/notes/notesStore.vala',
+    'src/services/notifications/breakingStories.vala',
+    'src/services/notifications/notificationStore.vala',
     'src/services/podcasts/podcastFeedResolver.vala',
     'src/services/podcasts/podcastIndexService.vala',
     'src/services/podcasts/podcastMprisService.vala',
@@ -319,6 +327,7 @@ install_data(
   'data/icons/hicolor/scalable/actions/io.github.thecalamityjoe87.Paperboy-check-symbolic.svg',
   'data/icons/hicolor/scalable/actions/io.github.thecalamityjoe87.Paperboy-check-bold-symbolic.svg',
   'data/icons/hicolor/scalable/actions/io.github.thecalamityjoe87.Paperboy-country-symbolic.svg',
+  'data/icons/hicolor/scalable/actions/io.github.thecalamityjoe87.Paperboy-tray-symbolic.svg',
   install_dir: join_paths(get_option('datadir'), 'icons', 'hicolor', 'scalable', 'actions')
 )
 

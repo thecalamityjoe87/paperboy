@@ -71,6 +71,7 @@ public class ArticleSheet : GLib.Object {
 
     public ArticleSheet(NewsWindow parent) {
         parent_window = parent;
+        parent.entering_background.connect(on_entering_background);
 
         // Top-level container
         container = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
@@ -475,6 +476,11 @@ public class ArticleSheet : GLib.Object {
             if (reader_view != null) reader_view.reset();
             closed();
         });
+    }
+
+    // Otherwise a video or audio on the page would keep playing with no window.
+    private void on_entering_background() {
+        if (!is_destroyed) dismiss();
     }
 
     // A one-off sheet over the window (popups, middle-clicked links,

@@ -1,3 +1,14 @@
+# v0.15.0a - Notifications, Breaking News, and Running in the Background
+
+- Paperboy can now show desktop notifications while you're using another window. Clicking one opens the article, feed, or podcast it's about
+- New episodes of podcasts you subscribe to notify you by default. Right-click a show in the sidebar to mute it
+- RSS feeds only notify you if you ask them to: right-click a feed in the sidebar and choose "Notify me". Several new articles from one feed arrive as a single notification
+- Added breaking news notifications, for when several major outlets report the same story. You get at most three a day, and they're off until you turn them on in Preferences > App
+- Added quiet hours, when anything new only shows in the sidebar
+- Added "Keep running in the background" in Preferences > App. Closing the window then leaves Paperboy checking for news and playing your podcast, until you choose Quit. It's off by default
+- With background running turned on, Paperboy has its own icon in the system tray, where your desktop supports one. Its menu shows unread headlines and lets you pause your podcast, refresh the news, reopen the window, or quit
+- All of the new settings and menus are translated into the twenty languages Paperboy supports
+
 # v0.14.2a - Fixes for Atom and RSS 1.0 Feeds, Sharper Hero Images, and Recommendations
 
 - Articles from WordPress sites that publish Atom feeds now open the article itself, instead of its comments feed

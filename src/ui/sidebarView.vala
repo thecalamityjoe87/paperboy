@@ -484,13 +484,26 @@ public class SidebarView : GLib.Object {
     }
 
     // Right-click menu for a podcast subscription row - always
-    // "subscribed", so just Play + More info + Remove podcast. Popped up with
-    // has_arrow=true, no pointing_to, matching SidebarMenu's own style.
+    // "subscribed", so just Play + More info + notifications + Remove podcast.
+    // Popped up with has_arrow=true, no pointing_to, matching SidebarMenu's own style.
     private void show_podcast_sidebar_menu(Gtk.Widget row_widget, string item_id, string item_title, double x, double y) {
         int64 feed_id = int64.parse(item_id.substring("podcastshow:".length));
         var menu = new PodcastMenu(true);
         menu.show_info_item = true;
+        menu.show_notify_item = true;
+        menu.notifying = window.prefs.podcast_notifications_enabled(feed_id);
 
+        menu.notifications_toggled.connect((enabled) => {
+            var prefs = window.prefs;
+            prefs.set_podcast_notifications_enabled(feed_id, enabled);
+            if (!enabled) {
+                window.show_toast(_("Notifications off for %s").printf(item_title));
+            } else if (prefs.notifications_enabled && prefs.notifications_podcasts) {
+                window.show_toast(_("Notifications on for %s").printf(item_title));
+            } else {
+                window.show_toast(_("Podcast notifications are turned off in Preferences"));
+            }
+        });
         menu.play_requested.connect(() => {
             manager.handle_item_activation(item_id, item_title);
         });

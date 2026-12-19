@@ -56,7 +56,7 @@ public class HttpClientUtils : Object {
     private GLib.Mutex cache_mutex = new GLib.Mutex();
 
     // User-Agent strings (centralized configuration)
-    public const string USER_AGENT_DEFAULT = "paperboy/1.0";
+    public const string USER_AGENT_DEFAULT = "paperboy/" + APP_VERSION;
     public const string USER_AGENT_BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
     public const string USER_AGENT_FIREFOX = "Mozilla/5.0 (Linux; rv:91.0) Gecko/20100101 Firefox/91.0";
 
