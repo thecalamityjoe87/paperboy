@@ -759,7 +759,7 @@ public class SidebarManager : GLib.Object {
         return item;
     }
 
-    private string? get_icon_path_for_source(Paperboy.RssSource source) {
+    public string? get_icon_path_for_source(Paperboy.RssSource source) {
         // Use SourceMetadata.get_valid_saved_filename_for_source (validates file exists)
         string? icon_filename = SourceMetadata.get_valid_saved_filename_for_source(source.name, CategoryIconsUtils.SIDEBAR_SOURCE_ICON_SIZE, CategoryIconsUtils.SIDEBAR_SOURCE_ICON_SIZE);
         if (icon_filename != null && icon_filename.length > 0) {

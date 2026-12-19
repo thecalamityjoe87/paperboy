@@ -34,6 +34,9 @@ namespace Managers {
         private const string BREAKING_SCOPE = "breaking";
         private const int BREAKING_MAX_PER_DAY = 3;
 
+        // The notification portal rejects icons over 512px.
+        private const int ICON_SIZE = 128;
+
         private weak NewsWindow window;
         private weak GLib.Application app;
         private Paperboy.NotificationStore store;
@@ -50,6 +53,30 @@ namespace Managers {
             Paperboy.PodcastSubscriptionStore.get_instance().subscription_removed.connect(on_podcast_removed);
             Paperboy.PodcastPlaybackStateStore.get_instance().show_viewed.connect(on_podcast_viewed);
             if (window.sidebar_manager != null) window.sidebar_manager.podcast_episodes_checked.connect(on_podcast_episodes_checked);
+        }
+
+        // ---- Setup ----
+
+        // GNOME drops notifications from an app that has no launcher named after its ID, as
+        // with most AppImages, and never reports it. The freedesktop service doesn't need one.
+        // Call before the application starts.
+        public static void choose_service(string app_id) {
+            if (Paperboy.BackgroundPortal.is_sandboxed()) return; // always uses the portal
+            string[] dirs = { GLib.Environment.get_user_data_dir() };
+            foreach (string dir in DataPathsUtils.get_system_data_dirs()) dirs += dir;
+            if (!has_launcher(app_id, dirs, GLib.Environment.get_variable("APPDIR"))) {
+                GLib.Environment.set_variable("GNOTIFICATION_BACKEND", "freedesktop", false);
+            }
+        }
+
+        // An AppImage adds its own files to the data dirs, but the desktop can't see a launcher there.
+        public static bool has_launcher(string app_id, string[] data_dirs, string? appimage_dir) {
+            foreach (string dir in data_dirs) {
+                if (appimage_dir != null && appimage_dir.length > 0 && dir.has_prefix(appimage_dir)) continue;
+                string path = GLib.Path.build_filename(dir, "applications", app_id + ".desktop");
+                if (GLib.FileUtils.test(path, GLib.FileTest.EXISTS)) return true;
+            }
+            return false;
         }
 
         // ---- Rules ----
@@ -118,15 +145,16 @@ namespace Managers {
             if (!window.prefs.notifications_rss || !window.prefs.feed_notifications_enabled(key)) return;
 
             string name = source.get_display_name();
+            var logo = window.sidebar_manager != null ? load_icon(window.sidebar_manager.get_icon_path_for_source(source), false) : null;
             if (fresh.size == 1) {
                 var item = fresh[0];
-                send(scope, item.title, name, "open-article", new GLib.Variant("(sssss)",
+                send(scope, item.title, name, logo, "open-article", new GLib.Variant("(sssss)",
                     item.url, item.title, item.source_name ?? "", item.published ?? "", item.category_id));
                 return;
             }
             var titles = new Gee.ArrayList<string>();
             foreach (var item in fresh) titles.add(item.title);
-            send_group(scope, name, titles, "open-feed", new GLib.Variant.string(key));
+            send_group(scope, name, titles, logo, "open-feed", new GLib.Variant.string(key));
         }
 
         private void on_source_removed(Paperboy.RssSource source) {
@@ -167,7 +195,8 @@ namespace Managers {
             }
             // TRANSLATORS: shown under the headline; %s is the news outlet, e.g. "Breaking news from NPR"
             string body = _("Breaking news from %s").printf(article.source_name);
-            send(BREAKING_SCOPE, article.title, body, "open-article", new GLib.Variant("(sssss)",
+            var logo = load_icon(BuiltinSources.logo_path(BuiltinSources.from_name(article.source_name)), false);
+            send(BREAKING_SCOPE, article.title, body, logo, "open-article", new GLib.Variant("(sssss)",
                 article.url, article.title, article.source_name, article.published, article.category_id));
             store.add_breaking_alert(article.title, now);
         }
@@ -195,17 +224,20 @@ namespace Managers {
             if (titles.size == 0 || !can_interrupt()) return;
             if (!window.prefs.notifications_podcasts || !window.prefs.podcast_notifications_enabled(feed_id)) return;
 
-            string name = podcast_title(feed_id);
+            var show = find_subscription(feed_id);
+            string name = show != null ? show.title : _("Podcasts");
+            // The sidebar has already downloaded the cover.
+            var cover = show != null && show.image_url != null ? load_icon(MetaCache.get_instance().get_cached_path(show.image_url), true) : null;
             var target = new GLib.Variant.int64(feed_id);
-            if (titles.size == 1) send(scope, titles[0], name, "open-podcast", target);
-            else send_group(scope, name, titles, "open-podcast", target);
+            if (titles.size == 1) send(scope, titles[0], name, cover, "open-podcast", target);
+            else send_group(scope, name, titles, cover, "open-podcast", target);
         }
 
-        private static string podcast_title(int64 feed_id) {
+        private static Paperboy.PodcastSubscription? find_subscription(int64 feed_id) {
             foreach (var sub in Paperboy.PodcastSubscriptionStore.get_instance().get_all_subscriptions()) {
-                if (sub.feed_id == feed_id) return sub.title;
+                if (sub.feed_id == feed_id) return sub;
             }
-            return _("Podcasts");
+            return null;
         }
 
         private void on_podcast_viewed(int64 feed_id) {
@@ -222,23 +254,47 @@ namespace Managers {
 
         // ---- Sending ----
 
-        private void send_group(string scope, string name, Gee.List<string> titles, string action, GLib.Variant target) {
+        private void send_group(string scope, string name, Gee.List<string> titles, GLib.Icon? icon, string action, GLib.Variant target) {
             // TRANSLATORS: notification title, e.g. "5 new from Ars Technica"
             string heading = ngettext("%d new from %s", "%d new from %s", titles.size).printf(titles.size, name);
             string body = "";
             for (int i = 0; i < int.min(titles.size, MAX_TITLES_IN_GROUP); i++) {
                 body += (i > 0 ? "\n" : "") + titles[i];
             }
-            send(scope, heading, body, action, target);
+            send(scope, heading, body, icon, action, target);
         }
 
-        private void send(string scope, string title, string body, string action, GLib.Variant target) {
+        private void send(string scope, string title, string body, GLib.Icon? icon, string action, GLib.Variant target) {
             if (app == null) return;
             var notification = new GLib.Notification(title);
             notification.set_body(body);
+            if (icon != null) notification.set_icon(icon);
             notification.set_default_action_and_target_value("app." + action, target);
             app.send_notification(scope, notification);
             sent_scopes.add(scope);
+        }
+
+        // Shaped like the sidebar's icons, since the desktop shows the image as it is.
+        private static GLib.Icon? load_icon(string? path, bool is_cover) {
+            if (path == null) return null;
+            var image = PixbufUtils.load_sidebar_style(path, ICON_SIZE, is_cover);
+            if (image == null) return null;
+            try {
+                // A Flatpak's files can't be read outside it, so the image itself is sent.
+                if (Paperboy.BackgroundPortal.is_sandboxed()) {
+                    uint8[] png;
+                    image.save_to_buffer(out png, "png");
+                    return new GLib.BytesIcon(new GLib.Bytes(png));
+                }
+                string dir = GLib.Path.build_filename(GLib.Environment.get_user_cache_dir(), "paperboy", "notification_icons");
+                GLib.DirUtils.create_with_parents(dir, 0755);
+                string file = GLib.Path.build_filename(dir, GLib.Checksum.compute_for_string(GLib.ChecksumType.MD5, path) + ".png");
+                image.save(file, "png");
+                return new GLib.FileIcon(GLib.File.new_for_path(file));
+            } catch (GLib.Error e) {
+                debug("NotificationManager: can't save an icon for %s: %s", path, e.message);
+                return null;
+            }
         }
 
         private void withdraw(string scope) {
