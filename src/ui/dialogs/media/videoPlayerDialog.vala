@@ -145,6 +145,8 @@ public class VideoPlayerDialog : GLib.Object {
         dialog.set_content_width(w);
         dialog.set_content_height(h);
         dialog.set_child(content);
+        var news_window = parent_window as NewsWindow;
+        if (news_window != null) news_window.entering_background.connect(dialog.force_close);
         dialog.present(DialogUtils.parent_for(parent_window));
     }
 }

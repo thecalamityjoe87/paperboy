@@ -105,6 +105,21 @@ public class SidebarMenu : GLib.Object {
         });
         menu_box.append(mark_unread_btn);
         
+        var source = Paperboy.RssSourceStore.get_instance().get_source_by_url(current_source_url);
+        if (source != null) {
+            string feed_key = Managers.NotificationManager.feed_key(source);
+            string feed_name = source.get_display_name();
+            bool notifying = window.prefs.feed_notifications_enabled(feed_key);
+            var notify_btn = notifying
+                ? create_menu_item("notifications-disabled-symbolic", _("Stop notifying me"))
+                : create_menu_item("preferences-system-notifications-symbolic", _("Notify me"));
+            notify_btn.clicked.connect(() => {
+                pop.popdown();
+                on_set_notifications(feed_key, feed_name, !notifying);
+            });
+            menu_box.append(notify_btn);
+        }
+
         var rename_btn = create_menu_item("document-edit-symbolic", _("Rename"));
         rename_btn.clicked.connect(() => {
             pop.popdown();
@@ -150,6 +165,18 @@ public class SidebarMenu : GLib.Object {
         return btn;
     }
     
+    private void on_set_notifications(string feed_key, string feed_name, bool enabled) {
+        var prefs = window.prefs;
+        prefs.set_feed_notifications_enabled(feed_key, enabled);
+        if (!enabled) {
+            window.show_toast(_("Notifications off for %s").printf(feed_name));
+        } else if (prefs.notifications_enabled && prefs.notifications_rss) {
+            window.show_toast(_("Notifications on for %s").printf(feed_name));
+        } else {
+            window.show_toast(_("RSS notifications are turned off in Preferences"));
+        }
+    }
+
     private void on_mark_all_read() {
         if (current_source_name.length == 0) {
             return;

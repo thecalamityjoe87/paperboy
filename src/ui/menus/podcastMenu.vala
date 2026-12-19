@@ -31,10 +31,15 @@ public class PodcastMenu : GLib.Object {
     public signal void subscribe_requested();
     public signal void unsubscribe_requested();
     public signal void info_requested();
+    public signal void notifications_toggled(bool enabled);
 
     // Opt-in "More info" item - only sidebar rows need it, since clicking a
     // PodcastCard/PodcastHeroCard already opens PodcastDetailDialog.
     public bool show_info_item { get; set; default = false; }
+
+    // Opt-in notification toggle, also for sidebar rows; `notifying` is its current state.
+    public bool show_notify_item { get; set; default = false; }
+    public bool notifying { get; set; default = true; }
 
     // Whether the show this menu is for is already subscribed - governs
     // whether "Subscribe" or "Remove podcast" is shown, same one-menu-two-
@@ -66,6 +71,18 @@ public class PodcastMenu : GLib.Object {
                 if (pop != null) pop.popdown();
             });
             menu_box.append(info_btn);
+        }
+
+        if (show_notify_item) {
+            bool enable = !notifying;
+            var notify_btn = enable
+                ? create_menu_item("preferences-system-notifications-symbolic", _("Notify me"))
+                : create_menu_item("notifications-disabled-symbolic", _("Stop notifying me"));
+            notify_btn.clicked.connect(() => {
+                notifications_toggled(enable);
+                if (pop != null) pop.popdown();
+            });
+            menu_box.append(notify_btn);
         }
 
         if (is_subscribed) {

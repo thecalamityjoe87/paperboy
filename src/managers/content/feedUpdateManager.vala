@@ -25,8 +25,8 @@ using Gee;
  * last successful refresh + an interval that stretches for feeds that rarely change,
  * plus per-feed jitter and exponential backoff after failures. A tick every minute
  * dispatches a few due true feeds (cheap conditional GETs) and at most one generated
- * feed (a WebKit page load). Paused while the window is hidden, slowed down on
- * metered connections and in power-saver mode.
+ * feed (a WebKit page load). Paused while the window is hidden, unless background
+ * mode is on, and slowed down on metered connections and in power-saver mode.
  */
 public class FeedUpdateManager : GLib.Object {
     private weak NewsWindow window;
@@ -37,6 +37,8 @@ public class FeedUpdateManager : GLib.Object {
     private Gee.HashSet<string> awaited_urls = new Gee.HashSet<string>();
     private bool tick_pending = false;
     private int64 last_tick_at = 0;
+    // When the user last asked for every feed to be checked; 0 if not recently.
+    private int64 requested_at = 0;
     // Feeds opened in the UI (or just imported) jump the generation queue.
     private Gee.ArrayList<string> priority_urls = new Gee.ArrayList<string>();
     private Gee.HashSet<string> outdated_urls = new Gee.HashSet<string>();
@@ -50,6 +52,7 @@ public class FeedUpdateManager : GLib.Object {
     private const uint TICK_SECONDS = 60;
     private const int TRUE_FEEDS_PER_TICK = 8;
     private const int64 REDISPATCH_GUARD_SECONDS = 5 * 60;
+    private const int64 REQUEST_EXPIRES_SECONDS = 30 * 60;
     private const int64 GENERATED_MIN_INTERVAL_SECONDS = 60 * 60;
     private const int64 MAX_INTERVAL_SECONDS = 24 * 60 * 60;
     private const int64 CONSTRAINED_SLOWDOWN = 4;
@@ -110,7 +113,8 @@ public class FeedUpdateManager : GLib.Object {
         if (tick_id != 0 && !is_paused()) tick();
     }
 
-    private bool is_paused() {
+    public bool is_paused() {
+        if (window.prefs.run_in_background) return false;
         return !window.get_visible() || window.is_suspended();
     }
 
@@ -190,6 +194,21 @@ public class FeedUpdateManager : GLib.Object {
         return now >= next_due_at(source, now, base_interval);
     }
 
+    // Checks every true feed ahead of its due time, still only a few per tick so it
+    // doesn't slow the app down. Works in manual mode too, since the user asked.
+    public void check_all_soon() {
+        int64 now = GLib.get_real_time() / 1000000;
+        if (now - requested_at < TICK_SECONDS) return;
+        requested_at = now;
+        if (tick_id == 0) return; // start() will get to it
+        last_tick_at = 0;
+        tick();
+    }
+
+    private bool is_requested(Paperboy.RssSource source) {
+        return source.last_fetched_at < requested_at && source.last_failure_at < requested_at;
+    }
+
     private bool can_refresh() {
         return get_update_interval_seconds() >= 0 && !is_paused()
             && GLib.NetworkMonitor.get_default().get_network_available();
@@ -198,7 +217,10 @@ public class FeedUpdateManager : GLib.Object {
     // Window-state changes call this too, so it only runs once per TICK_SECONDS.
     private void tick() {
         int64 now = GLib.get_real_time() / 1000000;
-        if (now - last_tick_at < TICK_SECONDS - 1 || !can_refresh()) return;
+        if (now - last_tick_at < TICK_SECONDS - 1) return;
+        if (now - requested_at >= REQUEST_EXPIRES_SECONDS) requested_at = 0;
+        bool has_request = requested_at > 0 && GLib.NetworkMonitor.get_default().get_network_available();
+        if (!has_request && !can_refresh()) return;
         last_tick_at = now;
 
         maybe_start_generation();
@@ -210,12 +232,15 @@ public class FeedUpdateManager : GLib.Object {
             if (dispatched >= TRUE_FEEDS_PER_TICK) break;
             if (source.url.has_prefix("file://")) continue;
             if (dispatched_at.has_key(source.url) && now - dispatched_at[source.url] < REDISPATCH_GUARD_SECONDS) continue;
-            if (!is_due(source, now, base_interval)) continue;
+            bool is_wanted = has_request && is_requested(source);
+            bool is_scheduled = can_refresh() && is_due(source, now, base_interval);
+            if (!is_wanted && !is_scheduled) continue;
 
             dispatched_at[source.url] = now;
             awaiting_result[source.url] = now;
             GLib.debug("Feed refresh: checking %s", source.name);
-            maybe_check_for_podcast_feed(source);
+            // Its PodcastIndex search is never cached, so a requested refresh leaves it to the schedule.
+            if (is_scheduled) maybe_check_for_podcast_feed(source);
             UnreadFetchService.refresh_rss_source(window, source);
             dispatched++;
         }

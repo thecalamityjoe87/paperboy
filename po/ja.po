@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperboy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-05 19:57-0500\n"
+"POT-Creation-Date: 2026-12-19 13:12-0600\n"
 "PO-Revision-Date: 2026-10-05 17:18-0500\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
@@ -15,8 +15,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:352
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:234
+#: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:376
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:355
 msgid "Feeds"
 msgstr "フィード"
 
@@ -24,10 +24,10 @@ msgstr "フィード"
 #: src/builders/cardBuilder.vala:201
 #: src/managers/content/categoryManager.vala:206
 #: src/managers/ui/headerManager.vala:479
-#: src/managers/ui/sidebarManager.vala:319
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:376
+#: src/managers/ui/sidebarManager.vala:343
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:423
 #: src/services/feeds/unreadFetchService.vala:226
-#: src/ui/controllers/fetchNewsController.vala:1070
+#: src/ui/controllers/fetchNewsController.vala:1068
 #: src/services/articles/articleSnippetService.vala:239
 msgid "Local News"
 msgstr "地域のニュース"
@@ -35,9 +35,9 @@ msgstr "地域のニュース"
 #. Turn a host like "example-news.co.uk" into a friendly display string
 #. such as "Example News". This is intentionally simple and is only
 #. used as a fallback when no explicit source name is available.
-#: src/builders/cardBuilder.vala:230 src/managers/ui/headerManager.vala:484
-#: src/managers/ui/headerManager.vala:486
-#: src/managers/ui/headerManager.vala:516
+#: src/builders/cardBuilder.vala:230 src/managers/ui/headerManager.vala:485
+#: src/managers/ui/headerManager.vala:487
+#: src/managers/ui/headerManager.vala:517
 #: src/services/fetchers/fetcherUtils.vala:39 src/utils/net/urlUtils.vala:115
 #: src/utils/net/urlUtils.vala:117 src/utils/net/urlUtils.vala:147
 msgid "News"
@@ -45,11 +45,8 @@ msgstr "ニュース"
 
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
-#: src/ui/components/articles/articleSheet.vala:518
-#: src/managers/content/articleManager.vala:1205
-#: src/managers/content/articleManager.vala:1362
-#: src/managers/content/articleManager.vala:1458
-#: src/managers/content/articleManager.vala:1875
+#: src/ui/components/articles/articleSheet.vala:540
+#: src/managers/content/articleManager.vala:1289
 msgid "Searching for feed..."
 msgstr "フィードを検索中..."
 
@@ -88,7 +85,7 @@ msgctxt "follow button tooltip"
 msgid "Following this source"
 msgstr "このソースをフォロー中"
 
-#: src/builders/cardBuilder.vala:424 src/ui/menus/articleMenu.vala:81
+#: src/builders/cardBuilder.vala:424 src/ui/menus/articleMenu.vala:87
 msgid "Follow this source"
 msgstr "このソースをフォロー"
 
@@ -179,7 +176,7 @@ msgstr "ライフスタイル"
 #: src/managers/content/categoryManager.vala:200
 #: src/managers/ui/headerManager.vala:473
 #: src/ui/controllers/myFeedExtrasController.vala:302
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:346
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:354
 #: src/services/fetchers/fetcherUtils.vala:29
 msgid "Markets"
 msgstr "マーケット"
@@ -199,10 +196,10 @@ msgstr "経済"
 #. If this removed source was selected, fall back to Front Page
 #: src/managers/content/categoryManager.vala:203
 #: src/managers/ui/headerManager.vala:457
-#: src/managers/ui/sidebarManager.vala:307
-#: src/managers/ui/sidebarManager.vala:698
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:377
-#: src/services/fetchers/paperboyFetcher.vala:138
+#: src/managers/ui/sidebarManager.vala:331
+#: src/managers/ui/sidebarManager.vala:738 src/managers/ui/trayManager.vala:144
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:385
+#: src/services/fetchers/paperboyFetcher.vala:140
 msgid "Front Page"
 msgstr "トップ"
 
@@ -214,21 +211,21 @@ msgstr "トレンド"
 #. use URL, not name, for source filtering
 #: src/managers/content/categoryManager.vala:205
 #: src/managers/ui/headerManager.vala:476
-#: src/managers/ui/sidebarManager.vala:308
+#: src/managers/ui/sidebarManager.vala:332 src/managers/ui/trayManager.vala:144
 #: src/services/fetchers/fetcherUtils.vala:24
-#: src/ui/controllers/fetchNewsController.vala:571
+#: src/ui/controllers/fetchNewsController.vala:569
 msgid "My Feed"
 msgstr "マイフィード"
 
 #: src/managers/content/categoryManager.vala:207
 #: src/managers/ui/headerManager.vala:459
-#: src/managers/ui/sidebarManager.vala:310
+#: src/managers/ui/sidebarManager.vala:334
 msgid "Saved"
 msgstr "保存済み"
 
 #: src/managers/content/categoryManager.vala:208
 #: src/managers/ui/headerManager.vala:460
-#: src/managers/ui/sidebarManager.vala:311
+#: src/managers/ui/sidebarManager.vala:335
 msgid "History"
 msgstr "履歴"
 
@@ -311,8 +308,8 @@ msgstr "例: テクノロジー、歴史、コミック"
 #: src/ui/dialogs/content/feedRenameDialog.vala:42
 #: src/ui/dialogs/content/shareDialog.vala:222
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:331
-#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:734
-#: src/ui/sidebarView.vala:847 src/utils/ui/dialogUtils.vala:26
+#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:825
+#: src/ui/sidebarView.vala:938 src/utils/ui/dialogUtils.vala:26
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -435,12 +432,19 @@ msgid "Search results: found %d podcast matching \"%s\""
 msgid_plural "Search results: found %d podcasts matching \"%s\""
 msgstr[0] "検索結果: 「%2$s」に一致するポッドキャストが %1$d 件見つかりました"
 
-#: src/managers/media/podcastManager.vala:467 src/ui/contentView.vala:947
+#. Same as MagazineLibraryManager - Podcasts skips begin_fetch(),
+#. so clear any empty-state/error overlay from the previous view.
+#. Shared with My Library, which titles this row "Up Next".
+#: src/managers/media/podcastManager.vala:293 src/ui/contentView.vala:342
+msgid "<span size='26000'><b>START LISTENING</b></span>"
+msgstr "<span size='26000'><b>今すぐ聴く</b></span>"
+
+#: src/managers/media/podcastManager.vala:469 src/ui/contentView.vala:947
 msgid "Loading..."
 msgstr "読み込み中..."
 
-#: src/managers/media/podcastManager.vala:474
-#: src/managers/media/podcastManager.vala:505
+#: src/managers/media/podcastManager.vala:476
+#: src/managers/media/podcastManager.vala:507
 msgid "Show More Categories"
 msgstr "カテゴリをもっと表示"
 
@@ -493,8 +497,7 @@ msgstr "ポッドキャストを探す"
 #. button isn't anywhere near that text visually. Lock the width
 #. to whichever label is widest so toggling never reflows the row.
 #: src/managers/ui/headerManager.vala:199
-#: src/ui/components/podcasts/podcastCard.vala:230
-#: src/ui/components/podcasts/podcastHeroCard.vala:169
+#: src/ui/components/podcasts/podcastCard.vala:251
 #: src/ui/components/podcasts/podcastPane.vala:462
 #: src/ui/dialogs/media/podcastDetailDialog.vala:164
 #: src/ui/dialogs/media/podcastDetailDialog.vala:180
@@ -520,7 +523,7 @@ msgstr "不明なエラー"
 #. the terminal state change, and SidebarManager already
 #. listens to PodcastSubscriptionStore.subscription_added
 #. and rebuilds on its own.
-#: src/managers/ui/headerManager.vala:260 src/ui/sidebarView.vala:879
+#: src/managers/ui/headerManager.vala:260 src/ui/sidebarView.vala:970
 #, c-format
 msgid "Podcast added: %s"
 msgstr "ポッドキャストを追加しました：%s"
@@ -548,26 +551,31 @@ msgstr "国際ニュース"
 
 #. id stays "podcasts" (the routing key) - only title/icon change.
 #: src/managers/ui/headerManager.vala:480
-#: src/managers/ui/sidebarManager.vala:377
+#: src/managers/ui/sidebarManager.vala:404
 msgid "Find Podcasts"
 msgstr "ポッドキャストを探す"
 
 #: src/managers/ui/headerManager.vala:481
-#: src/managers/ui/sidebarManager.vala:309
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:348
+#: src/managers/ui/sidebarManager.vala:400
+msgid "My Library"
+msgstr "マイライブラリ"
+
+#: src/managers/ui/headerManager.vala:482
+#: src/managers/ui/sidebarManager.vala:333
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:356
 msgid "Magazine Rack"
 msgstr "マガジンラック"
 
 #: src/managers/ui/loadingStateManager.vala:185
 #: src/managers/ui/loadingStateManager.vala:654
-#: src/managers/ui/loadingStateManager.vala:660 src/ui/appWindow.vala:1401
-#: src/ui/contentView.vala:1034 src/managers/ui/layoutManager.vala:505
+#: src/managers/ui/loadingStateManager.vala:660 src/ui/appWindow.vala:1417
+#: src/ui/contentView.vala:1034 src/managers/ui/layoutManager.vala:498
 msgid "<b>No more articles</b>"
 msgstr "<b>これ以上記事はありません</b>"
 
 #: src/managers/ui/loadingStateManager.vala:185
 #: src/managers/ui/loadingStateManager.vala:654 src/ui/contentView.vala:1034
-#: src/managers/ui/layoutManager.vala:505
+#: src/managers/ui/layoutManager.vala:498
 msgid "No more articles"
 msgstr "これ以上記事はありません"
 
@@ -636,18 +644,53 @@ msgstr ""
 "を有効にする」をオンにして設定アイコンからカテゴリを選ぶか、カスタム RSS "
 "フィードをフォローしてください。"
 
-#: src/managers/ui/sidebarManager.vala:339
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:78
+#. TRANSLATORS: shown under the headline; %s is the news outlet, e.g. "Breaking news from NPR"
+#: src/managers/ui/notificationManager.vala:169
+#, c-format
+msgid "Breaking news from %s"
+msgstr "%sのニュース速報"
+
+#: src/managers/ui/notificationManager.vala:208
+#: src/managers/ui/sidebarManager.vala:396
+#: src/ui/controllers/myFeedExtrasController.vala:317
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:222
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:355
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:325
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:333
+msgid "Podcasts"
+msgstr "ポッドキャスト"
+
+#. TRANSLATORS: notification title, e.g. "5 new from Ars Technica"
+#: src/managers/ui/notificationManager.vala:227
+#, c-format
+msgid "%d new from %s"
+msgid_plural "%d new from %s"
+msgstr[0] "%2$s の新着 %1$d 件"
+
+#: src/managers/ui/sidebarManager.vala:363
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:86
 msgid "Categories"
 msgstr "カテゴリ"
 
-#: src/managers/ui/sidebarManager.vala:372
-#: src/ui/controllers/myFeedExtrasController.vala:317
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:347
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:297
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:300
-msgid "Podcasts"
-msgstr "ポッドキャスト"
+#: src/managers/ui/trayManager.vala:118
+msgid "Pause podcast"
+msgstr "ポッドキャストを一時停止"
+
+#: src/managers/ui/trayManager.vala:118
+msgid "Resume podcast"
+msgstr "ポッドキャストを再開"
+
+#: src/managers/ui/trayManager.vala:122 src/ui/appWindow.vala:318
+msgid "Refresh news"
+msgstr "ニュースを更新"
+
+#: src/managers/ui/trayManager.vala:125
+msgid "Open Paperboy"
+msgstr "Paperboy を開く"
+
+#: src/managers/ui/trayManager.vala:126 src/ui/appWindow.vala:336
+msgid "Quit"
+msgstr "終了"
 
 #. Page header label, e.g. "Dallas News".
 #. TRANSLATORS: %s is a country or a city, e.g. "Germany News", "Dallas News"
@@ -726,7 +769,7 @@ msgctxt "Weather"
 msgid "Thunderstorm with hail"
 msgstr "雹を伴う雷雨"
 
-#: src/processors/rssFeedProcessor.vala:558
+#: src/processors/rssFeedProcessor.vala:556
 msgid "No title"
 msgstr "タイトルなし"
 
@@ -754,37 +797,33 @@ msgstr "フィードの読み込みエラー — 空の応答"
 msgid "Error loading feed"
 msgstr "フィードの読み込みエラー"
 
-#: src/ui/appWindow.vala:306
-msgid "Refresh news"
-msgstr "ニュースを更新"
-
 #. Main menu, on the sidebar's trailing (right) side
-#: src/ui/appWindow.vala:320 src/ui/dialogs/app/prefsDialog.vala:39
+#: src/ui/appWindow.vala:332 src/ui/dialogs/app/prefsDialog.vala:39
 msgid "Preferences"
 msgstr "設定"
 
-#: src/ui/appWindow.vala:321 src/ui/sidebarView.vala:257
+#: src/ui/appWindow.vala:333 src/ui/sidebarView.vala:267
 msgid "Manage Locations"
 msgstr "地域を管理"
 
-#: src/ui/appWindow.vala:322
+#: src/ui/appWindow.vala:334
 msgid "Show Welcome Tour"
 msgstr "ようこそツアーを表示"
 
-#: src/ui/appWindow.vala:323 src/ui/dialogs/app/aboutDialog.vala:100
+#: src/ui/appWindow.vala:335 src/ui/dialogs/app/aboutDialog.vala:100
 #: src/ui/dialogs/app/aboutDialog.vala:257
 msgid "About Paperboy"
 msgstr "Paperboy について"
 
-#: src/ui/appWindow.vala:328
+#: src/ui/appWindow.vala:341
 msgid "Main Menu"
 msgstr "メインメニュー"
 
-#: src/ui/appWindow.vala:342
+#: src/ui/appWindow.vala:355
 msgid "Toggle Sidebar"
 msgstr "サイドバーの表示切り替え"
 
-#: src/ui/appWindow.vala:349 src/ui/appWindow.vala:522
+#: src/ui/appWindow.vala:362 src/ui/appWindow.vala:555
 msgid "Search news for keywords…"
 msgstr "キーワードでニュースを検索…"
 
@@ -806,18 +845,23 @@ msgstr "キーワードでニュースを検索…"
 #. Calling fetch_news() here instead would leave the loading
 #. spinner stuck forever, since nothing in that pipeline
 #. recognizes "podcasts" or ever calls fetch_finished().
-#: src/ui/appWindow.vala:505 src/ui/appWindow.vala:1014
+#: src/ui/appWindow.vala:527 src/ui/appWindow.vala:1053
 msgid "Search podcasts…"
 msgstr "ポッドキャストを検索…"
 
+#. Same containers and same reasoning as Find Podcasts above.
+#: src/ui/appWindow.vala:538 src/ui/appWindow.vala:1056
+msgid "Search your library…"
+msgstr "ライブラリを検索…"
+
 #. Same reasoning as the podcasts branch above - Magazines
 #. isn't a FetchNewsController category either.
-#: src/ui/appWindow.vala:522 src/ui/appWindow.vala:1019
+#: src/ui/appWindow.vala:555 src/ui/appWindow.vala:1061
 msgid "Search magazines…"
 msgstr "雑誌を検索…"
 
 #. Also show a user-visible toast for immediate feedback
-#: src/ui/appWindow.vala:1311
+#: src/ui/appWindow.vala:1333
 msgid "Failed to load articles. Please try again."
 msgstr "記事を読み込めませんでした。もう一度お試しください。"
 
@@ -830,7 +874,7 @@ msgid "Loading snippet…"
 msgstr "抜粋を読み込み中…"
 
 #: src/ui/components/articles/articlePane.vala:253
-#: src/ui/components/articles/articleSheet.vala:150
+#: src/ui/components/articles/articleSheet.vala:151
 #: src/ui/components/magazines/magazineReaderSheet.vala:418
 #: src/ui/dialogs/content/imageViewerDialog.vala:306
 #: src/ui/dialogs/media/podcastDetailDialog.vala:201
@@ -839,25 +883,19 @@ msgid "Close"
 msgstr "閉じる"
 
 #: src/ui/components/articles/articlePane.vala:302
-#: src/ui/components/articles/articleSheet.vala:525
-#: src/managers/content/articleManager.vala:1213
-#: src/managers/content/articleManager.vala:1370
-#: src/managers/content/articleManager.vala:1466
-#: src/managers/content/articleManager.vala:1904
+#: src/ui/components/articles/articleSheet.vala:547
+#: src/managers/content/articleManager.vala:1308
 msgid "Removed article from saved"
 msgstr "保存済みから記事を削除しました"
 
 #: src/ui/components/articles/articlePane.vala:309
-#: src/ui/components/articles/articleSheet.vala:530
-#: src/managers/content/articleManager.vala:1231
-#: src/managers/content/articleManager.vala:1388
-#: src/managers/content/articleManager.vala:1469
-#: src/managers/content/articleManager.vala:1907
+#: src/ui/components/articles/articleSheet.vala:552
+#: src/managers/content/articleManager.vala:1302
 msgid "Added article to saved"
 msgstr "記事を保存しました"
 
 #: src/ui/components/articles/articlePane.vala:341
-#: src/ui/components/articles/articleSheet.vala:157
+#: src/ui/components/articles/articleSheet.vala:158
 msgid "Article options"
 msgstr "記事のオプション"
 
@@ -872,68 +910,68 @@ msgstr "記事の表示とソースのオプション"
 msgid "No preview available. Open the article to read more."
 msgstr "プレビューはありません。記事を開いて続きを読んでください。"
 
-#: src/ui/components/articles/articleSheet.vala:107
+#: src/ui/components/articles/articleSheet.vala:108
 #: src/ui/dialogs/app/onboardingDialog.vala:72
 msgid "Back"
 msgstr "戻る"
 
-#: src/ui/components/articles/articleSheet.vala:113
+#: src/ui/components/articles/articleSheet.vala:114
 msgid "Forward"
 msgstr "進む"
 
-#: src/ui/components/articles/articleSheet.vala:119
+#: src/ui/components/articles/articleSheet.vala:120
 msgid "Reload article"
 msgstr "記事を再読み込み"
 
-#: src/ui/components/articles/articleSheet.vala:131
+#: src/ui/components/articles/articleSheet.vala:132
 msgid "Reader view"
 msgstr "リーダー表示"
 
-#: src/ui/components/articles/articleSheet.vala:152
+#: src/ui/components/articles/articleSheet.vala:153
 msgid "Close article"
 msgstr "記事を閉じる"
 
-#: src/ui/components/articles/articleSheet.vala:164
-#: src/ui/components/articles/articleSheet.vala:351
-#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1250
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:261
+#: src/ui/components/articles/articleSheet.vala:165
+#: src/ui/components/articles/articleSheet.vala:352
+#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1349
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
 msgid "Notes"
 msgstr "メモ"
 
-#: src/ui/components/articles/articleSheet.vala:247
+#: src/ui/components/articles/articleSheet.vala:248
 msgid "View comments"
 msgstr "コメントを表示"
 
-#: src/ui/components/articles/articleSheet.vala:287
+#: src/ui/components/articles/articleSheet.vala:288
 msgid "Comments"
 msgstr "コメント"
 
-#: src/ui/components/articles/articleSheet.vala:292
+#: src/ui/components/articles/articleSheet.vala:293
 msgid "Close comments"
 msgstr "コメントを閉じる"
 
-#: src/ui/components/articles/articleSheet.vala:356
+#: src/ui/components/articles/articleSheet.vala:357
 #: src/ui/dialogs/notes/noteEditorDialog.vala:48
 msgid "New note"
 msgstr "新しいメモ"
 
-#: src/ui/components/articles/articleSheet.vala:364
+#: src/ui/components/articles/articleSheet.vala:365
 msgid "Close notes"
 msgstr "メモを閉じる"
 
-#: src/ui/components/articles/articleSheet.vala:385
+#: src/ui/components/articles/articleSheet.vala:386
 msgid "No notes yet."
 msgstr "メモはまだありません。"
 
-#: src/ui/components/articles/articleSheet.vala:720
+#: src/ui/components/articles/articleSheet.vala:734
 msgid "9+"
 msgstr "9+"
 
-#: src/ui/components/articles/articleSheet.vala:823
+#: src/ui/components/articles/articleSheet.vala:837
 msgid "No comments yet."
 msgstr "コメントはまだありません。"
 
-#: src/ui/components/articles/articleSheet.vala:823
+#: src/ui/components/articles/articleSheet.vala:837
 msgid "Couldn't load comments."
 msgstr "コメントを読み込めませんでした。"
 
@@ -943,7 +981,7 @@ msgstr "コメントを読み込めませんでした。"
 #. "Live" pill shown to the left of the Sports category's count badge
 #. while SportsLiveIndicatorManager reports a game in progress.
 #: src/ui/components/articles/categorySection.vala:146
-#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:553
+#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:644
 msgid "Live"
 msgstr "ライブ"
 
@@ -995,15 +1033,15 @@ msgstr "←"
 msgid "→"
 msgstr "→"
 
-#: src/ui/components/magazines/magazineCard.vala:290
+#: src/ui/components/magazines/magazineCard.vala:295
 msgid "Select"
 msgstr "選択"
 
-#: src/ui/components/magazines/magazineCard.vala:291
+#: src/ui/components/magazines/magazineCard.vala:296
 msgid "Set Category…"
 msgstr "カテゴリを設定…"
 
-#: src/ui/components/magazines/magazineCard.vala:292
+#: src/ui/components/magazines/magazineCard.vala:297
 msgid "Remove from Library"
 msgstr "ライブラリから削除"
 
@@ -1078,10 +1116,10 @@ msgstr "%d"
 #: src/ui/components/podcasts/podcastPane.vala:165
 #: src/ui/components/podcasts/podcastPane.vala:524
 #: src/ui/components/sports/highlightCard.vala:124
-#: src/ui/components/sports/scoreCard.vala:116
-#: src/ui/components/sports/scoreCard.vala:126
-#: src/ui/components/sports/scoreCard.vala:168
-#: src/ui/components/sports/scoreCard.vala:170
+#: src/ui/components/sports/scoreCard.vala:125
+#: src/ui/components/sports/scoreCard.vala:135
+#: src/ui/components/sports/scoreCard.vala:177
+#: src/ui/components/sports/scoreCard.vala:179
 #: src/ui/dialogs/media/podcastDetailDialog.vala:374
 #: src/ui/dialogs/media/podcastPickerDialog.vala:60
 #, c-format
@@ -1103,8 +1141,9 @@ msgid "%lldm"
 msgstr "%lld 分"
 
 #: src/ui/components/podcasts/podcastCard.vala:162
-#: src/ui/components/podcasts/podcastHeroCard.vala:150
-#: src/ui/menus/podcastMenu.vala:52
+#: src/ui/components/podcasts/podcastHeroCard.vala:96
+#: src/ui/components/podcasts/podcastHeroCard.vala:261
+#: src/ui/menus/podcastMenu.vala:60
 msgid "Play"
 msgstr "再生"
 
@@ -1112,13 +1151,25 @@ msgstr "再生"
 msgid "Click for details"
 msgstr "クリックして詳細を表示"
 
-#: src/ui/components/podcasts/podcastCard.vala:230
-#: src/ui/components/podcasts/podcastHeroCard.vala:169
+#. TRANSLATORS: count of new episodes on a podcast card, e.g. "3 New"
+#: src/ui/components/podcasts/podcastCard.vala:227
+#, c-format
+msgid "%d New"
+msgid_plural "%d New"
+msgstr[0] "新着 %d 件"
+
+#: src/ui/components/podcasts/podcastCard.vala:251
 #: src/ui/components/podcasts/podcastPane.vala:462
 #: src/ui/dialogs/media/podcastDetailDialog.vala:164
-#: src/ui/menus/podcastMenu.vala:80
+#: src/ui/menus/podcastMenu.vala:100
 msgid "Subscribe"
 msgstr "登録"
+
+#: src/ui/components/podcasts/podcastHeroCard.vala:196
+#: src/ui/components/podcasts/podcastPane.vala:507
+#: src/ui/dialogs/media/podcastDetailDialog.vala:364
+msgid "New"
+msgstr "新着"
 
 #. TRANSLATORS: %s is the time remaining in an episode, e.g. "12:34 left"
 #: src/ui/components/podcasts/podcastPane.vala:164
@@ -1132,28 +1183,23 @@ msgstr "残り %s"
 msgid "No episodes found for this show."
 msgstr "この番組のエピソードは見つかりませんでした。"
 
-#: src/ui/components/podcasts/podcastPane.vala:507
-#: src/ui/dialogs/media/podcastDetailDialog.vala:364
-msgid "New"
-msgstr "新着"
-
-#: src/ui/components/podcasts/podcastPlayerBar.vala:116
+#: src/ui/components/podcasts/podcastPlayerBar.vala:121
 msgid "Minimize"
 msgstr "最小化"
 
-#: src/ui/components/podcasts/podcastPlayerBar.vala:127
+#: src/ui/components/podcasts/podcastPlayerBar.vala:133
 msgid "Stop and close"
 msgstr "停止して閉じる"
 
-#: src/ui/components/podcasts/podcastPlayerBar.vala:161
+#: src/ui/components/podcasts/podcastPlayerBar.vala:167
 msgid "Previous episode"
 msgstr "前のエピソード"
 
-#: src/ui/components/podcasts/podcastPlayerBar.vala:173
+#: src/ui/components/podcasts/podcastPlayerBar.vala:179
 msgid "Next episode"
 msgstr "次のエピソード"
 
-#: src/ui/components/podcasts/podcastPlayerBar.vala:178
+#: src/ui/components/podcasts/podcastPlayerBar.vala:184
 msgid "Playback speed"
 msgstr "再生速度"
 
@@ -1174,97 +1220,122 @@ msgstr ""
 "この記事のリーダー表示を作成できませんでした。\n"
 "上のリーダー表示をオフにすると、元のウェブページで読めます。"
 
-#: src/ui/components/reader/readerView.vala:482
+#: src/ui/components/reader/readerView.vala:483
 msgid "Open note"
 msgstr "メモを開く"
 
-#: src/ui/components/reader/readerView.vala:511
+#: src/ui/components/reader/readerView.vala:512
 msgid "Reader view settings"
 msgstr "リーダー表示の設定"
 
 #. ---- Text size ----
-#: src/ui/components/reader/readerView.vala:524
+#: src/ui/components/reader/readerView.vala:525
 msgid "Text size"
 msgstr "文字サイズ"
 
-#: src/ui/components/reader/readerView.vala:531
+#: src/ui/components/reader/readerView.vala:532
 msgid "Decrease text size"
 msgstr "文字を小さく"
 
-#: src/ui/components/reader/readerView.vala:536
+#: src/ui/components/reader/readerView.vala:537
 msgid "Increase text size"
 msgstr "文字を大きく"
 
 #. ---- Font family ----
-#: src/ui/components/reader/readerView.vala:555
+#: src/ui/components/reader/readerView.vala:556
 msgid "Font"
 msgstr "フォント"
 
-#: src/ui/components/reader/readerView.vala:562
+#: src/ui/components/reader/readerView.vala:563
 msgid "Sans"
 msgstr "ゴシック"
 
-#: src/ui/components/reader/readerView.vala:563
+#: src/ui/components/reader/readerView.vala:564
 msgid "Serif"
 msgstr "明朝"
 
-#: src/ui/components/reader/readerView.vala:564
+#: src/ui/components/reader/readerView.vala:565
 msgid "Mono"
 msgstr "等幅"
 
 #. ---- Color scheme ----
-#: src/ui/components/reader/readerView.vala:584
+#: src/ui/components/reader/readerView.vala:585
 msgid "Color"
 msgstr "色"
 
-#: src/ui/components/reader/readerView.vala:628
-#: src/ui/dialogs/app/onboardingDialog.vala:335
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:60
+#: src/ui/components/reader/readerView.vala:629
+#: src/ui/dialogs/app/onboardingDialog.vala:333
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Light"
 msgstr "ライト"
 
-#: src/ui/components/reader/readerView.vala:629
+#: src/ui/components/reader/readerView.vala:630
 msgid "Sepia"
 msgstr "セピア"
 
-#: src/ui/components/reader/readerView.vala:630
+#: src/ui/components/reader/readerView.vala:631
 msgid "Gray"
 msgstr "グレー"
 
-#: src/ui/components/reader/readerView.vala:631
-#: src/ui/dialogs/app/onboardingDialog.vala:336
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:60
+#: src/ui/components/reader/readerView.vala:632
+#: src/ui/dialogs/app/onboardingDialog.vala:334
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Dark"
 msgstr "ダーク"
 
-#: src/ui/components/reader/readerView.vala:632
+#: src/ui/components/reader/readerView.vala:633
 msgid "Night"
 msgstr "ナイト"
 
-#: src/ui/components/reader/readerView.vala:633
+#: src/ui/components/reader/readerView.vala:634
 msgid "Auto (match app theme)"
 msgstr "自動 (アプリのテーマに合わせる)"
 
-#: src/ui/components/reader/readerView.vala:649
+#: src/ui/components/reader/readerView.vala:650
 #, c-format
 msgid "%d%%"
 msgstr "%d%%"
 
-#: src/ui/components/reader/readerView.vala:847
+#: src/ui/components/reader/readerView.vala:849
 msgid "Untitled article"
 msgstr "無題の記事"
 
-#: src/ui/components/reader/readerView.vala:992
-#: src/ui/components/reader/readerView.vala:1001
+#. TRANSLATORS: %s is the selected text, already shortened
+#: src/ui/components/reader/readerView.vala:1004
+#, c-format
+msgid "Search Google for “%s”"
+msgstr "Google で「%s」を検索"
+
+#. TRANSLATORS: %s is the selected word
+#: src/ui/components/reader/readerView.vala:1006
+#, c-format
+msgid "Define “%s”"
+msgstr "「%s」の意味を調べる"
+
+#: src/ui/components/reader/readerView.vala:1123
+#, c-format
+msgid "Looking up “%s”…"
+msgstr "「%s」を調べています…"
+
+#: src/ui/components/reader/readerView.vala:1161
+msgid "No definition found."
+msgstr "定義が見つかりませんでした。"
+
+#: src/ui/components/reader/readerView.vala:1188
+msgid "Search with Google"
+msgstr "Google で検索"
+
+#: src/ui/components/reader/readerView.vala:1262
+#: src/ui/components/reader/readerView.vala:1271
 msgid "Add note"
 msgstr "メモを追加"
 
-#: src/ui/components/reader/readerView.vala:1075
+#: src/ui/components/reader/readerView.vala:1345
 msgid "View full size"
 msgstr "原寸で表示"
 
 #. TRANSLATORS: %s is the article's author
-#: src/ui/components/reader/readerView.vala:1094
+#: src/ui/components/reader/readerView.vala:1364
 #, c-format
 msgid "By %s"
 msgstr "著者：%s"
@@ -1277,23 +1348,23 @@ msgstr "リーグを追加"
 msgid "Settings"
 msgstr "設定"
 
-#: src/ui/components/sports/scoreCard.vala:115
+#: src/ui/components/sports/scoreCard.vala:124
 msgid "LIVE"
 msgstr "ライブ"
 
-#: src/ui/components/sports/scoreCard.vala:169
+#: src/ui/components/sports/scoreCard.vala:178
 msgid "TBD"
 msgstr "未定"
 
-#: src/ui/components/sports/scoreCard.vala:180
+#: src/ui/components/sports/scoreCard.vala:189
 msgid "Today"
 msgstr "今日"
 
-#: src/ui/components/sports/scoreCard.vala:181
+#: src/ui/components/sports/scoreCard.vala:190
 msgid "Yesterday"
 msgstr "昨日"
 
-#: src/ui/components/sports/scoreCard.vala:182
+#: src/ui/components/sports/scoreCard.vala:191
 msgid "Tomorrow"
 msgstr "明日"
 
@@ -1301,10 +1372,6 @@ msgstr "明日"
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:48
 msgid "Organize Rack"
 msgstr "ラックを整理"
-
-#: src/ui/contentView.vala:342
-msgid "<span size='26000'><b>START LISTENING</b></span>"
-msgstr "<span size='26000'><b>今すぐ聴く</b></span>"
 
 #: src/ui/contentView.vala:386
 msgid "TRENDING"
@@ -1428,8 +1495,8 @@ msgstr "保存"
 msgid "Add city"
 msgstr "都市を追加"
 
-#: src/ui/dialogs/app/locationDialog.vala:83 src/ui/menus/sidebarMenu.vala:56
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:417
+#: src/ui/dialogs/app/locationDialog.vala:83 src/ui/menus/sidebarMenu.vala:60
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:464
 msgid "Change location"
 msgstr "地域を変更"
 
@@ -1531,11 +1598,11 @@ msgstr ""
 "\n"
 "始める前に、いくつか設定しましょう。"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:203
+#: src/ui/dialogs/app/onboardingDialog.vala:201
 msgid "Where Are You Reading From?"
 msgstr "どこから読んでいますか？"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:209
+#: src/ui/dialogs/app/onboardingDialog.vala:207
 msgid ""
 "Your national news and Front Page come from this country. We've picked it "
 "from your system settings - change it if it's not right. You can change this "
@@ -1544,24 +1611,24 @@ msgstr ""
 "国内ニュースとトップはこの国から取得されます。システム設定をもとに選びまし"
 "た。違う場合は変更してください。設定からいつでも変更できます。"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:240
+#: src/ui/dialogs/app/onboardingDialog.vala:238
 msgid "Pick a Theme"
 msgstr "テーマを選択"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:246
+#: src/ui/dialogs/app/onboardingDialog.vala:244
 msgid "You can change this anytime from Preferences."
 msgstr "設定からいつでも変更できます。"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:334
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:60
+#: src/ui/dialogs/app/onboardingDialog.vala:332
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Follow System"
 msgstr "システムに合わせる"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:467
+#: src/ui/dialogs/app/onboardingDialog.vala:465
 msgid "What Do You Want to Read?"
 msgstr "何を読みたいですか？"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:472
+#: src/ui/dialogs/app/onboardingDialog.vala:470
 msgid ""
 "Pick the topics you care about. They show up in the sidebar and make up My "
 "Feed - you can change them anytime from Preferences."
@@ -1569,11 +1636,11 @@ msgstr ""
 "興味のあるトピックを選んでください。サイドバーに表示され、マイフィードを構成"
 "します。設定からいつでも変更できます。"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:533
+#: src/ui/dialogs/app/onboardingDialog.vala:531
 msgid "Choose Your Sources"
 msgstr "ソースを選択"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:538
+#: src/ui/dialogs/app/onboardingDialog.vala:536
 msgid ""
 "Paperboy pulls articles from across the web, including these outlets. Tap "
 "any you'd rather not see to hide their articles everywhere - you can change "
@@ -1583,11 +1650,11 @@ msgstr ""
 "ディアをタップすると、その記事をすべての場所で非表示にできます。設定からいつ"
 "でも変更できます。"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:596
+#: src/ui/dialogs/app/onboardingDialog.vala:594
 msgid "Live Sports Scores"
 msgstr "スポーツのライブスコア"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:601
+#: src/ui/dialogs/app/onboardingDialog.vala:599
 msgid ""
 "See live scores from your favorite leagues right in the Sports category. "
 "Choose which leagues to follow - you can change this, and the order their "
@@ -1597,15 +1664,15 @@ msgstr ""
 "フォローするリーグを選んでください。この選択とセクションの表示順は、あとから"
 "いつでも設定で変更できます。"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:609
+#: src/ui/dialogs/app/onboardingDialog.vala:607
 msgid "Show Score Cards"
 msgstr "スコアカードを表示"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:656
+#: src/ui/dialogs/app/onboardingDialog.vala:654
 msgid "Local News, Too"
 msgstr "地域のニュースも"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:663
+#: src/ui/dialogs/app/onboardingDialog.vala:661
 msgid ""
 "Set your location to get a Local News feed for your area. You can do this "
 "now or anytime later from the main menu."
@@ -1613,7 +1680,7 @@ msgstr ""
 "地域を設定すると、お住まいの地域のニュースフィードを受け取れます。今すぐ設定"
 "するか、後でメインメニューから設定できます。"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:670
+#: src/ui/dialogs/app/onboardingDialog.vala:668
 msgid "Set My Location"
 msgstr "地域を設定"
 
@@ -1641,7 +1708,7 @@ msgstr "空欄にすると既定の名前を使用します。"
 
 #: src/ui/dialogs/content/feedRenameDialog.vala:43
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:332
-#: src/ui/menus/sidebarMenu.vala:100
+#: src/ui/menus/sidebarMenu.vala:123
 msgid "Rename"
 msgstr "名前を変更"
 
@@ -1799,7 +1866,7 @@ msgid_plural "%d magazines"
 msgstr[0] "%d 冊"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:284
-#: src/ui/dialogs/app/prefs/prefsRows.vala:180
+#: src/ui/dialogs/app/prefs/prefsRows.vala:240
 msgid "Drag to reorder"
 msgstr "ドラッグして並べ替え"
 
@@ -1969,168 +2036,198 @@ msgid "Open article"
 msgstr "記事を開く"
 
 #. View in app
-#: src/ui/menus/articleMenu.vala:52
+#: src/ui/menus/articleMenu.vala:58
 msgid "View article in app"
 msgstr "アプリで記事を表示"
 
 #. Open in browser
-#: src/ui/menus/articleMenu.vala:61
+#: src/ui/menus/articleMenu.vala:67
 msgid "Open article in browser"
 msgstr "ブラウザーで記事を開く"
 
-#: src/ui/menus/articleMenu.vala:81
+#: src/ui/menus/articleMenu.vala:87
 msgid "Built-in source"
 msgstr "組み込みソース"
 
-#: src/ui/menus/articleMenu.vala:81
+#: src/ui/menus/articleMenu.vala:87
 msgid "Enable built-in source"
 msgstr "組み込みソースを有効にする"
 
-#: src/ui/menus/articleMenu.vala:86
+#: src/ui/menus/articleMenu.vala:92
 msgid "This is a built-in source. You can enable or disable it in preferences."
 msgstr "これは組み込みソースです。設定で有効・無効を切り替えられます。"
 
-#: src/ui/menus/articleMenu.vala:98 src/ui/menus/articleMenu.vala:151
+#: src/ui/menus/articleMenu.vala:104 src/ui/menus/articleMenu.vala:158
 msgid "Remove from saved"
 msgstr "保存済みから削除"
 
-#: src/ui/menus/articleMenu.vala:98 src/ui/menus/articleMenu.vala:175
+#: src/ui/menus/articleMenu.vala:104 src/ui/menus/articleMenu.vala:182
 msgid "Add to saved"
 msgstr "保存"
 
 #. Mark as unread (only active when article is currently viewed)
-#: src/ui/menus/articleMenu.vala:107
+#: src/ui/menus/articleMenu.vala:114
 msgid "Mark as unread"
 msgstr "未読にする"
 
 #. Share
-#: src/ui/menus/articleMenu.vala:117
+#: src/ui/menus/articleMenu.vala:124
 msgid "Share this article"
 msgstr "この記事を共有"
 
-#: src/ui/menus/podcastMenu.vala:60
+#: src/ui/menus/podcastMenu.vala:68
 msgid "More info"
 msgstr "詳細情報"
 
-#: src/ui/menus/podcastMenu.vala:69
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:266
+#: src/ui/menus/podcastMenu.vala:79 src/ui/menus/sidebarMenu.vala:115
+msgid "Notify me"
+msgstr "通知を受け取る"
+
+#: src/ui/menus/podcastMenu.vala:80 src/ui/menus/sidebarMenu.vala:114
+msgid "Stop notifying me"
+msgstr "通知を停止"
+
+#: src/ui/menus/podcastMenu.vala:89
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:290
 msgid "Remove podcast"
 msgstr "ポッドキャストを削除"
 
-#: src/ui/menus/sidebarMenu.vala:65
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:418
+#: src/ui/menus/sidebarMenu.vala:69
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:465
 msgid "Remove location"
 msgstr "地域を削除"
 
 #. Mark all as read
-#: src/ui/menus/sidebarMenu.vala:85
+#: src/ui/menus/sidebarMenu.vala:93
 msgid "Mark all as read"
 msgstr "すべて既読にする"
 
 #. Mark all as unread
-#: src/ui/menus/sidebarMenu.vala:93
+#: src/ui/menus/sidebarMenu.vala:101
 msgid "Mark all as unread"
 msgstr "すべて未読にする"
 
 #. Remove this source
-#: src/ui/menus/sidebarMenu.vala:110
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:160
+#: src/ui/menus/sidebarMenu.vala:133
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:184
 msgid "Remove this source"
 msgstr "このソースを削除"
 
-#: src/ui/menus/sidebarMenu.vala:155
+#: src/ui/menus/sidebarMenu.vala:172 src/ui/sidebarView.vala:500
+#, c-format
+msgid "Notifications off for %s"
+msgstr "%s の通知をオフにしました"
+
+#: src/ui/menus/sidebarMenu.vala:174 src/ui/sidebarView.vala:502
+#, c-format
+msgid "Notifications on for %s"
+msgstr "%s の通知をオンにしました"
+
+#: src/ui/menus/sidebarMenu.vala:176
+msgid "RSS notifications are turned off in Preferences"
+msgstr "RSS の通知は設定でオフになっています"
+
+#: src/ui/menus/sidebarMenu.vala:190
 msgid "Marked all articles as read"
 msgstr "すべての記事を既読にしました"
 
-#: src/ui/menus/sidebarMenu.vala:169
+#: src/ui/menus/sidebarMenu.vala:204
 msgid "Marked all articles as unread"
 msgstr "すべての記事を未読にしました"
 
-#: src/ui/menus/sidebarMenu.vala:178
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:162
+#: src/ui/menus/sidebarMenu.vala:213
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:186
 msgid "Remove this source?"
 msgstr "このソースを削除しますか？"
 
-#: src/ui/menus/sidebarMenu.vala:179
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:163
+#: src/ui/menus/sidebarMenu.vala:214
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:187
 #, c-format
 msgid "Are you sure you want to remove \"%s\" and all of its articles?"
 msgstr "「%s」とそのすべての記事を削除してもよろしいですか？"
 
-#: src/ui/menus/sidebarMenu.vala:179
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:164
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:269
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:346
+#: src/ui/menus/sidebarMenu.vala:214
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:188
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:293
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:381
 msgid "Remove"
 msgstr "削除"
 
-#: src/ui/menus/sidebarMenu.vala:184
+#: src/ui/menus/sidebarMenu.vala:219
 msgid "Feed removed"
 msgstr "フィードを削除しました"
 
-#: src/ui/sidebarView.vala:261
+#: src/ui/sidebarView.vala:271
 msgid "Manage Categories"
 msgstr "カテゴリを管理"
+
+#: src/ui/sidebarView.vala:437
+msgid "Shows"
+msgstr "番組"
+
+#: src/ui/sidebarView.vala:504
+msgid "Podcast notifications are turned off in Preferences"
+msgstr "ポッドキャストの通知は設定でオフになっています"
 
 #. "Open" pill shown to the left of the Business category's count badge
 #. while MarketStatusManager reports the US market as in its regular
 #. trading session. Same shape as Sports' ".live-pill" above, but its
 #. own green ".market-open-pill" class instead of that pill's red.
-#: src/ui/sidebarView.vala:566
+#: src/ui/sidebarView.vala:657
 msgid "Open"
 msgstr "開く"
 
-#: src/ui/sidebarView.vala:699 src/ui/sidebarView.vala:718
+#: src/ui/sidebarView.vala:790 src/ui/sidebarView.vala:809
 msgid "Add RSS Feed"
 msgstr "RSS フィードを追加"
 
-#: src/ui/sidebarView.vala:719
+#: src/ui/sidebarView.vala:810
 msgid "Enter the RSS feed URL:"
 msgstr "RSS フィードの URL を入力してください:"
 
-#: src/ui/sidebarView.vala:730
+#: src/ui/sidebarView.vala:821
 msgid "Feed name (optional)"
 msgstr "フィード名 (任意)"
 
-#: src/ui/sidebarView.vala:735
+#: src/ui/sidebarView.vala:826
 msgid "Add Feed"
 msgstr "フィードを追加"
 
 #. Use the centralized ToastManager instead of creating Adw.Toast directly
-#: src/ui/sidebarView.vala:755
+#: src/ui/sidebarView.vala:846
 msgid "Discovering feed..."
 msgstr "フィードを検出中..."
 
-#: src/ui/sidebarView.vala:761
+#: src/ui/sidebarView.vala:852
 #, c-format
 msgid "RSS feed added: %s"
 msgstr "RSS フィードを追加しました: %s"
 
-#: src/ui/sidebarView.vala:768
+#: src/ui/sidebarView.vala:859
 msgid "Failed to add RSS feed"
 msgstr "RSS フィードを追加できませんでした"
 
-#: src/ui/sidebarView.vala:816 src/ui/sidebarView.vala:835
+#: src/ui/sidebarView.vala:907 src/ui/sidebarView.vala:926
 msgid "Add a Podcast"
 msgstr "ポッドキャストを追加"
 
-#: src/ui/sidebarView.vala:836
+#: src/ui/sidebarView.vala:927
 msgid "Enter the podcast's RSS feed URL:"
 msgstr "ポッドキャストの RSS フィードの URL を入力してください:"
 
-#: src/ui/sidebarView.vala:848
+#: src/ui/sidebarView.vala:939
 msgid "Add Podcast"
 msgstr "ポッドキャストを追加"
 
-#: src/ui/sidebarView.vala:865
+#: src/ui/sidebarView.vala:956
 msgid "Resolving podcast feed..."
 msgstr "ポッドキャストのフィードを確認中..."
 
-#: src/ui/sidebarView.vala:881
+#: src/ui/sidebarView.vala:972
 msgid "Failed to add podcast"
 msgstr "ポッドキャストを追加できませんでした"
 
-#: src/ui/sidebarView.vala:1269
+#: src/ui/sidebarView.vala:1368
 msgid "Now Playing"
 msgstr "再生中"
 
@@ -2139,7 +2236,7 @@ msgid "Your Scores"
 msgstr "あなたのスコア"
 
 #: src/ui/controllers/myFeedExtrasController.vala:336
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:365
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:403
 msgid "Magazines"
 msgstr "雑誌"
 
@@ -2147,24 +2244,24 @@ msgstr "雑誌"
 msgid "App"
 msgstr "アプリ"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:53
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:55
 msgid "Appearance"
 msgstr "外観"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:56
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:58
 msgid "Theme"
 msgstr "テーマ"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:57
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:59
 msgid "Follow the system theme, or force light or dark mode"
 msgstr ""
 "システムのテーマに合わせるか、ライトモードまたはダークモードに固定します"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:87
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:89
 msgid "Update Interval"
 msgstr "更新間隔"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:88
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:90
 msgid ""
 "Short update intervals can trigger rate limits or cause requests to be "
 "blocked."
@@ -2172,7 +2269,7 @@ msgstr ""
 "更新間隔が短いと、レート制限にかかったりリクエストがブロックされたりすること"
 "があります。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:89
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:91
 msgid ""
 "Updating feeds too often may look like automated traffic. Sites could "
 "temporarily block requests or refuse articles if too many are made in a "
@@ -2184,59 +2281,146 @@ msgstr ""
 "隔を選んでください。"
 
 #. "Manual" and "Sync Every" are radio-style check buttons.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:93
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:95
 msgid "Manual"
 msgstr "手動"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:94
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:96
 msgid "No automatic synchronization"
 msgstr "自動同期なし"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:101
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:103
 msgid "Sync Every"
 msgstr "同期間隔"
 
 #. from_strings() needs a NULL-terminated array: a fresh Vala string[]
 #. is one, the const array isn't. Literal _() here so xgettext sees them.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:110
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:112
 msgid "15 Minutes"
 msgstr "15 分"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:111
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:113
 msgid "30 Minutes"
 msgstr "30 分"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:112
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:114
 msgid "1 Hour"
 msgstr "1 時間"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:113
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:115
 msgid "2 Hours"
 msgstr "2 時間"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:114
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:116
 msgid "4 Hours"
 msgstr "4 時間"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:171
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:173
+msgid "Background"
+msgstr "バックグラウンド"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:176
+msgid "Keep running in the background"
+msgstr "バックグラウンドで実行し続ける"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:177
+msgid ""
+"Closing the window leaves Paperboy checking for news, with an icon in the "
+"system tray where available. To quit, use the tray icon or the main menu."
+msgstr ""
+"ウィンドウを閉じても Paperboy はニュースの確認を続け、利用できる場合はシステ"
+"ムトレイにアイコンを表示します。終了するには、トレイアイコンまたはメインメ"
+"ニューを使用してください。"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:185
+msgid "Check for news and podcast episodes"
+msgstr "ニュースとポッドキャストのエピソードを確認するため"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:192
+msgid "Your system didn't allow Paperboy to run in the background"
+msgstr "システムが Paperboy のバックグラウンド実行を許可しませんでした"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:205
+msgid "Notifications"
+msgstr "通知"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:206
+msgid "Shown while Paperboy is running but you're using another window."
+msgstr "Paperboy の実行中に別のウィンドウを使用しているときに表示されます。"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:209
+msgid "Show notifications"
+msgstr "通知を表示"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:215
+msgid "Breaking news"
+msgstr "ニュース速報"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:216
+msgid "When several major outlets report the same story, up to 3 times a day"
+msgstr "複数の主要メディアが同じニュースを報じたときに通知します（1日最大3回）"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:223
+msgid ""
+"New episodes of your shows. Right-click a show in the sidebar to mute it."
+msgstr ""
+"登録中の番組の新しいエピソード。サイドバーの番組を右クリックするとミュートで"
+"きます。"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:229
+msgid "RSS feeds"
+msgstr "RSS フィード"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:230
+msgid ""
+"New articles in feeds you choose. Right-click a feed in the sidebar to turn "
+"it on."
+msgstr ""
+"選択したフィードの新しい記事。サイドバーのフィードを右クリックするとオンにで"
+"きます。"
+
+#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
+msgid "Quiet hours"
+msgstr "通知しない時間帯"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:238
+msgid "Anything new during these hours only shows in the sidebar"
+msgstr "この時間帯の新着はサイドバーにのみ表示されます"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:243
+msgid "From"
+msgstr "開始"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:247
+msgid "To"
+msgstr "終了"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:280
 msgid "Data"
 msgstr "データ"
 
 #. Article content cache (MetaCache)
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:175
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:284
 msgid "Article content cache"
 msgstr "記事コンテンツのキャッシュ"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:178
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:210
+#. Sized off the main thread: it stats every cached file, which
+#. held up the dialog opening.
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:287
+msgid "Calculating…"
+msgstr "計算中…"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:298
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:331
 msgid "Clear"
 msgstr "消去"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:182
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:302
 msgid "Clear article content cache?"
 msgstr "記事コンテンツのキャッシュを消去しますか？"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:183
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:303
 msgid ""
 "This will delete cached article content and images. Previously read articles "
 "will need to be re-downloaded."
@@ -2244,28 +2428,28 @@ msgstr ""
 "キャッシュされた記事のコンテンツと画像を削除します。既読の記事は再ダウンロー"
 "ドが必要になります。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:184
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:216
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:304
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:337
 msgid "Clear Cache"
 msgstr "キャッシュを消去"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:187
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:308
 msgid "0 bytes"
 msgstr "0 バイト"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:188
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:309
 msgid "Cache cleared successfully"
 msgstr "キャッシュを消去しました"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:198
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
 msgid "RSS feed cache"
 msgstr "RSS フィードのキャッシュ"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:214
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:335
 msgid "Clear RSS Feed Cache?"
 msgstr "RSS フィードのキャッシュを消去しますか？"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:215
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
 msgid ""
 "This will delete all cached RSS feed listings. Feeds will load from the "
 "network next time."
@@ -2273,19 +2457,19 @@ msgstr ""
 "キャッシュされた RSS フィードの一覧をすべて削除します。次回はネットワークから"
 "フィードを読み込みます。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:218
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:339
 msgid "0 bytes (0 articles)"
 msgstr "0 バイト (0 件の記事)"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:219
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:340
 msgid "RSS feed cache cleared"
 msgstr "RSS フィードのキャッシュを消去しました"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:232
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:353
 msgid "Backup &amp; Restore"
 msgstr "バックアップと復元"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:235
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:356
 msgid ""
 "Export or import your custom RSS feeds and podcast subscriptions as an OPML "
 "file."
@@ -2293,82 +2477,83 @@ msgstr ""
 "カスタム RSS フィードとポッドキャストの登録を OPML ファイルとしてエクスポート"
 "またはインポートします。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:358
 msgid "Export Feeds & Podcasts"
 msgstr "フィードとポッドキャストをエクスポート"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:238
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:245
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:359
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
 msgid "OPML files"
 msgstr "OPML ファイル"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:240
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:361
 msgid "Exported feeds and podcasts"
 msgstr "フィードとポッドキャストをエクスポートしました"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:244
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
 msgid "Import Feeds & Podcasts"
 msgstr "フィードとポッドキャストをインポート"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:246
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
 msgid "Importing feeds and podcasts…"
 msgstr "フィードとポッドキャストをインポート中…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:252
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
 #, c-format
 msgid "%d feed"
 msgid_plural "%d feeds"
 msgstr[0] "フィード %d 件"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:253
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:250
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:374
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:274
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
 #, c-format
 msgid "%d podcast"
 msgid_plural "%d podcasts"
 msgstr[0] "ポッドキャスト %d 件"
 
 #. TRANSLATORS: e.g. "Imported 3 feeds and 1 podcast"
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:255
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
 #, c-format
 msgid "Imported %s and %s"
 msgstr "%sと%sをインポートしました"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:262
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:383
 msgid "Export or import your article notes as a JSON file."
 msgstr "記事のメモを JSON ファイルとしてエクスポートまたはインポートします。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:264
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
 msgid "Export Notes"
 msgstr "メモをエクスポート"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:265
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:272
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:386
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
 msgid "JSON files"
 msgstr "JSON ファイル"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:267
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:388
 msgid "Exported notes"
 msgstr "メモをエクスポートしました"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:271
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:392
 msgid "Import Notes"
 msgstr "メモをインポート"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:274
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:395
 #, c-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
 msgstr[0] "メモを %d 件インポートしました"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:284
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:405
 msgid "Danger Zone"
 msgstr "危険な操作"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:287
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:408
 msgid "Reset app to factory settings"
 msgstr "アプリを初期状態にリセット"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:288
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:409
 msgid ""
 "Erases all sources, saved articles, notes, settings, and cached data, then "
 "restarts Paperboy as if freshly installed."
@@ -2376,15 +2561,15 @@ msgstr ""
 "すべてのソース、保存した記事、メモ、設定、キャッシュデータを消去し、インス"
 "トール直後の状態で Paperboy を再起動します。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:290
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:411
 msgid "Reset"
 msgstr "リセット"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:294
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:415
 msgid "Reset to factory settings?"
 msgstr "初期状態にリセットしますか？"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:295
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
 msgid ""
 "This permanently deletes all sources, saved articles, notes, and settings, "
 "and cannot be undone. Paperboy will restart as if freshly installed."
@@ -2392,19 +2577,19 @@ msgstr ""
 "すべてのソース、保存した記事、メモ、設定を完全に削除します。この操作は元に戻"
 "せません。Paperboy はインストール直後の状態で再起動します。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:296
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:417
 msgid "Reset App"
 msgstr "アプリをリセット"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:312
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:433
 msgid "Experimental"
 msgstr "試験的な機能"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:436
 msgid "Show article comments"
 msgstr "記事のコメントを表示"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:316
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:437
 msgid ""
 "Show a comments button on the reader page for articles with a discoverable "
 "comment source (native feed, Disqus, or Hacker News discussion). Coverage is "
@@ -2416,7 +2601,7 @@ msgstr ""
 "いません。"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:31
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:177
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:185
 msgid "Personalization"
 msgstr "パーソナライズ"
 
@@ -2428,34 +2613,34 @@ msgstr "地域"
 msgid "Your national news and Front Page come from this country"
 msgstr "国内ニュースとトップはこの国から取得されます"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:79
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:87
 msgid "The categories shown in the sidebar and used for My Feed"
 msgstr "サイドバーに表示され、マイフィードに使われるカテゴリ"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:82
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:90
 msgid "Shown categories"
 msgstr "表示するカテゴリ"
 
 #. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:93
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:101
 #, c-format
 msgid "All %d category"
 msgid_plural "All %d categories"
 msgstr[0] "全 %d カテゴリ"
 
 #. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:94
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:102
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:139
 msgid "None"
 msgstr "なし"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:95
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:103
 #, c-format
 msgid "%d of %d category"
 msgid_plural "%d of %d categories"
 msgstr[0] "%d / %d カテゴリ"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:104
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:112
 msgid ""
 "Choose the categories shown in the sidebar and used for My Feed. Drag a row "
 "by its handle to reorder."
@@ -2463,74 +2648,74 @@ msgstr ""
 "サイドバーに表示し、マイフィードに使うカテゴリを選択します。行のハンドルをド"
 "ラッグして並べ替えます。"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:180
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:188
 msgid "Enable personalized feed"
 msgstr "パーソナライズフィードを有効にする"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:181
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:189
 msgid "Enable a personalized feed based on your reading habits"
 msgstr "閲覧傾向に基づくパーソナライズフィードを有効にします"
 
 #. Choosing which followed feeds show up in My Feed gets its own
 #. slide-in subpage. Rebuilt on each open so it reflects feeds
 #. followed since.
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:207
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:336
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:215
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:344
 msgid "Custom feeds in My Feed"
 msgstr "マイフィードのカスタムフィード"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:208
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:216
 msgid "Choose which followed RSS feeds appear in My Feed"
 msgstr ""
 "フォロー中の RSS フィードのうち、マイフィードに表示するものを選択します"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:213
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:221
 msgid "Custom feeds only in My Feed"
 msgstr "マイフィードはカスタムフィードのみ"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:214
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:222
 msgid "Only show followed RSS feeds in My Feed, hide built-in sources"
 msgstr ""
 "マイフィードにはフォロー中の RSS フィードのみを表示し、組み込みソースを非表示"
 "にします"
 
 #. ActionRow rather than SwitchRow, to fit a settings button
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:238
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:246
 msgid "Show unread count badges"
 msgstr "未読数バッジを表示"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:239
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:247
 msgid "Display unread article counts in the sidebar"
 msgstr "サイドバーに未読記事の数を表示します"
 
 #. Popover with per-area badge visibility options
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:242
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:250
 msgid "Badge visibility settings"
 msgstr "バッジの表示設定"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:253
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:261
 msgid "Show on special categories"
 msgstr "特別なカテゴリに表示"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:261
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:269
 msgid "Show on Feeds"
 msgstr "フィードに表示"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:269
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:277
 msgid "Show on categories"
 msgstr "カテゴリに表示"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:298
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:306
 msgid "Choose which of your followed RSS feeds appear in My Feed"
 msgstr ""
 "フォロー中の RSS フィードのうち、マイフィードに表示するものを選択します"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:307
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:131
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:315
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:155
 msgid "No feeds followed yet"
 msgstr "フォロー中のフィードはまだありません"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:308
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:316
 msgid ""
 "Follow a custom RSS feed in Preferences -> Feeds first, then come back here "
 "to include it in My Feed."
@@ -2538,11 +2723,11 @@ msgstr ""
 "まず 設定 -> フィード でカスタム RSS フィードをフォローしてから、ここに戻って"
 "マイフィードに追加してください。"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:343
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:351
 msgid "My Feed Extras"
 msgstr "マイフィードの追加コンテンツ"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:344
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:352
 msgid ""
 "Show a preview row for other features at the top of My Feed, with a button "
 "to jump to the full page"
@@ -2550,28 +2735,28 @@ msgstr ""
 "マイフィードの上部に他の機能のプレビュー行を表示し、全体ページへ移動するボタ"
 "ンを付けます"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:345
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:353
 msgid "Sports scores"
 msgstr "スポーツのスコア"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:380
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:388
 msgid "Show recommendations"
 msgstr "おすすめを表示"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:381
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:389
 msgid ""
 "Suggest articles based on your reading history. This stays on your device."
 msgstr "閲覧履歴に基づいて記事を提案します。データはこのデバイスから出ません。"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:397
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:405
 msgid "Reading"
 msgstr "閲覧"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:400
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:408
 msgid "Open articles in reader view"
 msgstr "記事をリーダー表示で開く"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:401
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:409
 msgid ""
 "Show an extracted, distraction-free view of the article text instead of the "
 "full webpage by default. You can still switch views per article."
@@ -2579,22 +2764,22 @@ msgstr ""
 "既定でウェブページ全体ではなく、記事本文を抽出した気が散らない表示にします。"
 "記事ごとに表示を切り替えることもできます。"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:409
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:417
 msgid "Clicking an article opens reader view directly"
 msgstr "記事をクリックすると直接リーダー表示を開く"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:410
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:418
 msgid ""
 "Skip the preview pane and jump straight into reader view when you click an "
 "article card"
 msgstr ""
 "記事カードをクリックしたとき、プレビューを飛ばしてリーダー表示を開きます"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:418
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:426
 msgid "Show quick-open buttons on hover"
 msgstr "ホバー時にクイックオープンボタンを表示"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:419
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:427
 msgid ""
 "Show reader view / preview buttons over an article card's image when you "
 "hover it"
@@ -2602,28 +2787,28 @@ msgstr ""
 "記事カードの画像にカーソルを合わせると、リーダー表示/プレビューのボタンを表示"
 "します"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:436
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:444
 msgid "Market Cards"
 msgstr "マーケットカード"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:437
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:445
 msgid "Choose whether the Business category shows live market index cards"
 msgstr ""
 "「ビジネス」カテゴリに株価指数のライブカードを表示するかどうかを選択します"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:440
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:448
 msgid "Show market cards"
 msgstr "マーケットカードを表示"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:441
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:449
 msgid "Turn off to hide the live market index cards from the Business category"
 msgstr "オフにすると「ビジネス」カテゴリの株価指数ライブカードを非表示にします"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:455
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:463
 msgid "Show market status pill"
 msgstr "取引状況を表示"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:456
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:464
 msgid ""
 "Show an \"Open\" pill next to the Business sidebar count while the market is "
 "open"
@@ -2640,146 +2825,149 @@ msgstr "自動 (%s)"
 msgid "Country"
 msgstr "国"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:207
+#: src/ui/dialogs/app/prefs/prefsRows.vala:267
 msgid "Export"
 msgstr "エクスポート"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:211
+#: src/ui/dialogs/app/prefs/prefsRows.vala:271
 msgid "Import"
 msgstr "インポート"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:42
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:45
 msgid "Sources"
 msgstr "ソース"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:71
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:74
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:76
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:97
 msgid "Built-in sources"
 msgstr "組み込みソース"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:75
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:77
 msgid "News outlets that come with Paperboy"
 msgstr "Paperboy に付属のニュースメディア"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:77
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:79
 msgid "News outlets"
 msgstr "ニュースメディア"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:78
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:80
 msgid "Choose which outlets to follow"
 msgstr "フォローするメディアを選択"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:110
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:125
 msgid "Followed feeds"
 msgstr "フォロー中のフィード"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:119
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:122
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:130
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:150
 msgid "Custom feeds"
 msgstr "カスタムフィード"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:123
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:131
 msgid "RSS feeds you've followed"
 msgstr "フォロー中の RSS フィード"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:132
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:156
 msgid "No feeds followed yet. Add one from the sidebar's Feeds section."
 msgstr ""
 "フォロー中のフィードはまだありません。サイドバーの「フィード」セクションから"
 "追加してください。"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:134
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:158
 #, c-format
 msgid "%d followed feed"
 msgid_plural "%d followed feeds"
 msgstr[0] "フォロー中のフィード %d 件"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:153
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:177
 msgid "Rename this source"
 msgstr "このソースの名前を変更"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:237
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:261
 msgid "Subscribed podcasts"
 msgstr "登録中のポッドキャスト"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:240
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:264
 msgid "Remove all podcasts"
 msgstr "すべてのポッドキャストを削除"
 
 #. if/else, not a nested ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:249
+#. Rows wait for the subpage's first open; until then the summary
+#. counts the store
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:273
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:320
 msgid "No podcasts yet"
 msgstr "ポッドキャストはまだありません"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:251
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:275
 msgid "No podcasts yet. Find some from the sidebar's Podcasts section."
 msgstr ""
 "ポッドキャストはまだありません。サイドバーの「ポッドキャスト」セクションから"
 "探してください。"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:268
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:292
 msgid "Remove podcast?"
 msgstr "ポッドキャストを削除しますか？"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:269
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:293
 #, c-format
 msgid "\"%s\" will be removed from your podcasts."
 msgstr "「%s」をポッドキャストから削除します。"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:286
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:310
 msgid "Your 1 podcast will be removed."
 msgstr "ポッドキャストを 1 件削除します。"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:286
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:310
 #, c-format
 msgid "All %d of your podcasts will be removed."
 msgid_plural "All %d of your podcasts will be removed."
 msgstr[0] "%d 件のポッドキャストをすべて削除します。"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:287
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:311
 msgid "Remove all podcasts?"
 msgstr "すべてのポッドキャストを削除しますか？"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:287
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:311
 msgid "Remove all"
 msgstr "すべて削除"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:301
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:326
 msgid "Shows you've subscribed to"
 msgstr "登録している番組"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:315
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:362
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:349
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:411
 msgid "Magazine sources"
 msgstr "雑誌のソース"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:319
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:353
 msgid "No sources yet"
 msgstr "ソースはまだありません"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:320
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:354
 #, c-format
 msgid "%d source"
 msgid_plural "%d sources"
 msgstr[0] "ソース %d 件"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:355
 msgid "No sources yet. Websites you add from the Magazines page show up here."
 msgstr ""
 "ソースはまだありません。「雑誌」ページで追加したウェブサイトがここに表示され"
 "ます。"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:334
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:369
 msgid "Remove source"
 msgstr "ソースを削除"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:339
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:374
 #, c-format
 msgid "\"%s\" will be removed."
 msgstr "「%s」を削除します。"
 
 #. TRANSLATORS: %1$s is a magazine source's name, %2$d how many magazines were added from it
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:342
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:377
 #, c-format
 msgid ""
 "\"%1$s\" and the %2$d magazine added from it will be removed, including its "
@@ -2791,26 +2979,26 @@ msgstr[0] ""
 "「%1$s」と、そこから追加した %2$d 冊の雑誌（ダウンロードしたファイルを含む）"
 "を削除します。"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:346
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:381
 msgid "Remove source?"
 msgstr "ソースを削除しますか？"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:366
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:404
 msgid "Websites scanned for magazine PDFs"
 msgstr "雑誌の PDF を探すウェブサイト"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:378
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:425
 msgid "Add a location"
 msgstr "地域を追加"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:403
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:450
 #, c-format
 msgid "%d of %d location added. Remove one to add another."
 msgid_plural "%d of %d locations added. Remove one to add another."
 msgstr[0] ""
 "%d / %d 件の地域を追加済みです。別の地域を追加するには 1 件削除してください。"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:405
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:452
 #, c-format
 msgid "Up to %d location · %d added"
 msgid_plural "Up to %d locations · %d added"
@@ -3402,12 +3590,11 @@ msgstr "%-m月%-d日 (%a)"
 msgid "%a %-m/%-d"
 msgstr "%-m/%-d (%a)"
 
-#: src/managers/content/articleManager.vala:157
-#: src/managers/content/articleManager.vala:172
+#: src/managers/content/articleManager.vala:186
 msgid "You're offline. Enable internet connection to view articles"
 msgstr "オフラインです。記事を表示するにはインターネットに接続してください"
 
-#: src/managers/ui/layoutManager.vala:555
+#: src/managers/ui/layoutManager.vala:548
 msgid "More Stories"
 msgstr "その他のニュース"
 
@@ -3416,11 +3603,11 @@ msgid "The Frontpage"
 msgstr "トップ"
 
 #. Don't show error if we have cached articles
-#: src/services/fetchers/paperboyFetcher.vala:201
+#: src/services/fetchers/paperboyFetcher.vala:203
 msgid "Paperboy: Error loading frontpage"
 msgstr "Paperboy: トップページの読み込みエラー"
 
-#: src/services/fetchers/paperboyFetcher.vala:484
+#: src/services/fetchers/paperboyFetcher.vala:506
 msgid "Paperboy: Error loading Top Ten"
 msgstr "Paperboy: トップ 10 の読み込みエラー"
 
@@ -3429,7 +3616,7 @@ msgid "Couldn't reach that page"
 msgstr "そのページにアクセスできませんでした"
 
 #: src/ui/controllers/fetchNewsController.vala:296
-#: src/ui/controllers/fetchNewsController.vala:662
+#: src/ui/controllers/fetchNewsController.vala:660
 msgid "Offline - showing cached articles"
 msgstr "オフライン - キャッシュした記事を表示中"
 
@@ -3479,7 +3666,7 @@ msgstr[0] "%d 分で読めます"
 msgid "News Source"
 msgstr "ニュースソース"
 
-#: src/managers/content/feedUpdateManager.vala:251
+#: src/managers/content/feedUpdateManager.vala:252
 #, c-format
 msgid "RSS feeds: %d updated"
 msgid_plural "RSS feeds: %d updated"

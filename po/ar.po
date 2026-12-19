@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperboy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-05 19:57-0500\n"
+"POT-Creation-Date: 2026-12-19 13:12-0600\n"
 "PO-Revision-Date: 2026-10-05 19:57-0500\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
@@ -16,8 +16,8 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
-#: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:352
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:234
+#: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:376
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:355
 msgid "Feeds"
 msgstr "الخلاصات"
 
@@ -25,10 +25,10 @@ msgstr "الخلاصات"
 #: src/builders/cardBuilder.vala:201
 #: src/managers/content/categoryManager.vala:206
 #: src/managers/ui/headerManager.vala:479
-#: src/managers/ui/sidebarManager.vala:319
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:376
+#: src/managers/ui/sidebarManager.vala:343
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:423
 #: src/services/feeds/unreadFetchService.vala:226
-#: src/ui/controllers/fetchNewsController.vala:1070
+#: src/ui/controllers/fetchNewsController.vala:1068
 #: src/services/articles/articleSnippetService.vala:239
 msgid "Local News"
 msgstr "الأخبار المحلية"
@@ -36,9 +36,9 @@ msgstr "الأخبار المحلية"
 #. Turn a host like "example-news.co.uk" into a friendly display string
 #. such as "Example News". This is intentionally simple and is only
 #. used as a fallback when no explicit source name is available.
-#: src/builders/cardBuilder.vala:230 src/managers/ui/headerManager.vala:484
-#: src/managers/ui/headerManager.vala:486
-#: src/managers/ui/headerManager.vala:516
+#: src/builders/cardBuilder.vala:230 src/managers/ui/headerManager.vala:485
+#: src/managers/ui/headerManager.vala:487
+#: src/managers/ui/headerManager.vala:517
 #: src/services/fetchers/fetcherUtils.vala:39 src/utils/net/urlUtils.vala:115
 #: src/utils/net/urlUtils.vala:117 src/utils/net/urlUtils.vala:147
 msgid "News"
@@ -46,11 +46,8 @@ msgstr "الأخبار"
 
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
-#: src/ui/components/articles/articleSheet.vala:518
-#: src/managers/content/articleManager.vala:1205
-#: src/managers/content/articleManager.vala:1362
-#: src/managers/content/articleManager.vala:1458
-#: src/managers/content/articleManager.vala:1875
+#: src/ui/components/articles/articleSheet.vala:540
+#: src/managers/content/articleManager.vala:1289
 msgid "Searching for feed..."
 msgstr "جارٍ البحث عن الخلاصة..."
 
@@ -89,7 +86,7 @@ msgctxt "follow button tooltip"
 msgid "Following this source"
 msgstr "تتابع هذا المصدر"
 
-#: src/builders/cardBuilder.vala:424 src/ui/menus/articleMenu.vala:81
+#: src/builders/cardBuilder.vala:424 src/ui/menus/articleMenu.vala:87
 msgid "Follow this source"
 msgstr "متابعة هذا المصدر"
 
@@ -180,7 +177,7 @@ msgstr "أسلوب الحياة"
 #: src/managers/content/categoryManager.vala:200
 #: src/managers/ui/headerManager.vala:473
 #: src/ui/controllers/myFeedExtrasController.vala:302
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:346
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:354
 #: src/services/fetchers/fetcherUtils.vala:29
 msgid "Markets"
 msgstr "الأسواق"
@@ -200,10 +197,10 @@ msgstr "الاقتصاد"
 #. If this removed source was selected, fall back to Front Page
 #: src/managers/content/categoryManager.vala:203
 #: src/managers/ui/headerManager.vala:457
-#: src/managers/ui/sidebarManager.vala:307
-#: src/managers/ui/sidebarManager.vala:698
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:377
-#: src/services/fetchers/paperboyFetcher.vala:138
+#: src/managers/ui/sidebarManager.vala:331
+#: src/managers/ui/sidebarManager.vala:738 src/managers/ui/trayManager.vala:144
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:385
+#: src/services/fetchers/paperboyFetcher.vala:140
 msgid "Front Page"
 msgstr "الصفحة الأولى"
 
@@ -215,21 +212,21 @@ msgstr "الأكثر تداولًا"
 #. use URL, not name, for source filtering
 #: src/managers/content/categoryManager.vala:205
 #: src/managers/ui/headerManager.vala:476
-#: src/managers/ui/sidebarManager.vala:308
+#: src/managers/ui/sidebarManager.vala:332 src/managers/ui/trayManager.vala:144
 #: src/services/fetchers/fetcherUtils.vala:24
-#: src/ui/controllers/fetchNewsController.vala:571
+#: src/ui/controllers/fetchNewsController.vala:569
 msgid "My Feed"
 msgstr "خلاصتي"
 
 #: src/managers/content/categoryManager.vala:207
 #: src/managers/ui/headerManager.vala:459
-#: src/managers/ui/sidebarManager.vala:310
+#: src/managers/ui/sidebarManager.vala:334
 msgid "Saved"
 msgstr "المحفوظة"
 
 #: src/managers/content/categoryManager.vala:208
 #: src/managers/ui/headerManager.vala:460
-#: src/managers/ui/sidebarManager.vala:311
+#: src/managers/ui/sidebarManager.vala:335
 msgid "History"
 msgstr "السجل"
 
@@ -332,8 +329,8 @@ msgstr "مثل: التقنية، التاريخ، القصص المصورة"
 #: src/ui/dialogs/content/feedRenameDialog.vala:42
 #: src/ui/dialogs/content/shareDialog.vala:222
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:331
-#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:734
-#: src/ui/sidebarView.vala:847 src/utils/ui/dialogUtils.vala:26
+#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:825
+#: src/ui/sidebarView.vala:938 src/utils/ui/dialogUtils.vala:26
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -466,12 +463,19 @@ msgstr[3] "نتائج البحث: %d بودكاستات تطابق «%s»"
 msgstr[4] "نتائج البحث: %d بودكاست يطابق «%s»"
 msgstr[5] "نتائج البحث: %d بودكاست يطابق «%s»"
 
-#: src/managers/media/podcastManager.vala:467 src/ui/contentView.vala:947
+#. Same as MagazineLibraryManager - Podcasts skips begin_fetch(),
+#. so clear any empty-state/error overlay from the previous view.
+#. Shared with My Library, which titles this row "Up Next".
+#: src/managers/media/podcastManager.vala:293 src/ui/contentView.vala:342
+msgid "<span size='26000'><b>START LISTENING</b></span>"
+msgstr "<span size='26000'><b>ابدأ الاستماع</b></span>"
+
+#: src/managers/media/podcastManager.vala:469 src/ui/contentView.vala:947
 msgid "Loading..."
 msgstr "جارٍ التحميل..."
 
-#: src/managers/media/podcastManager.vala:474
-#: src/managers/media/podcastManager.vala:505
+#: src/managers/media/podcastManager.vala:476
+#: src/managers/media/podcastManager.vala:507
 msgid "Show More Categories"
 msgstr "عرض مزيد من الفئات"
 
@@ -524,8 +528,7 @@ msgstr "تصفح البودكاست"
 #. button isn't anywhere near that text visually. Lock the width
 #. to whichever label is widest so toggling never reflows the row.
 #: src/managers/ui/headerManager.vala:199
-#: src/ui/components/podcasts/podcastCard.vala:230
-#: src/ui/components/podcasts/podcastHeroCard.vala:169
+#: src/ui/components/podcasts/podcastCard.vala:251
 #: src/ui/components/podcasts/podcastPane.vala:462
 #: src/ui/dialogs/media/podcastDetailDialog.vala:164
 #: src/ui/dialogs/media/podcastDetailDialog.vala:180
@@ -551,7 +554,7 @@ msgstr "خطأ غير معروف"
 #. the terminal state change, and SidebarManager already
 #. listens to PodcastSubscriptionStore.subscription_added
 #. and rebuilds on its own.
-#: src/managers/ui/headerManager.vala:260 src/ui/sidebarView.vala:879
+#: src/managers/ui/headerManager.vala:260 src/ui/sidebarView.vala:970
 #, c-format
 msgid "Podcast added: %s"
 msgstr "أُضيف البودكاست: %s"
@@ -584,26 +587,31 @@ msgstr "أخبار العالم"
 
 #. id stays "podcasts" (the routing key) - only title/icon change.
 #: src/managers/ui/headerManager.vala:480
-#: src/managers/ui/sidebarManager.vala:377
+#: src/managers/ui/sidebarManager.vala:404
 msgid "Find Podcasts"
 msgstr "البحث عن بودكاست"
 
 #: src/managers/ui/headerManager.vala:481
-#: src/managers/ui/sidebarManager.vala:309
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:348
+#: src/managers/ui/sidebarManager.vala:400
+msgid "My Library"
+msgstr "مكتبتي"
+
+#: src/managers/ui/headerManager.vala:482
+#: src/managers/ui/sidebarManager.vala:333
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:356
 msgid "Magazine Rack"
 msgstr "رف المجلات"
 
 #: src/managers/ui/loadingStateManager.vala:185
 #: src/managers/ui/loadingStateManager.vala:654
-#: src/managers/ui/loadingStateManager.vala:660 src/ui/appWindow.vala:1401
-#: src/ui/contentView.vala:1034 src/managers/ui/layoutManager.vala:505
+#: src/managers/ui/loadingStateManager.vala:660 src/ui/appWindow.vala:1417
+#: src/ui/contentView.vala:1034 src/managers/ui/layoutManager.vala:498
 msgid "<b>No more articles</b>"
 msgstr "<b>لا مزيد من المقالات</b>"
 
 #: src/managers/ui/loadingStateManager.vala:185
 #: src/managers/ui/loadingStateManager.vala:654 src/ui/contentView.vala:1034
-#: src/managers/ui/layoutManager.vala:505
+#: src/managers/ui/layoutManager.vala:498
 msgid "No more articles"
 msgstr "لا مزيد من المقالات"
 
@@ -670,18 +678,58 @@ msgstr ""
 "الخلاصة المخصصة» وانقر أيقونة إعداداتها لاختيار الفئات، أو تابع خلاصات RSS "
 "مخصصة."
 
-#: src/managers/ui/sidebarManager.vala:339
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:78
+#. TRANSLATORS: shown under the headline; %s is the news outlet, e.g. "Breaking news from NPR"
+#: src/managers/ui/notificationManager.vala:169
+#, c-format
+msgid "Breaking news from %s"
+msgstr "خبر عاجل من %s"
+
+#: src/managers/ui/notificationManager.vala:208
+#: src/managers/ui/sidebarManager.vala:396
+#: src/ui/controllers/myFeedExtrasController.vala:317
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:222
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:355
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:325
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:333
+msgid "Podcasts"
+msgstr "البودكاست"
+
+#. TRANSLATORS: notification title, e.g. "5 new from Ars Technica"
+#: src/managers/ui/notificationManager.vala:227
+#, c-format
+msgid "%d new from %s"
+msgid_plural "%d new from %s"
+msgstr[0] "لا جديد (%d) من %s"
+msgstr[1] "عنصر جديد (%d) من %s"
+msgstr[2] "عنصران جديدان (%d) من %s"
+msgstr[3] "%d عناصر جديدة من %s"
+msgstr[4] "%d عنصرًا جديدًا من %s"
+msgstr[5] "%d عنصر جديد من %s"
+
+#: src/managers/ui/sidebarManager.vala:363
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:86
 msgid "Categories"
 msgstr "الفئات"
 
-#: src/managers/ui/sidebarManager.vala:372
-#: src/ui/controllers/myFeedExtrasController.vala:317
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:347
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:297
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:300
-msgid "Podcasts"
-msgstr "البودكاست"
+#: src/managers/ui/trayManager.vala:118
+msgid "Pause podcast"
+msgstr "إيقاف البودكاست مؤقتًا"
+
+#: src/managers/ui/trayManager.vala:118
+msgid "Resume podcast"
+msgstr "استئناف البودكاست"
+
+#: src/managers/ui/trayManager.vala:122 src/ui/appWindow.vala:318
+msgid "Refresh news"
+msgstr "تحديث الأخبار"
+
+#: src/managers/ui/trayManager.vala:125
+msgid "Open Paperboy"
+msgstr "فتح Paperboy"
+
+#: src/managers/ui/trayManager.vala:126 src/ui/appWindow.vala:336
+msgid "Quit"
+msgstr "إنهاء"
 
 #. Page header label, e.g. "Dallas News".
 #. TRANSLATORS: %s is a country or a city, e.g. "Germany News", "Dallas News"
@@ -760,7 +808,7 @@ msgctxt "Weather"
 msgid "Thunderstorm with hail"
 msgstr "عاصفة رعدية مع بَرَد"
 
-#: src/processors/rssFeedProcessor.vala:558
+#: src/processors/rssFeedProcessor.vala:556
 msgid "No title"
 msgstr "بلا عنوان"
 
@@ -788,37 +836,33 @@ msgstr "خطأ في تحميل الخلاصة — استجابة فارغة"
 msgid "Error loading feed"
 msgstr "خطأ في تحميل الخلاصة"
 
-#: src/ui/appWindow.vala:306
-msgid "Refresh news"
-msgstr "تحديث الأخبار"
-
 #. Main menu, on the sidebar's trailing (right) side
-#: src/ui/appWindow.vala:320 src/ui/dialogs/app/prefsDialog.vala:39
+#: src/ui/appWindow.vala:332 src/ui/dialogs/app/prefsDialog.vala:39
 msgid "Preferences"
 msgstr "التفضيلات"
 
-#: src/ui/appWindow.vala:321 src/ui/sidebarView.vala:257
+#: src/ui/appWindow.vala:333 src/ui/sidebarView.vala:267
 msgid "Manage Locations"
 msgstr "إدارة المواقع"
 
-#: src/ui/appWindow.vala:322
+#: src/ui/appWindow.vala:334
 msgid "Show Welcome Tour"
 msgstr "عرض جولة الترحيب"
 
-#: src/ui/appWindow.vala:323 src/ui/dialogs/app/aboutDialog.vala:100
+#: src/ui/appWindow.vala:335 src/ui/dialogs/app/aboutDialog.vala:100
 #: src/ui/dialogs/app/aboutDialog.vala:257
 msgid "About Paperboy"
 msgstr "عن Paperboy"
 
-#: src/ui/appWindow.vala:328
+#: src/ui/appWindow.vala:341
 msgid "Main Menu"
 msgstr "القائمة الرئيسية"
 
-#: src/ui/appWindow.vala:342
+#: src/ui/appWindow.vala:355
 msgid "Toggle Sidebar"
 msgstr "إظهار الشريط الجانبي أو إخفاؤه"
 
-#: src/ui/appWindow.vala:349 src/ui/appWindow.vala:522
+#: src/ui/appWindow.vala:362 src/ui/appWindow.vala:555
 msgid "Search news for keywords…"
 msgstr "ابحث في الأخبار بالكلمات المفتاحية…"
 
@@ -840,18 +884,23 @@ msgstr "ابحث في الأخبار بالكلمات المفتاحية…"
 #. Calling fetch_news() here instead would leave the loading
 #. spinner stuck forever, since nothing in that pipeline
 #. recognizes "podcasts" or ever calls fetch_finished().
-#: src/ui/appWindow.vala:505 src/ui/appWindow.vala:1014
+#: src/ui/appWindow.vala:527 src/ui/appWindow.vala:1053
 msgid "Search podcasts…"
 msgstr "ابحث في البودكاست…"
 
+#. Same containers and same reasoning as Find Podcasts above.
+#: src/ui/appWindow.vala:538 src/ui/appWindow.vala:1056
+msgid "Search your library…"
+msgstr "ابحث في مكتبتك…"
+
 #. Same reasoning as the podcasts branch above - Magazines
 #. isn't a FetchNewsController category either.
-#: src/ui/appWindow.vala:522 src/ui/appWindow.vala:1019
+#: src/ui/appWindow.vala:555 src/ui/appWindow.vala:1061
 msgid "Search magazines…"
 msgstr "ابحث في المجلات…"
 
 #. Also show a user-visible toast for immediate feedback
-#: src/ui/appWindow.vala:1311
+#: src/ui/appWindow.vala:1333
 msgid "Failed to load articles. Please try again."
 msgstr "تعذّر تحميل المقالات. حاول مرة أخرى."
 
@@ -864,7 +913,7 @@ msgid "Loading snippet…"
 msgstr "جارٍ تحميل المقتطف…"
 
 #: src/ui/components/articles/articlePane.vala:253
-#: src/ui/components/articles/articleSheet.vala:150
+#: src/ui/components/articles/articleSheet.vala:151
 #: src/ui/components/magazines/magazineReaderSheet.vala:418
 #: src/ui/dialogs/content/imageViewerDialog.vala:306
 #: src/ui/dialogs/media/podcastDetailDialog.vala:201
@@ -873,25 +922,19 @@ msgid "Close"
 msgstr "إغلاق"
 
 #: src/ui/components/articles/articlePane.vala:302
-#: src/ui/components/articles/articleSheet.vala:525
-#: src/managers/content/articleManager.vala:1213
-#: src/managers/content/articleManager.vala:1370
-#: src/managers/content/articleManager.vala:1466
-#: src/managers/content/articleManager.vala:1904
+#: src/ui/components/articles/articleSheet.vala:547
+#: src/managers/content/articleManager.vala:1308
 msgid "Removed article from saved"
 msgstr "أُزيلت المقالة من المحفوظة"
 
 #: src/ui/components/articles/articlePane.vala:309
-#: src/ui/components/articles/articleSheet.vala:530
-#: src/managers/content/articleManager.vala:1231
-#: src/managers/content/articleManager.vala:1388
-#: src/managers/content/articleManager.vala:1469
-#: src/managers/content/articleManager.vala:1907
+#: src/ui/components/articles/articleSheet.vala:552
+#: src/managers/content/articleManager.vala:1302
 msgid "Added article to saved"
 msgstr "أُضيفت المقالة إلى المحفوظة"
 
 #: src/ui/components/articles/articlePane.vala:341
-#: src/ui/components/articles/articleSheet.vala:157
+#: src/ui/components/articles/articleSheet.vala:158
 msgid "Article options"
 msgstr "خيارات المقالة"
 
@@ -906,68 +949,68 @@ msgstr "خيارات عرض المقالة والمصدر"
 msgid "No preview available. Open the article to read more."
 msgstr "لا تتوفر معاينة. افتح المقالة لقراءة المزيد."
 
-#: src/ui/components/articles/articleSheet.vala:107
+#: src/ui/components/articles/articleSheet.vala:108
 #: src/ui/dialogs/app/onboardingDialog.vala:72
 msgid "Back"
 msgstr "رجوع"
 
-#: src/ui/components/articles/articleSheet.vala:113
+#: src/ui/components/articles/articleSheet.vala:114
 msgid "Forward"
 msgstr "تقدّم"
 
-#: src/ui/components/articles/articleSheet.vala:119
+#: src/ui/components/articles/articleSheet.vala:120
 msgid "Reload article"
 msgstr "إعادة تحميل المقالة"
 
-#: src/ui/components/articles/articleSheet.vala:131
+#: src/ui/components/articles/articleSheet.vala:132
 msgid "Reader view"
 msgstr "وضع القراءة"
 
-#: src/ui/components/articles/articleSheet.vala:152
+#: src/ui/components/articles/articleSheet.vala:153
 msgid "Close article"
 msgstr "إغلاق المقالة"
 
-#: src/ui/components/articles/articleSheet.vala:164
-#: src/ui/components/articles/articleSheet.vala:351
-#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1250
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:261
+#: src/ui/components/articles/articleSheet.vala:165
+#: src/ui/components/articles/articleSheet.vala:352
+#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1349
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
 msgid "Notes"
 msgstr "الملاحظات"
 
-#: src/ui/components/articles/articleSheet.vala:247
+#: src/ui/components/articles/articleSheet.vala:248
 msgid "View comments"
 msgstr "عرض التعليقات"
 
-#: src/ui/components/articles/articleSheet.vala:287
+#: src/ui/components/articles/articleSheet.vala:288
 msgid "Comments"
 msgstr "التعليقات"
 
-#: src/ui/components/articles/articleSheet.vala:292
+#: src/ui/components/articles/articleSheet.vala:293
 msgid "Close comments"
 msgstr "إغلاق التعليقات"
 
-#: src/ui/components/articles/articleSheet.vala:356
+#: src/ui/components/articles/articleSheet.vala:357
 #: src/ui/dialogs/notes/noteEditorDialog.vala:48
 msgid "New note"
 msgstr "ملاحظة جديدة"
 
-#: src/ui/components/articles/articleSheet.vala:364
+#: src/ui/components/articles/articleSheet.vala:365
 msgid "Close notes"
 msgstr "إغلاق الملاحظات"
 
-#: src/ui/components/articles/articleSheet.vala:385
+#: src/ui/components/articles/articleSheet.vala:386
 msgid "No notes yet."
 msgstr "لا توجد ملاحظات بعد."
 
-#: src/ui/components/articles/articleSheet.vala:720
+#: src/ui/components/articles/articleSheet.vala:734
 msgid "9+"
 msgstr "+9"
 
-#: src/ui/components/articles/articleSheet.vala:823
+#: src/ui/components/articles/articleSheet.vala:837
 msgid "No comments yet."
 msgstr "لا توجد تعليقات بعد."
 
-#: src/ui/components/articles/articleSheet.vala:823
+#: src/ui/components/articles/articleSheet.vala:837
 msgid "Couldn't load comments."
 msgstr "تعذّر تحميل التعليقات."
 
@@ -977,7 +1020,7 @@ msgstr "تعذّر تحميل التعليقات."
 #. "Live" pill shown to the left of the Sports category's count badge
 #. while SportsLiveIndicatorManager reports a game in progress.
 #: src/ui/components/articles/categorySection.vala:146
-#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:553
+#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:644
 msgid "Live"
 msgstr "مباشر"
 
@@ -1029,15 +1072,15 @@ msgstr "←"
 msgid "→"
 msgstr "→"
 
-#: src/ui/components/magazines/magazineCard.vala:290
+#: src/ui/components/magazines/magazineCard.vala:295
 msgid "Select"
 msgstr "تحديد"
 
-#: src/ui/components/magazines/magazineCard.vala:291
+#: src/ui/components/magazines/magazineCard.vala:296
 msgid "Set Category…"
 msgstr "تعيين الفئة…"
 
-#: src/ui/components/magazines/magazineCard.vala:292
+#: src/ui/components/magazines/magazineCard.vala:297
 msgid "Remove from Library"
 msgstr "إزالة من المكتبة"
 
@@ -1112,10 +1155,10 @@ msgstr "%d"
 #: src/ui/components/podcasts/podcastPane.vala:165
 #: src/ui/components/podcasts/podcastPane.vala:524
 #: src/ui/components/sports/highlightCard.vala:124
-#: src/ui/components/sports/scoreCard.vala:116
-#: src/ui/components/sports/scoreCard.vala:126
-#: src/ui/components/sports/scoreCard.vala:168
-#: src/ui/components/sports/scoreCard.vala:170
+#: src/ui/components/sports/scoreCard.vala:125
+#: src/ui/components/sports/scoreCard.vala:135
+#: src/ui/components/sports/scoreCard.vala:177
+#: src/ui/components/sports/scoreCard.vala:179
 #: src/ui/dialogs/media/podcastDetailDialog.vala:374
 #: src/ui/dialogs/media/podcastPickerDialog.vala:60
 #, c-format
@@ -1137,8 +1180,9 @@ msgid "%lldm"
 msgstr "%lld د"
 
 #: src/ui/components/podcasts/podcastCard.vala:162
-#: src/ui/components/podcasts/podcastHeroCard.vala:150
-#: src/ui/menus/podcastMenu.vala:52
+#: src/ui/components/podcasts/podcastHeroCard.vala:96
+#: src/ui/components/podcasts/podcastHeroCard.vala:261
+#: src/ui/menus/podcastMenu.vala:60
 msgid "Play"
 msgstr "تشغيل"
 
@@ -1146,13 +1190,30 @@ msgstr "تشغيل"
 msgid "Click for details"
 msgstr "انقر للتفاصيل"
 
-#: src/ui/components/podcasts/podcastCard.vala:230
-#: src/ui/components/podcasts/podcastHeroCard.vala:169
+#. TRANSLATORS: count of new episodes on a podcast card, e.g. "3 New"
+#: src/ui/components/podcasts/podcastCard.vala:227
+#, c-format
+msgid "%d New"
+msgid_plural "%d New"
+msgstr[0] "%d جديد"
+msgstr[1] "%d جديد"
+msgstr[2] "%d جديد"
+msgstr[3] "%d جديدة"
+msgstr[4] "%d جديدًا"
+msgstr[5] "%d جديد"
+
+#: src/ui/components/podcasts/podcastCard.vala:251
 #: src/ui/components/podcasts/podcastPane.vala:462
 #: src/ui/dialogs/media/podcastDetailDialog.vala:164
-#: src/ui/menus/podcastMenu.vala:80
+#: src/ui/menus/podcastMenu.vala:100
 msgid "Subscribe"
 msgstr "اشتراك"
+
+#: src/ui/components/podcasts/podcastHeroCard.vala:196
+#: src/ui/components/podcasts/podcastPane.vala:507
+#: src/ui/dialogs/media/podcastDetailDialog.vala:364
+msgid "New"
+msgstr "جديد"
 
 #. TRANSLATORS: %s is the time remaining in an episode, e.g. "12:34 left"
 #: src/ui/components/podcasts/podcastPane.vala:164
@@ -1166,28 +1227,23 @@ msgstr "متبقٍ %s"
 msgid "No episodes found for this show."
 msgstr "لم يُعثر على حلقات لهذا البرنامج."
 
-#: src/ui/components/podcasts/podcastPane.vala:507
-#: src/ui/dialogs/media/podcastDetailDialog.vala:364
-msgid "New"
-msgstr "جديد"
-
-#: src/ui/components/podcasts/podcastPlayerBar.vala:116
+#: src/ui/components/podcasts/podcastPlayerBar.vala:121
 msgid "Minimize"
 msgstr "تصغير"
 
-#: src/ui/components/podcasts/podcastPlayerBar.vala:127
+#: src/ui/components/podcasts/podcastPlayerBar.vala:133
 msgid "Stop and close"
 msgstr "إيقاف وإغلاق"
 
-#: src/ui/components/podcasts/podcastPlayerBar.vala:161
+#: src/ui/components/podcasts/podcastPlayerBar.vala:167
 msgid "Previous episode"
 msgstr "الحلقة السابقة"
 
-#: src/ui/components/podcasts/podcastPlayerBar.vala:173
+#: src/ui/components/podcasts/podcastPlayerBar.vala:179
 msgid "Next episode"
 msgstr "الحلقة التالية"
 
-#: src/ui/components/podcasts/podcastPlayerBar.vala:178
+#: src/ui/components/podcasts/podcastPlayerBar.vala:184
 msgid "Playback speed"
 msgstr "سرعة التشغيل"
 
@@ -1208,97 +1264,122 @@ msgstr ""
 "تعذّر استخراج وضع القراءة لهذه المقالة.\n"
 "أوقف وضع القراءة في الأعلى لقراءتها في صفحة الويب الأصلية."
 
-#: src/ui/components/reader/readerView.vala:482
+#: src/ui/components/reader/readerView.vala:483
 msgid "Open note"
 msgstr "فتح الملاحظة"
 
-#: src/ui/components/reader/readerView.vala:511
+#: src/ui/components/reader/readerView.vala:512
 msgid "Reader view settings"
 msgstr "إعدادات وضع القراءة"
 
 #. ---- Text size ----
-#: src/ui/components/reader/readerView.vala:524
+#: src/ui/components/reader/readerView.vala:525
 msgid "Text size"
 msgstr "حجم النص"
 
-#: src/ui/components/reader/readerView.vala:531
+#: src/ui/components/reader/readerView.vala:532
 msgid "Decrease text size"
 msgstr "تصغير النص"
 
-#: src/ui/components/reader/readerView.vala:536
+#: src/ui/components/reader/readerView.vala:537
 msgid "Increase text size"
 msgstr "تكبير النص"
 
 #. ---- Font family ----
-#: src/ui/components/reader/readerView.vala:555
+#: src/ui/components/reader/readerView.vala:556
 msgid "Font"
 msgstr "الخط"
 
-#: src/ui/components/reader/readerView.vala:562
+#: src/ui/components/reader/readerView.vala:563
 msgid "Sans"
 msgstr "بلا ذيل"
 
-#: src/ui/components/reader/readerView.vala:563
+#: src/ui/components/reader/readerView.vala:564
 msgid "Serif"
 msgstr "بذيل"
 
-#: src/ui/components/reader/readerView.vala:564
+#: src/ui/components/reader/readerView.vala:565
 msgid "Mono"
 msgstr "ثابت العرض"
 
 #. ---- Color scheme ----
-#: src/ui/components/reader/readerView.vala:584
+#: src/ui/components/reader/readerView.vala:585
 msgid "Color"
 msgstr "اللون"
 
-#: src/ui/components/reader/readerView.vala:628
-#: src/ui/dialogs/app/onboardingDialog.vala:335
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:60
+#: src/ui/components/reader/readerView.vala:629
+#: src/ui/dialogs/app/onboardingDialog.vala:333
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Light"
 msgstr "فاتح"
 
-#: src/ui/components/reader/readerView.vala:629
+#: src/ui/components/reader/readerView.vala:630
 msgid "Sepia"
 msgstr "بني داكن"
 
-#: src/ui/components/reader/readerView.vala:630
+#: src/ui/components/reader/readerView.vala:631
 msgid "Gray"
 msgstr "رمادي"
 
-#: src/ui/components/reader/readerView.vala:631
-#: src/ui/dialogs/app/onboardingDialog.vala:336
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:60
+#: src/ui/components/reader/readerView.vala:632
+#: src/ui/dialogs/app/onboardingDialog.vala:334
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Dark"
 msgstr "داكن"
 
-#: src/ui/components/reader/readerView.vala:632
+#: src/ui/components/reader/readerView.vala:633
 msgid "Night"
 msgstr "ليلي"
 
-#: src/ui/components/reader/readerView.vala:633
+#: src/ui/components/reader/readerView.vala:634
 msgid "Auto (match app theme)"
 msgstr "تلقائي (يتبع سمة التطبيق)"
 
-#: src/ui/components/reader/readerView.vala:649
+#: src/ui/components/reader/readerView.vala:650
 #, c-format
 msgid "%d%%"
 msgstr "%d%%"
 
-#: src/ui/components/reader/readerView.vala:847
+#: src/ui/components/reader/readerView.vala:849
 msgid "Untitled article"
 msgstr "مقالة بلا عنوان"
 
-#: src/ui/components/reader/readerView.vala:992
-#: src/ui/components/reader/readerView.vala:1001
+#. TRANSLATORS: %s is the selected text, already shortened
+#: src/ui/components/reader/readerView.vala:1004
+#, c-format
+msgid "Search Google for “%s”"
+msgstr "البحث في Google عن «%s»"
+
+#. TRANSLATORS: %s is the selected word
+#: src/ui/components/reader/readerView.vala:1006
+#, c-format
+msgid "Define “%s”"
+msgstr "تعريف «%s»"
+
+#: src/ui/components/reader/readerView.vala:1123
+#, c-format
+msgid "Looking up “%s”…"
+msgstr "جارٍ البحث عن معنى «%s»…"
+
+#: src/ui/components/reader/readerView.vala:1161
+msgid "No definition found."
+msgstr "لم يُعثر على تعريف."
+
+#: src/ui/components/reader/readerView.vala:1188
+msgid "Search with Google"
+msgstr "البحث باستخدام Google"
+
+#: src/ui/components/reader/readerView.vala:1262
+#: src/ui/components/reader/readerView.vala:1271
 msgid "Add note"
 msgstr "إضافة ملاحظة"
 
-#: src/ui/components/reader/readerView.vala:1075
+#: src/ui/components/reader/readerView.vala:1345
 msgid "View full size"
 msgstr "عرض بالحجم الكامل"
 
 #. TRANSLATORS: %s is the article's author
-#: src/ui/components/reader/readerView.vala:1094
+#: src/ui/components/reader/readerView.vala:1364
 #, c-format
 msgid "By %s"
 msgstr "بقلم %s"
@@ -1311,23 +1392,23 @@ msgstr "إضافة مزيد من الدوريات"
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: src/ui/components/sports/scoreCard.vala:115
+#: src/ui/components/sports/scoreCard.vala:124
 msgid "LIVE"
 msgstr "مباشر"
 
-#: src/ui/components/sports/scoreCard.vala:169
+#: src/ui/components/sports/scoreCard.vala:178
 msgid "TBD"
 msgstr "لم يُحدَّد بعد"
 
-#: src/ui/components/sports/scoreCard.vala:180
+#: src/ui/components/sports/scoreCard.vala:189
 msgid "Today"
 msgstr "اليوم"
 
-#: src/ui/components/sports/scoreCard.vala:181
+#: src/ui/components/sports/scoreCard.vala:190
 msgid "Yesterday"
 msgstr "أمس"
 
-#: src/ui/components/sports/scoreCard.vala:182
+#: src/ui/components/sports/scoreCard.vala:191
 msgid "Tomorrow"
 msgstr "غدًا"
 
@@ -1335,10 +1416,6 @@ msgstr "غدًا"
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:48
 msgid "Organize Rack"
 msgstr "تنظيم الرف"
-
-#: src/ui/contentView.vala:342
-msgid "<span size='26000'><b>START LISTENING</b></span>"
-msgstr "<span size='26000'><b>ابدأ الاستماع</b></span>"
 
 #: src/ui/contentView.vala:386
 msgid "TRENDING"
@@ -1466,8 +1543,8 @@ msgstr "حفظ"
 msgid "Add city"
 msgstr "إضافة مدينة"
 
-#: src/ui/dialogs/app/locationDialog.vala:83 src/ui/menus/sidebarMenu.vala:56
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:417
+#: src/ui/dialogs/app/locationDialog.vala:83 src/ui/menus/sidebarMenu.vala:60
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:464
 msgid "Change location"
 msgstr "تغيير الموقع"
 
@@ -1573,11 +1650,11 @@ msgstr ""
 "\n"
 "لنضبط بعض الأمور قبل أن تبدأ."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:203
+#: src/ui/dialogs/app/onboardingDialog.vala:201
 msgid "Where Are You Reading From?"
 msgstr "من أين تقرأ؟"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:209
+#: src/ui/dialogs/app/onboardingDialog.vala:207
 msgid ""
 "Your national news and Front Page come from this country. We've picked it "
 "from your system settings - change it if it's not right. You can change this "
@@ -1586,24 +1663,24 @@ msgstr ""
 "تأتي أخبارك الوطنية والصفحة الأولى من هذا البلد. اخترناه من إعدادات نظامك - "
 "غيّره إن لم يكن صحيحًا. يمكنك تغيير هذا في أي وقت من التفضيلات."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:240
+#: src/ui/dialogs/app/onboardingDialog.vala:238
 msgid "Pick a Theme"
 msgstr "اختر سمة"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:246
+#: src/ui/dialogs/app/onboardingDialog.vala:244
 msgid "You can change this anytime from Preferences."
 msgstr "يمكنك تغيير هذا في أي وقت من التفضيلات."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:334
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:60
+#: src/ui/dialogs/app/onboardingDialog.vala:332
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Follow System"
 msgstr "اتباع النظام"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:467
+#: src/ui/dialogs/app/onboardingDialog.vala:465
 msgid "What Do You Want to Read?"
 msgstr "ماذا تريد أن تقرأ؟"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:472
+#: src/ui/dialogs/app/onboardingDialog.vala:470
 msgid ""
 "Pick the topics you care about. They show up in the sidebar and make up My "
 "Feed - you can change them anytime from Preferences."
@@ -1611,11 +1688,11 @@ msgstr ""
 "اختر المواضيع التي تهمك. ستظهر في الشريط الجانبي وتكوّن «خلاصتي» - يمكنك "
 "تغييرها في أي وقت من التفضيلات."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:533
+#: src/ui/dialogs/app/onboardingDialog.vala:531
 msgid "Choose Your Sources"
 msgstr "اختر مصادرك"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:538
+#: src/ui/dialogs/app/onboardingDialog.vala:536
 msgid ""
 "Paperboy pulls articles from across the web, including these outlets. Tap "
 "any you'd rather not see to hide their articles everywhere - you can change "
@@ -1625,11 +1702,11 @@ msgstr ""
 "لا تريد رؤيته لإخفاء مقالاته في كل مكان - يمكنك تغيير ذلك في أي وقت من "
 "التفضيلات."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:596
+#: src/ui/dialogs/app/onboardingDialog.vala:594
 msgid "Live Sports Scores"
 msgstr "النتائج الرياضية المباشرة"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:601
+#: src/ui/dialogs/app/onboardingDialog.vala:599
 msgid ""
 "See live scores from your favorite leagues right in the Sports category. "
 "Choose which leagues to follow - you can change this, and the order their "
@@ -1638,15 +1715,15 @@ msgstr ""
 "شاهد النتائج المباشرة لدورياتك المفضلة مباشرةً في فئة الرياضة. اختر الدوريات "
 "التي تريد متابعتها – يمكنك تغيير ذلك، وترتيب أقسامها، في أي وقت من التفضيلات."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:609
+#: src/ui/dialogs/app/onboardingDialog.vala:607
 msgid "Show Score Cards"
 msgstr "عرض بطاقات النتائج"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:656
+#: src/ui/dialogs/app/onboardingDialog.vala:654
 msgid "Local News, Too"
 msgstr "والأخبار المحلية أيضًا"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:663
+#: src/ui/dialogs/app/onboardingDialog.vala:661
 msgid ""
 "Set your location to get a Local News feed for your area. You can do this "
 "now or anytime later from the main menu."
@@ -1654,7 +1731,7 @@ msgstr ""
 "عيّن موقعك لتحصل على خلاصة أخبار محلية لمنطقتك. يمكنك فعل ذلك الآن أو لاحقًا "
 "من القائمة الرئيسية."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:670
+#: src/ui/dialogs/app/onboardingDialog.vala:668
 msgid "Set My Location"
 msgstr "تعيين موقعي"
 
@@ -1682,7 +1759,7 @@ msgstr "اتركه فارغًا لاستخدام الاسم الافتراضي."
 
 #: src/ui/dialogs/content/feedRenameDialog.vala:43
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:332
-#: src/ui/menus/sidebarMenu.vala:100
+#: src/ui/menus/sidebarMenu.vala:123
 msgid "Rename"
 msgstr "إعادة تسمية"
 
@@ -1844,7 +1921,7 @@ msgstr[4] "%d مجلة"
 msgstr[5] "%d مجلة"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:284
-#: src/ui/dialogs/app/prefs/prefsRows.vala:180
+#: src/ui/dialogs/app/prefs/prefsRows.vala:240
 msgid "Drag to reorder"
 msgstr "اسحب لإعادة الترتيب"
 
@@ -2021,168 +2098,198 @@ msgid "Open article"
 msgstr "فتح المقالة"
 
 #. View in app
-#: src/ui/menus/articleMenu.vala:52
+#: src/ui/menus/articleMenu.vala:58
 msgid "View article in app"
 msgstr "عرض المقالة في التطبيق"
 
 #. Open in browser
-#: src/ui/menus/articleMenu.vala:61
+#: src/ui/menus/articleMenu.vala:67
 msgid "Open article in browser"
 msgstr "فتح المقالة في المتصفح"
 
-#: src/ui/menus/articleMenu.vala:81
+#: src/ui/menus/articleMenu.vala:87
 msgid "Built-in source"
 msgstr "مصدر مدمج"
 
-#: src/ui/menus/articleMenu.vala:81
+#: src/ui/menus/articleMenu.vala:87
 msgid "Enable built-in source"
 msgstr "تفعيل المصدر المدمج"
 
-#: src/ui/menus/articleMenu.vala:86
+#: src/ui/menus/articleMenu.vala:92
 msgid "This is a built-in source. You can enable or disable it in preferences."
 msgstr "هذا مصدر مدمج. يمكنك تفعيله أو تعطيله من التفضيلات."
 
-#: src/ui/menus/articleMenu.vala:98 src/ui/menus/articleMenu.vala:151
+#: src/ui/menus/articleMenu.vala:104 src/ui/menus/articleMenu.vala:158
 msgid "Remove from saved"
 msgstr "إزالة من المحفوظة"
 
-#: src/ui/menus/articleMenu.vala:98 src/ui/menus/articleMenu.vala:175
+#: src/ui/menus/articleMenu.vala:104 src/ui/menus/articleMenu.vala:182
 msgid "Add to saved"
 msgstr "إضافة إلى المحفوظة"
 
 #. Mark as unread (only active when article is currently viewed)
-#: src/ui/menus/articleMenu.vala:107
+#: src/ui/menus/articleMenu.vala:114
 msgid "Mark as unread"
 msgstr "تعليم كغير مقروءة"
 
 #. Share
-#: src/ui/menus/articleMenu.vala:117
+#: src/ui/menus/articleMenu.vala:124
 msgid "Share this article"
 msgstr "مشاركة هذه المقالة"
 
-#: src/ui/menus/podcastMenu.vala:60
+#: src/ui/menus/podcastMenu.vala:68
 msgid "More info"
 msgstr "مزيد من المعلومات"
 
-#: src/ui/menus/podcastMenu.vala:69
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:266
+#: src/ui/menus/podcastMenu.vala:79 src/ui/menus/sidebarMenu.vala:115
+msgid "Notify me"
+msgstr "إشعاري بالجديد"
+
+#: src/ui/menus/podcastMenu.vala:80 src/ui/menus/sidebarMenu.vala:114
+msgid "Stop notifying me"
+msgstr "إيقاف إشعاري"
+
+#: src/ui/menus/podcastMenu.vala:89
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:290
 msgid "Remove podcast"
 msgstr "إزالة البودكاست"
 
-#: src/ui/menus/sidebarMenu.vala:65
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:418
+#: src/ui/menus/sidebarMenu.vala:69
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:465
 msgid "Remove location"
 msgstr "إزالة الموقع"
 
 #. Mark all as read
-#: src/ui/menus/sidebarMenu.vala:85
+#: src/ui/menus/sidebarMenu.vala:93
 msgid "Mark all as read"
 msgstr "تعليم الكل كمقروء"
 
 #. Mark all as unread
-#: src/ui/menus/sidebarMenu.vala:93
+#: src/ui/menus/sidebarMenu.vala:101
 msgid "Mark all as unread"
 msgstr "تعليم الكل كغير مقروء"
 
 #. Remove this source
-#: src/ui/menus/sidebarMenu.vala:110
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:160
+#: src/ui/menus/sidebarMenu.vala:133
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:184
 msgid "Remove this source"
 msgstr "إزالة هذا المصدر"
 
-#: src/ui/menus/sidebarMenu.vala:155
+#: src/ui/menus/sidebarMenu.vala:172 src/ui/sidebarView.vala:500
+#, c-format
+msgid "Notifications off for %s"
+msgstr "أُوقفت الإشعارات من %s"
+
+#: src/ui/menus/sidebarMenu.vala:174 src/ui/sidebarView.vala:502
+#, c-format
+msgid "Notifications on for %s"
+msgstr "فُعّلت الإشعارات من %s"
+
+#: src/ui/menus/sidebarMenu.vala:176
+msgid "RSS notifications are turned off in Preferences"
+msgstr "إشعارات RSS متوقفة في التفضيلات"
+
+#: src/ui/menus/sidebarMenu.vala:190
 msgid "Marked all articles as read"
 msgstr "عُلِّمت كل المقالات كمقروءة"
 
-#: src/ui/menus/sidebarMenu.vala:169
+#: src/ui/menus/sidebarMenu.vala:204
 msgid "Marked all articles as unread"
 msgstr "عُلِّمت كل المقالات كغير مقروءة"
 
-#: src/ui/menus/sidebarMenu.vala:178
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:162
+#: src/ui/menus/sidebarMenu.vala:213
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:186
 msgid "Remove this source?"
 msgstr "أتريد إزالة هذا المصدر؟"
 
-#: src/ui/menus/sidebarMenu.vala:179
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:163
+#: src/ui/menus/sidebarMenu.vala:214
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:187
 #, c-format
 msgid "Are you sure you want to remove \"%s\" and all of its articles?"
 msgstr "أمتأكد أنك تريد إزالة «%s» وكل مقالاته؟"
 
-#: src/ui/menus/sidebarMenu.vala:179
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:164
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:269
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:346
+#: src/ui/menus/sidebarMenu.vala:214
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:188
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:293
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:381
 msgid "Remove"
 msgstr "إزالة"
 
-#: src/ui/menus/sidebarMenu.vala:184
+#: src/ui/menus/sidebarMenu.vala:219
 msgid "Feed removed"
 msgstr "أُزيلت الخلاصة"
 
-#: src/ui/sidebarView.vala:261
+#: src/ui/sidebarView.vala:271
 msgid "Manage Categories"
 msgstr "إدارة الفئات"
+
+#: src/ui/sidebarView.vala:437
+msgid "Shows"
+msgstr "البرامج"
+
+#: src/ui/sidebarView.vala:504
+msgid "Podcast notifications are turned off in Preferences"
+msgstr "إشعارات البودكاست متوقفة في التفضيلات"
 
 #. "Open" pill shown to the left of the Business category's count badge
 #. while MarketStatusManager reports the US market as in its regular
 #. trading session. Same shape as Sports' ".live-pill" above, but its
 #. own green ".market-open-pill" class instead of that pill's red.
-#: src/ui/sidebarView.vala:566
+#: src/ui/sidebarView.vala:657
 msgid "Open"
 msgstr "مفتوح"
 
-#: src/ui/sidebarView.vala:699 src/ui/sidebarView.vala:718
+#: src/ui/sidebarView.vala:790 src/ui/sidebarView.vala:809
 msgid "Add RSS Feed"
 msgstr "إضافة خلاصة RSS"
 
-#: src/ui/sidebarView.vala:719
+#: src/ui/sidebarView.vala:810
 msgid "Enter the RSS feed URL:"
 msgstr "أدخل عنوان URL لخلاصة RSS:"
 
-#: src/ui/sidebarView.vala:730
+#: src/ui/sidebarView.vala:821
 msgid "Feed name (optional)"
 msgstr "اسم الخلاصة (اختياري)"
 
-#: src/ui/sidebarView.vala:735
+#: src/ui/sidebarView.vala:826
 msgid "Add Feed"
 msgstr "إضافة خلاصة"
 
 #. Use the centralized ToastManager instead of creating Adw.Toast directly
-#: src/ui/sidebarView.vala:755
+#: src/ui/sidebarView.vala:846
 msgid "Discovering feed..."
 msgstr "جارٍ اكتشاف الخلاصة..."
 
-#: src/ui/sidebarView.vala:761
+#: src/ui/sidebarView.vala:852
 #, c-format
 msgid "RSS feed added: %s"
 msgstr "أُضيفت خلاصة RSS: %s"
 
-#: src/ui/sidebarView.vala:768
+#: src/ui/sidebarView.vala:859
 msgid "Failed to add RSS feed"
 msgstr "تعذّرت إضافة خلاصة RSS"
 
-#: src/ui/sidebarView.vala:816 src/ui/sidebarView.vala:835
+#: src/ui/sidebarView.vala:907 src/ui/sidebarView.vala:926
 msgid "Add a Podcast"
 msgstr "إضافة بودكاست"
 
-#: src/ui/sidebarView.vala:836
+#: src/ui/sidebarView.vala:927
 msgid "Enter the podcast's RSS feed URL:"
 msgstr "أدخل عنوان URL لخلاصة RSS الخاصة بالبودكاست:"
 
-#: src/ui/sidebarView.vala:848
+#: src/ui/sidebarView.vala:939
 msgid "Add Podcast"
 msgstr "إضافة بودكاست"
 
-#: src/ui/sidebarView.vala:865
+#: src/ui/sidebarView.vala:956
 msgid "Resolving podcast feed..."
 msgstr "جارٍ التحقق من خلاصة البودكاست..."
 
-#: src/ui/sidebarView.vala:881
+#: src/ui/sidebarView.vala:972
 msgid "Failed to add podcast"
 msgstr "تعذّرت إضافة البودكاست"
 
-#: src/ui/sidebarView.vala:1269
+#: src/ui/sidebarView.vala:1368
 msgid "Now Playing"
 msgstr "قيد التشغيل"
 
@@ -2191,7 +2298,7 @@ msgid "Your Scores"
 msgstr "نتائجك"
 
 #: src/ui/controllers/myFeedExtrasController.vala:336
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:365
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:403
 msgid "Magazines"
 msgstr "المجلات"
 
@@ -2199,29 +2306,29 @@ msgstr "المجلات"
 msgid "App"
 msgstr "التطبيق"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:53
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:55
 msgid "Appearance"
 msgstr "المظهر"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:56
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:58
 msgid "Theme"
 msgstr "السمة"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:57
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:59
 msgid "Follow the system theme, or force light or dark mode"
 msgstr "اتبع سمة النظام، أو افرض الوضع الفاتح أو الداكن"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:87
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:89
 msgid "Update Interval"
 msgstr "فترة التحديث"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:88
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:90
 msgid ""
 "Short update intervals can trigger rate limits or cause requests to be "
 "blocked."
 msgstr "قد تؤدي فترات التحديث القصيرة إلى تجاوز حدود الطلبات أو حظرها."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:89
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:91
 msgid ""
 "Updating feeds too often may look like automated traffic. Sites could "
 "temporarily block requests or refuse articles if too many are made in a "
@@ -2232,59 +2339,145 @@ msgstr ""
 "أطول لتجنب ذلك."
 
 #. "Manual" and "Sync Every" are radio-style check buttons.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:93
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:95
 msgid "Manual"
 msgstr "يدوي"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:94
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:96
 msgid "No automatic synchronization"
 msgstr "بلا مزامنة تلقائية"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:101
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:103
 msgid "Sync Every"
 msgstr "المزامنة كل"
 
 #. from_strings() needs a NULL-terminated array: a fresh Vala string[]
 #. is one, the const array isn't. Literal _() here so xgettext sees them.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:110
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:112
 msgid "15 Minutes"
 msgstr "15 دقيقة"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:111
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:113
 msgid "30 Minutes"
 msgstr "30 دقيقة"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:112
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:114
 msgid "1 Hour"
 msgstr "ساعة"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:113
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:115
 msgid "2 Hours"
 msgstr "ساعتين"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:114
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:116
 msgid "4 Hours"
 msgstr "4 ساعات"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:171
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:173
+msgid "Background"
+msgstr "الخلفية"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:176
+msgid "Keep running in the background"
+msgstr "الاستمرار في العمل في الخلفية"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:177
+msgid ""
+"Closing the window leaves Paperboy checking for news, with an icon in the "
+"system tray where available. To quit, use the tray icon or the main menu."
+msgstr ""
+"عند إغلاق النافذة يواصل Paperboy البحث عن الأخبار، مع أيقونة في شريط النظام "
+"إن كان متاحًا. للإنهاء، استخدم أيقونة الشريط أو القائمة الرئيسية."
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:185
+msgid "Check for news and podcast episodes"
+msgstr "البحث عن الأخبار وحلقات البودكاست الجديدة"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:192
+msgid "Your system didn't allow Paperboy to run in the background"
+msgstr "لم يسمح نظامك لـ Paperboy بالعمل في الخلفية"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:205
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:206
+msgid "Shown while Paperboy is running but you're using another window."
+msgstr "تظهر أثناء عمل Paperboy عندما تستخدم نافذة أخرى."
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:209
+msgid "Show notifications"
+msgstr "عرض الإشعارات"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:215
+msgid "Breaking news"
+msgstr "أخبار عاجلة"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:216
+msgid "When several major outlets report the same story, up to 3 times a day"
+msgstr "عندما تنشر عدة وسائل إعلام كبرى الخبر نفسه، بحد أقصى 3 مرات في اليوم"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:223
+msgid ""
+"New episodes of your shows. Right-click a show in the sidebar to mute it."
+msgstr ""
+"الحلقات الجديدة من برامجك. انقر بالزر الأيمن على برنامج في الشريط الجانبي "
+"لكتمه."
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:229
+msgid "RSS feeds"
+msgstr "خلاصات RSS"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:230
+msgid ""
+"New articles in feeds you choose. Right-click a feed in the sidebar to turn "
+"it on."
+msgstr ""
+"المقالات الجديدة في الخلاصات التي تختارها. انقر بالزر الأيمن على خلاصة في "
+"الشريط الجانبي لتفعيل إشعاراتها."
+
+#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
+msgid "Quiet hours"
+msgstr "ساعات الهدوء"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:238
+msgid "Anything new during these hours only shows in the sidebar"
+msgstr "كل جديد خلال هذه الساعات يظهر في الشريط الجانبي فقط"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:243
+msgid "From"
+msgstr "من"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:247
+msgid "To"
+msgstr "إلى"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:280
 msgid "Data"
 msgstr "البيانات"
 
 #. Article content cache (MetaCache)
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:175
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:284
 msgid "Article content cache"
 msgstr "ذاكرة التخزين المؤقت لمحتوى المقالات"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:178
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:210
+#. Sized off the main thread: it stats every cached file, which
+#. held up the dialog opening.
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:287
+msgid "Calculating…"
+msgstr "جارٍ الحساب…"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:298
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:331
 msgid "Clear"
 msgstr "مسح"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:182
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:302
 msgid "Clear article content cache?"
 msgstr "أتريد مسح ذاكرة التخزين المؤقت لمحتوى المقالات؟"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:183
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:303
 msgid ""
 "This will delete cached article content and images. Previously read articles "
 "will need to be re-downloaded."
@@ -2292,28 +2485,28 @@ msgstr ""
 "سيؤدي هذا إلى حذف محتوى المقالات وصورها المخزنة مؤقتًا. ستحتاج المقالات "
 "المقروءة سابقًا إلى التنزيل من جديد."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:184
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:216
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:304
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:337
 msgid "Clear Cache"
 msgstr "مسح ذاكرة التخزين المؤقت"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:187
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:308
 msgid "0 bytes"
 msgstr "0 بايت"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:188
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:309
 msgid "Cache cleared successfully"
 msgstr "مُسحت ذاكرة التخزين المؤقت بنجاح"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:198
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
 msgid "RSS feed cache"
 msgstr "ذاكرة التخزين المؤقت لخلاصات RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:214
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:335
 msgid "Clear RSS Feed Cache?"
 msgstr "أتريد مسح ذاكرة التخزين المؤقت لخلاصات RSS؟"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:215
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
 msgid ""
 "This will delete all cached RSS feed listings. Feeds will load from the "
 "network next time."
@@ -2321,46 +2514,46 @@ msgstr ""
 "سيؤدي هذا إلى حذف كل قوائم خلاصات RSS المخزنة مؤقتًا. ستُحمَّل الخلاصات من "
 "الشبكة في المرة القادمة."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:218
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:339
 msgid "0 bytes (0 articles)"
 msgstr "0 بايت (0 مقالة)"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:219
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:340
 msgid "RSS feed cache cleared"
 msgstr "مُسحت ذاكرة التخزين المؤقت لخلاصات RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:232
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:353
 msgid "Backup &amp; Restore"
 msgstr "النسخ الاحتياطي والاستعادة"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:235
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:356
 msgid ""
 "Export or import your custom RSS feeds and podcast subscriptions as an OPML "
 "file."
 msgstr "صدّر أو استورد خلاصات RSS المخصصة واشتراكات البودكاست كملف OPML."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:358
 msgid "Export Feeds & Podcasts"
 msgstr "تصدير الخلاصات والبودكاست"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:238
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:245
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:359
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
 msgid "OPML files"
 msgstr "ملفات OPML"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:240
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:361
 msgid "Exported feeds and podcasts"
 msgstr "صُدِّرت الخلاصات والبودكاست"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:244
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
 msgid "Import Feeds & Podcasts"
 msgstr "استيراد الخلاصات والبودكاست"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:246
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
 msgid "Importing feeds and podcasts…"
 msgstr "جارٍ استيراد الخلاصات والبودكاست…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:252
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
 #, c-format
 msgid "%d feed"
 msgid_plural "%d feeds"
@@ -2371,8 +2564,9 @@ msgstr[3] "%d خلاصات"
 msgstr[4] "%d خلاصة"
 msgstr[5] "%d خلاصة"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:253
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:250
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:374
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:274
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
 #, c-format
 msgid "%d podcast"
 msgid_plural "%d podcasts"
@@ -2384,33 +2578,33 @@ msgstr[4] "%d بودكاست"
 msgstr[5] "%d بودكاست"
 
 #. TRANSLATORS: e.g. "Imported 3 feeds and 1 podcast"
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:255
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
 #, c-format
 msgid "Imported %s and %s"
 msgstr "اُستورد %s و%s"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:262
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:383
 msgid "Export or import your article notes as a JSON file."
 msgstr "صدّر أو استورد ملاحظات مقالاتك كملف JSON."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:264
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
 msgid "Export Notes"
 msgstr "تصدير الملاحظات"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:265
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:272
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:386
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
 msgid "JSON files"
 msgstr "ملفات JSON"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:267
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:388
 msgid "Exported notes"
 msgstr "صُدِّرت الملاحظات"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:271
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:392
 msgid "Import Notes"
 msgstr "استيراد الملاحظات"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:274
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:395
 #, c-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
@@ -2421,15 +2615,15 @@ msgstr[3] "اُستوردت %d ملاحظات"
 msgstr[4] "اُستوردت %d ملاحظة"
 msgstr[5] "اُستوردت %d ملاحظة"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:284
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:405
 msgid "Danger Zone"
 msgstr "منطقة الخطر"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:287
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:408
 msgid "Reset app to factory settings"
 msgstr "إعادة التطبيق إلى إعدادات المصنع"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:288
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:409
 msgid ""
 "Erases all sources, saved articles, notes, settings, and cached data, then "
 "restarts Paperboy as if freshly installed."
@@ -2437,15 +2631,15 @@ msgstr ""
 "يمحو كل المصادر والمقالات المحفوظة والملاحظات والإعدادات والبيانات المؤقتة، "
 "ثم يعيد تشغيل Paperboy كأنه مثبّت للتو."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:290
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:411
 msgid "Reset"
 msgstr "إعادة الضبط"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:294
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:415
 msgid "Reset to factory settings?"
 msgstr "أتريد الإعادة إلى إعدادات المصنع؟"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:295
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
 msgid ""
 "This permanently deletes all sources, saved articles, notes, and settings, "
 "and cannot be undone. Paperboy will restart as if freshly installed."
@@ -2453,19 +2647,19 @@ msgstr ""
 "سيحذف هذا نهائيًا كل المصادر والمقالات المحفوظة والملاحظات والإعدادات، ولا "
 "يمكن التراجع عنه. سيُعاد تشغيل Paperboy كأنه مثبّت للتو."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:296
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:417
 msgid "Reset App"
 msgstr "إعادة ضبط التطبيق"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:312
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:433
 msgid "Experimental"
 msgstr "تجريبي"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:436
 msgid "Show article comments"
 msgstr "عرض تعليقات المقالات"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:316
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:437
 msgid ""
 "Show a comments button on the reader page for articles with a discoverable "
 "comment source (native feed, Disqus, or Hacker News discussion). Coverage is "
@@ -2476,7 +2670,7 @@ msgstr ""
 "المواقع لا تتيح تعليقاتها بأي من هذه الطرق."
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:31
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:177
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:185
 msgid "Personalization"
 msgstr "التخصيص"
 
@@ -2488,16 +2682,16 @@ msgstr "المنطقة"
 msgid "Your national news and Front Page come from this country"
 msgstr "تأتي أخبارك الوطنية والصفحة الأولى من هذا البلد"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:79
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:87
 msgid "The categories shown in the sidebar and used for My Feed"
 msgstr "الفئات الظاهرة في الشريط الجانبي والمستخدمة في «خلاصتي»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:82
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:90
 msgid "Shown categories"
 msgstr "الفئات الظاهرة"
 
 #. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:93
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:101
 #, c-format
 msgid "All %d category"
 msgid_plural "All %d categories"
@@ -2509,12 +2703,12 @@ msgstr[4] "كل الفئات الـ%d"
 msgstr[5] "كل الفئات الـ%d"
 
 #. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:94
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:102
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:139
 msgid "None"
 msgstr "لا شيء"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:95
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:103
 #, c-format
 msgid "%d of %d category"
 msgid_plural "%d of %d categories"
@@ -2525,7 +2719,7 @@ msgstr[3] "%d من %d فئات"
 msgstr[4] "%d من %d فئة"
 msgstr[5] "%d من %d فئة"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:104
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:112
 msgid ""
 "Choose the categories shown in the sidebar and used for My Feed. Drag a row "
 "by its handle to reorder."
@@ -2533,70 +2727,70 @@ msgstr ""
 "اختر الفئات الظاهرة في الشريط الجانبي والمستخدمة في «خلاصتي». اسحب الصف من "
 "مقبضه لإعادة الترتيب."
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:180
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:188
 msgid "Enable personalized feed"
 msgstr "تفعيل الخلاصة المخصصة"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:181
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:189
 msgid "Enable a personalized feed based on your reading habits"
 msgstr "تفعيل خلاصة مخصصة بناءً على عادات قراءتك"
 
 #. Choosing which followed feeds show up in My Feed gets its own
 #. slide-in subpage. Rebuilt on each open so it reflects feeds
 #. followed since.
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:207
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:336
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:215
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:344
 msgid "Custom feeds in My Feed"
 msgstr "الخلاصات المخصصة في «خلاصتي»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:208
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:216
 msgid "Choose which followed RSS feeds appear in My Feed"
 msgstr "اختر خلاصات RSS المتابَعة التي تظهر في «خلاصتي»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:213
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:221
 msgid "Custom feeds only in My Feed"
 msgstr "الخلاصات المخصصة فقط في «خلاصتي»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:214
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:222
 msgid "Only show followed RSS feeds in My Feed, hide built-in sources"
 msgstr "عرض خلاصات RSS المتابَعة فقط في «خلاصتي» وإخفاء المصادر المدمجة"
 
 #. ActionRow rather than SwitchRow, to fit a settings button
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:238
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:246
 msgid "Show unread count badges"
 msgstr "عرض شارات عدد غير المقروء"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:239
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:247
 msgid "Display unread article counts in the sidebar"
 msgstr "عرض عدد المقالات غير المقروءة في الشريط الجانبي"
 
 #. Popover with per-area badge visibility options
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:242
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:250
 msgid "Badge visibility settings"
 msgstr "إعدادات ظهور الشارات"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:253
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:261
 msgid "Show on special categories"
 msgstr "العرض في الفئات الخاصة"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:261
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:269
 msgid "Show on Feeds"
 msgstr "العرض في الخلاصات"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:269
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:277
 msgid "Show on categories"
 msgstr "العرض في الفئات"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:298
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:306
 msgid "Choose which of your followed RSS feeds appear in My Feed"
 msgstr "اختر أيًّا من خلاصات RSS التي تتابعها يظهر في «خلاصتي»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:307
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:131
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:315
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:155
 msgid "No feeds followed yet"
 msgstr "لا تتابع أي خلاصات بعد"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:308
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:316
 msgid ""
 "Follow a custom RSS feed in Preferences -> Feeds first, then come back here "
 "to include it in My Feed."
@@ -2604,39 +2798,39 @@ msgstr ""
 "تابع خلاصة RSS مخصصة أولًا من التفضيلات ← الخلاصات، ثم عد إلى هنا لتضمينها في "
 "«خلاصتي»."
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:343
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:351
 msgid "My Feed Extras"
 msgstr "إضافات «خلاصتي»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:344
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:352
 msgid ""
 "Show a preview row for other features at the top of My Feed, with a button "
 "to jump to the full page"
 msgstr ""
 "عرض صف معاينة لميزات أخرى أعلى «خلاصتي»، مع زر للانتقال إلى الصفحة الكاملة"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:345
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:353
 msgid "Sports scores"
 msgstr "النتائج الرياضية"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:380
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:388
 msgid "Show recommendations"
 msgstr "عرض المقترحات"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:381
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:389
 msgid ""
 "Suggest articles based on your reading history. This stays on your device."
 msgstr "اقتراح مقالات بناءً على سجل قراءتك. تبقى هذه البيانات على جهازك."
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:397
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:405
 msgid "Reading"
 msgstr "القراءة"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:400
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:408
 msgid "Open articles in reader view"
 msgstr "فتح المقالات في وضع القراءة"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:401
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:409
 msgid ""
 "Show an extracted, distraction-free view of the article text instead of the "
 "full webpage by default. You can still switch views per article."
@@ -2644,22 +2838,22 @@ msgstr ""
 "عرض نص المقالة المستخرج الخالي من المشتتات افتراضيًا بدلًا من صفحة الويب "
 "الكاملة. لا يزال بإمكانك تبديل العرض لكل مقالة."
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:409
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:417
 msgid "Clicking an article opens reader view directly"
 msgstr "النقر على مقالة يفتح وضع القراءة مباشرةً"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:410
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:418
 msgid ""
 "Skip the preview pane and jump straight into reader view when you click an "
 "article card"
 msgstr ""
 "تخطي لوحة المعاينة والانتقال مباشرةً إلى وضع القراءة عند النقر على بطاقة مقالة"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:418
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:426
 msgid "Show quick-open buttons on hover"
 msgstr "عرض أزرار الفتح السريع عند التمرير فوقها"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:419
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:427
 msgid ""
 "Show reader view / preview buttons over an article card's image when you "
 "hover it"
@@ -2667,27 +2861,27 @@ msgstr ""
 "عرض أزرار وضع القراءة / المعاينة فوق صورة بطاقة المقالة عند تمرير المؤشر "
 "فوقها"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:436
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:444
 msgid "Market Cards"
 msgstr "بطاقات الأسواق"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:437
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:445
 msgid "Choose whether the Business category shows live market index cards"
 msgstr "اختر ما إذا كانت فئة الأعمال تعرض بطاقات مؤشرات الأسواق المباشرة"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:440
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:448
 msgid "Show market cards"
 msgstr "عرض بطاقات الأسواق"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:441
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:449
 msgid "Turn off to hide the live market index cards from the Business category"
 msgstr "أوقفه لإخفاء بطاقات مؤشرات الأسواق المباشرة من فئة الأعمال"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:455
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:463
 msgid "Show market status pill"
 msgstr "عرض شارة حالة السوق"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:456
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:464
 msgid ""
 "Show an \"Open\" pill next to the Business sidebar count while the market is "
 "open"
@@ -2703,53 +2897,53 @@ msgstr "تلقائي (%s)"
 msgid "Country"
 msgstr "البلد"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:207
+#: src/ui/dialogs/app/prefs/prefsRows.vala:267
 msgid "Export"
 msgstr "تصدير"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:211
+#: src/ui/dialogs/app/prefs/prefsRows.vala:271
 msgid "Import"
 msgstr "استيراد"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:42
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:45
 msgid "Sources"
 msgstr "المصادر"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:71
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:74
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:76
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:97
 msgid "Built-in sources"
 msgstr "المصادر المدمجة"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:75
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:77
 msgid "News outlets that come with Paperboy"
 msgstr "منافذ إخبارية مضمّنة في Paperboy"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:77
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:79
 msgid "News outlets"
 msgstr "المنافذ الإخبارية"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:78
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:80
 msgid "Choose which outlets to follow"
 msgstr "اختر المنافذ التي تتابعها"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:110
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:125
 msgid "Followed feeds"
 msgstr "الخلاصات المتابَعة"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:119
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:122
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:130
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:150
 msgid "Custom feeds"
 msgstr "الخلاصات المخصصة"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:123
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:131
 msgid "RSS feeds you've followed"
 msgstr "خلاصات RSS التي تتابعها"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:132
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:156
 msgid "No feeds followed yet. Add one from the sidebar's Feeds section."
 msgstr "لا تتابع أي خلاصات بعد. أضف واحدة من قسم الخلاصات في الشريط الجانبي."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:134
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:158
 #, c-format
 msgid "%d followed feed"
 msgid_plural "%d followed feeds"
@@ -2760,41 +2954,44 @@ msgstr[3] "%d خلاصات متابَعة"
 msgstr[4] "%d خلاصة متابَعة"
 msgstr[5] "%d خلاصة متابَعة"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:153
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:177
 msgid "Rename this source"
 msgstr "إعادة تسمية هذا المصدر"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:237
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:261
 msgid "Subscribed podcasts"
 msgstr "البودكاست المشترك فيه"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:240
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:264
 msgid "Remove all podcasts"
 msgstr "إزالة كل البودكاست"
 
 #. if/else, not a nested ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:249
+#. Rows wait for the subpage's first open; until then the summary
+#. counts the store
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:273
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:320
 msgid "No podcasts yet"
 msgstr "لا يوجد بودكاست بعد"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:251
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:275
 msgid "No podcasts yet. Find some from the sidebar's Podcasts section."
 msgstr "لا يوجد بودكاست بعد. ابحث عن بعضها من قسم البودكاست في الشريط الجانبي."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:268
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:292
 msgid "Remove podcast?"
 msgstr "أتريد إزالة البودكاست؟"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:269
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:293
 #, c-format
 msgid "\"%s\" will be removed from your podcasts."
 msgstr "ستُزال «%s» من البودكاست لديك."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:286
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:310
 msgid "Your 1 podcast will be removed."
 msgstr "سيُزال البودكاست الوحيد لديك."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:286
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:310
 #, c-format
 msgid "All %d of your podcasts will be removed."
 msgid_plural "All %d of your podcasts will be removed."
@@ -2805,28 +3002,28 @@ msgstr[3] "ستُزال كل بودكاستاتك الـ%d."
 msgstr[4] "ستُزال كل بودكاستاتك الـ%d."
 msgstr[5] "ستُزال كل بودكاستاتك الـ%d."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:287
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:311
 msgid "Remove all podcasts?"
 msgstr "أتريد إزالة كل البودكاست؟"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:287
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:311
 msgid "Remove all"
 msgstr "إزالة الكل"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:301
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:326
 msgid "Shows you've subscribed to"
 msgstr "البرامج التي اشتركت فيها"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:315
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:362
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:349
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:411
 msgid "Magazine sources"
 msgstr "مصادر المجلات"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:319
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:353
 msgid "No sources yet"
 msgstr "لا مصادر بعد"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:320
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:354
 #, c-format
 msgid "%d source"
 msgid_plural "%d sources"
@@ -2837,21 +3034,21 @@ msgstr[3] "%d مصادر"
 msgstr[4] "%d مصدرًا"
 msgstr[5] "%d مصدر"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:355
 msgid "No sources yet. Websites you add from the Magazines page show up here."
 msgstr "لا مصادر بعد. ستظهر هنا المواقع التي تضيفها من صفحة المجلات."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:334
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:369
 msgid "Remove source"
 msgstr "إزالة المصدر"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:339
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:374
 #, c-format
 msgid "\"%s\" will be removed."
 msgstr "ستُزال «%s»."
 
 #. TRANSLATORS: %1$s is a magazine source's name, %2$d how many magazines were added from it
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:342
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:377
 #, c-format
 msgid ""
 "\"%1$s\" and the %2$d magazine added from it will be removed, including its "
@@ -2866,19 +3063,19 @@ msgstr[3] "ستُزال «%1$s» و%2$d مجلات أُضيفت منها، مع 
 msgstr[4] "ستُزال «%1$s» و%2$d مجلة أُضيفت منها، مع ملفاتها المنزّلة."
 msgstr[5] "ستُزال «%1$s» و%2$d مجلة أُضيفت منها، مع ملفاتها المنزّلة."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:346
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:381
 msgid "Remove source?"
 msgstr "أتريد إزالة المصدر؟"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:366
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:404
 msgid "Websites scanned for magazine PDFs"
 msgstr "مواقع يُبحث فيها عن ملفات PDF للمجلات"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:378
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:425
 msgid "Add a location"
 msgstr "إضافة موقع"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:403
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:450
 #, c-format
 msgid "%d of %d location added. Remove one to add another."
 msgid_plural "%d of %d locations added. Remove one to add another."
@@ -2889,7 +3086,7 @@ msgstr[3] "أُضيف %d من %d مواقع. أزل واحدًا لإضافة آ
 msgstr[4] "أُضيف %d من %d موقعًا. أزل واحدًا لإضافة آخر."
 msgstr[5] "أُضيف %d من %d موقع. أزل واحدًا لإضافة آخر."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:405
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:452
 #, c-format
 msgid "Up to %d location · %d added"
 msgid_plural "Up to %d locations · %d added"
@@ -3504,12 +3701,11 @@ msgstr "%A، %-d %B"
 msgid "%a %-m/%-d"
 msgstr "%a %-d/%-m"
 
-#: src/managers/content/articleManager.vala:157
-#: src/managers/content/articleManager.vala:172
+#: src/managers/content/articleManager.vala:186
 msgid "You're offline. Enable internet connection to view articles"
 msgstr "أنت غير متصل. فعّل الاتصال بالإنترنت لعرض المقالات"
 
-#: src/managers/ui/layoutManager.vala:555
+#: src/managers/ui/layoutManager.vala:548
 msgid "More Stories"
 msgstr "مزيد من الأخبار"
 
@@ -3518,11 +3714,11 @@ msgid "The Frontpage"
 msgstr "الصفحة الأولى"
 
 #. Don't show error if we have cached articles
-#: src/services/fetchers/paperboyFetcher.vala:201
+#: src/services/fetchers/paperboyFetcher.vala:203
 msgid "Paperboy: Error loading frontpage"
 msgstr "Paperboy: خطأ في تحميل الصفحة الأولى"
 
-#: src/services/fetchers/paperboyFetcher.vala:484
+#: src/services/fetchers/paperboyFetcher.vala:506
 msgid "Paperboy: Error loading Top Ten"
 msgstr "Paperboy: خطأ في تحميل أهم عشرة"
 
@@ -3531,7 +3727,7 @@ msgid "Couldn't reach that page"
 msgstr "تعذّر الوصول إلى تلك الصفحة"
 
 #: src/ui/controllers/fetchNewsController.vala:296
-#: src/ui/controllers/fetchNewsController.vala:662
+#: src/ui/controllers/fetchNewsController.vala:660
 msgid "Offline - showing cached articles"
 msgstr "غير متصل - تُعرض المقالات المخزنة مؤقتًا"
 
@@ -3586,7 +3782,7 @@ msgstr[5] "قراءة في %d دقيقة"
 msgid "News Source"
 msgstr "مصدر أخبار"
 
-#: src/managers/content/feedUpdateManager.vala:251
+#: src/managers/content/feedUpdateManager.vala:252
 #, c-format
 msgid "RSS feeds: %d updated"
 msgid_plural "RSS feeds: %d updated"

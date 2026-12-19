@@ -43,10 +43,9 @@ namespace Paperboy {
             if (window != null) window.present();
         }
 
-        // Closing the window (rather than app.quit()) runs its close_request cleanup.
+        // The app's own quit action saves state first, which Application.quit() doesn't.
         public void quit() throws GLib.DBusError, GLib.IOError {
-            var window = app.get_active_window();
-            if (window != null) window.close(); else app.quit();
+            app.activate_action("quit", null);
         }
     }
 

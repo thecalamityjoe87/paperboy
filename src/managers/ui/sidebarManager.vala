@@ -118,6 +118,8 @@ public class SidebarManager : GLib.Object {
     public signal void all_badges_refresh_requested();
     public signal void expanded_state_changed(string section_name, bool expanded);
     public signal void selection_changed(string? item_id);
+    // A subscribed show's latest episodes were fetched by the periodic check.
+    public signal void podcast_episodes_checked(int64 feed_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes);
 
     public SidebarManager(NewsWindow window, SidebarActivateHandler? activate_cb = null) {
         GLib.Object();
@@ -533,6 +535,7 @@ public class SidebarManager : GLib.Object {
     private void apply_new_count(int64 feed_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes, int64 last_viewed,
             Paperboy.PodcastPlaybackStateStore playback_state_store) {
         if (window != null && window.podcast_playback != null) window.podcast_playback.refresh_episode_queue(episodes);
+        podcast_episodes_checked(feed_id, episodes);
         int count = 0;
         foreach (var episode in episodes) {
             if (playback_state_store.is_episode_played(episode.episode_id)) continue;

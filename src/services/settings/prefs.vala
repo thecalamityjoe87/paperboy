@@ -365,6 +365,83 @@ public class NewsPreferences : GLib.Object {
         set { settings.set_string("update-interval", value); }
     }
 
+    public signal void run_in_background_changed();
+
+    // Closing the window hides it instead of quitting (see NewsWindow.enter_background()).
+    public bool run_in_background {
+        get { return settings.get_boolean("run-in-background"); }
+        set {
+            if (value == run_in_background) return;
+            settings.set_boolean("run-in-background", value);
+            run_in_background_changed();
+        }
+    }
+
+    // ---- Notifications (see Managers.NotificationManager) ----
+
+    public bool notifications_enabled {
+        get { return settings.get_boolean("notifications-enabled"); }
+        set { settings.set_boolean("notifications-enabled", value); }
+    }
+
+    public bool notifications_podcasts {
+        get { return settings.get_boolean("notifications-podcasts"); }
+        set { settings.set_boolean("notifications-podcasts", value); }
+    }
+
+    public bool notifications_rss {
+        get { return settings.get_boolean("notifications-rss"); }
+        set { settings.set_boolean("notifications-rss", value); }
+    }
+
+    public bool notifications_breaking {
+        get { return settings.get_boolean("notifications-breaking"); }
+        set { settings.set_boolean("notifications-breaking", value); }
+    }
+
+    public bool notifications_quiet_hours {
+        get { return settings.get_boolean("notifications-quiet-hours"); }
+        set { settings.set_boolean("notifications-quiet-hours", value); }
+    }
+
+    // Hours of the day, 0-23.
+    public int notifications_quiet_start {
+        get { return settings.get_int("notifications-quiet-start"); }
+        set { settings.set_int("notifications-quiet-start", value); }
+    }
+
+    public int notifications_quiet_end {
+        get { return settings.get_int("notifications-quiet-end"); }
+        set { settings.set_int("notifications-quiet-end", value); }
+    }
+
+    // Feeds are opt-in, by NotificationManager.feed_key().
+    public bool feed_notifications_enabled(string feed_key) {
+        return feed_key in settings.get_strv("notifications-feeds");
+    }
+
+    public void set_feed_notifications_enabled(string feed_key, bool enabled) {
+        set_strv_member("notifications-feeds", feed_key, enabled);
+    }
+
+    // Podcasts are opt-out, so only the muted ones are stored.
+    public bool podcast_notifications_enabled(int64 feed_id) {
+        return !(feed_id.to_string() in settings.get_strv("notifications-muted-podcasts"));
+    }
+
+    public void set_podcast_notifications_enabled(int64 feed_id, bool enabled) {
+        set_strv_member("notifications-muted-podcasts", feed_id.to_string(), !enabled);
+    }
+
+    private void set_strv_member(string key, string member, bool present) {
+        string[] current = settings.get_strv(key);
+        if ((member in current) == present) return;
+        string[] updated = {};
+        foreach (var s in current) if (s != member) updated += s;
+        if (present) updated += member;
+        settings.set_strv(key, updated);
+    }
+
     public double podcast_playback_speed {
         get { return settings.get_double("podcast-playback-speed"); }
         set { settings.set_double("podcast-playback-speed", value); }

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperboy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-05 19:57-0500\n"
+"POT-Creation-Date: 2026-12-19 13:12-0600\n"
 "PO-Revision-Date: 2026-10-05 18:38-0500\n"
 "Last-Translator: \n"
 "Language-Team: Indonesian\n"
@@ -15,8 +15,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:352
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:234
+#: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:376
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:355
 msgid "Feeds"
 msgstr "Umpan"
 
@@ -24,10 +24,10 @@ msgstr "Umpan"
 #: src/builders/cardBuilder.vala:201
 #: src/managers/content/categoryManager.vala:206
 #: src/managers/ui/headerManager.vala:479
-#: src/managers/ui/sidebarManager.vala:319
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:376
+#: src/managers/ui/sidebarManager.vala:343
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:423
 #: src/services/feeds/unreadFetchService.vala:226
-#: src/ui/controllers/fetchNewsController.vala:1070
+#: src/ui/controllers/fetchNewsController.vala:1068
 #: src/services/articles/articleSnippetService.vala:239
 msgid "Local News"
 msgstr "Berita Lokal"
@@ -35,9 +35,9 @@ msgstr "Berita Lokal"
 #. Turn a host like "example-news.co.uk" into a friendly display string
 #. such as "Example News". This is intentionally simple and is only
 #. used as a fallback when no explicit source name is available.
-#: src/builders/cardBuilder.vala:230 src/managers/ui/headerManager.vala:484
-#: src/managers/ui/headerManager.vala:486
-#: src/managers/ui/headerManager.vala:516
+#: src/builders/cardBuilder.vala:230 src/managers/ui/headerManager.vala:485
+#: src/managers/ui/headerManager.vala:487
+#: src/managers/ui/headerManager.vala:517
 #: src/services/fetchers/fetcherUtils.vala:39 src/utils/net/urlUtils.vala:115
 #: src/utils/net/urlUtils.vala:117 src/utils/net/urlUtils.vala:147
 msgid "News"
@@ -45,11 +45,8 @@ msgstr "Berita"
 
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
-#: src/ui/components/articles/articleSheet.vala:518
-#: src/managers/content/articleManager.vala:1205
-#: src/managers/content/articleManager.vala:1362
-#: src/managers/content/articleManager.vala:1458
-#: src/managers/content/articleManager.vala:1875
+#: src/ui/components/articles/articleSheet.vala:540
+#: src/managers/content/articleManager.vala:1289
 msgid "Searching for feed..."
 msgstr "Mencari umpan..."
 
@@ -88,7 +85,7 @@ msgctxt "follow button tooltip"
 msgid "Following this source"
 msgstr "Mengikuti sumber ini"
 
-#: src/builders/cardBuilder.vala:424 src/ui/menus/articleMenu.vala:81
+#: src/builders/cardBuilder.vala:424 src/ui/menus/articleMenu.vala:87
 msgid "Follow this source"
 msgstr "Ikuti sumber ini"
 
@@ -179,7 +176,7 @@ msgstr "Gaya Hidup"
 #: src/managers/content/categoryManager.vala:200
 #: src/managers/ui/headerManager.vala:473
 #: src/ui/controllers/myFeedExtrasController.vala:302
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:346
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:354
 #: src/services/fetchers/fetcherUtils.vala:29
 msgid "Markets"
 msgstr "Pasar"
@@ -199,10 +196,10 @@ msgstr "Ekonomi"
 #. If this removed source was selected, fall back to Front Page
 #: src/managers/content/categoryManager.vala:203
 #: src/managers/ui/headerManager.vala:457
-#: src/managers/ui/sidebarManager.vala:307
-#: src/managers/ui/sidebarManager.vala:698
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:377
-#: src/services/fetchers/paperboyFetcher.vala:138
+#: src/managers/ui/sidebarManager.vala:331
+#: src/managers/ui/sidebarManager.vala:738 src/managers/ui/trayManager.vala:144
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:385
+#: src/services/fetchers/paperboyFetcher.vala:140
 msgid "Front Page"
 msgstr "Halaman Depan"
 
@@ -214,21 +211,21 @@ msgstr "Sedang Tren"
 #. use URL, not name, for source filtering
 #: src/managers/content/categoryManager.vala:205
 #: src/managers/ui/headerManager.vala:476
-#: src/managers/ui/sidebarManager.vala:308
+#: src/managers/ui/sidebarManager.vala:332 src/managers/ui/trayManager.vala:144
 #: src/services/fetchers/fetcherUtils.vala:24
-#: src/ui/controllers/fetchNewsController.vala:571
+#: src/ui/controllers/fetchNewsController.vala:569
 msgid "My Feed"
 msgstr "Umpan Saya"
 
 #: src/managers/content/categoryManager.vala:207
 #: src/managers/ui/headerManager.vala:459
-#: src/managers/ui/sidebarManager.vala:310
+#: src/managers/ui/sidebarManager.vala:334
 msgid "Saved"
 msgstr "Tersimpan"
 
 #: src/managers/content/categoryManager.vala:208
 #: src/managers/ui/headerManager.vala:460
-#: src/managers/ui/sidebarManager.vala:311
+#: src/managers/ui/sidebarManager.vala:335
 msgid "History"
 msgstr "Riwayat"
 
@@ -313,8 +310,8 @@ msgstr "mis. Teknologi, Sejarah, Komik"
 #: src/ui/dialogs/content/feedRenameDialog.vala:42
 #: src/ui/dialogs/content/shareDialog.vala:222
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:331
-#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:734
-#: src/ui/sidebarView.vala:847 src/utils/ui/dialogUtils.vala:26
+#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:825
+#: src/ui/sidebarView.vala:938 src/utils/ui/dialogUtils.vala:26
 msgid "Cancel"
 msgstr "Batal"
 
@@ -437,12 +434,19 @@ msgid "Search results: found %d podcast matching \"%s\""
 msgid_plural "Search results: found %d podcasts matching \"%s\""
 msgstr[0] "Hasil pencarian: ditemukan %d podcast yang cocok dengan “%s”"
 
-#: src/managers/media/podcastManager.vala:467 src/ui/contentView.vala:947
+#. Same as MagazineLibraryManager - Podcasts skips begin_fetch(),
+#. so clear any empty-state/error overlay from the previous view.
+#. Shared with My Library, which titles this row "Up Next".
+#: src/managers/media/podcastManager.vala:293 src/ui/contentView.vala:342
+msgid "<span size='26000'><b>START LISTENING</b></span>"
+msgstr "<span size='26000'><b>MULAI MENDENGARKAN</b></span>"
+
+#: src/managers/media/podcastManager.vala:469 src/ui/contentView.vala:947
 msgid "Loading..."
 msgstr "Memuat..."
 
-#: src/managers/media/podcastManager.vala:474
-#: src/managers/media/podcastManager.vala:505
+#: src/managers/media/podcastManager.vala:476
+#: src/managers/media/podcastManager.vala:507
 msgid "Show More Categories"
 msgstr "Tampilkan Kategori Lainnya"
 
@@ -497,8 +501,7 @@ msgstr "Jelajahi podcast"
 #. button isn't anywhere near that text visually. Lock the width
 #. to whichever label is widest so toggling never reflows the row.
 #: src/managers/ui/headerManager.vala:199
-#: src/ui/components/podcasts/podcastCard.vala:230
-#: src/ui/components/podcasts/podcastHeroCard.vala:169
+#: src/ui/components/podcasts/podcastCard.vala:251
 #: src/ui/components/podcasts/podcastPane.vala:462
 #: src/ui/dialogs/media/podcastDetailDialog.vala:164
 #: src/ui/dialogs/media/podcastDetailDialog.vala:180
@@ -524,7 +527,7 @@ msgstr "galat tidak dikenal"
 #. the terminal state change, and SidebarManager already
 #. listens to PodcastSubscriptionStore.subscription_added
 #. and rebuilds on its own.
-#: src/managers/ui/headerManager.vala:260 src/ui/sidebarView.vala:879
+#: src/managers/ui/headerManager.vala:260 src/ui/sidebarView.vala:970
 #, c-format
 msgid "Podcast added: %s"
 msgstr "Podcast ditambahkan: %s"
@@ -552,26 +555,31 @@ msgstr "Berita Dunia"
 
 #. id stays "podcasts" (the routing key) - only title/icon change.
 #: src/managers/ui/headerManager.vala:480
-#: src/managers/ui/sidebarManager.vala:377
+#: src/managers/ui/sidebarManager.vala:404
 msgid "Find Podcasts"
 msgstr "Cari Podcast"
 
 #: src/managers/ui/headerManager.vala:481
-#: src/managers/ui/sidebarManager.vala:309
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:348
+#: src/managers/ui/sidebarManager.vala:400
+msgid "My Library"
+msgstr "Pustaka Saya"
+
+#: src/managers/ui/headerManager.vala:482
+#: src/managers/ui/sidebarManager.vala:333
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:356
 msgid "Magazine Rack"
 msgstr "Rak Majalah"
 
 #: src/managers/ui/loadingStateManager.vala:185
 #: src/managers/ui/loadingStateManager.vala:654
-#: src/managers/ui/loadingStateManager.vala:660 src/ui/appWindow.vala:1401
-#: src/ui/contentView.vala:1034 src/managers/ui/layoutManager.vala:505
+#: src/managers/ui/loadingStateManager.vala:660 src/ui/appWindow.vala:1417
+#: src/ui/contentView.vala:1034 src/managers/ui/layoutManager.vala:498
 msgid "<b>No more articles</b>"
 msgstr "<b>Tidak ada artikel lagi</b>"
 
 #: src/managers/ui/loadingStateManager.vala:185
 #: src/managers/ui/loadingStateManager.vala:654 src/ui/contentView.vala:1034
-#: src/managers/ui/layoutManager.vala:505
+#: src/managers/ui/layoutManager.vala:498
 msgid "No more articles"
 msgstr "Tidak ada artikel lagi"
 
@@ -641,18 +649,53 @@ msgstr ""
 "'Aktifkan umpan pribadi' lalu klik ikon pengaturannya untuk memilih "
 "kategori, atau ikuti umpan RSS khusus."
 
-#: src/managers/ui/sidebarManager.vala:339
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:78
+#. TRANSLATORS: shown under the headline; %s is the news outlet, e.g. "Breaking news from NPR"
+#: src/managers/ui/notificationManager.vala:169
+#, c-format
+msgid "Breaking news from %s"
+msgstr "Berita terkini dari %s"
+
+#: src/managers/ui/notificationManager.vala:208
+#: src/managers/ui/sidebarManager.vala:396
+#: src/ui/controllers/myFeedExtrasController.vala:317
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:222
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:355
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:325
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:333
+msgid "Podcasts"
+msgstr "Podcast"
+
+#. TRANSLATORS: notification title, e.g. "5 new from Ars Technica"
+#: src/managers/ui/notificationManager.vala:227
+#, c-format
+msgid "%d new from %s"
+msgid_plural "%d new from %s"
+msgstr[0] "%d baru dari %s"
+
+#: src/managers/ui/sidebarManager.vala:363
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:86
 msgid "Categories"
 msgstr "Kategori"
 
-#: src/managers/ui/sidebarManager.vala:372
-#: src/ui/controllers/myFeedExtrasController.vala:317
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:347
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:297
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:300
-msgid "Podcasts"
-msgstr "Podcast"
+#: src/managers/ui/trayManager.vala:118
+msgid "Pause podcast"
+msgstr "Jeda podcast"
+
+#: src/managers/ui/trayManager.vala:118
+msgid "Resume podcast"
+msgstr "Lanjutkan podcast"
+
+#: src/managers/ui/trayManager.vala:122 src/ui/appWindow.vala:318
+msgid "Refresh news"
+msgstr "Segarkan berita"
+
+#: src/managers/ui/trayManager.vala:125
+msgid "Open Paperboy"
+msgstr "Buka Paperboy"
+
+#: src/managers/ui/trayManager.vala:126 src/ui/appWindow.vala:336
+msgid "Quit"
+msgstr "Keluar"
 
 #. Page header label, e.g. "Dallas News".
 #. TRANSLATORS: %s is a country or a city, e.g. "Germany News", "Dallas News"
@@ -731,7 +774,7 @@ msgctxt "Weather"
 msgid "Thunderstorm with hail"
 msgstr "Badai petir disertai hujan es"
 
-#: src/processors/rssFeedProcessor.vala:558
+#: src/processors/rssFeedProcessor.vala:556
 msgid "No title"
 msgstr "Tanpa judul"
 
@@ -759,37 +802,33 @@ msgstr "Galat memuat umpan — respons kosong"
 msgid "Error loading feed"
 msgstr "Galat memuat umpan"
 
-#: src/ui/appWindow.vala:306
-msgid "Refresh news"
-msgstr "Segarkan berita"
-
 #. Main menu, on the sidebar's trailing (right) side
-#: src/ui/appWindow.vala:320 src/ui/dialogs/app/prefsDialog.vala:39
+#: src/ui/appWindow.vala:332 src/ui/dialogs/app/prefsDialog.vala:39
 msgid "Preferences"
 msgstr "Preferensi"
 
-#: src/ui/appWindow.vala:321 src/ui/sidebarView.vala:257
+#: src/ui/appWindow.vala:333 src/ui/sidebarView.vala:267
 msgid "Manage Locations"
 msgstr "Kelola Lokasi"
 
-#: src/ui/appWindow.vala:322
+#: src/ui/appWindow.vala:334
 msgid "Show Welcome Tour"
 msgstr "Tampilkan Tur Sambutan"
 
-#: src/ui/appWindow.vala:323 src/ui/dialogs/app/aboutDialog.vala:100
+#: src/ui/appWindow.vala:335 src/ui/dialogs/app/aboutDialog.vala:100
 #: src/ui/dialogs/app/aboutDialog.vala:257
 msgid "About Paperboy"
 msgstr "Tentang Paperboy"
 
-#: src/ui/appWindow.vala:328
+#: src/ui/appWindow.vala:341
 msgid "Main Menu"
 msgstr "Menu Utama"
 
-#: src/ui/appWindow.vala:342
+#: src/ui/appWindow.vala:355
 msgid "Toggle Sidebar"
 msgstr "Tampilkan/Sembunyikan Bilah Sisi"
 
-#: src/ui/appWindow.vala:349 src/ui/appWindow.vala:522
+#: src/ui/appWindow.vala:362 src/ui/appWindow.vala:555
 msgid "Search news for keywords…"
 msgstr "Cari berita berdasarkan kata kunci…"
 
@@ -811,18 +850,23 @@ msgstr "Cari berita berdasarkan kata kunci…"
 #. Calling fetch_news() here instead would leave the loading
 #. spinner stuck forever, since nothing in that pipeline
 #. recognizes "podcasts" or ever calls fetch_finished().
-#: src/ui/appWindow.vala:505 src/ui/appWindow.vala:1014
+#: src/ui/appWindow.vala:527 src/ui/appWindow.vala:1053
 msgid "Search podcasts…"
 msgstr "Cari podcast…"
 
+#. Same containers and same reasoning as Find Podcasts above.
+#: src/ui/appWindow.vala:538 src/ui/appWindow.vala:1056
+msgid "Search your library…"
+msgstr "Cari di pustaka Anda…"
+
 #. Same reasoning as the podcasts branch above - Magazines
 #. isn't a FetchNewsController category either.
-#: src/ui/appWindow.vala:522 src/ui/appWindow.vala:1019
+#: src/ui/appWindow.vala:555 src/ui/appWindow.vala:1061
 msgid "Search magazines…"
 msgstr "Cari majalah…"
 
 #. Also show a user-visible toast for immediate feedback
-#: src/ui/appWindow.vala:1311
+#: src/ui/appWindow.vala:1333
 msgid "Failed to load articles. Please try again."
 msgstr "Gagal memuat artikel. Silakan coba lagi."
 
@@ -835,7 +879,7 @@ msgid "Loading snippet…"
 msgstr "Memuat cuplikan…"
 
 #: src/ui/components/articles/articlePane.vala:253
-#: src/ui/components/articles/articleSheet.vala:150
+#: src/ui/components/articles/articleSheet.vala:151
 #: src/ui/components/magazines/magazineReaderSheet.vala:418
 #: src/ui/dialogs/content/imageViewerDialog.vala:306
 #: src/ui/dialogs/media/podcastDetailDialog.vala:201
@@ -844,25 +888,19 @@ msgid "Close"
 msgstr "Tutup"
 
 #: src/ui/components/articles/articlePane.vala:302
-#: src/ui/components/articles/articleSheet.vala:525
-#: src/managers/content/articleManager.vala:1213
-#: src/managers/content/articleManager.vala:1370
-#: src/managers/content/articleManager.vala:1466
-#: src/managers/content/articleManager.vala:1904
+#: src/ui/components/articles/articleSheet.vala:547
+#: src/managers/content/articleManager.vala:1308
 msgid "Removed article from saved"
 msgstr "Artikel dihapus dari tersimpan"
 
 #: src/ui/components/articles/articlePane.vala:309
-#: src/ui/components/articles/articleSheet.vala:530
-#: src/managers/content/articleManager.vala:1231
-#: src/managers/content/articleManager.vala:1388
-#: src/managers/content/articleManager.vala:1469
-#: src/managers/content/articleManager.vala:1907
+#: src/ui/components/articles/articleSheet.vala:552
+#: src/managers/content/articleManager.vala:1302
 msgid "Added article to saved"
 msgstr "Artikel ditambahkan ke tersimpan"
 
 #: src/ui/components/articles/articlePane.vala:341
-#: src/ui/components/articles/articleSheet.vala:157
+#: src/ui/components/articles/articleSheet.vala:158
 msgid "Article options"
 msgstr "Opsi artikel"
 
@@ -877,68 +915,68 @@ msgstr "Opsi tampilan artikel dan sumber"
 msgid "No preview available. Open the article to read more."
 msgstr "Pratinjau tidak tersedia. Buka artikel untuk membaca selengkapnya."
 
-#: src/ui/components/articles/articleSheet.vala:107
+#: src/ui/components/articles/articleSheet.vala:108
 #: src/ui/dialogs/app/onboardingDialog.vala:72
 msgid "Back"
 msgstr "Kembali"
 
-#: src/ui/components/articles/articleSheet.vala:113
+#: src/ui/components/articles/articleSheet.vala:114
 msgid "Forward"
 msgstr "Maju"
 
-#: src/ui/components/articles/articleSheet.vala:119
+#: src/ui/components/articles/articleSheet.vala:120
 msgid "Reload article"
 msgstr "Muat ulang artikel"
 
-#: src/ui/components/articles/articleSheet.vala:131
+#: src/ui/components/articles/articleSheet.vala:132
 msgid "Reader view"
 msgstr "Tampilan baca"
 
-#: src/ui/components/articles/articleSheet.vala:152
+#: src/ui/components/articles/articleSheet.vala:153
 msgid "Close article"
 msgstr "Tutup artikel"
 
-#: src/ui/components/articles/articleSheet.vala:164
-#: src/ui/components/articles/articleSheet.vala:351
-#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1250
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:261
+#: src/ui/components/articles/articleSheet.vala:165
+#: src/ui/components/articles/articleSheet.vala:352
+#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1349
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
 msgid "Notes"
 msgstr "Catatan"
 
-#: src/ui/components/articles/articleSheet.vala:247
+#: src/ui/components/articles/articleSheet.vala:248
 msgid "View comments"
 msgstr "Lihat komentar"
 
-#: src/ui/components/articles/articleSheet.vala:287
+#: src/ui/components/articles/articleSheet.vala:288
 msgid "Comments"
 msgstr "Komentar"
 
-#: src/ui/components/articles/articleSheet.vala:292
+#: src/ui/components/articles/articleSheet.vala:293
 msgid "Close comments"
 msgstr "Tutup komentar"
 
-#: src/ui/components/articles/articleSheet.vala:356
+#: src/ui/components/articles/articleSheet.vala:357
 #: src/ui/dialogs/notes/noteEditorDialog.vala:48
 msgid "New note"
 msgstr "Catatan baru"
 
-#: src/ui/components/articles/articleSheet.vala:364
+#: src/ui/components/articles/articleSheet.vala:365
 msgid "Close notes"
 msgstr "Tutup catatan"
 
-#: src/ui/components/articles/articleSheet.vala:385
+#: src/ui/components/articles/articleSheet.vala:386
 msgid "No notes yet."
 msgstr "Belum ada catatan."
 
-#: src/ui/components/articles/articleSheet.vala:720
+#: src/ui/components/articles/articleSheet.vala:734
 msgid "9+"
 msgstr "9+"
 
-#: src/ui/components/articles/articleSheet.vala:823
+#: src/ui/components/articles/articleSheet.vala:837
 msgid "No comments yet."
 msgstr "Belum ada komentar."
 
-#: src/ui/components/articles/articleSheet.vala:823
+#: src/ui/components/articles/articleSheet.vala:837
 msgid "Couldn't load comments."
 msgstr "Tidak dapat memuat komentar."
 
@@ -948,7 +986,7 @@ msgstr "Tidak dapat memuat komentar."
 #. "Live" pill shown to the left of the Sports category's count badge
 #. while SportsLiveIndicatorManager reports a game in progress.
 #: src/ui/components/articles/categorySection.vala:146
-#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:553
+#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:644
 msgid "Live"
 msgstr "Langsung"
 
@@ -1000,15 +1038,15 @@ msgstr "←"
 msgid "→"
 msgstr "→"
 
-#: src/ui/components/magazines/magazineCard.vala:290
+#: src/ui/components/magazines/magazineCard.vala:295
 msgid "Select"
 msgstr "Pilih"
 
-#: src/ui/components/magazines/magazineCard.vala:291
+#: src/ui/components/magazines/magazineCard.vala:296
 msgid "Set Category…"
 msgstr "Atur Kategori…"
 
-#: src/ui/components/magazines/magazineCard.vala:292
+#: src/ui/components/magazines/magazineCard.vala:297
 msgid "Remove from Library"
 msgstr "Hapus dari Pustaka"
 
@@ -1083,10 +1121,10 @@ msgstr "%d"
 #: src/ui/components/podcasts/podcastPane.vala:165
 #: src/ui/components/podcasts/podcastPane.vala:524
 #: src/ui/components/sports/highlightCard.vala:124
-#: src/ui/components/sports/scoreCard.vala:116
-#: src/ui/components/sports/scoreCard.vala:126
-#: src/ui/components/sports/scoreCard.vala:168
-#: src/ui/components/sports/scoreCard.vala:170
+#: src/ui/components/sports/scoreCard.vala:125
+#: src/ui/components/sports/scoreCard.vala:135
+#: src/ui/components/sports/scoreCard.vala:177
+#: src/ui/components/sports/scoreCard.vala:179
 #: src/ui/dialogs/media/podcastDetailDialog.vala:374
 #: src/ui/dialogs/media/podcastPickerDialog.vala:60
 #, c-format
@@ -1108,8 +1146,9 @@ msgid "%lldm"
 msgstr "%lld m"
 
 #: src/ui/components/podcasts/podcastCard.vala:162
-#: src/ui/components/podcasts/podcastHeroCard.vala:150
-#: src/ui/menus/podcastMenu.vala:52
+#: src/ui/components/podcasts/podcastHeroCard.vala:96
+#: src/ui/components/podcasts/podcastHeroCard.vala:261
+#: src/ui/menus/podcastMenu.vala:60
 msgid "Play"
 msgstr "Putar"
 
@@ -1117,13 +1156,25 @@ msgstr "Putar"
 msgid "Click for details"
 msgstr "Klik untuk detail"
 
-#: src/ui/components/podcasts/podcastCard.vala:230
-#: src/ui/components/podcasts/podcastHeroCard.vala:169
+#. TRANSLATORS: count of new episodes on a podcast card, e.g. "3 New"
+#: src/ui/components/podcasts/podcastCard.vala:227
+#, c-format
+msgid "%d New"
+msgid_plural "%d New"
+msgstr[0] "%d Baru"
+
+#: src/ui/components/podcasts/podcastCard.vala:251
 #: src/ui/components/podcasts/podcastPane.vala:462
 #: src/ui/dialogs/media/podcastDetailDialog.vala:164
-#: src/ui/menus/podcastMenu.vala:80
+#: src/ui/menus/podcastMenu.vala:100
 msgid "Subscribe"
 msgstr "Berlangganan"
+
+#: src/ui/components/podcasts/podcastHeroCard.vala:196
+#: src/ui/components/podcasts/podcastPane.vala:507
+#: src/ui/dialogs/media/podcastDetailDialog.vala:364
+msgid "New"
+msgstr "Baru"
 
 #. TRANSLATORS: %s is the time remaining in an episode, e.g. "12:34 left"
 #: src/ui/components/podcasts/podcastPane.vala:164
@@ -1137,28 +1188,23 @@ msgstr "Sisa %s"
 msgid "No episodes found for this show."
 msgstr "Tidak ditemukan episode untuk acara ini."
 
-#: src/ui/components/podcasts/podcastPane.vala:507
-#: src/ui/dialogs/media/podcastDetailDialog.vala:364
-msgid "New"
-msgstr "Baru"
-
-#: src/ui/components/podcasts/podcastPlayerBar.vala:116
+#: src/ui/components/podcasts/podcastPlayerBar.vala:121
 msgid "Minimize"
 msgstr "Minimalkan"
 
-#: src/ui/components/podcasts/podcastPlayerBar.vala:127
+#: src/ui/components/podcasts/podcastPlayerBar.vala:133
 msgid "Stop and close"
 msgstr "Hentikan dan tutup"
 
-#: src/ui/components/podcasts/podcastPlayerBar.vala:161
+#: src/ui/components/podcasts/podcastPlayerBar.vala:167
 msgid "Previous episode"
 msgstr "Episode sebelumnya"
 
-#: src/ui/components/podcasts/podcastPlayerBar.vala:173
+#: src/ui/components/podcasts/podcastPlayerBar.vala:179
 msgid "Next episode"
 msgstr "Episode berikutnya"
 
-#: src/ui/components/podcasts/podcastPlayerBar.vala:178
+#: src/ui/components/podcasts/podcastPlayerBar.vala:184
 msgid "Playback speed"
 msgstr "Kecepatan putar"
 
@@ -1179,97 +1225,122 @@ msgstr ""
 "Tidak dapat membuat tampilan baca untuk artikel ini.\n"
 "Matikan tampilan baca di atas untuk membacanya di halaman web aslinya."
 
-#: src/ui/components/reader/readerView.vala:482
+#: src/ui/components/reader/readerView.vala:483
 msgid "Open note"
 msgstr "Buka catatan"
 
-#: src/ui/components/reader/readerView.vala:511
+#: src/ui/components/reader/readerView.vala:512
 msgid "Reader view settings"
 msgstr "Pengaturan tampilan baca"
 
 #. ---- Text size ----
-#: src/ui/components/reader/readerView.vala:524
+#: src/ui/components/reader/readerView.vala:525
 msgid "Text size"
 msgstr "Ukuran teks"
 
-#: src/ui/components/reader/readerView.vala:531
+#: src/ui/components/reader/readerView.vala:532
 msgid "Decrease text size"
 msgstr "Perkecil teks"
 
-#: src/ui/components/reader/readerView.vala:536
+#: src/ui/components/reader/readerView.vala:537
 msgid "Increase text size"
 msgstr "Perbesar teks"
 
 #. ---- Font family ----
-#: src/ui/components/reader/readerView.vala:555
+#: src/ui/components/reader/readerView.vala:556
 msgid "Font"
 msgstr "Fon"
 
-#: src/ui/components/reader/readerView.vala:562
+#: src/ui/components/reader/readerView.vala:563
 msgid "Sans"
 msgstr "Sans"
 
-#: src/ui/components/reader/readerView.vala:563
+#: src/ui/components/reader/readerView.vala:564
 msgid "Serif"
 msgstr "Serif"
 
-#: src/ui/components/reader/readerView.vala:564
+#: src/ui/components/reader/readerView.vala:565
 msgid "Mono"
 msgstr "Mono"
 
 #. ---- Color scheme ----
-#: src/ui/components/reader/readerView.vala:584
+#: src/ui/components/reader/readerView.vala:585
 msgid "Color"
 msgstr "Warna"
 
-#: src/ui/components/reader/readerView.vala:628
-#: src/ui/dialogs/app/onboardingDialog.vala:335
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:60
+#: src/ui/components/reader/readerView.vala:629
+#: src/ui/dialogs/app/onboardingDialog.vala:333
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Light"
 msgstr "Terang"
 
-#: src/ui/components/reader/readerView.vala:629
+#: src/ui/components/reader/readerView.vala:630
 msgid "Sepia"
 msgstr "Sepia"
 
-#: src/ui/components/reader/readerView.vala:630
+#: src/ui/components/reader/readerView.vala:631
 msgid "Gray"
 msgstr "Abu-abu"
 
-#: src/ui/components/reader/readerView.vala:631
-#: src/ui/dialogs/app/onboardingDialog.vala:336
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:60
+#: src/ui/components/reader/readerView.vala:632
+#: src/ui/dialogs/app/onboardingDialog.vala:334
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Dark"
 msgstr "Gelap"
 
-#: src/ui/components/reader/readerView.vala:632
+#: src/ui/components/reader/readerView.vala:633
 msgid "Night"
 msgstr "Malam"
 
-#: src/ui/components/reader/readerView.vala:633
+#: src/ui/components/reader/readerView.vala:634
 msgid "Auto (match app theme)"
 msgstr "Otomatis (ikuti tema aplikasi)"
 
-#: src/ui/components/reader/readerView.vala:649
+#: src/ui/components/reader/readerView.vala:650
 #, c-format
 msgid "%d%%"
 msgstr "%d%%"
 
-#: src/ui/components/reader/readerView.vala:847
+#: src/ui/components/reader/readerView.vala:849
 msgid "Untitled article"
 msgstr "Artikel tanpa judul"
 
-#: src/ui/components/reader/readerView.vala:992
-#: src/ui/components/reader/readerView.vala:1001
+#. TRANSLATORS: %s is the selected text, already shortened
+#: src/ui/components/reader/readerView.vala:1004
+#, c-format
+msgid "Search Google for “%s”"
+msgstr "Cari “%s” di Google"
+
+#. TRANSLATORS: %s is the selected word
+#: src/ui/components/reader/readerView.vala:1006
+#, c-format
+msgid "Define “%s”"
+msgstr "Definisikan “%s”"
+
+#: src/ui/components/reader/readerView.vala:1123
+#, c-format
+msgid "Looking up “%s”…"
+msgstr "Mencari definisi “%s”…"
+
+#: src/ui/components/reader/readerView.vala:1161
+msgid "No definition found."
+msgstr "Definisi tidak ditemukan."
+
+#: src/ui/components/reader/readerView.vala:1188
+msgid "Search with Google"
+msgstr "Cari dengan Google"
+
+#: src/ui/components/reader/readerView.vala:1262
+#: src/ui/components/reader/readerView.vala:1271
 msgid "Add note"
 msgstr "Tambah catatan"
 
-#: src/ui/components/reader/readerView.vala:1075
+#: src/ui/components/reader/readerView.vala:1345
 msgid "View full size"
 msgstr "Lihat ukuran penuh"
 
 #. TRANSLATORS: %s is the article's author
-#: src/ui/components/reader/readerView.vala:1094
+#: src/ui/components/reader/readerView.vala:1364
 #, c-format
 msgid "By %s"
 msgstr "Oleh %s"
@@ -1282,23 +1353,23 @@ msgstr "Tambah liga lainnya"
 msgid "Settings"
 msgstr "Pengaturan"
 
-#: src/ui/components/sports/scoreCard.vala:115
+#: src/ui/components/sports/scoreCard.vala:124
 msgid "LIVE"
 msgstr "LANGSUNG"
 
-#: src/ui/components/sports/scoreCard.vala:169
+#: src/ui/components/sports/scoreCard.vala:178
 msgid "TBD"
 msgstr "Belum ditentukan"
 
-#: src/ui/components/sports/scoreCard.vala:180
+#: src/ui/components/sports/scoreCard.vala:189
 msgid "Today"
 msgstr "Hari ini"
 
-#: src/ui/components/sports/scoreCard.vala:181
+#: src/ui/components/sports/scoreCard.vala:190
 msgid "Yesterday"
 msgstr "Kemarin"
 
-#: src/ui/components/sports/scoreCard.vala:182
+#: src/ui/components/sports/scoreCard.vala:191
 msgid "Tomorrow"
 msgstr "Besok"
 
@@ -1306,10 +1377,6 @@ msgstr "Besok"
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:48
 msgid "Organize Rack"
 msgstr "Atur Rak"
-
-#: src/ui/contentView.vala:342
-msgid "<span size='26000'><b>START LISTENING</b></span>"
-msgstr "<span size='26000'><b>MULAI MENDENGARKAN</b></span>"
 
 #: src/ui/contentView.vala:386
 msgid "TRENDING"
@@ -1434,8 +1501,8 @@ msgstr "Simpan"
 msgid "Add city"
 msgstr "Tambah kota"
 
-#: src/ui/dialogs/app/locationDialog.vala:83 src/ui/menus/sidebarMenu.vala:56
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:417
+#: src/ui/dialogs/app/locationDialog.vala:83 src/ui/menus/sidebarMenu.vala:60
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:464
 msgid "Change location"
 msgstr "Ubah lokasi"
 
@@ -1539,11 +1606,11 @@ msgstr ""
 "\n"
 "Mari atur beberapa hal sebelum Anda mulai."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:203
+#: src/ui/dialogs/app/onboardingDialog.vala:201
 msgid "Where Are You Reading From?"
 msgstr "Dari Mana Anda Membaca?"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:209
+#: src/ui/dialogs/app/onboardingDialog.vala:207
 msgid ""
 "Your national news and Front Page come from this country. We've picked it "
 "from your system settings - change it if it's not right. You can change this "
@@ -1553,24 +1620,24 @@ msgstr ""
 "memilihnya dari pengaturan sistem Anda - ubah jika tidak tepat. Anda dapat "
 "mengubahnya kapan saja di Preferensi."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:240
+#: src/ui/dialogs/app/onboardingDialog.vala:238
 msgid "Pick a Theme"
 msgstr "Pilih Tema"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:246
+#: src/ui/dialogs/app/onboardingDialog.vala:244
 msgid "You can change this anytime from Preferences."
 msgstr "Anda dapat mengubahnya kapan saja di Preferensi."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:334
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:60
+#: src/ui/dialogs/app/onboardingDialog.vala:332
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Follow System"
 msgstr "Ikuti Sistem"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:467
+#: src/ui/dialogs/app/onboardingDialog.vala:465
 msgid "What Do You Want to Read?"
 msgstr "Apa yang Ingin Anda Baca?"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:472
+#: src/ui/dialogs/app/onboardingDialog.vala:470
 msgid ""
 "Pick the topics you care about. They show up in the sidebar and make up My "
 "Feed - you can change them anytime from Preferences."
@@ -1578,11 +1645,11 @@ msgstr ""
 "Pilih topik yang Anda minati. Topik tersebut muncul di bilah sisi dan "
 "membentuk Umpan Saya - Anda dapat mengubahnya kapan saja di Preferensi."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:533
+#: src/ui/dialogs/app/onboardingDialog.vala:531
 msgid "Choose Your Sources"
 msgstr "Pilih Sumber Anda"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:538
+#: src/ui/dialogs/app/onboardingDialog.vala:536
 msgid ""
 "Paperboy pulls articles from across the web, including these outlets. Tap "
 "any you'd rather not see to hide their articles everywhere - you can change "
@@ -1592,11 +1659,11 @@ msgstr ""
 "Ketuk media yang tidak ingin Anda lihat untuk menyembunyikan artikelnya di "
 "mana saja - Anda dapat mengubahnya kapan saja di Preferensi."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:596
+#: src/ui/dialogs/app/onboardingDialog.vala:594
 msgid "Live Sports Scores"
 msgstr "Skor Olahraga Langsung"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:601
+#: src/ui/dialogs/app/onboardingDialog.vala:599
 msgid ""
 "See live scores from your favorite leagues right in the Sports category. "
 "Choose which leagues to follow - you can change this, and the order their "
@@ -1606,15 +1673,15 @@ msgstr ""
 "Pilih liga yang akan diikuti – Anda dapat mengubahnya, beserta urutan "
 "bagiannya, kapan saja di Preferensi."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:609
+#: src/ui/dialogs/app/onboardingDialog.vala:607
 msgid "Show Score Cards"
 msgstr "Tampilkan Kartu Skor"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:656
+#: src/ui/dialogs/app/onboardingDialog.vala:654
 msgid "Local News, Too"
 msgstr "Berita Lokal Juga"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:663
+#: src/ui/dialogs/app/onboardingDialog.vala:661
 msgid ""
 "Set your location to get a Local News feed for your area. You can do this "
 "now or anytime later from the main menu."
@@ -1622,7 +1689,7 @@ msgstr ""
 "Atur lokasi Anda untuk mendapatkan umpan Berita Lokal untuk daerah Anda. "
 "Anda dapat melakukannya sekarang atau nanti dari menu utama."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:670
+#: src/ui/dialogs/app/onboardingDialog.vala:668
 msgid "Set My Location"
 msgstr "Atur Lokasi Saya"
 
@@ -1652,7 +1719,7 @@ msgstr "Biarkan kosong untuk menggunakan nama bawaan."
 
 #: src/ui/dialogs/content/feedRenameDialog.vala:43
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:332
-#: src/ui/menus/sidebarMenu.vala:100
+#: src/ui/menus/sidebarMenu.vala:123
 msgid "Rename"
 msgstr "Ganti Nama"
 
@@ -1810,7 +1877,7 @@ msgid_plural "%d magazines"
 msgstr[0] "%d majalah"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:284
-#: src/ui/dialogs/app/prefs/prefsRows.vala:180
+#: src/ui/dialogs/app/prefs/prefsRows.vala:240
 msgid "Drag to reorder"
 msgstr "Seret untuk mengurutkan ulang"
 
@@ -1979,170 +2046,200 @@ msgid "Open article"
 msgstr "Buka artikel"
 
 #. View in app
-#: src/ui/menus/articleMenu.vala:52
+#: src/ui/menus/articleMenu.vala:58
 msgid "View article in app"
 msgstr "Lihat artikel di aplikasi"
 
 #. Open in browser
-#: src/ui/menus/articleMenu.vala:61
+#: src/ui/menus/articleMenu.vala:67
 msgid "Open article in browser"
 msgstr "Buka artikel di peramban"
 
-#: src/ui/menus/articleMenu.vala:81
+#: src/ui/menus/articleMenu.vala:87
 msgid "Built-in source"
 msgstr "Sumber bawaan"
 
-#: src/ui/menus/articleMenu.vala:81
+#: src/ui/menus/articleMenu.vala:87
 msgid "Enable built-in source"
 msgstr "Aktifkan sumber bawaan"
 
-#: src/ui/menus/articleMenu.vala:86
+#: src/ui/menus/articleMenu.vala:92
 msgid "This is a built-in source. You can enable or disable it in preferences."
 msgstr ""
 "Ini adalah sumber bawaan. Anda dapat mengaktifkan atau menonaktifkannya di "
 "Preferensi."
 
-#: src/ui/menus/articleMenu.vala:98 src/ui/menus/articleMenu.vala:151
+#: src/ui/menus/articleMenu.vala:104 src/ui/menus/articleMenu.vala:158
 msgid "Remove from saved"
 msgstr "Hapus dari tersimpan"
 
-#: src/ui/menus/articleMenu.vala:98 src/ui/menus/articleMenu.vala:175
+#: src/ui/menus/articleMenu.vala:104 src/ui/menus/articleMenu.vala:182
 msgid "Add to saved"
 msgstr "Tambahkan ke tersimpan"
 
 #. Mark as unread (only active when article is currently viewed)
-#: src/ui/menus/articleMenu.vala:107
+#: src/ui/menus/articleMenu.vala:114
 msgid "Mark as unread"
 msgstr "Tandai belum dibaca"
 
 #. Share
-#: src/ui/menus/articleMenu.vala:117
+#: src/ui/menus/articleMenu.vala:124
 msgid "Share this article"
 msgstr "Bagikan artikel ini"
 
-#: src/ui/menus/podcastMenu.vala:60
+#: src/ui/menus/podcastMenu.vala:68
 msgid "More info"
 msgstr "Info selengkapnya"
 
-#: src/ui/menus/podcastMenu.vala:69
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:266
+#: src/ui/menus/podcastMenu.vala:79 src/ui/menus/sidebarMenu.vala:115
+msgid "Notify me"
+msgstr "Beri tahu saya"
+
+#: src/ui/menus/podcastMenu.vala:80 src/ui/menus/sidebarMenu.vala:114
+msgid "Stop notifying me"
+msgstr "Berhenti memberi tahu saya"
+
+#: src/ui/menus/podcastMenu.vala:89
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:290
 msgid "Remove podcast"
 msgstr "Hapus podcast"
 
-#: src/ui/menus/sidebarMenu.vala:65
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:418
+#: src/ui/menus/sidebarMenu.vala:69
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:465
 msgid "Remove location"
 msgstr "Hapus lokasi"
 
 #. Mark all as read
-#: src/ui/menus/sidebarMenu.vala:85
+#: src/ui/menus/sidebarMenu.vala:93
 msgid "Mark all as read"
 msgstr "Tandai semua sudah dibaca"
 
 #. Mark all as unread
-#: src/ui/menus/sidebarMenu.vala:93
+#: src/ui/menus/sidebarMenu.vala:101
 msgid "Mark all as unread"
 msgstr "Tandai semua belum dibaca"
 
 #. Remove this source
-#: src/ui/menus/sidebarMenu.vala:110
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:160
+#: src/ui/menus/sidebarMenu.vala:133
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:184
 msgid "Remove this source"
 msgstr "Hapus sumber ini"
 
-#: src/ui/menus/sidebarMenu.vala:155
+#: src/ui/menus/sidebarMenu.vala:172 src/ui/sidebarView.vala:500
+#, c-format
+msgid "Notifications off for %s"
+msgstr "Notifikasi nonaktif untuk %s"
+
+#: src/ui/menus/sidebarMenu.vala:174 src/ui/sidebarView.vala:502
+#, c-format
+msgid "Notifications on for %s"
+msgstr "Notifikasi aktif untuk %s"
+
+#: src/ui/menus/sidebarMenu.vala:176
+msgid "RSS notifications are turned off in Preferences"
+msgstr "Notifikasi RSS dinonaktifkan di Preferensi"
+
+#: src/ui/menus/sidebarMenu.vala:190
 msgid "Marked all articles as read"
 msgstr "Semua artikel ditandai sudah dibaca"
 
-#: src/ui/menus/sidebarMenu.vala:169
+#: src/ui/menus/sidebarMenu.vala:204
 msgid "Marked all articles as unread"
 msgstr "Semua artikel ditandai belum dibaca"
 
-#: src/ui/menus/sidebarMenu.vala:178
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:162
+#: src/ui/menus/sidebarMenu.vala:213
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:186
 msgid "Remove this source?"
 msgstr "Hapus sumber ini?"
 
-#: src/ui/menus/sidebarMenu.vala:179
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:163
+#: src/ui/menus/sidebarMenu.vala:214
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:187
 #, c-format
 msgid "Are you sure you want to remove \"%s\" and all of its articles?"
 msgstr "Yakin ingin menghapus \"%s\" beserta semua artikelnya?"
 
-#: src/ui/menus/sidebarMenu.vala:179
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:164
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:269
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:346
+#: src/ui/menus/sidebarMenu.vala:214
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:188
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:293
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:381
 msgid "Remove"
 msgstr "Hapus"
 
-#: src/ui/menus/sidebarMenu.vala:184
+#: src/ui/menus/sidebarMenu.vala:219
 msgid "Feed removed"
 msgstr "Umpan dihapus"
 
-#: src/ui/sidebarView.vala:261
+#: src/ui/sidebarView.vala:271
 msgid "Manage Categories"
 msgstr "Kelola Kategori"
+
+#: src/ui/sidebarView.vala:437
+msgid "Shows"
+msgstr "Acara"
+
+#: src/ui/sidebarView.vala:504
+msgid "Podcast notifications are turned off in Preferences"
+msgstr "Notifikasi podcast dinonaktifkan di Preferensi"
 
 #. "Open" pill shown to the left of the Business category's count badge
 #. while MarketStatusManager reports the US market as in its regular
 #. trading session. Same shape as Sports' ".live-pill" above, but its
 #. own green ".market-open-pill" class instead of that pill's red.
-#: src/ui/sidebarView.vala:566
+#: src/ui/sidebarView.vala:657
 msgid "Open"
 msgstr "Buka"
 
-#: src/ui/sidebarView.vala:699 src/ui/sidebarView.vala:718
+#: src/ui/sidebarView.vala:790 src/ui/sidebarView.vala:809
 msgid "Add RSS Feed"
 msgstr "Tambah Umpan RSS"
 
-#: src/ui/sidebarView.vala:719
+#: src/ui/sidebarView.vala:810
 msgid "Enter the RSS feed URL:"
 msgstr "Masukkan URL umpan RSS:"
 
-#: src/ui/sidebarView.vala:730
+#: src/ui/sidebarView.vala:821
 msgid "Feed name (optional)"
 msgstr "Nama umpan (opsional)"
 
-#: src/ui/sidebarView.vala:735
+#: src/ui/sidebarView.vala:826
 msgid "Add Feed"
 msgstr "Tambah Umpan"
 
 #. Use the centralized ToastManager instead of creating Adw.Toast directly
-#: src/ui/sidebarView.vala:755
+#: src/ui/sidebarView.vala:846
 msgid "Discovering feed..."
 msgstr "Mencari umpan..."
 
-#: src/ui/sidebarView.vala:761
+#: src/ui/sidebarView.vala:852
 #, c-format
 msgid "RSS feed added: %s"
 msgstr "Umpan RSS ditambahkan: %s"
 
-#: src/ui/sidebarView.vala:768
+#: src/ui/sidebarView.vala:859
 msgid "Failed to add RSS feed"
 msgstr "Gagal menambahkan umpan RSS"
 
-#: src/ui/sidebarView.vala:816 src/ui/sidebarView.vala:835
+#: src/ui/sidebarView.vala:907 src/ui/sidebarView.vala:926
 msgid "Add a Podcast"
 msgstr "Tambah Podcast"
 
-#: src/ui/sidebarView.vala:836
+#: src/ui/sidebarView.vala:927
 msgid "Enter the podcast's RSS feed URL:"
 msgstr "Masukkan URL umpan RSS podcast:"
 
-#: src/ui/sidebarView.vala:848
+#: src/ui/sidebarView.vala:939
 msgid "Add Podcast"
 msgstr "Tambah Podcast"
 
-#: src/ui/sidebarView.vala:865
+#: src/ui/sidebarView.vala:956
 msgid "Resolving podcast feed..."
 msgstr "Memeriksa umpan podcast..."
 
-#: src/ui/sidebarView.vala:881
+#: src/ui/sidebarView.vala:972
 msgid "Failed to add podcast"
 msgstr "Gagal menambahkan podcast"
 
-#: src/ui/sidebarView.vala:1269
+#: src/ui/sidebarView.vala:1368
 msgid "Now Playing"
 msgstr "Sedang Diputar"
 
@@ -2151,7 +2248,7 @@ msgid "Your Scores"
 msgstr "Skor Anda"
 
 #: src/ui/controllers/myFeedExtrasController.vala:336
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:365
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:403
 msgid "Magazines"
 msgstr "Majalah"
 
@@ -2159,23 +2256,23 @@ msgstr "Majalah"
 msgid "App"
 msgstr "Aplikasi"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:53
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:55
 msgid "Appearance"
 msgstr "Tampilan"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:56
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:58
 msgid "Theme"
 msgstr "Tema"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:57
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:59
 msgid "Follow the system theme, or force light or dark mode"
 msgstr "Ikuti tema sistem, atau paksa mode terang atau gelap"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:87
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:89
 msgid "Update Interval"
 msgstr "Interval Pembaruan"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:88
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:90
 msgid ""
 "Short update intervals can trigger rate limits or cause requests to be "
 "blocked."
@@ -2183,7 +2280,7 @@ msgstr ""
 "Interval pembaruan yang singkat dapat memicu batas permintaan atau "
 "menyebabkan permintaan diblokir."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:89
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:91
 msgid ""
 "Updating feeds too often may look like automated traffic. Sites could "
 "temporarily block requests or refuse articles if too many are made in a "
@@ -2195,59 +2292,145 @@ msgstr ""
 "yang lebih panjang untuk menghindarinya."
 
 #. "Manual" and "Sync Every" are radio-style check buttons.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:93
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:95
 msgid "Manual"
 msgstr "Manual"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:94
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:96
 msgid "No automatic synchronization"
 msgstr "Tanpa sinkronisasi otomatis"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:101
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:103
 msgid "Sync Every"
 msgstr "Sinkronkan Setiap"
 
 #. from_strings() needs a NULL-terminated array: a fresh Vala string[]
 #. is one, the const array isn't. Literal _() here so xgettext sees them.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:110
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:112
 msgid "15 Minutes"
 msgstr "15 Menit"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:111
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:113
 msgid "30 Minutes"
 msgstr "30 Menit"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:112
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:114
 msgid "1 Hour"
 msgstr "1 Jam"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:113
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:115
 msgid "2 Hours"
 msgstr "2 Jam"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:114
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:116
 msgid "4 Hours"
 msgstr "4 Jam"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:171
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:173
+msgid "Background"
+msgstr "Latar Belakang"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:176
+msgid "Keep running in the background"
+msgstr "Tetap berjalan di latar belakang"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:177
+msgid ""
+"Closing the window leaves Paperboy checking for news, with an icon in the "
+"system tray where available. To quit, use the tray icon or the main menu."
+msgstr ""
+"Setelah jendela ditutup, Paperboy tetap memeriksa berita, dengan ikon di "
+"baki sistem jika tersedia. Untuk keluar, gunakan ikon baki atau menu utama."
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:185
+msgid "Check for news and podcast episodes"
+msgstr "Memeriksa berita dan episode podcast"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:192
+msgid "Your system didn't allow Paperboy to run in the background"
+msgstr "Sistem Anda tidak mengizinkan Paperboy berjalan di latar belakang"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:205
+msgid "Notifications"
+msgstr "Notifikasi"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:206
+msgid "Shown while Paperboy is running but you're using another window."
+msgstr "Ditampilkan saat Paperboy berjalan dan Anda memakai jendela lain."
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:209
+msgid "Show notifications"
+msgstr "Tampilkan notifikasi"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:215
+msgid "Breaking news"
+msgstr "Berita terkini"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:216
+msgid "When several major outlets report the same story, up to 3 times a day"
+msgstr "Saat beberapa media besar memberitakan hal yang sama, hingga 3 kali sehari"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:223
+msgid ""
+"New episodes of your shows. Right-click a show in the sidebar to mute it."
+msgstr ""
+"Episode baru dari acara Anda. Klik kanan acara di bilah sisi untuk "
+"membisukannya."
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:229
+msgid "RSS feeds"
+msgstr "Umpan RSS"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:230
+msgid ""
+"New articles in feeds you choose. Right-click a feed in the sidebar to turn "
+"it on."
+msgstr ""
+"Artikel baru di umpan pilihan Anda. Klik kanan umpan di bilah sisi untuk "
+"mengaktifkannya."
+
+#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
+msgid "Quiet hours"
+msgstr "Jam tenang"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:238
+msgid "Anything new during these hours only shows in the sidebar"
+msgstr "Hal baru selama jam ini hanya muncul di bilah sisi"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:243
+msgid "From"
+msgstr "Dari"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:247
+msgid "To"
+msgstr "Sampai"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:280
 msgid "Data"
 msgstr "Data"
 
 #. Article content cache (MetaCache)
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:175
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:284
 msgid "Article content cache"
 msgstr "Tembolok konten artikel"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:178
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:210
+#. Sized off the main thread: it stats every cached file, which
+#. held up the dialog opening.
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:287
+msgid "Calculating…"
+msgstr "Menghitung…"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:298
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:331
 msgid "Clear"
 msgstr "Bersihkan"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:182
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:302
 msgid "Clear article content cache?"
 msgstr "Bersihkan tembolok konten artikel?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:183
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:303
 msgid ""
 "This will delete cached article content and images. Previously read articles "
 "will need to be re-downloaded."
@@ -2255,28 +2438,28 @@ msgstr ""
 "Ini akan menghapus konten dan gambar artikel yang ditembolok. Artikel yang "
 "pernah dibaca perlu diunduh ulang."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:184
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:216
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:304
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:337
 msgid "Clear Cache"
 msgstr "Bersihkan Tembolok"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:187
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:308
 msgid "0 bytes"
 msgstr "0 bita"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:188
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:309
 msgid "Cache cleared successfully"
 msgstr "Tembolok berhasil dibersihkan"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:198
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
 msgid "RSS feed cache"
 msgstr "Tembolok umpan RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:214
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:335
 msgid "Clear RSS Feed Cache?"
 msgstr "Bersihkan Tembolok Umpan RSS?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:215
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
 msgid ""
 "This will delete all cached RSS feed listings. Feeds will load from the "
 "network next time."
@@ -2284,19 +2467,19 @@ msgstr ""
 "Ini akan menghapus semua daftar umpan RSS yang ditembolok. Umpan akan dimuat "
 "dari jaringan lain kali."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:218
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:339
 msgid "0 bytes (0 articles)"
 msgstr "0 bita (0 artikel)"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:219
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:340
 msgid "RSS feed cache cleared"
 msgstr "Tembolok umpan RSS dibersihkan"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:232
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:353
 msgid "Backup &amp; Restore"
 msgstr "Cadangkan &amp; Pulihkan"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:235
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:356
 msgid ""
 "Export or import your custom RSS feeds and podcast subscriptions as an OPML "
 "file."
@@ -2304,82 +2487,83 @@ msgstr ""
 "Ekspor atau impor umpan RSS khusus dan langganan podcast Anda sebagai berkas "
 "OPML."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:358
 msgid "Export Feeds & Podcasts"
 msgstr "Ekspor Umpan & Podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:238
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:245
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:359
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
 msgid "OPML files"
 msgstr "Berkas OPML"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:240
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:361
 msgid "Exported feeds and podcasts"
 msgstr "Umpan dan podcast diekspor"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:244
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
 msgid "Import Feeds & Podcasts"
 msgstr "Impor Umpan & Podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:246
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
 msgid "Importing feeds and podcasts…"
 msgstr "Mengimpor umpan dan podcast…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:252
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
 #, c-format
 msgid "%d feed"
 msgid_plural "%d feeds"
 msgstr[0] "%d umpan"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:253
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:250
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:374
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:274
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
 #, c-format
 msgid "%d podcast"
 msgid_plural "%d podcasts"
 msgstr[0] "%d podcast"
 
 #. TRANSLATORS: e.g. "Imported 3 feeds and 1 podcast"
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:255
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
 #, c-format
 msgid "Imported %s and %s"
 msgstr "%s dan %s diimpor"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:262
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:383
 msgid "Export or import your article notes as a JSON file."
 msgstr "Ekspor atau impor catatan artikel Anda sebagai berkas JSON."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:264
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
 msgid "Export Notes"
 msgstr "Ekspor Catatan"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:265
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:272
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:386
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
 msgid "JSON files"
 msgstr "Berkas JSON"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:267
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:388
 msgid "Exported notes"
 msgstr "Catatan diekspor"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:271
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:392
 msgid "Import Notes"
 msgstr "Impor Catatan"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:274
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:395
 #, c-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
 msgstr[0] "%d catatan diimpor"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:284
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:405
 msgid "Danger Zone"
 msgstr "Zona Bahaya"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:287
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:408
 msgid "Reset app to factory settings"
 msgstr "Atur ulang aplikasi ke pengaturan pabrik"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:288
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:409
 msgid ""
 "Erases all sources, saved articles, notes, settings, and cached data, then "
 "restarts Paperboy as if freshly installed."
@@ -2387,15 +2571,15 @@ msgstr ""
 "Menghapus semua sumber, artikel tersimpan, catatan, pengaturan, dan data "
 "tembolok, lalu memulai ulang Paperboy seperti baru dipasang."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:290
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:411
 msgid "Reset"
 msgstr "Atur Ulang"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:294
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:415
 msgid "Reset to factory settings?"
 msgstr "Atur ulang ke pengaturan pabrik?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:295
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
 msgid ""
 "This permanently deletes all sources, saved articles, notes, and settings, "
 "and cannot be undone. Paperboy will restart as if freshly installed."
@@ -2404,19 +2588,19 @@ msgstr ""
 "secara permanen, dan tidak dapat dibatalkan. Paperboy akan dimulai ulang "
 "seperti baru dipasang."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:296
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:417
 msgid "Reset App"
 msgstr "Atur Ulang Aplikasi"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:312
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:433
 msgid "Experimental"
 msgstr "Eksperimental"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:436
 msgid "Show article comments"
 msgstr "Tampilkan komentar artikel"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:316
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:437
 msgid ""
 "Show a comments button on the reader page for articles with a discoverable "
 "comment source (native feed, Disqus, or Hacker News discussion). Coverage is "
@@ -2428,7 +2612,7 @@ msgstr ""
 "cara-cara ini."
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:31
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:177
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:185
 msgid "Personalization"
 msgstr "Personalisasi"
 
@@ -2440,34 +2624,34 @@ msgstr "Wilayah"
 msgid "Your national news and Front Page come from this country"
 msgstr "Berita nasional dan Halaman Depan Anda berasal dari negara ini"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:79
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:87
 msgid "The categories shown in the sidebar and used for My Feed"
 msgstr "Kategori yang ditampilkan di bilah sisi dan digunakan untuk Umpan Saya"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:82
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:90
 msgid "Shown categories"
 msgstr "Kategori yang ditampilkan"
 
 #. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:93
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:101
 #, c-format
 msgid "All %d category"
 msgid_plural "All %d categories"
 msgstr[0] "Semua %d kategori"
 
 #. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:94
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:102
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:139
 msgid "None"
 msgstr "Tidak ada"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:95
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:103
 #, c-format
 msgid "%d of %d category"
 msgid_plural "%d of %d categories"
 msgstr[0] "%d dari %d kategori"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:104
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:112
 msgid ""
 "Choose the categories shown in the sidebar and used for My Feed. Drag a row "
 "by its handle to reorder."
@@ -2475,72 +2659,72 @@ msgstr ""
 "Pilih kategori yang ditampilkan di bilah sisi dan digunakan untuk Umpan "
 "Saya. Seret baris pada pegangannya untuk mengurutkan ulang."
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:180
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:188
 msgid "Enable personalized feed"
 msgstr "Aktifkan umpan pribadi"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:181
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:189
 msgid "Enable a personalized feed based on your reading habits"
 msgstr "Aktifkan umpan pribadi berdasarkan kebiasaan membaca Anda"
 
 #. Choosing which followed feeds show up in My Feed gets its own
 #. slide-in subpage. Rebuilt on each open so it reflects feeds
 #. followed since.
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:207
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:336
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:215
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:344
 msgid "Custom feeds in My Feed"
 msgstr "Umpan khusus di Umpan Saya"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:208
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:216
 msgid "Choose which followed RSS feeds appear in My Feed"
 msgstr "Pilih umpan RSS yang diikuti yang muncul di Umpan Saya"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:213
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:221
 msgid "Custom feeds only in My Feed"
 msgstr "Hanya umpan khusus di Umpan Saya"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:214
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:222
 msgid "Only show followed RSS feeds in My Feed, hide built-in sources"
 msgstr ""
 "Hanya tampilkan umpan RSS yang diikuti di Umpan Saya, sembunyikan sumber "
 "bawaan"
 
 #. ActionRow rather than SwitchRow, to fit a settings button
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:238
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:246
 msgid "Show unread count badges"
 msgstr "Tampilkan lencana jumlah belum dibaca"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:239
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:247
 msgid "Display unread article counts in the sidebar"
 msgstr "Tampilkan jumlah artikel yang belum dibaca di bilah sisi"
 
 #. Popover with per-area badge visibility options
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:242
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:250
 msgid "Badge visibility settings"
 msgstr "Pengaturan visibilitas lencana"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:253
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:261
 msgid "Show on special categories"
 msgstr "Tampilkan di kategori khusus"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:261
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:269
 msgid "Show on Feeds"
 msgstr "Tampilkan di Umpan"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:269
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:277
 msgid "Show on categories"
 msgstr "Tampilkan di kategori"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:298
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:306
 msgid "Choose which of your followed RSS feeds appear in My Feed"
 msgstr "Pilih umpan RSS yang Anda ikuti yang muncul di Umpan Saya"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:307
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:131
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:315
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:155
 msgid "No feeds followed yet"
 msgstr "Belum ada umpan yang diikuti"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:308
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:316
 msgid ""
 "Follow a custom RSS feed in Preferences -> Feeds first, then come back here "
 "to include it in My Feed."
@@ -2548,11 +2732,11 @@ msgstr ""
 "Ikuti umpan RSS khusus di Preferensi -> Umpan terlebih dahulu, lalu kembali "
 "ke sini untuk memasukkannya ke Umpan Saya."
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:343
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:351
 msgid "My Feed Extras"
 msgstr "Tambahan Umpan Saya"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:344
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:352
 msgid ""
 "Show a preview row for other features at the top of My Feed, with a button "
 "to jump to the full page"
@@ -2560,30 +2744,30 @@ msgstr ""
 "Tampilkan baris pratinjau fitur lain di bagian atas Umpan Saya, dengan "
 "tombol untuk membuka halaman lengkapnya"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:345
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:353
 msgid "Sports scores"
 msgstr "Skor olahraga"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:380
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:388
 msgid "Show recommendations"
 msgstr "Tampilkan rekomendasi"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:381
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:389
 msgid ""
 "Suggest articles based on your reading history. This stays on your device."
 msgstr ""
 "Sarankan artikel berdasarkan riwayat baca Anda. Ini tetap berada di "
 "perangkat Anda."
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:397
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:405
 msgid "Reading"
 msgstr "Membaca"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:400
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:408
 msgid "Open articles in reader view"
 msgstr "Buka artikel di tampilan baca"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:401
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:409
 msgid ""
 "Show an extracted, distraction-free view of the article text instead of the "
 "full webpage by default. You can still switch views per article."
@@ -2591,11 +2775,11 @@ msgstr ""
 "Secara bawaan, tampilkan teks artikel yang diekstrak tanpa gangguan, bukan "
 "halaman web lengkap. Anda tetap dapat beralih tampilan per artikel."
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:409
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:417
 msgid "Clicking an article opens reader view directly"
 msgstr "Mengeklik artikel langsung membuka tampilan baca"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:410
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:418
 msgid ""
 "Skip the preview pane and jump straight into reader view when you click an "
 "article card"
@@ -2603,11 +2787,11 @@ msgstr ""
 "Lewati panel pratinjau dan langsung masuk ke tampilan baca saat Anda "
 "mengeklik kartu artikel"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:418
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:426
 msgid "Show quick-open buttons on hover"
 msgstr "Tampilkan tombol buka cepat saat diarahkan"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:419
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:427
 msgid ""
 "Show reader view / preview buttons over an article card's image when you "
 "hover it"
@@ -2615,28 +2799,28 @@ msgstr ""
 "Tampilkan tombol tampilan baca / pratinjau di atas gambar kartu artikel saat "
 "Anda mengarahkan penunjuk ke atasnya"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:436
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:444
 msgid "Market Cards"
 msgstr "Kartu Pasar"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:437
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:445
 msgid "Choose whether the Business category shows live market index cards"
 msgstr "Pilih apakah kategori Bisnis menampilkan kartu indeks pasar langsung"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:440
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:448
 msgid "Show market cards"
 msgstr "Tampilkan kartu pasar"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:441
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:449
 msgid "Turn off to hide the live market index cards from the Business category"
 msgstr ""
 "Matikan untuk menyembunyikan kartu indeks pasar langsung dari kategori Bisnis"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:455
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:463
 msgid "Show market status pill"
 msgstr "Tampilkan label status pasar"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:456
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:464
 msgid ""
 "Show an \"Open\" pill next to the Business sidebar count while the market is "
 "open"
@@ -2654,143 +2838,146 @@ msgstr "Otomatis (%s)"
 msgid "Country"
 msgstr "Negara"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:207
+#: src/ui/dialogs/app/prefs/prefsRows.vala:267
 msgid "Export"
 msgstr "Ekspor"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:211
+#: src/ui/dialogs/app/prefs/prefsRows.vala:271
 msgid "Import"
 msgstr "Impor"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:42
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:45
 msgid "Sources"
 msgstr "Sumber"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:71
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:74
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:76
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:97
 msgid "Built-in sources"
 msgstr "Sumber bawaan"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:75
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:77
 msgid "News outlets that come with Paperboy"
 msgstr "Media berita yang disertakan dengan Paperboy"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:77
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:79
 msgid "News outlets"
 msgstr "Media berita"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:78
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:80
 msgid "Choose which outlets to follow"
 msgstr "Pilih media yang akan diikuti"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:110
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:125
 msgid "Followed feeds"
 msgstr "Umpan yang diikuti"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:119
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:122
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:130
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:150
 msgid "Custom feeds"
 msgstr "Umpan khusus"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:123
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:131
 msgid "RSS feeds you've followed"
 msgstr "Umpan RSS yang Anda ikuti"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:132
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:156
 msgid "No feeds followed yet. Add one from the sidebar's Feeds section."
 msgstr ""
 "Belum ada umpan yang diikuti. Tambahkan dari bagian Umpan di bilah sisi."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:134
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:158
 #, c-format
 msgid "%d followed feed"
 msgid_plural "%d followed feeds"
 msgstr[0] "%d umpan diikuti"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:153
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:177
 msgid "Rename this source"
 msgstr "Ganti nama sumber ini"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:237
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:261
 msgid "Subscribed podcasts"
 msgstr "Podcast yang dilanggan"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:240
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:264
 msgid "Remove all podcasts"
 msgstr "Hapus semua podcast"
 
 #. if/else, not a nested ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:249
+#. Rows wait for the subpage's first open; until then the summary
+#. counts the store
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:273
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:320
 msgid "No podcasts yet"
 msgstr "Belum ada podcast"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:251
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:275
 msgid "No podcasts yet. Find some from the sidebar's Podcasts section."
 msgstr "Belum ada podcast. Temukan dari bagian Podcast di bilah sisi."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:268
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:292
 msgid "Remove podcast?"
 msgstr "Hapus podcast?"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:269
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:293
 #, c-format
 msgid "\"%s\" will be removed from your podcasts."
 msgstr "\"%s\" akan dihapus dari podcast Anda."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:286
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:310
 msgid "Your 1 podcast will be removed."
 msgstr "Satu podcast Anda akan dihapus."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:286
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:310
 #, c-format
 msgid "All %d of your podcasts will be removed."
 msgid_plural "All %d of your podcasts will be removed."
 msgstr[0] "Semua %d podcast Anda akan dihapus."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:287
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:311
 msgid "Remove all podcasts?"
 msgstr "Hapus semua podcast?"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:287
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:311
 msgid "Remove all"
 msgstr "Hapus semua"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:301
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:326
 msgid "Shows you've subscribed to"
 msgstr "Acara yang Anda langgani"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:315
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:362
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:349
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:411
 msgid "Magazine sources"
 msgstr "Sumber majalah"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:319
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:353
 msgid "No sources yet"
 msgstr "Belum ada sumber"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:320
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:354
 #, c-format
 msgid "%d source"
 msgid_plural "%d sources"
 msgstr[0] "%d sumber"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:355
 msgid "No sources yet. Websites you add from the Magazines page show up here."
 msgstr ""
 "Belum ada sumber. Situs web yang Anda tambahkan dari halaman Majalah muncul "
 "di sini."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:334
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:369
 msgid "Remove source"
 msgstr "Hapus sumber"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:339
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:374
 #, c-format
 msgid "\"%s\" will be removed."
 msgstr "\"%s\" akan dihapus."
 
 #. TRANSLATORS: %1$s is a magazine source's name, %2$d how many magazines were added from it
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:342
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:377
 #, c-format
 msgid ""
 "\"%1$s\" and the %2$d magazine added from it will be removed, including its "
@@ -2802,26 +2989,26 @@ msgstr[0] ""
 "\"%1$s\" dan %2$d majalah yang ditambahkan darinya akan dihapus, termasuk "
 "berkas unduhannya."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:346
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:381
 msgid "Remove source?"
 msgstr "Hapus sumber?"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:366
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:404
 msgid "Websites scanned for magazine PDFs"
 msgstr "Situs web yang dipindai untuk PDF majalah"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:378
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:425
 msgid "Add a location"
 msgstr "Tambah lokasi"
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:403
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:450
 #, c-format
 msgid "%d of %d location added. Remove one to add another."
 msgid_plural "%d of %d locations added. Remove one to add another."
 msgstr[0] ""
 "%d dari %d lokasi ditambahkan. Hapus satu untuk menambahkan yang lain."
 
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:405
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:452
 #, c-format
 msgid "Up to %d location · %d added"
 msgid_plural "Up to %d locations · %d added"
@@ -3415,12 +3602,11 @@ msgstr "%A, %-d %B"
 msgid "%a %-m/%-d"
 msgstr "%a, %-d/%-m"
 
-#: src/managers/content/articleManager.vala:157
-#: src/managers/content/articleManager.vala:172
+#: src/managers/content/articleManager.vala:186
 msgid "You're offline. Enable internet connection to view articles"
 msgstr "Anda sedang luring. Aktifkan koneksi internet untuk melihat artikel"
 
-#: src/managers/ui/layoutManager.vala:555
+#: src/managers/ui/layoutManager.vala:548
 msgid "More Stories"
 msgstr "Berita Lainnya"
 
@@ -3429,11 +3615,11 @@ msgid "The Frontpage"
 msgstr "Halaman Depan"
 
 #. Don't show error if we have cached articles
-#: src/services/fetchers/paperboyFetcher.vala:201
+#: src/services/fetchers/paperboyFetcher.vala:203
 msgid "Paperboy: Error loading frontpage"
 msgstr "Paperboy: Galat memuat halaman depan"
 
-#: src/services/fetchers/paperboyFetcher.vala:484
+#: src/services/fetchers/paperboyFetcher.vala:506
 msgid "Paperboy: Error loading Top Ten"
 msgstr "Paperboy: Galat memuat Sepuluh Teratas"
 
@@ -3442,7 +3628,7 @@ msgid "Couldn't reach that page"
 msgstr "Tidak dapat menjangkau halaman itu"
 
 #: src/ui/controllers/fetchNewsController.vala:296
-#: src/ui/controllers/fetchNewsController.vala:662
+#: src/ui/controllers/fetchNewsController.vala:660
 msgid "Offline - showing cached articles"
 msgstr "Luring - menampilkan artikel dari tembolok"
 
@@ -3492,7 +3678,7 @@ msgstr[0] "%d mnt baca"
 msgid "News Source"
 msgstr "Sumber Berita"
 
-#: src/managers/content/feedUpdateManager.vala:251
+#: src/managers/content/feedUpdateManager.vala:252
 #, c-format
 msgid "RSS feeds: %d updated"
 msgid_plural "RSS feeds: %d updated"

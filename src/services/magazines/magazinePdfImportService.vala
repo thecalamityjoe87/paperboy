@@ -103,7 +103,7 @@ namespace Paperboy {
 
         private Paperboy.MagazineEntry? do_import_from_url(string pdf_url, string? title_override, int64 source_id, Soup.Session session) throws GLib.Error {
             var msg = new Soup.Message("GET", pdf_url);
-            msg.get_request_headers().append("User-Agent", "paperboy/0.11");
+            msg.get_request_headers().append("User-Agent", Paperboy.HttpClientUtils.USER_AGENT_DEFAULT);
 
             var input_stream = session.send(msg, null);
             if (msg.get_status() != Soup.Status.OK || input_stream == null) {

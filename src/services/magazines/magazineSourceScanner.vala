@@ -56,7 +56,7 @@ namespace Paperboy {
                 string? error = null;
                 try {
                     var msg = new Soup.Message("GET", website_url);
-                    msg.get_request_headers().append("User-Agent", "paperboy/0.11");
+                    msg.get_request_headers().append("User-Agent", Paperboy.HttpClientUtils.USER_AGENT_DEFAULT);
                     GLib.InputStream? input_stream = session.send(msg, null);
                     if (msg.get_status() != Soup.Status.OK || input_stream == null) {
                         error = _("Couldn't reach that page");

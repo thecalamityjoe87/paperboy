@@ -6,6 +6,8 @@ test_names = [
   'imageCache',
   'rssFeedProcessor',
   'articleManager',
+  'notification',
+  'tray',
 ]
 
 # Some code under test writes caches/databases under the XDG dirs; point

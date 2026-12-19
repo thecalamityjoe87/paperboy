@@ -89,6 +89,8 @@ public class SportsLiveIndicatorManager : GLib.Object {
     }
 
     private void poll() {
+        // Started again when the window comes back.
+        if (window != null && window.in_background) return;
         if (window == null || !window.prefs.sports_live_indicator_enabled || !window.prefs.sports_scores_enabled) {
             stop();
             return;

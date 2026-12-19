@@ -307,6 +307,69 @@
       <description>Preferred app color scheme ('system', 'light', or 'dark')</description>
     </key>
 
+    <key name="run-in-background" type="b">
+      <default>false</default>
+      <summary>Keep running in the background</summary>
+      <description>Whether closing the window leaves Paperboy running, with a tray icon, instead of quitting</description>
+    </key>
+
+    <!-- Notifications -->
+    <key name="notifications-enabled" type="b">
+      <default>true</default>
+      <summary>Notifications enabled</summary>
+      <description>Master switch for desktop notifications</description>
+    </key>
+
+    <key name="notifications-podcasts" type="b">
+      <default>true</default>
+      <summary>Podcast notifications</summary>
+      <description>Whether to notify about new episodes of subscribed podcasts</description>
+    </key>
+
+    <key name="notifications-rss" type="b">
+      <default>true</default>
+      <summary>RSS feed notifications</summary>
+      <description>Whether to notify about new articles in the feeds listed in notifications-feeds</description>
+    </key>
+
+    <key name="notifications-breaking" type="b">
+      <default>false</default>
+      <summary>Breaking news notifications</summary>
+      <description>Whether to notify when several of the built-in news outlets report the same story</description>
+    </key>
+
+    <key name="notifications-feeds" type="as">
+      <default>[]</default>
+      <summary>Feeds with notifications on</summary>
+      <description>URLs of followed RSS feeds the user chose to be notified about</description>
+    </key>
+
+    <key name="notifications-muted-podcasts" type="as">
+      <default>[]</default>
+      <summary>Podcasts with notifications off</summary>
+      <description>Feed IDs of subscribed podcasts the user doesn't want notifications from</description>
+    </key>
+
+    <key name="notifications-quiet-hours" type="b">
+      <default>false</default>
+      <summary>Quiet hours enabled</summary>
+      <description>Whether notifications are held back between notifications-quiet-start and notifications-quiet-end</description>
+    </key>
+
+    <key name="notifications-quiet-start" type="i">
+      <range min="0" max="23"/>
+      <default>22</default>
+      <summary>Quiet hours start</summary>
+      <description>Hour of the day (0-23) quiet hours begin</description>
+    </key>
+
+    <key name="notifications-quiet-end" type="i">
+      <range min="0" max="23"/>
+      <default>7</default>
+      <summary>Quiet hours end</summary>
+      <description>Hour of the day (0-23) quiet hours end</description>
+    </key>
+
     <!-- Podcasts -->
     <key name="podcast-playback-speed" type="d">
       <default>1.0</default>

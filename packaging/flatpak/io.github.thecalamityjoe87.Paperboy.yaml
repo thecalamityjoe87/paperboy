@@ -13,6 +13,8 @@ finish-args:
   # GeoClue is a system D-Bus service (not portal-mediated for this API), needed
   # for the Local News location lookup.
   - --system-talk-name=org.freedesktop.GeoClue2
+  # The tray icon shown while running in the background.
+  - --talk-name=org.kde.StatusNotifierWatcher
 
 modules:
   # libgeoclue, libsoup-3.0, json-glib, gee, sqlite, libxml2, webkitgtk-6.0,
