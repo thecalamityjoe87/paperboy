@@ -221,10 +221,16 @@ public class PodcastCard : GLib.Object {
 
     // "3 New" pill in the cover's top-right corner - My Library's show
     // cards only (unplayed episodes since the show was last opened).
-    public void show_new_count(int count) {
-        if (count <= 0) return;
+    public static void set_new_count(Gtk.Label badge, int count) {
         // TRANSLATORS: count of new episodes on a podcast card, e.g. "3 New"
-        var badge = new Gtk.Label(ngettext("%d New", "%d New", count).printf(count));
+        badge.set_text(ngettext("%d New", "%d New", count).printf(count));
+        badge.set_visible(count > 0);
+    }
+
+    // Returns the badge, for set_new_count() to update later.
+    public Gtk.Label add_new_count(int count) {
+        var badge = new Gtk.Label(null);
+        set_new_count(badge, count);
         badge.add_css_class("podcast-episode-new-badge");
         badge.add_css_class("podcast-card-new-count");
         badge.set_halign(Gtk.Align.END);
@@ -233,6 +239,7 @@ public class PodcastCard : GLib.Object {
         badge.set_margin_end(8);
         badge.set_can_target(false);
         overlay.add_overlay(badge);
+        return badge;
     }
 
     // Reflects the current subscription state on subscribe_button's icon
@@ -351,6 +358,9 @@ public class PodcastCard : GLib.Object {
         menu.subscribe_requested.connect(() => {
             store.subscribe(show);
             if (subscribe_btn != null) update_subscribe_button(subscribe_btn, feed_id);
+        });
+        menu.mark_played_requested.connect(() => {
+            Paperboy.PodcastPlaybackStateStore.get_instance().mark_show_played(feed_id);
         });
         menu.unsubscribe_requested.connect(() => {
             store.unsubscribe(feed_id);

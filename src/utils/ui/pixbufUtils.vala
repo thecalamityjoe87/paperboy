@@ -79,14 +79,16 @@ public class PixbufUtils {
     // An image file drawn the way the sidebar shows it, for places CSS can't reach: a logo
     // whole on the light .circular-logo backing, cut to a circle, or podcast cover art
     // filling a square with the corners of .sidebar-podcast-cover. Null if it can't be read.
-    public static Gdk.Pixbuf? load_sidebar_style(string path, int size, bool is_cover) {
+    // `scale` shrinks a logo within its circle, for glyphs that would touch the edge.
+    public static Gdk.Pixbuf? load_sidebar_style(string path, int size, bool is_cover, double scale = 1.0) {
         Gdk.Pixbuf image;
         try {
             int w = 0, h = 0;
             Gdk.Pixbuf.get_file_info(path, out w, out h);
             // Fit the longer side for a logo, the shorter one for a cover.
             bool fit_width = is_cover ? w <= h : w >= h;
-            image = new Gdk.Pixbuf.from_file_at_scale(path, fit_width ? size : -1, fit_width ? -1 : size, true);
+            int fit = (int) (size * scale);
+            image = new Gdk.Pixbuf.from_file_at_scale(path, fit_width ? fit : -1, fit_width ? -1 : fit, true);
         } catch (GLib.Error e) {
             debug("PixbufUtils: can't load %s: %s", path, e.message);
             return null;

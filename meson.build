@@ -1,5 +1,5 @@
 project('paperboy', 'vala',
-  version : '0.15.2a',
+  version : '0.15.3a',
   meson_version : '>=0.59.0'
 )
 
@@ -122,6 +122,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/managers/content/categoryManager.vala',
     'src/managers/content/feedUpdateManager.vala',
     'src/managers/content/breakingNewsWatcher.vala',
+    'src/managers/content/categoryUpdateManager.vala',
     'src/managers/content/imageManager.vala',
     'src/managers/content/searchManager.vala',
     'src/managers/content/sourceManager.vala',

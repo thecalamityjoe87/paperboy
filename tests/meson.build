@@ -8,6 +8,7 @@ test_names = [
   'rssFeedProcessor',
   'articleManager',
   'notification',
+  'podcast',
   'tray',
 ]
 

@@ -87,6 +87,20 @@ public class NewsService {
         }
     }
 
+    // Like fetch(), but light enough to repeat in the background: RSS feeds only, so
+    // no page scraping (Fox) and nothing through the backend (The Guardian's API).
+    public static void fetch_for_check(NewsSource source, string category, Soup.Session session, FetchSink sink) {
+        if (source == NewsSource.FOX) return;
+        if (source != NewsSource.GUARDIAN) {
+            fetch(source, category, "", session, sink);
+            return;
+        }
+        if (category == "us" && !GoogleNewsUtils.is_us_edition()) return;
+        string? url = GuardianFetcher.public_feed_url(category);
+        if (url == null) return;
+        RssFeedProcessor.fetch_rss_url(url, "The Guardian", FetcherUtils.category_display_name(category), category, "", session, sink);
+    }
+
     // Outside US English the built-in outlets only have English, mostly
     // American and British feeds, so a category also gets the edition's
     // Google News section for it - for a non-US edition's "us" category,

@@ -187,6 +187,11 @@ public class FetchSink : GLib.Object {
         return session != null && session.is_closed();
     }
 
+    // Whether items end up on a page that's still open, rather than in a background refresh.
+    public bool is_on_screen() {
+        return session != null && !session.is_closed();
+    }
+
     public void add_item(string title, string url, string? thumbnail_url, string category_id, string? source_name, string? published = null, string? snippet = null) {
         if (on_item == null || is_closed()) return;
         var item = new ArticleItem(title, url, thumbnail_url, category_id, source_name, published);

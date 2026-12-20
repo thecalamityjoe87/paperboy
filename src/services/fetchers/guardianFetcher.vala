@@ -106,6 +106,26 @@ public class GuardianFetcher : BaseFetcher {
         });
     }
 
+    // The same section's public feed, for background checks: they don't need the
+    // API's thumbnails, so they stay off the backend. Null if there's no such section.
+    public static string? public_feed_url(string category) {
+        string section;
+        switch (category) {
+            case "general": section = "world"; break;
+            case "us": section = "us-news"; break;
+            case "health": section = "society/health"; break;
+            case "sports": section = "sport"; break;
+            case "entertainment": section = "culture"; break;
+            case "lifestyle": section = "lifeandstyle"; break;
+            case "technology":
+            case "business":
+            case "science":
+            case "politics": section = category; break;
+            default: return null;
+        }
+        return "https://www.theguardian.com/%s/rss".printf(section);
+    }
+
     public override string get_source_name() {
         return "The Guardian";
     }

@@ -1675,7 +1675,7 @@ navigation-split-view>widget.sidebar-pane headerbar:backdrop {
     border-radius: 4px;
 }
 
-/* Podcast show rows: dot pinned to the icon's top-right corner. */
+/* Podcast show and feed rows: dot pinned to the icon's top-right corner. */
 .navigation-sidebar .sidebar-expander box.sidebar-new-dot-corner {
     box-shadow: 0 0 0 2px @sidebar_bg_color;
     margin-right: 1px;

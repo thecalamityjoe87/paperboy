@@ -244,7 +244,7 @@ public class PodcastPane : GLib.Object {
             render_episodes(this_request, new Gee.ArrayList<Paperboy.PodcastEpisode>());
         } else {
             var service = Paperboy.PodcastIndexService.get_instance();
-            service.episodes_for_feed(show.feed_id, 20, (episodes) => {
+            service.episodes_for_feed(show.feed_id, Paperboy.PodcastIndexService.ALL_EPISODES, (episodes) => {
                 render_episodes(this_request, episodes);
             });
         }
@@ -267,12 +267,8 @@ public class PodcastPane : GLib.Object {
         playback.refresh_episode_queue(episodes);
 
         var state_store = Paperboy.PodcastPlaybackStateStore.get_instance();
-        // Read the *previous* last-viewed time before this open overwrites
-        // it below - that's what decides which episodes are "new".
-        int64 previous_last_viewed = current_show != null ? state_store.get_last_viewed(current_show.feed_id) : 0;
-
         foreach (var episode in episodes) {
-            bool is_new = !state_store.is_episode_played(episode.episode_id) && episode_is_after(episode, previous_last_viewed);
+            bool is_new = current_show != null && state_store.is_episode_new(current_show.feed_id, episode);
             episode_list_box.append(build_episode_row(episode, is_new));
         }
         // Sync icons immediately - e.g. reopening a show whose episode is
@@ -280,15 +276,7 @@ public class PodcastPane : GLib.Object {
         // "play" until the next playback signal happens to fire.
         update_episode_play_buttons();
 
-        if (current_show != null) state_store.mark_show_viewed(current_show.feed_id);
-    }
-
-    // Best-effort: episodes with an unparseable/missing published date are
-    // never flagged "new" rather than guessed at.
-    private static bool episode_is_after(Paperboy.PodcastEpisode episode, int64 unix_seconds) {
-        var dt = DateUtils.parse_published_datetime(episode.published);
-        if (dt == null) return false;
-        return dt.to_unix() > unix_seconds;
+        if (current_show != null) state_store.note_show_opened(current_show.feed_id, episodes);
     }
 
     public void close() {

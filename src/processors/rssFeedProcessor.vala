@@ -595,7 +595,10 @@ public class RssFeedProcessor {
                     string? row_snippet = row.size > 4 ? row[4] : null;
                     sink.add_item(title, url, row[2], category_id, item_source_name, pub_date, row_snippet);
                 }
-                if (feed_url != null && feed_url.length > 0) Paperboy.RssSourceStore.get_instance().report_items(feed_url, loaded);
+                if (feed_url != null && feed_url.length > 0) {
+                    bool in_feed_page = sink.is_on_screen() && category_id == "rssfeed:" + feed_url && current_search_query.length == 0;
+                    Paperboy.RssSourceStore.get_instance().report_items(feed_url, loaded, in_feed_page);
+                }
 
                 return false;
             });

@@ -51,10 +51,10 @@ namespace Paperboy {
         // Emitted whenever an episode's played state changes, so any
         // visible episode row can refresh its own styling immediately.
         public signal void episode_played_changed(int64 episode_id);
-        // Emitted whenever a show's "last viewed" timestamp advances
-        // (i.e. its episode list was just opened), so the sidebar badge
-        // for that show can clear immediately.
-        public signal void show_viewed(int64 feed_id);
+        // A show's episode list was opened, with what it loaded.
+        public signal void show_opened(int64 feed_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes);
+        // Every episode of a show was marked as played.
+        public signal void show_played(int64 feed_id);
         // Emitted when an episode's cover copy lands after its session was
         // already saved or restored (see download_cover()), so whatever's
         // showing that episode can switch to the local file.
@@ -66,6 +66,8 @@ namespace Paperboy {
 
         private Gee.HashSet<int64?>? played_cache = null;
         private Gee.HashMap<int64?, int64?>? last_viewed_cache = null;
+        private Gee.HashMap<int64?, Gee.ArrayList<int64?>> known_episodes =
+            new Gee.HashMap<int64?, Gee.ArrayList<int64?>>((v) => { return (uint) v; }, (a, b) => { return a == b; });
         // save_last_session() runs every ~5s while playing (see
         // PodcastPlaybackManager.maybe_save_progress) - avoid re-copying the
         // same episode's cover on every one of those ticks.
@@ -205,37 +207,78 @@ namespace Paperboy {
             }
         }
 
-        // 0 means "never viewed" - every episode counts as new for that show.
-        public int64 get_last_viewed(int64 feed_id) {
-            if (last_viewed_cache == null) load_last_viewed_cache();
-            if (last_viewed_cache.has_key(feed_id)) return last_viewed_cache.get(feed_id);
-            return 0;
+        // Whether an episode counts as new: from a subscribed show, not played, and
+        // published since the user subscribed or last marked the show as played.
+        // Episodes without a usable date never do, rather than guessing.
+        public bool is_episode_new(int64 feed_id, Paperboy.PodcastEpisode episode) {
+            if (is_episode_played(episode.episode_id)) return false;
+            int64 subscribed_at = -1;
+            foreach (var sub in PodcastSubscriptionStore.get_instance().get_all_subscriptions()) {
+                if (sub.feed_id == feed_id) subscribed_at = sub.subscribed_at;
+            }
+            if (subscribed_at < 0) return false;
+            var dt = DateUtils.parse_published_datetime(episode.published);
+            return dt != null && dt.to_unix() > int64.max(subscribed_at, get_caught_up_at(feed_id));
         }
 
-        // Records "now" as the last time this show's episode list was
-        // opened - call once per open, after using the *previous* value
-        // (via get_last_viewed()) to decide which episodes were new.
-        public void mark_show_viewed(int64 feed_id) {
+        // Opening a show's episode list doesn't make anything less new; playing does.
+        public void note_show_opened(int64 feed_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes) {
+            show_opened(feed_id, episodes);
+        }
+
+        // Remembers a show's episodes for mark_show_played().
+        public void note_episodes(int64 feed_id, Gee.Collection<Paperboy.PodcastEpisode> episodes) {
+            var ids = new Gee.ArrayList<int64?>();
+            foreach (var episode in episodes) ids.add(episode.episode_id);
+            known_episodes.set(feed_id, ids);
+        }
+
+        // Marks every known episode of a show as played. Older ones this session
+        // hasn't come across stop counting as new as well.
+        public void mark_show_played(int64 feed_id) {
             if (db == null) return;
-            int64 now = GLib.get_real_time() / 1000000;
+            var marked = new Gee.ArrayList<int64?>();
+            db.exec("BEGIN;", null, null);
+            bool ok = run_for_id("INSERT OR REPLACE INTO podcast_show_viewed (feed_id, last_viewed_at) VALUES (?, ?);", feed_id);
+            if (known_episodes.has_key(feed_id)) {
+                foreach (var id in known_episodes.get(feed_id)) {
+                    if (is_episode_played(id)) continue;
+                    ok = ok && run_for_id("INSERT OR REPLACE INTO podcast_episode_played (episode_id, played_at) VALUES (?, ?);", id);
+                    marked.add(id);
+                }
+            }
+            if (!ok || db.exec("COMMIT;", null, null) != Sqlite.OK) {
+                db.exec("ROLLBACK;", null, null);
+                return;
+            }
 
-            string sql = "INSERT OR REPLACE INTO podcast_show_viewed (feed_id, last_viewed_at) VALUES (?, ?);";
+            if (last_viewed_cache == null) load_last_viewed_cache();
+            last_viewed_cache.set(feed_id, GLib.get_real_time() / 1000000);
+            if (played_cache == null) load_played_cache();
+            played_cache.add_all(marked);
+            foreach (var id in marked) episode_played_changed(id);
+            show_played(feed_id);
+        }
+
+        // Binds an id and the current time.
+        private bool run_for_id(string sql, int64 id) {
             Sqlite.Statement stmt;
-            int rc = db.prepare_v2(sql, -1, out stmt);
-            if (rc != Sqlite.OK) {
+            if (db.prepare_v2(sql, -1, out stmt) != Sqlite.OK) {
                 GLib.warning("Failed to prepare statement: %s", db.errmsg());
-                return;
+                return false;
             }
-            stmt.bind_int64(1, feed_id);
-            stmt.bind_int64(2, now);
-            if (stmt.step() != Sqlite.DONE) {
-                GLib.warning("Failed to mark show viewed: %s", db.errmsg());
-                return;
-            }
+            stmt.bind_int64(1, id);
+            stmt.bind_int64(2, GLib.get_real_time() / 1000000);
+            if (stmt.step() == Sqlite.DONE) return true;
+            GLib.warning("Failed to update podcast playback state: %s", db.errmsg());
+            return false;
+        }
 
-            if (last_viewed_cache == null) last_viewed_cache = new Gee.HashMap<int64?, int64?>();
-            last_viewed_cache.set(feed_id, now);
-            show_viewed(feed_id);
+        // When the show was last marked as played. Versions before 0.15.3a stored when it
+        // was last opened here, which cleared its new episodes, so those stay cleared.
+        private int64 get_caught_up_at(int64 feed_id) {
+            if (last_viewed_cache == null) load_last_viewed_cache();
+            return last_viewed_cache.has_key(feed_id) ? (int64) last_viewed_cache.get(feed_id) : 0;
         }
 
         private void load_last_viewed_cache() {

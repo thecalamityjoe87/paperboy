@@ -31,7 +31,8 @@ namespace Paperboy {
         public signal void source_removed(Paperboy.RssSource source);
         public signal void source_updated(Paperboy.RssSource source);
         // A followed feed was fetched and parsed, by any view or background refresh.
-        public signal void items_loaded(Paperboy.RssSource source, Gee.List<ArticleItem> items);
+        // `in_feed_page` is true if it was the feed's own page that loaded it.
+        public signal void items_loaded(Paperboy.RssSource source, Gee.List<ArticleItem> items, bool in_feed_page);
         private static RssSourceStore? instance = null;
         private Sqlite.Database? db = null;
         private string db_path;
@@ -652,9 +653,9 @@ namespace Paperboy {
         }
 
         // Emits items_loaded. Main thread only; a no-op for URLs that aren't followed sources.
-        public void report_items(string url, Gee.List<ArticleItem> items) {
+        public void report_items(string url, Gee.List<ArticleItem> items, bool in_feed_page) {
             var source = get_source_by_url(url);
-            if (source != null) items_loaded(source, items);
+            if (source != null) items_loaded(source, items, in_feed_page);
         }
 
         private void run_schedule_update(string sql, string url) {

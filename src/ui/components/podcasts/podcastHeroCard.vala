@@ -361,6 +361,9 @@ public class PodcastHeroCard : GLib.Object {
             menu.show_info_item = true;
             menu.play_requested.connect(() => { activate(episode_id); });
             menu.info_requested.connect(() => { on_info(feed_id); });
+            menu.mark_played_requested.connect(() => {
+                Paperboy.PodcastPlaybackStateStore.get_instance().mark_show_played(feed_id);
+            });
             menu.unsubscribe_requested.connect(() => {
                 Paperboy.PodcastSubscriptionStore.get_instance().unsubscribe(feed_id);
             });
@@ -465,6 +468,9 @@ public class PodcastHeroCard : GLib.Object {
         menu.subscribe_requested.connect(() => {
             store.subscribe(show);
             PodcastCard.update_subscribe_button(subscribe_btn, feed_id);
+        });
+        menu.mark_played_requested.connect(() => {
+            Paperboy.PodcastPlaybackStateStore.get_instance().mark_show_played(feed_id);
         });
         menu.unsubscribe_requested.connect(() => {
             store.unsubscribe(feed_id);

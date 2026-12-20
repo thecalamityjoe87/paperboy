@@ -47,6 +47,7 @@ public class FetchNewsController {
             w.prefs != null && w.prefs.category != "saved";
             if (is_regular_cat) {
                 layout_mgr.track_category_article();
+                if (w.category_updater != null) w.category_updater.note_shown(it);
             }
         }
         if (article_mgr != null) {
@@ -276,7 +277,7 @@ public class FetchNewsController {
                     }
                     var network_monitor = GLib.NetworkMonitor.get_default();
                     if (!network_monitor.get_network_available()) {
-                        w.show_error_message("No network connection detected. Check your connection and try again.");
+                        w.show_error_message(_("No network connection detected. Check your connection and try again."));
                     } else {
                         w.show_error_message();
                     }
