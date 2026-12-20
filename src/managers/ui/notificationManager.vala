@@ -20,12 +20,13 @@ using GLib;
 namespace Managers {
 
     /**
-     * NotificationManager - turns new feed articles, podcast episodes and
-     * breaking news into desktop notifications.
+     * NotificationManager - turns new feed and category articles, podcast episodes
+     * and breaking news into desktop notifications.
      *
      * Everything that arrives is recorded as seen, whether or not it's announced, so
      * turning a feed on later (or leaving quiet hours) doesn't release a backlog.
-     * Each feed or show has one notification, which newer arrivals replace.
+     * Each feed or show has one notification, which newer arrivals replace. A category
+     * gets one until it's opened, since the outlets together publish all the time.
      */
     public class NotificationManager : GLib.Object {
         public const int64 MAX_AGE_SECONDS = 24 * 60 * 60;
@@ -36,6 +37,8 @@ namespace Managers {
 
         // The notification portal rejects icons over 512px.
         private const int ICON_SIZE = 128;
+        // Category glyphs on their circle; any larger and the Politics one is cut off.
+        private const double GLYPH_SCALE = 0.7;
 
         private weak NewsWindow window;
         private weak GLib.Application app;
@@ -51,7 +54,9 @@ namespace Managers {
             rss_store.items_loaded.connect(on_feed_items_loaded);
             rss_store.source_removed.connect(on_source_removed);
             Paperboy.PodcastSubscriptionStore.get_instance().subscription_removed.connect(on_podcast_removed);
-            Paperboy.PodcastPlaybackStateStore.get_instance().show_viewed.connect(on_podcast_viewed);
+            var playback_state = Paperboy.PodcastPlaybackStateStore.get_instance();
+            playback_state.show_opened.connect((feed_id, episodes) => { on_podcast_viewed(feed_id); });
+            playback_state.show_played.connect(on_podcast_viewed);
             if (window.sidebar_manager != null) window.sidebar_manager.podcast_episodes_checked.connect(on_podcast_episodes_checked);
         }
 
@@ -87,6 +92,10 @@ namespace Managers {
             return generated ? source.original_url : source.url;
         }
 
+        public static string feed_scope(Paperboy.RssSource source) {
+            return "feed:" + feed_key(source);
+        }
+
         // Undated items count as recent: being new to the store is all there is to go on.
         public static bool is_recent(string? published, int64 now) {
             var dt = DateUtils.parse_published_datetime(published);
@@ -119,10 +128,10 @@ namespace Managers {
 
         // ---- RSS feeds ----
 
-        private void on_feed_items_loaded(Paperboy.RssSource source, Gee.List<ArticleItem> items) {
+        private void on_feed_items_loaded(Paperboy.RssSource source, Gee.List<ArticleItem> items, bool in_feed_page) {
             if (window == null) return;
             string key = feed_key(source);
-            string scope = "feed:" + key;
+            string scope = feed_scope(source);
             if (is_app_focused() && window.prefs.category == "rssfeed:" + source.url) withdraw(scope);
 
             var by_id = new Gee.HashMap<string, ArticleItem>();
@@ -135,8 +144,14 @@ namespace Managers {
             }
 
             int64 now = GLib.get_real_time() / 1000000;
+            var new_ids = store.record_new(scope, ids, now);
+            // A background refresh doesn't add to the page, even with the feed open.
+            if (in_feed_page) store.clear_unopened(scope);
+            else store.add_unopened(scope, new_ids);
+            if (window.sidebar_manager != null) window.sidebar_manager.update_feed_new_dot(source);
+
             var fresh = new Gee.ArrayList<ArticleItem>();
-            foreach (var id in store.record_new(scope, ids, now)) {
+            foreach (var id in new_ids) {
                 var item = by_id.get(id);
                 bool viewed = window.article_state_store != null && window.article_state_store.is_viewed(id);
                 if (!viewed && is_recent(item.published, now)) fresh.add(item);
@@ -154,7 +169,7 @@ namespace Managers {
             }
             var titles = new Gee.ArrayList<string>();
             foreach (var item in fresh) titles.add(item.title);
-            send_group(scope, name, titles, logo, "open-feed", new GLib.Variant.string(key));
+            send_group(scope, new_from_heading(titles.size, name), titles, logo, "open-feed", new GLib.Variant.string(key));
         }
 
         private void on_source_removed(Paperboy.RssSource source) {
@@ -162,6 +177,94 @@ namespace Managers {
             withdraw("feed:" + key);
             store.forget_scope("feed:" + key);
             NewsPreferences.get_instance().set_feed_notifications_enabled(key, false);
+        }
+
+        // ---- Categories ----
+
+        public static string category_scope(string category) {
+            return "category:" + category;
+        }
+
+        // Each outlet's first articles are skipped separately (see NotificationStore.record_new()).
+        public static string category_seed_scope(string category, string article_url) {
+            var outlet = BuiltinSources.for_source(BuiltinSources.from_url(article_url));
+            return category_scope(category) + ":" + (outlet != null ? outlet.id : "other");
+        }
+
+        public void watch_categories(CategoryUpdateManager updater) {
+            updater.articles_checked.connect(on_category_checked);
+            updater.page_loaded.connect(on_category_page_loaded);
+        }
+
+        // The ids of `articles` by seed scope, filling `by_id` on the way.
+        private Gee.HashMap<string, Gee.ArrayList<string>> group_by_outlet(string category, Gee.List<ArticleItem> articles,
+                Gee.HashMap<string, ArticleItem> by_id) {
+            var groups = new Gee.HashMap<string, Gee.ArrayList<string>>();
+            foreach (var article in articles) {
+                if (article.url.length == 0) continue;
+                string id = window.normalize_article_url(article.url);
+                if (by_id.has_key(id)) continue;
+                by_id.set(id, article);
+                string seed_scope = category_seed_scope(category, article.url);
+                if (!groups.has_key(seed_scope)) groups.set(seed_scope, new Gee.ArrayList<string>());
+                groups.get(seed_scope).add(id);
+            }
+            return groups;
+        }
+
+        private void on_category_checked(string category, Gee.List<ArticleItem> articles) {
+            if (window == null || !window.prefs.categories.contains(category)) return;
+            string scope = category_scope(category);
+            var sidebar = window.sidebar_manager;
+            // Asked before adding to it: one notification is enough until the category is opened.
+            bool already_notified = store.was_notified(scope) && sidebar != null && sidebar.category_has_new(category);
+
+            int64 now = GLib.get_real_time() / 1000000;
+            var by_id = new Gee.HashMap<string, ArticleItem>();
+            var fresh_ids = new Gee.ArrayList<string>();
+            foreach (var group in group_by_outlet(category, articles, by_id).entries) {
+                foreach (var id in store.record_new(scope, group.value, now, group.key)) {
+                    bool viewed = window.article_state_store != null && window.article_state_store.is_viewed(id);
+                    if (!viewed && is_recent(by_id.get(id).published, now)) fresh_ids.add(id);
+                }
+            }
+            store.add_unopened(scope, fresh_ids);
+            if (sidebar != null) {
+                sidebar.update_badge_for_category(category);
+                sidebar.update_category_new_dot(category);
+            }
+
+            if (fresh_ids.size == 0 || already_notified || !can_interrupt()) return;
+            if (!window.prefs.notifications_categories || !window.prefs.category_notifications_enabled(category)) return;
+
+            string name = window.category_display_name_for(category);
+            var icon = load_icon(CategoryIconsUtils.dark_icon_path(category), false, GLYPH_SCALE);
+            if (fresh_ids.size == 1) {
+                var article = by_id.get(fresh_ids[0]);
+                send(scope, article.title, name, icon, "open-article", new GLib.Variant("(sssss)",
+                    article.url, article.title, article.source_name ?? "", article.published ?? "", category));
+            } else {
+                var titles = new Gee.ArrayList<string>();
+                foreach (var id in fresh_ids) titles.add(by_id.get(id).title);
+                // TRANSLATORS: notification title; %s is a news category, e.g. "12 new in Technology"
+                string heading = ngettext("%d new in %s", "%d new in %s", titles.size).printf(titles.size, name);
+                send_group(scope, heading, titles, icon, "open-category", new GLib.Variant.string(category));
+            }
+            store.set_notified(scope);
+        }
+
+        // Everything on the page counts as seen, including what no check has come across yet.
+        private void on_category_page_loaded(string category, Gee.List<ArticleItem> articles) {
+            if (window == null) return;
+            string scope = category_scope(category);
+            withdraw(scope);
+            int64 now = GLib.get_real_time() / 1000000;
+            foreach (var group in group_by_outlet(category, articles, new Gee.HashMap<string, ArticleItem>()).entries) {
+                // The page may have only some of an outlet's articles, so its first full check does the seeding.
+                if (store.is_seeded(group.key)) store.record_new(scope, group.value, now, group.key);
+            }
+            store.clear_unopened(scope);
+            if (window.sidebar_manager != null) window.sidebar_manager.update_category_new_dot(category);
         }
 
         // ---- Breaking news ----
@@ -230,7 +333,7 @@ namespace Managers {
             var cover = show != null && show.image_url != null ? load_icon(MetaCache.get_instance().get_cached_path(show.image_url), true) : null;
             var target = new GLib.Variant.int64(feed_id);
             if (titles.size == 1) send(scope, titles[0], name, cover, "open-podcast", target);
-            else send_group(scope, name, titles, cover, "open-podcast", target);
+            else send_group(scope, new_from_heading(titles.size, name), titles, cover, "open-podcast", target);
         }
 
         private static Paperboy.PodcastSubscription? find_subscription(int64 feed_id) {
@@ -254,9 +357,12 @@ namespace Managers {
 
         // ---- Sending ----
 
-        private void send_group(string scope, string name, Gee.List<string> titles, GLib.Icon? icon, string action, GLib.Variant target) {
+        private static string new_from_heading(int count, string name) {
             // TRANSLATORS: notification title, e.g. "5 new from Ars Technica"
-            string heading = ngettext("%d new from %s", "%d new from %s", titles.size).printf(titles.size, name);
+            return ngettext("%d new from %s", "%d new from %s", count).printf(count, name);
+        }
+
+        private void send_group(string scope, string heading, Gee.List<string> titles, GLib.Icon? icon, string action, GLib.Variant target) {
             string body = "";
             for (int i = 0; i < int.min(titles.size, MAX_TITLES_IN_GROUP); i++) {
                 body += (i > 0 ? "\n" : "") + titles[i];
@@ -268,16 +374,18 @@ namespace Managers {
             if (app == null) return;
             var notification = new GLib.Notification(title);
             notification.set_body(body);
-            if (icon != null) notification.set_icon(icon);
+            // GNOME shows a "missing" icon if there's none, not the app's.
+            var shown_icon = icon ?? load_icon(DataPathsUtils.find_data_file("icons/128x128/paperboy.png"), true);
+            if (shown_icon != null) notification.set_icon(shown_icon);
             notification.set_default_action_and_target_value("app." + action, target);
             app.send_notification(scope, notification);
             sent_scopes.add(scope);
         }
 
         // Shaped like the sidebar's icons, since the desktop shows the image as it is.
-        private static GLib.Icon? load_icon(string? path, bool is_cover) {
+        private static GLib.Icon? load_icon(string? path, bool is_cover, double scale = 1.0) {
             if (path == null) return null;
-            var image = PixbufUtils.load_sidebar_style(path, ICON_SIZE, is_cover);
+            var image = PixbufUtils.load_sidebar_style(path, ICON_SIZE, is_cover, scale);
             if (image == null) return null;
             try {
                 // A Flatpak's files can't be read outside it, so the image itself is sent.

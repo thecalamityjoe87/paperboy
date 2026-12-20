@@ -332,6 +332,18 @@
       <description>Whether to notify about new articles in the feeds listed in notifications-feeds</description>
     </key>
 
+    <key name="notifications-categories" type="b">
+      <default>true</default>
+      <summary>Category notifications</summary>
+      <description>Whether to notify about new articles in the categories listed in notifications-chosen-categories</description>
+    </key>
+
+    <key name="notifications-chosen-categories" type="as">
+      <default>[]</default>
+      <summary>Categories with notifications on</summary>
+      <description>IDs of followed news categories the user chose to be notified about</description>
+    </key>
+
     <key name="notifications-breaking" type="b">
       <default>false</default>
       <summary>Breaking news notifications</summary>

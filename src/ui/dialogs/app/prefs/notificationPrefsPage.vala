@@ -18,11 +18,12 @@
 using Gtk;
 using Adw;
 
-// Preferences > App > Notifications > "Feeds and podcasts": a switch for
-// every followed feed and show, saying whether it notifies. Those that
+// Preferences > App > Notifications > "Feeds, categories, and podcasts": a switch
+// for every followed feed, category and show, saying whether it notifies. Those that
 // were on when the page opened come first.
 public class NotificationPrefsPage : Adw.PreferencesPage {
     private Section feeds;
+    private Section categories;
     private Section podcasts;
     private Adw.PreferencesGroup no_matches_group;
 
@@ -44,7 +45,7 @@ public class NotificationPrefsPage : Adw.PreferencesPage {
         var page = new NotificationPrefsPage(prefs);
 
         var search = new Gtk.SearchEntry();
-        search.set_placeholder_text(_("Search feeds and podcasts…"));
+        search.set_placeholder_text(_("Search feeds, categories, and podcasts…"));
         search.set_hexpand(true);
         search.search_changed.connect((entry) => page.filter(entry.get_text()));
         var clamp = new Adw.Clamp();
@@ -52,15 +53,21 @@ public class NotificationPrefsPage : Adw.PreferencesPage {
         clamp.set_margin_start(12);
         clamp.set_margin_end(12);
         clamp.set_margin_bottom(6);
-        return PrefsRows.build_subpage(page, _("Feeds and podcasts"), clamp);
+        return PrefsRows.build_subpage(page, _("Feeds, categories, and podcasts"), clamp);
     }
 
-    // How many feeds and shows can notify as things stand, e.g. "3 feeds · 30 podcasts".
+    // How many can notify as things stand, e.g. "3 feeds · 2 categories · 30 podcasts".
     public static string summary(NewsPreferences prefs) {
         int n_feeds = 0;
         if (prefs.notifications_rss) {
             foreach (var source in Paperboy.RssSourceStore.get_instance().get_all_sources()) {
                 if (prefs.feed_notifications_enabled(Managers.NotificationManager.feed_key(source))) n_feeds++;
+            }
+        }
+        int n_categories = 0;
+        if (prefs.notifications_categories) {
+            foreach (var category in prefs.categories) {
+                if (prefs.category_notifications_enabled(category)) n_categories++;
             }
         }
         int n_podcasts = 0;
@@ -71,13 +78,16 @@ public class NotificationPrefsPage : Adw.PreferencesPage {
         }
         string feeds_text = ngettext("%d feed", "%d feeds", n_feeds).printf(n_feeds);
         string podcasts_text = ngettext("%d podcast", "%d podcasts", n_podcasts).printf(n_podcasts);
-        return feeds_text + " · " + podcasts_text;
+        string categories_text = ngettext("%d category", "%d categories", n_categories).printf(n_categories);
+        return feeds_text + " · " + categories_text + " · " + podcasts_text;
     }
 
     private NotificationPrefsPage(NewsPreferences prefs) {
         feeds = build_feeds_section(prefs);
+        categories = build_categories_section(prefs);
         podcasts = build_podcasts_section(prefs);
         add(feeds.group);
+        add(categories.group);
         add(podcasts.group);
 
         no_matches_group = new Adw.PreferencesGroup();
@@ -100,6 +110,19 @@ public class NotificationPrefsPage : Adw.PreferencesPage {
         return section;
     }
 
+    private static Section build_categories_section(NewsPreferences prefs) {
+        var section = new Section();
+        section.group.set_title(_("Categories"));
+        if (!prefs.notifications_categories) section.group.set_description(_("Category notifications are turned off in Preferences"));
+        foreach (var category in prefs.categories) {
+            string id = category;
+            add_entry(section, CategoryManager.get_category_display_name(id), CategoryIconsUtils.create_category_icon(id),
+                prefs.category_notifications_enabled(id), (enabled) => prefs.set_category_notifications_enabled(id, enabled));
+        }
+        show_entries(section, prefs.notifications_categories);
+        return section;
+    }
+
     private static Section build_podcasts_section(NewsPreferences prefs) {
         var section = new Section();
         section.group.set_title(_("Podcasts"));
@@ -113,7 +136,7 @@ public class NotificationPrefsPage : Adw.PreferencesPage {
         return section;
     }
 
-    private static void add_entry(Section section, string name, Gtk.Image icon, bool enabled, owned ToggledFunc on_toggled) {
+    private static void add_entry(Section section, string name, Gtk.Widget? icon, bool enabled, owned ToggledFunc on_toggled) {
         var entry = new Entry();
         entry.name = name.casefold();
         entry.sort_key = entry.name.collate_key();
@@ -122,7 +145,7 @@ public class NotificationPrefsPage : Adw.PreferencesPage {
         var row = new Adw.SwitchRow();
         // The title is parsed as markup
         row.set_title(GLib.Markup.escape_text(name));
-        row.add_prefix(icon);
+        if (icon != null) row.add_prefix(icon);
         row.set_active(enabled);
         row.notify["active"].connect((obj, pspec) => on_toggled(((Adw.SwitchRow) obj).get_active()));
         entry.row = row;
@@ -144,7 +167,7 @@ public class NotificationPrefsPage : Adw.PreferencesPage {
     private void filter(string text) {
         string query = text.strip().casefold();
         bool any = false;
-        foreach (var section in new Section[] { feeds, podcasts }) {
+        foreach (var section in new Section[] { feeds, categories, podcasts }) {
             bool any_here = false;
             foreach (var entry in section.entries) {
                 bool matches = entry.name.contains(query);

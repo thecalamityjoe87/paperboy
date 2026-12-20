@@ -1,3 +1,18 @@
+# v0.15.3a - Category Notifications, and New Article Dots for Feeds and Categories
+
+- Feeds in the sidebar now show a dot on their logo when new articles have arrived since you last opened them, just like podcasts do. When the Feeds section is collapsed, the dot appears next to its title instead
+- The dot goes away when you open the feed, mark it as read, or read its new articles somewhere else, such as My Feed
+- Categories can now notify you about new articles from the built-in sources. Right-click a category in the sidebar and choose "Notify me", or turn them on in Preferences > App > Notifications. You get one notification per category until you open it, so busy ones don't keep interrupting you. Each one shows the category's icon from the sidebar
+- Categories in the sidebar now get the same dot when there's something new since you last opened them
+- Paperboy now checks your categories in the background on your update interval, so their unread counts stay current. Fox News isn't included in these checks yet, but still appears when you open a category
+- Fixed opening a podcast clearing its dot even if you hadn't listened to its new episodes. Episodes now stay new until you play them, and the count goes down as you do
+- Added "Mark all as played" to a podcast's right-click menu, for when you want to skip the rest
+- Podcasts now list more of their past episodes
+- Subscribing to a podcast no longer counts its older episodes as new
+- Fixed notifications showing a "missing" icon when a feed has no logo or a podcast has no cover art. They now show Paperboy's icon instead
+- Fixed refreshing the news or pausing a podcast from the tray icon's menu bringing up Paperboy's window when it was minimized
+- Screen readers can now announce the dots in the sidebar
+
 # v0.15.2a - Choose What Notifies You, Faster Feed Notifications, Fixes for Generated Feeds, and Optimized Builds
 
 - RSS feeds you've turned notifications on for are now checked about every 15 minutes, even if your update interval is longer. Feeds that Paperboy generates itself still follow your update interval, and are checked at most once an hour

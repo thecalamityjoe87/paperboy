@@ -144,6 +144,21 @@ RssArticleCache.CachedArticle cached(string title, string? published, string? ur
     return a;
 }
 
+void test_activation_token_waits_to_be_taken() {
+    var item = new TrayItem("icon", "");
+    assert_null(item.take_activation_token());
+    try {
+        item.provide_xdg_activation_token("refresh");
+        item.provide_xdg_activation_token("open");
+        assert_cmpstr(item.take_activation_token(), GLib.CompareOperator.EQ, "open");
+        assert_null(item.take_activation_token());
+        item.provide_xdg_activation_token("");
+        assert_null(item.take_activation_token());
+    } catch (GLib.Error e) {
+        assert_not_reached();
+    }
+}
+
 void test_pick_headlines() {
     var all = new Gee.ArrayList<RssArticleCache.CachedArticle?>();
     all.add(cached("old", "1000"));
@@ -179,6 +194,7 @@ int main(string[] args) {
     GLib.Test.add_func("/tray/menu/unchanged", test_unchanged_menu_is_not_an_update);
     GLib.Test.add_func("/tray/menu/click-after-update", test_click_after_update_runs_clicked_item);
     GLib.Test.add_func("/tray/menu/opening", test_opening_can_update);
+    GLib.Test.add_func("/tray/item/activation-token", test_activation_token_waits_to_be_taken);
     GLib.Test.add_func("/tray/headlines/pick", test_pick_headlines);
     GLib.Test.add_func("/tray/headlines/label", test_headline_label);
     return GLib.Test.run();

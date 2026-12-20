@@ -81,6 +81,80 @@ void test_forget_scope_starts_over() {
     assert_new(store, "1,2,3", "3");
 }
 
+string unopened(NotificationStore store, string scope = "feed:a") {
+    var found = store.get_unopened(scope);
+    found.sort();
+    return string.joinv(",", found.to_array());
+}
+
+void test_unopened_until_cleared() {
+    var store = new NotificationStore(":memory:");
+    store.add_unopened("feed:a", store.record_new("feed:a", ids("1,2"), NOW));
+    assert_cmpstr(unopened(store), GLib.CompareOperator.EQ, "");
+    store.add_unopened("feed:a", store.record_new("feed:a", ids("3,1,2"), NOW));
+    store.add_unopened("feed:a", store.record_new("feed:a", ids("4,3,1,2"), NOW));
+    // A check that finds nothing new leaves the earlier ones alone.
+    store.add_unopened("feed:a", store.record_new("feed:a", ids("4,3,1,2"), NOW));
+    assert_cmpstr(unopened(store), GLib.CompareOperator.EQ, "3,4");
+    assert_cmpstr(unopened(store, "feed:b"), GLib.CompareOperator.EQ, "");
+
+    store.clear_unopened("feed:a");
+    assert_cmpstr(unopened(store), GLib.CompareOperator.EQ, "");
+    assert_new(store, "4,3,1,2", "");
+}
+
+void test_unopened_forgotten_with_item() {
+    var store = new NotificationStore(":memory:");
+    assert_new(store, "1", "");
+    store.add_unopened("feed:a", store.record_new("feed:a", ids("2,1"), NOW));
+    store.add_unopened("feed:a", store.record_new("feed:a", ids("3,1"), NOW + 61 * DAY));
+    assert_cmpstr(unopened(store), GLib.CompareOperator.EQ, "3");
+    store.forget_scope("feed:a");
+    assert_cmpstr(unopened(store), GLib.CompareOperator.EQ, "");
+}
+
+// Several outlets feed one category, and each one's first articles aren't news.
+void test_outlets_seeded_separately() {
+    var store = new NotificationStore(":memory:");
+    assert_cmpint(store.record_new("category:t", ids("1,2"), NOW, "category:t:bbc").size, GLib.CompareOperator.EQ, 0);
+    assert_cmpint(store.record_new("category:t", ids("5,6"), NOW, "category:t:npr").size, GLib.CompareOperator.EQ, 0);
+    assert_true(store.is_seeded("category:t:bbc"));
+    assert_false(store.is_seeded("category:t:wsj"));
+    assert_cmpint(store.record_new("category:t", ids("3,1"), NOW, "category:t:bbc").size, GLib.CompareOperator.EQ, 1);
+    // Already seen through another outlet.
+    assert_cmpint(store.record_new("category:t", ids("3,5"), NOW, "category:t:npr").size, GLib.CompareOperator.EQ, 0);
+}
+
+void test_notified_until_cleared() {
+    var store = new NotificationStore(":memory:");
+    assert_false(store.was_notified("category:t"));
+    store.set_notified("category:t");
+    store.set_notified("category:t");
+    assert_true(store.was_notified("category:t"));
+    assert_false(store.was_notified("category:u"));
+    store.clear_unopened("category:t");
+    assert_false(store.was_notified("category:t"));
+}
+
+void test_category_seed_scope() {
+    assert_cmpstr(NotificationManager.category_seed_scope("us", "https://www.bbc.com/news/a"), GLib.CompareOperator.EQ, "category:us:bbc");
+    assert_cmpstr(NotificationManager.category_seed_scope("us", "https://news.google.com/a"), GLib.CompareOperator.EQ, "category:us:other");
+}
+
+void test_category_due() {
+    assert_true(CategoryUpdateManager.is_due(0, 900, NOW));
+    assert_true(CategoryUpdateManager.is_due(NOW - 900, 900, NOW));
+    assert_false(CategoryUpdateManager.is_due(NOW - 899, 900, NOW));
+    assert_false(CategoryUpdateManager.is_due(0, -1, NOW)); // manual updates
+}
+
+void test_guardian_public_feeds() {
+    foreach (string category in NewsPreferences.ALL_CATEGORIES) {
+        assert_nonnull(GuardianFetcher.public_feed_url(category));
+    }
+    assert_null(GuardianFetcher.public_feed_url("frontpage"));
+}
+
 void test_remembers_across_reopen() {
     string dir;
     try {
@@ -269,6 +343,19 @@ void test_icon_shapes() {
     assert_null(PixbufUtils.load_sidebar_style("/nonexistent.png", 128, false));
 }
 
+// GNOME shows a "missing" icon for a notification without one.
+void test_category_icons() {
+    foreach (string category in NewsPreferences.ALL_CATEGORIES) {
+        string? path = CategoryIconsUtils.dark_icon_path(category);
+        assert_nonnull(path);
+        var icon = PixbufUtils.load_sidebar_style(path, 128, false, 0.7);
+        assert_nonnull(icon);
+        assert_cmpint(alpha_at(icon, 0, 0), GLib.CompareOperator.EQ, 0);
+        assert_cmpint(alpha_at(icon, 64, 4), GLib.CompareOperator.GT, 200);
+    }
+    assert_nonnull(DataPathsUtils.find_data_file("icons/128x128/paperboy.png"));
+}
+
 // Breaking news finds its logo through the outlet's short name
 void test_breaking_outlets_resolve() {
     foreach (unowned BuiltinSource s in BuiltinSources.ALL) {
@@ -287,6 +374,13 @@ int main(string[] args) {
     GLib.Test.add_func("/notifications/store/long-gap", test_long_gap_keeps_items_still_in_feed);
     GLib.Test.add_func("/notifications/store/forget", test_forget_scope_starts_over);
     GLib.Test.add_func("/notifications/store/reopen", test_remembers_across_reopen);
+    GLib.Test.add_func("/notifications/store/unopened", test_unopened_until_cleared);
+    GLib.Test.add_func("/notifications/store/unopened-forgotten", test_unopened_forgotten_with_item);
+    GLib.Test.add_func("/notifications/store/outlets-seeded", test_outlets_seeded_separately);
+    GLib.Test.add_func("/notifications/store/notified", test_notified_until_cleared);
+    GLib.Test.add_func("/notifications/categories/seed-scope", test_category_seed_scope);
+    GLib.Test.add_func("/notifications/categories/due", test_category_due);
+    GLib.Test.add_func("/notifications/categories/guardian-feeds", test_guardian_public_feeds);
     GLib.Test.add_func("/notifications/rules/recent", test_is_recent);
     GLib.Test.add_func("/notifications/rules/quiet-overnight", test_quiet_hours_overnight);
     GLib.Test.add_func("/notifications/rules/quiet-same-day", test_quiet_hours_same_day);
@@ -299,6 +393,7 @@ int main(string[] args) {
     GLib.Test.add_func("/notifications/breaking/parse", test_breaking_parse);
     GLib.Test.add_func("/notifications/delivery/launcher", test_launcher_lookup);
     GLib.Test.add_func("/notifications/delivery/icon-shapes", test_icon_shapes);
+    GLib.Test.add_func("/notifications/delivery/category-icons", test_category_icons);
     GLib.Test.add_func("/notifications/delivery/outlet-logos", test_breaking_outlets_resolve);
     return GLib.Test.run();
 }

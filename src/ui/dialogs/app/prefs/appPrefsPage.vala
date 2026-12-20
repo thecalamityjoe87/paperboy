@@ -232,14 +232,21 @@ public class AppPrefsPage : Adw.PreferencesPage {
         rss_row.notify["active"].connect(() => { prefs.notifications_rss = rss_row.get_active(); });
         group.add(rss_row);
 
+        var categories_row = new Adw.SwitchRow();
+        categories_row.set_title(_("Categories"));
+        categories_row.set_subtitle(_("New articles in categories you choose. Right-click a category in the sidebar to turn it on."));
+        categories_row.set_active(prefs.notifications_categories);
+        categories_row.notify["active"].connect(() => { prefs.notifications_categories = categories_row.get_active(); });
+        group.add(categories_row);
+
         // Built anew each time it's opened, since feeds can be renamed or removed in the Sources tab.
         var choose_row = new Adw.ActionRow();
-        choose_row.set_title(_("Feeds and podcasts"));
+        choose_row.set_title(_("Feeds, categories, and podcasts"));
         // Also runs on the way back from that page or the Sources tab
         choose_row.map.connect(() => choose_row.set_subtitle(NotificationPrefsPage.summary(prefs)));
         PrefsRows.make_nav_row(ctx.dialog, choose_row, () => NotificationPrefsPage.build(prefs));
         group.add(choose_row);
-        foreach (var row in new Adw.SwitchRow[] { podcasts_row, rss_row }) {
+        foreach (var row in new Adw.SwitchRow[] { podcasts_row, rss_row, categories_row }) {
             row.notify["active"].connect(() => choose_row.set_subtitle(NotificationPrefsPage.summary(prefs)));
         }
 
@@ -263,7 +270,7 @@ public class AppPrefsPage : Adw.PreferencesPage {
             quiet_row.bind_property("active", row, "visible", GLib.BindingFlags.SYNC_CREATE);
         }
 
-        foreach (var row in new Gtk.Widget[] { breaking_row, podcasts_row, rss_row, choose_row, quiet_row, start_row, end_row }) {
+        foreach (var row in new Gtk.Widget[] { breaking_row, podcasts_row, rss_row, categories_row, choose_row, quiet_row, start_row, end_row }) {
             enabled_row.bind_property("active", row, "sensitive", GLib.BindingFlags.SYNC_CREATE);
         }
         return group;

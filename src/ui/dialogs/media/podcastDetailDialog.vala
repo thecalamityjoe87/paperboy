@@ -294,7 +294,7 @@ public class PodcastDetailDialog : GLib.Object {
             var service = Paperboy.PodcastIndexService.get_instance();
             SourceFunc callback = render_episodes.callback;
             Gee.ArrayList<Paperboy.PodcastEpisode>? resolved = null;
-            service.episodes_for_feed(show.feed_id, 20, (result) => {
+            service.episodes_for_feed(show.feed_id, Paperboy.PodcastIndexService.ALL_EPISODES, (result) => {
                 resolved = result;
                 callback();
             });
@@ -313,25 +313,13 @@ public class PodcastDetailDialog : GLib.Object {
         playback.refresh_episode_queue(episodes);
 
         var state_store = Paperboy.PodcastPlaybackStateStore.get_instance();
-        // Read the *previous* last-viewed time before this open overwrites
-        // it below - that's what decides which episodes are "new".
-        int64 previous_last_viewed = state_store.get_last_viewed(show.feed_id);
-
         foreach (var episode in episodes) {
-            bool is_new = !state_store.is_episode_played(episode.episode_id) && episode_is_after(episode, previous_last_viewed);
+            bool is_new = state_store.is_episode_new(show.feed_id, episode);
             episode_list_box.append(build_episode_row(episode, episodes, show, playback, episode_play_buttons, episode_rows, episode_new_badges, is_new));
         }
         update_episode_play_buttons();
 
-        state_store.mark_show_viewed(show.feed_id);
-    }
-
-    // Best-effort: episodes with an unparseable/missing published date are
-    // never flagged "new" rather than guessed at.
-    private static bool episode_is_after(Paperboy.PodcastEpisode episode, int64 unix_seconds) {
-        var dt = DateUtils.parse_published_datetime(episode.published);
-        if (dt == null) return false;
-        return dt.to_unix() > unix_seconds;
+        state_store.note_show_opened(show.feed_id, episodes);
     }
 
     private static Gtk.Widget build_episode_row(Paperboy.PodcastEpisode episode, Gee.ArrayList<Paperboy.PodcastEpisode> episodes, Paperboy.PodcastShow show,

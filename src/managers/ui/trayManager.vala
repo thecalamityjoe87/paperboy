@@ -70,7 +70,6 @@ namespace Managers {
             if (Gtk.Widget.get_default_direction() == Gtk.TextDirection.RTL) icon.menu.use_right_to_left();
             icon.menu.opening.connect(update_menu);
             icon.item.activated.connect(open_window);
-            icon.item.activation_token.connect(use_activation_token);
             update_menu();
             icon.show();
         }
@@ -152,6 +151,7 @@ namespace Managers {
             var target = new GLib.Variant("(sssss)", article.url, article.title, article.source_name ?? "",
                 article.published_date ?? "", article.category_id ?? "");
             return new Paperboy.TrayMenuItem(headline_label(article.title, article.source_name), article.url, () => {
+                use_activation_token();
                 if (app != null) app.activate_action("open-article", target);
             });
         }
@@ -189,11 +189,14 @@ namespace Managers {
         // ---- Window ----
 
         private void open_window() {
+            use_activation_token();
             if (window != null) window.present();
         }
 
-        private void use_activation_token(string token) {
-            if (window != null && token.length > 0) window.set_startup_id(token);
+        // Raises the window by itself on Wayland, so it's only for items that open it.
+        private void use_activation_token() {
+            string? token = icon != null ? icon.item.take_activation_token() : null;
+            if (window != null && token != null) window.set_startup_id(token);
         }
     }
 }

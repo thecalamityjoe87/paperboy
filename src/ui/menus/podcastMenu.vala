@@ -32,6 +32,7 @@ public class PodcastMenu : GLib.Object {
     public signal void unsubscribe_requested();
     public signal void info_requested();
     public signal void notifications_toggled(bool enabled);
+    public signal void mark_played_requested();
 
     // Opt-in "More info" item - only sidebar rows need it, since clicking a
     // PodcastCard/PodcastHeroCard already opens PodcastDetailDialog.
@@ -71,6 +72,15 @@ public class PodcastMenu : GLib.Object {
                 if (pop != null) pop.popdown();
             });
             menu_box.append(info_btn);
+        }
+
+        if (is_subscribed) {
+            var played_btn = create_menu_item(CheckIconUtils.icon_name(), _("Mark all as played"));
+            played_btn.clicked.connect(() => {
+                mark_played_requested();
+                if (pop != null) pop.popdown();
+            });
+            menu_box.append(played_btn);
         }
 
         if (show_notify_item) {

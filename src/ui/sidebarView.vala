@@ -70,6 +70,9 @@ public class SidebarView : GLib.Object {
     private Gee.HashMap<string, Gtk.ListBoxRow> podcast_subscription_rows = new Gee.HashMap<string, Gtk.ListBoxRow>();
     // "New episodes" dots, one per show row. Independent of the unread-badge prefs.
     private Gee.HashMap<string, Gtk.Widget> podcast_new_dots = new Gee.HashMap<string, Gtk.Widget>();
+    // "New articles" dots, one per feed row.
+    private Gee.HashMap<string, Gtk.Widget> feed_new_dots = new Gee.HashMap<string, Gtk.Widget>();
+    private Gee.HashMap<string, Gtk.Widget> category_new_dots = new Gee.HashMap<string, Gtk.Widget>();
     // Dots on collapsed section headers, keyed by section_id (see update_header_dot()).
     private Gee.HashMap<string, Gtk.Widget> section_header_dots = new Gee.HashMap<string, Gtk.Widget>();
     
@@ -122,6 +125,7 @@ public class SidebarView : GLib.Object {
         manager.badge_updated.connect(on_badge_updated);
         manager.badge_updated_force.connect(on_badge_updated_force);
         manager.badge_placeholder_set.connect(on_badge_placeholder_set);
+        manager.new_dot_updated.connect(on_new_dot_updated);
         manager.all_badges_refresh_requested.connect(on_all_badges_refresh);
         manager.expanded_state_changed.connect(on_expanded_state_changed);
         manager.selection_changed.connect(on_selection_changed);
@@ -308,8 +312,13 @@ public class SidebarView : GLib.Object {
                 add_podcast_row = add_row;
             }
 
-            if (section.section_id == "podcasts_entry" || section.section_id == "popular_categories") {
-                var header_dot = build_new_dot();
+            if (section.section_id == "podcasts_entry" || section.section_id == "popular_categories"
+                || section.section_id == "followed_sources") {
+                string dot_label = _("New articles");
+                if (section.section_id == "podcasts_entry") dot_label = _("New episodes");
+                // TRANSLATORS: read aloud for the dot on the Categories title: new articles, a live game or an open stock market
+                else if (section.section_id == "popular_categories") dot_label = _("New or live");
+                var header_dot = build_new_dot(dot_label);
                 expander.add_suffix(header_dot);
                 section_header_dots.set(section.section_id, header_dot);
             }
@@ -405,6 +414,14 @@ public class SidebarView : GLib.Object {
                 show_podcast_sidebar_menu(btn, item_id, item_title, x, y);
             });
             btn.add_controller(right_click);
+        } else if (item.item_type == SidebarItemType.CATEGORY) {
+            string category = item.id;
+            var right_click = new Gtk.GestureClick();
+            right_click.set_button(3);
+            right_click.pressed.connect((n_press, x, y) => {
+                sidebar_menu.show_for_category(btn, category);
+            });
+            btn.add_controller(right_click);
         } else if (item.id == "local_news" || item.id.has_prefix(LocalArea.ID_PREFIX)) {
             string item_id = item.id;
             var right_click = new Gtk.GestureClick();
@@ -450,7 +467,7 @@ public class SidebarView : GLib.Object {
         icon_holders.set("podcast_shows", icon_holder);
         icon_keys_by_id.set("podcast_shows", "podcasts");
 
-        var header_dot = build_new_dot();
+        var header_dot = build_new_dot(_("New episodes"));
         shows.add_suffix(header_dot);
         section_header_dots.set("podcast_shows", header_dot);
 
@@ -484,7 +501,7 @@ public class SidebarView : GLib.Object {
     }
 
     // Right-click menu for a podcast subscription row - always
-    // "subscribed", so just Play + More info + notifications + Remove podcast.
+    // "subscribed", so Play, More info, Mark all as played, notifications and Remove podcast.
     // Popped up with has_arrow=true, no pointing_to, matching SidebarMenu's own style.
     private void show_podcast_sidebar_menu(Gtk.Widget row_widget, string item_id, string item_title, double x, double y) {
         int64 feed_id = int64.parse(item_id.substring("podcastshow:".length));
@@ -514,6 +531,9 @@ public class SidebarView : GLib.Object {
                     return;
                 }
             }
+        });
+        menu.mark_played_requested.connect(() => {
+            Paperboy.PodcastPlaybackStateStore.get_instance().mark_show_played(feed_id);
         });
         menu.unsubscribe_requested.connect(() => {
             Paperboy.PodcastSubscriptionStore.get_instance().unsubscribe(feed_id);
@@ -580,17 +600,13 @@ public class SidebarView : GLib.Object {
             }
         }
         if (item.id.has_prefix("podcastshow:")) {
-            var icon_overlay = new Gtk.Overlay();
-            icon_overlay.set_child(icon_holder);
-            icon_overlay.set_valign(Gtk.Align.CENTER);
-            var dot = build_new_dot();
-            dot.add_css_class("sidebar-new-dot-corner");
-            dot.set_halign(Gtk.Align.END);
-            dot.set_valign(Gtk.Align.START);
-            dot.set_visible(item.unread_count > 0);
-            icon_overlay.add_overlay(dot);
+            var dot = build_corner_dot(_("New episodes"), item.unread_count > 0);
             podcast_new_dots.set(item.id, dot);
-            row_box.append(icon_overlay);
+            row_box.append(overlay_corner_dot(icon_holder, dot));
+        } else if (item.item_type == SidebarItemType.CATEGORY) {
+            var dot = build_corner_dot(_("New articles"), item.has_new);
+            category_new_dots.set(item.id, dot);
+            row_box.append(overlay_corner_dot(icon_holder, dot));
         } else {
             row_box.append(icon_holder);
         }
@@ -674,7 +690,9 @@ public class SidebarView : GLib.Object {
 
         var icon_holder = build_icon_slot(true);
         icon_holder.append(icon_widget);
-        feed_box.append(icon_holder);
+        var dot = build_corner_dot(_("New articles"), item.has_new);
+        feed_new_dots.set(item.id, dot);
+        feed_box.append(overlay_corner_dot(icon_holder, dot));
         icon_holders.set(item.icon_key, icon_holder);
         
         var name_label = new Gtk.Label(item.title);
@@ -1076,8 +1094,11 @@ public class SidebarView : GLib.Object {
         manager.rebuild_sidebar();
     }
 
-    private Gtk.Widget build_new_dot() {
+    // `label` is what screen readers say for the dot.
+    private Gtk.Widget build_new_dot(string label) {
         var dot = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
+        dot.accessible_role = Gtk.AccessibleRole.IMG;
+        dot.update_property_value({ Gtk.AccessibleProperty.LABEL }, { label });
         dot.add_css_class("sidebar-new-dot");
         dot.set_size_request(8, 8);
         dot.set_valign(Gtk.Align.CENTER);
@@ -1087,14 +1108,49 @@ public class SidebarView : GLib.Object {
         return dot;
     }
 
+    private Gtk.Widget build_corner_dot(string label, bool visible) {
+        var dot = build_new_dot(label);
+        dot.add_css_class("sidebar-new-dot-corner");
+        dot.set_halign(Gtk.Align.END);
+        dot.set_valign(Gtk.Align.START);
+        dot.set_visible(visible);
+        return dot;
+    }
+
+    // The dot sits over the icon slot, not in it: a feed's slot is clipped to a circle.
+    private Gtk.Widget overlay_corner_dot(Gtk.Widget icon_holder, Gtk.Widget dot) {
+        var overlay = new Gtk.Overlay();
+        overlay.set_child(icon_holder);
+        overlay.set_valign(Gtk.Align.CENTER);
+        overlay.add_overlay(dot);
+        return overlay;
+    }
+
+    private void on_new_dot_updated(string item_id, bool has_new) {
+        if (feed_new_dots.has_key(item_id)) {
+            feed_new_dots.get(item_id).set_visible(has_new);
+            update_header_dot("followed_sources");
+        } else if (category_new_dots.has_key(item_id)) {
+            category_new_dots.get(item_id).set_visible(has_new);
+            update_header_dot("popular_categories");
+        }
+    }
+
     // Header dots only show while collapsed - the rows' own dots/pills cover it when expanded.
     private void update_header_dot(string section_id) {
         var header_dot = section_header_dots.get(section_id);
         if (header_dot == null) return;
         var expander = section_containers.get(section_id) as Adw.ExpanderRow;
         bool expanded = expander != null && expander.get_expanded();
-        bool podcasts = section_id == "podcasts_entry" || section_id == "podcast_shows";
-        var indicators = podcasts ? podcast_new_dots.values : live_pill_widgets.values;
+        var indicators = new Gee.ArrayList<Gtk.Widget>();
+        if (section_id == "popular_categories") {
+            indicators.add_all(live_pill_widgets.values);
+            indicators.add_all(category_new_dots.values);
+        } else if (section_id == "followed_sources") {
+            indicators.add_all(feed_new_dots.values);
+        } else {
+            indicators.add_all(podcast_new_dots.values);
+        }
         bool active = false;
         foreach (var indicator in indicators) {
             if (indicator.get_visible()) { active = true; break; }
@@ -1485,6 +1541,8 @@ public class SidebarView : GLib.Object {
         add_podcast_row = null;
         podcast_subscription_rows.clear();
         podcast_new_dots.clear();
+        feed_new_dots.clear();
+        category_new_dots.clear();
         section_header_dots.clear();
         live_pill_widgets.clear();
     }

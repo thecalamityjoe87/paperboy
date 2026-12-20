@@ -149,6 +149,15 @@ public class PaperboyApp : Adw.Application {
         });
         this.add_action(open_feed_action);
 
+        var open_category_action = new SimpleAction("open-category", GLib.VariantType.STRING);
+        open_category_action.activate.connect((parameter) => {
+            string category = parameter.get_string();
+            win.present();
+            if (win.article_sheet != null) win.article_sheet.dismiss();
+            win.sidebar_manager.handle_item_activation(category, win.category_display_name_for(category));
+        });
+        this.add_action(open_category_action);
+
         var open_podcast_action = new SimpleAction("open-podcast", GLib.VariantType.INT64);
         open_podcast_action.activate.connect((parameter) => {
             win.present();

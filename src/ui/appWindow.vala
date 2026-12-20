@@ -125,6 +125,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     // Manager instance for RSS feed updates
     public FeedUpdateManager? feed_updater;
     private Managers.BreakingNewsWatcher? breaking_news_watcher;
+    public Managers.CategoryUpdateManager? category_updater;
     // Manager instance for search with debouncing
     public Managers.SearchManager? search_manager;
 
@@ -948,6 +949,9 @@ public class NewsWindow : Adw.ApplicationWindow {
         if (notification_manager != null) notification_manager.watch_breaking_news(breaking_news_watcher);
         breaking_news_watcher.start();
 
+        category_updater = new Managers.CategoryUpdateManager(this);
+        if (notification_manager != null) notification_manager.watch_categories(category_updater);
+
         // Create session with timeout (max_conns properties are read-only in libsoup3)
         session = new Soup.Session() {
             timeout = 10 // Default timeout in seconds (reduced for faster failure recovery)
@@ -1090,6 +1094,7 @@ public class NewsWindow : Adw.ApplicationWindow {
         if (feed_updater != null && GLib.Environment.get_variable("PAPERBOY_LEAK_TEST") == null) {
             GLib.Timeout.add_seconds(45, () => {
                 feed_updater.start();
+                if (category_updater != null) category_updater.start();
                 return false; // One-shot
             });
         }
@@ -1161,7 +1166,7 @@ public class NewsWindow : Adw.ApplicationWindow {
             fetch_news();
         } else {
             hide_loading_spinner();
-            show_error_message("Couldn't build a feed for this site right now. Paperboy will try again later.");
+            show_error_message(_("Couldn't build a feed for this site right now. Paperboy will try again later."));
         }
     }
 
@@ -1542,12 +1547,13 @@ public class NewsWindow : Adw.ApplicationWindow {
     }
 
     // Refresh from outside the window (the tray): gets new Front Page articles and
-    // checks followed feeds, without reloading whatever other page is open.
+    // checks followed feeds and categories, without reloading whatever other page is open.
     public void refresh_quietly() {
         bool searching = search_manager != null && search_manager.get_query().length > 0;
         if (!in_background && prefs.category == "frontpage" && !searching) fetch_news();
         else UnreadFetchService.refresh_front_page(this);
         if (feed_updater != null) feed_updater.check_all_soon();
+        if (category_updater != null) category_updater.check_all_soon();
     }
 
     // ---- Closing and background mode ----

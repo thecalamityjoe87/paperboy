@@ -394,6 +394,11 @@ public class NewsPreferences : GLib.Object {
         set { settings.set_boolean("notifications-rss", value); }
     }
 
+    public bool notifications_categories {
+        get { return settings.get_boolean("notifications-categories"); }
+        set { settings.set_boolean("notifications-categories", value); }
+    }
+
     public bool notifications_breaking {
         get { return settings.get_boolean("notifications-breaking"); }
         set { settings.set_boolean("notifications-breaking", value); }
@@ -422,6 +427,15 @@ public class NewsPreferences : GLib.Object {
 
     public void set_feed_notifications_enabled(string feed_key, bool enabled) {
         set_strv_member("notifications-feeds", feed_key, enabled);
+    }
+
+    // Categories are opt-in too.
+    public bool category_notifications_enabled(string category) {
+        return category in settings.get_strv("notifications-chosen-categories");
+    }
+
+    public void set_category_notifications_enabled(string category, bool enabled) {
+        set_strv_member("notifications-chosen-categories", category, enabled);
     }
 
     // Podcasts are opt-out, so only the muted ones are stored.

@@ -341,6 +341,21 @@ public class UnreadFetchService {
         }));
     }
 
+    // Checks one category for CategoryUpdateManager, adding what it finds to the unread tracking.
+    public static void check_category(NewsWindow win, string category, owned SinkItemHandler on_item) {
+        _unread_window = win;
+        var sink = new FetchSink(null, (it) => {
+            global_metadata_add(it.title, it.url, it.thumbnail_url, it.category_id, it.source_name);
+            on_item(it);
+        });
+        if (win.source_manager != null) {
+            foreach (var source in win.source_manager.get_enabled_source_enums()) {
+                NewsService.fetch_for_check(source, category, get_metadata_session(), sink);
+            }
+        }
+        NewsService.fetch_google_news(category, "", get_metadata_session(), sink);
+    }
+
     // Refreshes one followed feed's unread tracking and badge (used by FeedUpdateManager's scheduler).
     public static void refresh_rss_source(NewsWindow win, Paperboy.RssSource source) {
         _unread_window = win;

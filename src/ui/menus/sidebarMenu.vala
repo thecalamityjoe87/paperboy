@@ -81,6 +81,34 @@ public class SidebarMenu : GLib.Object {
         popover.popup();
     }
 
+    public void show_for_category(Gtk.Widget widget, string category) {
+        var popover = new Gtk.Popover();
+        popover.add_css_class("paperboy-menu-popover");
+        popover.set_parent(widget);
+        popover.set_has_arrow(true);
+        // Unowned alias for the closure below - see create_menu_box().
+        unowned Gtk.Popover pop = popover;
+
+        var menu_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+        menu_box.add_css_class("menu");
+        bool notifying = window.prefs.category_notifications_enabled(category);
+        var notify_btn = create_notify_item(notifying);
+        notify_btn.clicked.connect(() => {
+            pop.popdown();
+            on_set_category_notifications(category, !notifying);
+        });
+        menu_box.append(notify_btn);
+
+        popover.set_child(menu_box);
+        popover.popup();
+    }
+
+    private Gtk.Button create_notify_item(bool notifying) {
+        return notifying
+            ? create_menu_item("notifications-disabled-symbolic", _("Stop notifying me"))
+            : create_menu_item("preferences-system-notifications-symbolic", _("Notify me"));
+    }
+
     private Gtk.Box create_menu_box(Gtk.Popover popover) {
         // The closures use this unowned alias, never `popover`: Vala refs
         // captured parameters, and these buttons live inside the popover,
@@ -110,9 +138,7 @@ public class SidebarMenu : GLib.Object {
             string feed_key = Managers.NotificationManager.feed_key(source);
             string feed_name = source.get_display_name();
             bool notifying = window.prefs.feed_notifications_enabled(feed_key);
-            var notify_btn = notifying
-                ? create_menu_item("notifications-disabled-symbolic", _("Stop notifying me"))
-                : create_menu_item("preferences-system-notifications-symbolic", _("Notify me"));
+            var notify_btn = create_notify_item(notifying);
             notify_btn.clicked.connect(() => {
                 pop.popdown();
                 on_set_notifications(feed_key, feed_name, !notifying);
@@ -174,6 +200,19 @@ public class SidebarMenu : GLib.Object {
             window.show_toast(_("Notifications on for %s").printf(feed_name));
         } else {
             window.show_toast(_("RSS notifications are turned off in Preferences"));
+        }
+    }
+
+    private void on_set_category_notifications(string category, bool enabled) {
+        var prefs = window.prefs;
+        string name = window.category_display_name_for(category);
+        prefs.set_category_notifications_enabled(category, enabled);
+        if (!enabled) {
+            window.show_toast(_("Notifications off for %s").printf(name));
+        } else if (prefs.notifications_enabled && prefs.notifications_categories) {
+            window.show_toast(_("Notifications on for %s").printf(name));
+        } else {
+            window.show_toast(_("Category notifications are turned off in Preferences"));
         }
     }
 

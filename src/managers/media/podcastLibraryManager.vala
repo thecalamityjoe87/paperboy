@@ -25,7 +25,6 @@ namespace Managers {
         // Sidebar/prefs routing id.
         public const string CATEGORY_ID = "podcasts_library";
 
-        private const int EPISODES_PER_SHOW = 10;
         private const int UP_NEXT_MAX = 4;
         // Episode lists are refetched on a visit once older than this -
         // returning within it re-renders instantly from cache.
@@ -40,7 +39,7 @@ namespace Managers {
             public int64 fetched_at = 0;
         }
         // Keyed by feed_id. Explicit hash/equal funcs - see SidebarManager's
-        // podcast_new_counts for why Gee needs them for boxed int64 keys.
+        // podcast_new_episodes for why Gee needs them for boxed int64 keys.
         private Gee.HashMap<int64?, ShowEntry> episode_cache =
             new Gee.HashMap<int64?, ShowEntry>((v) => { return (uint) v; }, (a, b) => { return a == b; });
 
@@ -53,6 +52,10 @@ namespace Managers {
 
         // Set in show(); async callbacks check still_owns_view() before touching shared containers.
         private FetchContext? library_ctx = null;
+        // The "N New" badges on the shows grid, by feed id.
+        private Gee.HashMap<int64?, Gtk.Label> new_count_badges =
+            new Gee.HashMap<int64?, Gtk.Label>((v) => { return (uint) v; }, (a, b) => { return a == b; });
+        private bool counts_update_queued = false;
         // De-dupes SearchEntry's clear icon firing both search-changed and stop-search for one click.
         private string last_search_query = "";
 
@@ -72,11 +75,36 @@ namespace Managers {
                 episode_cache.unset(feed_id);
                 rerender_if_active();
             });
+            var state_store = Paperboy.PodcastPlaybackStateStore.get_instance();
+            state_store.episode_played_changed.connect(() => { update_new_counts(); });
+            state_store.show_played.connect(() => { rerender_if_active(); });
         }
 
         private bool is_active() {
             return window != null && window.prefs.category == CATEGORY_ID
                 && library_ctx != null && library_ctx.still_owns_view();
+        }
+
+        private int new_count(int64 feed_id) {
+            var entry = entry_for(feed_id);
+            if (entry == null) return 0;
+            var state_store = Paperboy.PodcastPlaybackStateStore.get_instance();
+            int count = 0;
+            foreach (var ep in entry.episodes) {
+                if (state_store.is_episode_new(feed_id, ep)) count++;
+            }
+            return count;
+        }
+
+        // Once per burst: marking a show as played changes many episodes.
+        private void update_new_counts() {
+            if (counts_update_queued) return;
+            counts_update_queued = true;
+            Idle.add(() => {
+                counts_update_queued = false;
+                foreach (var entry in new_count_badges.entries) PodcastCard.set_new_count(entry.value, new_count(entry.key));
+                return false;
+            });
         }
 
         private void rerender_if_active() {
@@ -168,6 +196,9 @@ namespace Managers {
                 });
                 entry.fetched_at = GLib.get_real_time() / 1000000;
                 episode_cache.set(feed_id, entry);
+                if (window != null && window.sidebar_manager != null) {
+                    window.sidebar_manager.update_podcast_new_episodes(feed_id, entry.episodes);
+                }
                 pending--;
                 if (pending == 0) done();
             };
@@ -175,7 +206,7 @@ namespace Managers {
             if (!needs_episodes) {
                 // Cached list is fresh - only the category is missing.
             } else if (feed_id > 0) {
-                Paperboy.PodcastIndexService.get_instance().episodes_for_feed(feed_id, EPISODES_PER_SHOW, (owned) on_episodes);
+                Paperboy.PodcastIndexService.get_instance().episodes_for_feed(feed_id, Paperboy.PodcastIndexService.ALL_EPISODES, (owned) on_episodes);
             } else if (window != null && window.session != null) {
                 // Added by direct feed URL - no PodcastIndex id to query.
                 Paperboy.PodcastFeedResolver.get_instance().fetch_episodes(sub.feed_url, show_title, show_image, window.session, (episodes) => {
@@ -240,7 +271,6 @@ namespace Managers {
             foreach (var sub in subs) {
                 var entry = entry_for(sub.feed_id);
                 if (entry == null) continue;
-                int64 last_viewed = state_store.get_last_viewed(sub.feed_id);
 
                 UpNextItem? started = null;
                 UpNextItem? newest_unplayed = null;
@@ -251,7 +281,7 @@ namespace Managers {
                         started = make_item(sub, ep, false);
                     } else if (newest_unplayed == null && !state_store.is_episode_played(ep.episode_id)) {
                         var item = make_item(sub, ep, false);
-                        item.is_new = item.published > last_viewed;
+                        item.is_new = state_store.is_episode_new(sub.feed_id, ep);
                         newest_unplayed = item;
                     }
                 }
@@ -375,8 +405,8 @@ namespace Managers {
             wrapper.append(title);
 
             var flow = build_grid();
-            var state_store = Paperboy.PodcastPlaybackStateStore.get_instance();
-            foreach (var sub in shows) flow.append(build_show_card(sub, state_store, true));
+            new_count_badges.clear();
+            foreach (var sub in shows) flow.append(build_show_card(sub, true));
             wrapper.append(flow);
 
             content_view.category_sections_container.append(wrapper);
@@ -409,7 +439,7 @@ namespace Managers {
 
         // with_status: "<publisher> · <last updated>" subtitle and "N New"
         // badge - off for search results, which just match the library.
-        private Gtk.Widget build_show_card(Paperboy.PodcastSubscription sub, Paperboy.PodcastPlaybackStateStore state_store, bool with_status) {
+        private Gtk.Widget build_show_card(Paperboy.PodcastSubscription sub, bool with_status) {
             var show = sub.to_show();
             var card = new PodcastCard.for_show(show);
 
@@ -424,15 +454,7 @@ namespace Managers {
                     card.subtitle_label.set_text(when);
                 }
 
-                if (entry != null) {
-                    int64 last_viewed = state_store.get_last_viewed(sub.feed_id);
-                    int new_count = 0;
-                    foreach (var ep in entry.episodes) {
-                        if (state_store.is_episode_played(ep.episode_id)) continue;
-                        if (published_unix(ep) > last_viewed) new_count++;
-                    }
-                    card.show_new_count(new_count);
-                }
+                new_count_badges.set(sub.feed_id, card.add_new_count(new_count(sub.feed_id)));
             }
 
             if (window != null && show.image_url != null && show.image_url.length > 0) {
@@ -513,7 +535,7 @@ namespace Managers {
                 if (!hit) continue;
                 matches++;
 
-                flow.append(build_show_card(sub, state_store, false));
+                flow.append(build_show_card(sub, false));
             }
             animate_children(flow);
 

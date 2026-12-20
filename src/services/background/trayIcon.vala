@@ -223,6 +223,7 @@ namespace Paperboy {
     public class TrayItem : GLib.Object {
         private string _icon_name;
         private string _icon_theme_path;
+        private string? activation_token = null;
 
         public TrayItem(string icon_name, string icon_theme_path) {
             _icon_name = icon_name;
@@ -241,16 +242,21 @@ namespace Paperboy {
 
         [DBus (visible = false)]
         public signal void activated();
-        // Lets the window take focus on Wayland; sent just before a click.
+        // Lets the window take focus on Wayland. Trays send one before every click, and
+        // using it raises the window, so only take it for a click that should do that.
         [DBus (visible = false)]
-        public signal void activation_token(string token);
+        public string? take_activation_token() {
+            return (owned) activation_token;
+        }
 
         public void activate(int32 x, int32 y) throws GLib.DBusError, GLib.IOError { activated(); }
         public void secondary_activate(int32 x, int32 y) throws GLib.DBusError, GLib.IOError { activated(); }
         // Hosts show the menu themselves.
         public void context_menu(int32 x, int32 y) throws GLib.DBusError, GLib.IOError { }
         public void scroll(int32 delta, string orientation) throws GLib.DBusError, GLib.IOError { }
-        public void provide_xdg_activation_token(string token) throws GLib.DBusError, GLib.IOError { activation_token(token); }
+        public void provide_xdg_activation_token(string token) throws GLib.DBusError, GLib.IOError {
+            activation_token = token.length > 0 ? token : null;
+        }
     }
 
     public class TrayIcon : GLib.Object {

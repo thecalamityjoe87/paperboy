@@ -75,7 +75,7 @@ public class FeedUpdateManager : GLib.Object {
     }
 
     // Seconds, or -1 for manual updates.
-    private int64 get_update_interval_seconds() {
+    public int64 get_update_interval_seconds() {
         switch (window.prefs.update_interval) {
             case "manual": return -1;
             case "15min": return 900;
@@ -121,7 +121,7 @@ public class FeedUpdateManager : GLib.Object {
         return !window.get_visible() || window.is_suspended();
     }
 
-    private bool is_constrained() {
+    public bool is_constrained() {
         return GLib.NetworkMonitor.get_default().get_network_metered()
             || GLib.PowerProfileMonitor.dup_default().get_power_saver_enabled();
     }

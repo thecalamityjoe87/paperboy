@@ -129,6 +129,12 @@ public class CategoryIconsUtils : GLib.Object {
         }
     }
 
+    // Full path of a category's dark glyph, whatever the theme. Null if it has none.
+    public static string? dark_icon_path(string cat) {
+        string? filename = icon_file_for(cat);
+        return filename != null ? DataPathsUtils.find_data_file(GLib.Path.build_filename("icons", "symbolic", filename)) : null;
+    }
+
     // Create a category icon widget for sidebar-sized use.
     public static Gtk.Widget? create_category_icon(string cat) {
         string? filename = icon_file_for(cat);

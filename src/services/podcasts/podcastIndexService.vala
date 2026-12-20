@@ -58,6 +58,10 @@ namespace Paperboy {
 
     public class PodcastIndexService : GLib.Object {
         private const string BASE_URL = "https://paperboybackend.onrender.com";
+        // All of them, as far as PodcastIndex goes (1000 is its own maximum): an episode
+        // stays new until it's played, so a shorter list would lose track of some.
+        // The backend may return fewer.
+        public const int ALL_EPISODES = 1000;
         private const string PATH_SEARCH = "/podcasts/search";
         private const string PATH_TRENDING = "/podcasts/trending";
         private const string PATH_CATEGORIES = "/podcasts/categories";

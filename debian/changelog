@@ -1,3 +1,27 @@
+paperboy (0.15.3a-1) unstable; urgency=low
+
+  * Sidebar: show a dot on a feed's logo when new articles have arrived since it was last opened, and on the Feeds title while the section is collapsed, as Podcasts does
+  * NotificationStore: keep track of each feed's new articles until it's opened, across restarts
+  * Clear a feed's dot when it's opened, marked as read, or its new articles have been read elsewhere
+  * Podcasts: fixed opening a show clearing its dot, new episode count and "New" badges; an episode now stays new until it's played
+  * Podcasts: add "Mark all as played" to the right-click menu of subscribed shows
+  * Podcasts: count only episodes published since subscribing as new, with one rule shared by the sidebar, episode lists and My Library
+  * Podcasts: update the new episode counts in the sidebar and My Library as soon as an episode is played
+  * Podcasts: fixed a failed episode check clearing a show's dot
+  * Podcasts: load every episode the backend has for a show, instead of the last 10 or 20
+  * Categories: notify about new articles from the built-in outlets, opt-in per category from its right-click menu or Preferences; one notification until the category is opened
+  * Category notifications show the category's sidebar icon on a circle; any notification without an icon of its own shows Paperboy's, as GNOME shows a "missing" icon otherwise
+  * Sidebar: show the same dot on followed categories, and on the Categories title while the section is collapsed
+  * Add CategoryUpdateManager: check followed categories on the update interval (at least every 15 minutes with notifications on), one category per minute, and keep their unread counts current
+  * Category checks read the outlets' public RSS feeds, including The Guardian's, so they don't use the backend; Fox News is left out, as it has to be scraped
+  * Tray: fixed "Refresh news" and "Pause podcast" raising a minimized window; the activation token sent with every click is now used only by items that open the window
+  * NotificationStore: look up only the fetched items instead of loading a feed's whole history
+  * Sidebar: label the dots for screen readers
+  * Make the "No network connection" and "Couldn't build a feed" messages translatable
+  * Add tests for tracking new articles since a feed was last opened, for category checks, and for which podcast episodes are new
+
+ -- Isaac Joseph <calamityjoe87@gmail.com>  Sun, 20 Dec 2026 00:00:00 +0000
+
 paperboy (0.15.2a-1) unstable; urgency=low
 
   * Preferences: add a page listing every followed feed and podcast with a switch for its notifications
