@@ -54,6 +54,7 @@ src/main.vala
 src/services/feeds/opmlService.vala
 src/ui/controllers/myFeedExtrasController.vala
 src/ui/dialogs/app/prefs/appPrefsPage.vala
+src/ui/dialogs/app/prefs/notificationPrefsPage.vala
 src/ui/dialogs/app/prefs/personalizationPrefsPage.vala
 src/ui/dialogs/app/prefs/prefsRows.vala
 src/ui/dialogs/app/prefs/sourcesPrefsPage.vala

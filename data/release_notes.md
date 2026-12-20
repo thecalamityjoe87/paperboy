@@ -1,3 +1,11 @@
+# v0.15.2a - Choose What Notifies You, Faster Feed Notifications, and Fixes for Generated Feeds
+
+- RSS feeds you've turned notifications on for are now checked about every 15 minutes, even if your update interval is longer. Feeds that Paperboy generates itself still follow your update interval, and are checked at most once an hour
+- Added a "Feeds and podcasts" page under Notifications in Preferences > App. See which of your feeds and podcasts notify you, and turn each one on or off
+- Fixed feeds generated from a website leaving out many of its main stories, on sites that keep their articles under "/news"
+- Fixed generated feeds sometimes failing to update because one article page didn't respond, or because the site was still loading
+- Generated feeds with nothing new are no longer counted as updated, and quiet ones are checked less often
+
 # v0.15.1a - Notification Fix for the AppImage, and Notification Icons
 
 - Fixed notifications never appearing on GNOME when running Paperboy as an AppImage

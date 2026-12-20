@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperboy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 13:12-0600\n"
+"POT-Creation-Date: 2026-12-19 17:57-0600\n"
 "PO-Revision-Date: 2026-10-05 19:57-0500\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
@@ -17,7 +17,7 @@ msgstr ""
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:376
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:355
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
 msgid "Feeds"
 msgstr "الخلاصات"
 
@@ -679,15 +679,16 @@ msgstr ""
 "مخصصة."
 
 #. TRANSLATORS: shown under the headline; %s is the news outlet, e.g. "Breaking news from NPR"
-#: src/managers/ui/notificationManager.vala:169
+#: src/managers/ui/notificationManager.vala:197
 #, c-format
 msgid "Breaking news from %s"
 msgstr "خبر عاجل من %s"
 
-#: src/managers/ui/notificationManager.vala:208
+#: src/managers/ui/notificationManager.vala:228
 #: src/managers/ui/sidebarManager.vala:396
 #: src/ui/controllers/myFeedExtrasController.vala:317
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:222
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:105
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:355
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:325
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:333
@@ -695,7 +696,7 @@ msgid "Podcasts"
 msgstr "البودكاست"
 
 #. TRANSLATORS: notification title, e.g. "5 new from Ars Technica"
-#: src/managers/ui/notificationManager.vala:227
+#: src/managers/ui/notificationManager.vala:259
 #, c-format
 msgid "%d new from %s"
 msgid_plural "%d new from %s"
@@ -973,7 +974,7 @@ msgstr "إغلاق المقالة"
 #: src/ui/components/articles/articleSheet.vala:165
 #: src/ui/components/articles/articleSheet.vala:352
 #: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1349
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
 msgid "Notes"
 msgstr "الملاحظات"
 
@@ -1921,7 +1922,7 @@ msgstr[4] "%d مجلة"
 msgstr[5] "%d مجلة"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:284
-#: src/ui/dialogs/app/prefs/prefsRows.vala:240
+#: src/ui/dialogs/app/prefs/prefsRows.vala:242
 msgid "Drag to reorder"
 msgstr "اسحب لإعادة الترتيب"
 
@@ -2186,6 +2187,7 @@ msgid "Notifications on for %s"
 msgstr "فُعّلت الإشعارات من %s"
 
 #: src/ui/menus/sidebarMenu.vala:176
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:93
 msgid "RSS notifications are turned off in Preferences"
 msgstr "إشعارات RSS متوقفة في التفضيلات"
 
@@ -2228,6 +2230,7 @@ msgid "Shows"
 msgstr "البرامج"
 
 #: src/ui/sidebarView.vala:504
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:106
 msgid "Podcast notifications are turned off in Preferences"
 msgstr "إشعارات البودكاست متوقفة في التفضيلات"
 
@@ -2425,6 +2428,7 @@ msgstr ""
 "لكتمه."
 
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:229
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:92
 msgid "RSS feeds"
 msgstr "خلاصات RSS"
 
@@ -2436,48 +2440,54 @@ msgstr ""
 "المقالات الجديدة في الخلاصات التي تختارها. انقر بالزر الأيمن على خلاصة في "
 "الشريط الجانبي لتفعيل إشعاراتها."
 
-#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
+#. Built anew each time it's opened, since feeds can be renamed or removed in the Sources tab.
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:55
+msgid "Feeds and podcasts"
+msgstr "الخلاصات والبودكاست"
+
+#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:248
 msgid "Quiet hours"
 msgstr "ساعات الهدوء"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:238
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:249
 msgid "Anything new during these hours only shows in the sidebar"
 msgstr "كل جديد خلال هذه الساعات يظهر في الشريط الجانبي فقط"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:243
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:254
 msgid "From"
 msgstr "من"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:247
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:258
 msgid "To"
 msgstr "إلى"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:280
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:291
 msgid "Data"
 msgstr "البيانات"
 
 #. Article content cache (MetaCache)
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:284
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:295
 msgid "Article content cache"
 msgstr "ذاكرة التخزين المؤقت لمحتوى المقالات"
 
 #. Sized off the main thread: it stats every cached file, which
 #. held up the dialog opening.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:287
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:298
 msgid "Calculating…"
 msgstr "جارٍ الحساب…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:298
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:331
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:309
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:342
 msgid "Clear"
 msgstr "مسح"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:302
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:313
 msgid "Clear article content cache?"
 msgstr "أتريد مسح ذاكرة التخزين المؤقت لمحتوى المقالات؟"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:303
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:314
 msgid ""
 "This will delete cached article content and images. Previously read articles "
 "will need to be re-downloaded."
@@ -2485,28 +2495,28 @@ msgstr ""
 "سيؤدي هذا إلى حذف محتوى المقالات وصورها المخزنة مؤقتًا. ستحتاج المقالات "
 "المقروءة سابقًا إلى التنزيل من جديد."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:304
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:337
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:348
 msgid "Clear Cache"
 msgstr "مسح ذاكرة التخزين المؤقت"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:308
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
 msgid "0 bytes"
 msgstr "0 بايت"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:309
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:320
 msgid "Cache cleared successfully"
 msgstr "مُسحت ذاكرة التخزين المؤقت بنجاح"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:330
 msgid "RSS feed cache"
 msgstr "ذاكرة التخزين المؤقت لخلاصات RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:335
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:346
 msgid "Clear RSS Feed Cache?"
 msgstr "أتريد مسح ذاكرة التخزين المؤقت لخلاصات RSS؟"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:347
 msgid ""
 "This will delete all cached RSS feed listings. Feeds will load from the "
 "network next time."
@@ -2514,46 +2524,47 @@ msgstr ""
 "سيؤدي هذا إلى حذف كل قوائم خلاصات RSS المخزنة مؤقتًا. ستُحمَّل الخلاصات من "
 "الشبكة في المرة القادمة."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:339
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:350
 msgid "0 bytes (0 articles)"
 msgstr "0 بايت (0 مقالة)"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:340
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:351
 msgid "RSS feed cache cleared"
 msgstr "مُسحت ذاكرة التخزين المؤقت لخلاصات RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:353
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:364
 msgid "Backup &amp; Restore"
 msgstr "النسخ الاحتياطي والاستعادة"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:356
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
 msgid ""
 "Export or import your custom RSS feeds and podcast subscriptions as an OPML "
 "file."
 msgstr "صدّر أو استورد خلاصات RSS المخصصة واشتراكات البودكاست كملف OPML."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:358
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:369
 msgid "Export Feeds & Podcasts"
 msgstr "تصدير الخلاصات والبودكاست"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:359
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:370
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:377
 msgid "OPML files"
 msgstr "ملفات OPML"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:361
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:372
 msgid "Exported feeds and podcasts"
 msgstr "صُدِّرت الخلاصات والبودكاست"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
 msgid "Import Feeds & Podcasts"
 msgstr "استيراد الخلاصات والبودكاست"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:378
 msgid "Importing feeds and podcasts…"
 msgstr "جارٍ استيراد الخلاصات والبودكاست…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:384
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:72
 #, c-format
 msgid "%d feed"
 msgid_plural "%d feeds"
@@ -2564,7 +2575,8 @@ msgstr[3] "%d خلاصات"
 msgstr[4] "%d خلاصة"
 msgstr[5] "%d خلاصة"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:374
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:73
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:274
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
 #, c-format
@@ -2578,33 +2590,33 @@ msgstr[4] "%d بودكاست"
 msgstr[5] "%d بودكاست"
 
 #. TRANSLATORS: e.g. "Imported 3 feeds and 1 podcast"
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:387
 #, c-format
 msgid "Imported %s and %s"
 msgstr "اُستورد %s و%s"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:383
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:394
 msgid "Export or import your article notes as a JSON file."
 msgstr "صدّر أو استورد ملاحظات مقالاتك كملف JSON."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:396
 msgid "Export Notes"
 msgstr "تصدير الملاحظات"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:386
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:397
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:404
 msgid "JSON files"
 msgstr "ملفات JSON"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:388
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:399
 msgid "Exported notes"
 msgstr "صُدِّرت الملاحظات"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:392
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:403
 msgid "Import Notes"
 msgstr "استيراد الملاحظات"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:395
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:406
 #, c-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
@@ -2615,15 +2627,15 @@ msgstr[3] "اُستوردت %d ملاحظات"
 msgstr[4] "اُستوردت %d ملاحظة"
 msgstr[5] "اُستوردت %d ملاحظة"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:405
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
 msgid "Danger Zone"
 msgstr "منطقة الخطر"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:408
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:419
 msgid "Reset app to factory settings"
 msgstr "إعادة التطبيق إلى إعدادات المصنع"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:409
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:420
 msgid ""
 "Erases all sources, saved articles, notes, settings, and cached data, then "
 "restarts Paperboy as if freshly installed."
@@ -2631,15 +2643,15 @@ msgstr ""
 "يمحو كل المصادر والمقالات المحفوظة والملاحظات والإعدادات والبيانات المؤقتة، "
 "ثم يعيد تشغيل Paperboy كأنه مثبّت للتو."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:411
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:422
 msgid "Reset"
 msgstr "إعادة الضبط"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:415
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:426
 msgid "Reset to factory settings?"
 msgstr "أتريد الإعادة إلى إعدادات المصنع؟"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:427
 msgid ""
 "This permanently deletes all sources, saved articles, notes, and settings, "
 "and cannot be undone. Paperboy will restart as if freshly installed."
@@ -2647,19 +2659,19 @@ msgstr ""
 "سيحذف هذا نهائيًا كل المصادر والمقالات المحفوظة والملاحظات والإعدادات، ولا "
 "يمكن التراجع عنه. سيُعاد تشغيل Paperboy كأنه مثبّت للتو."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:417
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:428
 msgid "Reset App"
 msgstr "إعادة ضبط التطبيق"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:433
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:444
 msgid "Experimental"
 msgstr "تجريبي"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:436
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:447
 msgid "Show article comments"
 msgstr "عرض تعليقات المقالات"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:437
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:448
 msgid ""
 "Show a comments button on the reader page for articles with a discoverable "
 "comment source (native feed, Disqus, or Hacker News discussion). Coverage is "
@@ -2668,6 +2680,14 @@ msgstr ""
 "عرض زر للتعليقات في صفحة القراءة للمقالات التي لها مصدر تعليقات يمكن اكتشافه "
 "(خلاصة أصلية أو Disqus أو نقاش في Hacker News). التغطية محدودة - كثير من "
 "المواقع لا تتيح تعليقاتها بأي من هذه الطرق."
+
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:47
+msgid "Search feeds and podcasts…"
+msgstr "ابحث في الخلاصات والبودكاست…"
+
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:84
+msgid "No matches"
+msgstr "لا توجد نتائج مطابقة"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:31
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:185
@@ -2897,11 +2917,11 @@ msgstr "تلقائي (%s)"
 msgid "Country"
 msgstr "البلد"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:267
+#: src/ui/dialogs/app/prefs/prefsRows.vala:269
 msgid "Export"
 msgstr "تصدير"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:271
+#: src/ui/dialogs/app/prefs/prefsRows.vala:273
 msgid "Import"
 msgstr "استيراد"
 
@@ -3782,7 +3802,7 @@ msgstr[5] "قراءة في %d دقيقة"
 msgid "News Source"
 msgstr "مصدر أخبار"
 
-#: src/managers/content/feedUpdateManager.vala:252
+#: src/managers/content/feedUpdateManager.vala:289
 #, c-format
 msgid "RSS feeds: %d updated"
 msgid_plural "RSS feeds: %d updated"
@@ -3952,7 +3972,7 @@ msgid "Markets Today"
 msgstr "الأسواق اليوم"
 
 #. If either piece of data failed, return Unknown
-#: src/services/cache/metaCache.vala:315 src/services/cache/metaCache.vala:374
+#: src/services/cache/metaCache.vala:314 src/services/cache/metaCache.vala:373
 #: src/services/cache/rssArticleCache.vala:541
 msgid "Unknown"
 msgstr "غير معروف"

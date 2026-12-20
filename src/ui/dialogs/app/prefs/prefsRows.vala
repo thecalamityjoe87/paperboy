@@ -92,10 +92,12 @@ public class PrefsRows : GLib.Object {
 
     // Wraps preferences content for push_subpage(). Adw.HeaderBar shows its
     // own contextual back chevron inside pushed-subpage content, so no
-    // manual back button is added (it would double up).
-    public static Adw.NavigationPage build_subpage(Adw.PreferencesPage content, string title) {
+    // manual back button is added (it would double up). `top_bar` stays in
+    // place below the header while the page scrolls.
+    public static Adw.NavigationPage build_subpage(Adw.PreferencesPage content, string title, Gtk.Widget? top_bar = null) {
         var toolbar_view = new Adw.ToolbarView();
         toolbar_view.add_top_bar(new Adw.HeaderBar());
+        if (top_bar != null) toolbar_view.add_top_bar(top_bar);
         toolbar_view.set_content(content);
         return new Adw.NavigationPage(toolbar_view, title);
     }

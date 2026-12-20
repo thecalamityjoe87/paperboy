@@ -1,3 +1,15 @@
+paperboy (0.15.2a-1) unstable; urgency=low
+
+  * Preferences: add a page listing every followed feed and podcast with a switch for its notifications
+  * FeedUpdateManager: check RSS feeds with notifications on about every 15 minutes, without slowing down for quiet ones
+  * FeedUpdateManager: compare a regenerated feed with the saved one by item, so the older items merged into it no longer make every regeneration look changed
+  * GeneratedFeedService: accept articles under /news, telling them from section pages by a date or headline in the URL
+  * GeneratedFeedService: limit how long each article page can take, try again when a page has no articles yet, and retry after a script timeout
+  * Bump the generator version, so existing generated feeds are rebuilt once
+  * Add tests for feed check intervals and generated feed comparison
+
+ -- Isaac Joseph <calamityjoe87@gmail.com>  Sat, 19 Dec 2026 00:00:00 +0000
+
 paperboy (0.15.1a-1) unstable; urgency=low
 
   * Fixed notifications being dropped on GNOME when no launcher named after the app ID is installed, as with the AppImage: use the freedesktop notification service there

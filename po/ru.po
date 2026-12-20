@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperboy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 13:12-0600\n"
+"POT-Creation-Date: 2026-12-19 17:57-0600\n"
 "PO-Revision-Date: 2026-10-05 17:13-0500\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
@@ -17,7 +17,7 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:376
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:355
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
 msgid "Feeds"
 msgstr "Ленты"
 
@@ -663,15 +663,16 @@ msgstr ""
 "выбрать категории, или подпишитесь на свои RSS-ленты."
 
 #. TRANSLATORS: shown under the headline; %s is the news outlet, e.g. "Breaking news from NPR"
-#: src/managers/ui/notificationManager.vala:169
+#: src/managers/ui/notificationManager.vala:197
 #, c-format
 msgid "Breaking news from %s"
 msgstr "Срочная новость: %s"
 
-#: src/managers/ui/notificationManager.vala:208
+#: src/managers/ui/notificationManager.vala:228
 #: src/managers/ui/sidebarManager.vala:396
 #: src/ui/controllers/myFeedExtrasController.vala:317
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:222
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:105
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:355
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:325
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:333
@@ -679,7 +680,7 @@ msgid "Podcasts"
 msgstr "Подкасты"
 
 #. TRANSLATORS: notification title, e.g. "5 new from Ars Technica"
-#: src/managers/ui/notificationManager.vala:227
+#: src/managers/ui/notificationManager.vala:259
 #, c-format
 msgid "%d new from %s"
 msgid_plural "%d new from %s"
@@ -954,7 +955,7 @@ msgstr "Закрыть статью"
 #: src/ui/components/articles/articleSheet.vala:165
 #: src/ui/components/articles/articleSheet.vala:352
 #: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1349
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
 msgid "Notes"
 msgstr "Заметки"
 
@@ -1901,7 +1902,7 @@ msgstr[1] "%d журнала"
 msgstr[2] "%d журналов"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:284
-#: src/ui/dialogs/app/prefs/prefsRows.vala:240
+#: src/ui/dialogs/app/prefs/prefsRows.vala:242
 msgid "Drag to reorder"
 msgstr "Перетащите, чтобы изменить порядок"
 
@@ -2162,6 +2163,7 @@ msgid "Notifications on for %s"
 msgstr "Уведомления включены: %s"
 
 #: src/ui/menus/sidebarMenu.vala:176
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:93
 msgid "RSS notifications are turned off in Preferences"
 msgstr "Уведомления RSS выключены в параметрах"
 
@@ -2204,6 +2206,7 @@ msgid "Shows"
 msgstr "Передачи"
 
 #: src/ui/sidebarView.vala:504
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:106
 msgid "Podcast notifications are turned off in Preferences"
 msgstr "Уведомления о подкастах выключены в параметрах"
 
@@ -2396,7 +2399,9 @@ msgstr "Срочные новости"
 
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:216
 msgid "When several major outlets report the same story, up to 3 times a day"
-msgstr "Когда несколько крупных изданий сообщают об одном и том же событии, не более 3 раз в день"
+msgstr ""
+"Когда несколько крупных изданий сообщают об одном и том же событии, не более "
+"3 раз в день"
 
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:223
 msgid ""
@@ -2406,6 +2411,7 @@ msgstr ""
 "кнопкой мыши, чтобы отключить её уведомления."
 
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:229
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:92
 msgid "RSS feeds"
 msgstr "RSS-ленты"
 
@@ -2417,48 +2423,54 @@ msgstr ""
 "Новые статьи в выбранных лентах. Щёлкните ленту на боковой панели правой "
 "кнопкой мыши, чтобы включить её уведомления."
 
-#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
+#. Built anew each time it's opened, since feeds can be renamed or removed in the Sources tab.
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:55
+msgid "Feeds and podcasts"
+msgstr "Ленты и подкасты"
+
+#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:248
 msgid "Quiet hours"
 msgstr "Тихие часы"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:238
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:249
 msgid "Anything new during these hours only shows in the sidebar"
 msgstr "Всё новое в эти часы появляется только на боковой панели"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:243
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:254
 msgid "From"
 msgstr "С"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:247
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:258
 msgid "To"
 msgstr "До"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:280
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:291
 msgid "Data"
 msgstr "Данные"
 
 #. Article content cache (MetaCache)
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:284
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:295
 msgid "Article content cache"
 msgstr "Кэш содержимого статей"
 
 #. Sized off the main thread: it stats every cached file, which
 #. held up the dialog opening.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:287
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:298
 msgid "Calculating…"
 msgstr "Вычисление…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:298
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:331
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:309
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:342
 msgid "Clear"
 msgstr "Очистить"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:302
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:313
 msgid "Clear article content cache?"
 msgstr "Очистить кэш содержимого статей?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:303
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:314
 msgid ""
 "This will delete cached article content and images. Previously read articles "
 "will need to be re-downloaded."
@@ -2466,28 +2478,28 @@ msgstr ""
 "Кэшированное содержимое и изображения статей будут удалены. Уже прочитанные "
 "статьи придётся скачать заново."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:304
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:337
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:348
 msgid "Clear Cache"
 msgstr "Очистить кэш"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:308
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
 msgid "0 bytes"
 msgstr "0 байт"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:309
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:320
 msgid "Cache cleared successfully"
 msgstr "Кэш успешно очищен"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:330
 msgid "RSS feed cache"
 msgstr "Кэш RSS-лент"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:335
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:346
 msgid "Clear RSS Feed Cache?"
 msgstr "Очистить кэш RSS-лент?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:347
 msgid ""
 "This will delete all cached RSS feed listings. Feeds will load from the "
 "network next time."
@@ -2495,19 +2507,19 @@ msgstr ""
 "Все кэшированные списки RSS-лент будут удалены. В следующий раз ленты "
 "загрузятся из сети."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:339
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:350
 msgid "0 bytes (0 articles)"
 msgstr "0 байт (0 статей)"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:340
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:351
 msgid "RSS feed cache cleared"
 msgstr "Кэш RSS-лент очищен"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:353
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:364
 msgid "Backup &amp; Restore"
 msgstr "Резервное копирование и восстановление"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:356
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
 msgid ""
 "Export or import your custom RSS feeds and podcast subscriptions as an OPML "
 "file."
@@ -2515,28 +2527,29 @@ msgstr ""
 "Экспортируйте или импортируйте свои RSS-ленты и подписки на подкасты в виде "
 "файла OPML."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:358
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:369
 msgid "Export Feeds & Podcasts"
 msgstr "Экспорт лент и подкастов"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:359
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:370
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:377
 msgid "OPML files"
 msgstr "Файлы OPML"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:361
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:372
 msgid "Exported feeds and podcasts"
 msgstr "Ленты и подкасты экспортированы"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
 msgid "Import Feeds & Podcasts"
 msgstr "Импорт лент и подкастов"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:378
 msgid "Importing feeds and podcasts…"
 msgstr "Импорт лент и подкастов…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:384
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:72
 #, c-format
 msgid "%d feed"
 msgid_plural "%d feeds"
@@ -2544,7 +2557,8 @@ msgstr[0] "%d лента"
 msgstr[1] "%d ленты"
 msgstr[2] "%d лент"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:374
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:73
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:274
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
 #, c-format
@@ -2555,33 +2569,33 @@ msgstr[1] "%d подкаста"
 msgstr[2] "%d подкастов"
 
 #. TRANSLATORS: e.g. "Imported 3 feeds and 1 podcast"
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:387
 #, c-format
 msgid "Imported %s and %s"
 msgstr "Импортировано: %s и %s"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:383
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:394
 msgid "Export or import your article notes as a JSON file."
 msgstr "Экспортируйте или импортируйте заметки к статьям в виде файла JSON."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:396
 msgid "Export Notes"
 msgstr "Экспортировать заметки"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:386
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:397
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:404
 msgid "JSON files"
 msgstr "Файлы JSON"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:388
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:399
 msgid "Exported notes"
 msgstr "Заметки экспортированы"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:392
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:403
 msgid "Import Notes"
 msgstr "Импортировать заметки"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:395
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:406
 #, c-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
@@ -2589,15 +2603,15 @@ msgstr[0] "Импортирована %d заметка"
 msgstr[1] "Импортировано %d заметки"
 msgstr[2] "Импортировано %d заметок"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:405
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
 msgid "Danger Zone"
 msgstr "Опасная зона"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:408
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:419
 msgid "Reset app to factory settings"
 msgstr "Сбросить приложение к заводским настройкам"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:409
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:420
 msgid ""
 "Erases all sources, saved articles, notes, settings, and cached data, then "
 "restarts Paperboy as if freshly installed."
@@ -2605,15 +2619,15 @@ msgstr ""
 "Удаляет все источники, сохранённые статьи, заметки, настройки и кэшированные "
 "данные, а затем перезапускает Paperboy, как после новой установки."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:411
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:422
 msgid "Reset"
 msgstr "Сбросить"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:415
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:426
 msgid "Reset to factory settings?"
 msgstr "Сбросить к заводским настройкам?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:427
 msgid ""
 "This permanently deletes all sources, saved articles, notes, and settings, "
 "and cannot be undone. Paperboy will restart as if freshly installed."
@@ -2622,19 +2636,19 @@ msgstr ""
 "безвозвратно. Это действие нельзя отменить. Paperboy перезапустится, как "
 "после новой установки."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:417
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:428
 msgid "Reset App"
 msgstr "Сбросить приложение"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:433
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:444
 msgid "Experimental"
 msgstr "Экспериментальные"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:436
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:447
 msgid "Show article comments"
 msgstr "Показывать комментарии к статьям"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:437
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:448
 msgid ""
 "Show a comments button on the reader page for articles with a discoverable "
 "comment source (native feed, Disqus, or Hacker News discussion). Coverage is "
@@ -2644,6 +2658,14 @@ msgstr ""
 "источником комментариев (собственная лента, Disqus или обсуждение на Hacker "
 "News). Охват ограничен — многие сайты не предоставляют комментарии ни одним "
 "из этих способов."
+
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:47
+msgid "Search feeds and podcasts…"
+msgstr "Искать ленты и подкасты…"
+
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:84
+msgid "No matches"
+msgstr "Ничего не найдено"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:31
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:185
@@ -2879,11 +2901,11 @@ msgstr "Автоматически (%s)"
 msgid "Country"
 msgstr "Страна"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:267
+#: src/ui/dialogs/app/prefs/prefsRows.vala:269
 msgid "Export"
 msgstr "Экспорт"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:271
+#: src/ui/dialogs/app/prefs/prefsRows.vala:273
 msgid "Import"
 msgstr "Импорт"
 
@@ -3752,7 +3774,7 @@ msgstr[2] "%d мин чтения"
 msgid "News Source"
 msgstr "Источник новостей"
 
-#: src/managers/content/feedUpdateManager.vala:252
+#: src/managers/content/feedUpdateManager.vala:289
 #, c-format
 msgid "RSS feeds: %d updated"
 msgid_plural "RSS feeds: %d updated"
@@ -3916,7 +3938,7 @@ msgid "Markets Today"
 msgstr "Рынки сегодня"
 
 #. If either piece of data failed, return Unknown
-#: src/services/cache/metaCache.vala:315 src/services/cache/metaCache.vala:374
+#: src/services/cache/metaCache.vala:314 src/services/cache/metaCache.vala:373
 #: src/services/cache/rssArticleCache.vala:541
 msgid "Unknown"
 msgstr "Неизвестно"

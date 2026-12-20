@@ -22,11 +22,12 @@ using Gee;
  * FeedUpdateManager - background refresh scheduler for followed RSS feeds.
  *
  * Each feed has its own due time instead of everything refreshing in one burst:
- * last successful refresh + an interval that stretches for feeds that rarely change,
- * plus per-feed jitter and exponential backoff after failures. A tick every minute
- * dispatches a few due true feeds (cheap conditional GETs) and at most one generated
- * feed (a WebKit page load). Paused while the window is hidden, unless background
- * mode is on, and slowed down on metered connections and in power-saver mode.
+ * last successful refresh + an interval that stretches for feeds that rarely change
+ * (and is kept short for feeds with notifications on), plus per-feed jitter and
+ * exponential backoff after failures. A tick every minute dispatches a few due true
+ * feeds (cheap conditional GETs) and at most one generated feed (a WebKit page load).
+ * Paused while the window is hidden, unless background mode is on, and slowed down on
+ * metered connections and in power-saver mode.
  */
 public class FeedUpdateManager : GLib.Object {
     private weak NewsWindow window;
@@ -54,6 +55,8 @@ public class FeedUpdateManager : GLib.Object {
     private const int64 REDISPATCH_GUARD_SECONDS = 5 * 60;
     private const int64 REQUEST_EXPIRES_SECONDS = 30 * 60;
     private const int64 GENERATED_MIN_INTERVAL_SECONDS = 60 * 60;
+    // Feeds with notifications on are checked at least this often, so the news is still new.
+    private const int64 NOTIFYING_INTERVAL_SECONDS = 15 * 60;
     private const int64 MAX_INTERVAL_SECONDS = 24 * 60 * 60;
     private const int64 CONSTRAINED_SLOWDOWN = 4;
     private const int MAX_FEED_ITEMS = 100;
@@ -163,29 +166,39 @@ public class FeedUpdateManager : GLib.Object {
         }
     }
 
-    private int64 base_interval_for(Paperboy.RssSource source, int64 base_interval) {
-        int64 interval = source.url.has_prefix("file://")
-            ? int64.max(base_interval, GENERATED_MIN_INTERVAL_SECONDS)
-            : base_interval;
-        return is_constrained() ? interval * CONSTRAINED_SLOWDOWN : interval;
+    private bool is_notifying(Paperboy.RssSource source) {
+        var prefs = window.prefs;
+        return prefs.notifications_enabled && prefs.notifications_rss
+            && prefs.feed_notifications_enabled(Managers.NotificationManager.feed_key(source));
     }
 
-    private int64 next_due_at(Paperboy.RssSource source, int64 now, int64 base_interval) {
-        int64 base_for = base_interval_for(source, base_interval);
+    // Seconds between checks of a feed that's working, before any slowdown for being quiet.
+    public static int64 base_check_interval(int64 update_interval, bool generated, bool notifying, bool constrained) {
+        int64 interval = update_interval;
+        // Generating a feed takes a page load, too heavy to do every few minutes.
+        if (generated) interval = int64.max(update_interval, GENERATED_MIN_INTERVAL_SECONDS);
+        else if (notifying) interval = int64.min(update_interval, NOTIFYING_INTERVAL_SECONDS);
+        return constrained ? interval * CONSTRAINED_SLOWDOWN : interval;
+    }
+
+    // Feeds that haven't changed in a while get checked less often, unless they notify.
+    public static int64 check_interval(int64 base_interval, bool notifying, int64 last_changed_at, int64 now) {
+        if (notifying || last_changed_at <= 0) return base_interval;
+        int64 max_interval = int64.max(base_interval, int64.min(base_interval * 8, MAX_INTERVAL_SECONDS));
+        return int64.max(base_interval, int64.min((now - last_changed_at) / 4, max_interval));
+    }
+
+    private int64 next_due_at(Paperboy.RssSource source, int64 now, int64 update_interval) {
+        bool notifying = is_notifying(source);
+        int64 base_interval = base_check_interval(update_interval, source.url.has_prefix("file://"), notifying, is_constrained());
 
         if (source.failure_count > 0) {
-            int64 backoff = int64.min(base_for << int.min(source.failure_count - 1, 10), MAX_INTERVAL_SECONDS);
+            int64 backoff = int64.min(base_interval << int.min(source.failure_count - 1, 10), MAX_INTERVAL_SECONDS);
             return source.last_failure_at + backoff;
         }
         if (outdated_urls.contains(source.url) || feed_file_missing(source)) return 0;
 
-        // Feeds that haven't changed in a while get checked less often.
-        int64 interval = base_for;
-        if (source.last_changed_at > 0) {
-            int64 max_interval = int64.max(base_for, int64.min(base_for * 8, MAX_INTERVAL_SECONDS));
-            interval = (now - source.last_changed_at) / 4;
-            interval = int64.max(base_for, int64.min(interval, max_interval));
-        }
+        int64 interval = check_interval(base_interval, notifying, source.last_changed_at, now);
         int64 jitter = (int64) (source.url.hash() % (uint) int64.max(1, interval / 10));
         return source.last_fetched_at + interval + jitter;
     }
@@ -444,22 +457,10 @@ public class FeedUpdateManager : GLib.Object {
                             old_file.load_contents(null, out old_contents, null);
                             string old_feed = (string) old_contents;
 
-                            // Compare feeds by checking if they have the same items
-                            // We'll use a simple heuristic: compare item count and a hash of GUIDs/links
-                            if (RssValidatorUtils.is_valid_rss(old_feed, out error)) {
-                                int old_item_count = RssValidatorUtils.get_item_count(old_feed);
-
-                                if (old_item_count == item_count) {
-                                    // Same number of items - do a deeper comparison
-                                    // Extract GUIDs/links from both feeds and compare
-                                    string old_signature = extract_feed_signature(old_feed);
-                                    string new_signature = extract_feed_signature(gen_feed);
-
-                                    if (old_signature == new_signature && !generator_outdated(old_feed)) {
-                                        content_changed = false;
-                                        GLib.print("  ⏭  Skipping %s - content unchanged (%d items)\n", source.name, item_count);
-                                    }
-                                }
+                            if (RssValidatorUtils.is_valid_rss(old_feed, out error)
+                                && !generator_outdated(old_feed) && !has_new_items(old_feed, gen_feed)) {
+                                content_changed = false;
+                                GLib.print("  ⏭  Skipping %s - content unchanged (%d items)\n", source.name, item_count);
                             }
                         }
                     } catch (Error e) {
@@ -772,53 +773,36 @@ public class FeedUpdateManager : GLib.Object {
         try_podcastindex_name_search(source, confirmed_url);
     }
 
-    /**
-     * Extract a signature from an RSS feed based on item GUIDs/links
-     * This is used to determine if feed content has changed
-     * @param feed_xml The RSS feed XML content
-     * @return A signature string representing the feed's items
-     */
-    private string extract_feed_signature(string feed_xml) {
-        var signature = new StringBuilder();
-        
-        Xml.Doc* doc = RssValidatorUtils.parse_feed_xml(feed_xml);
-        if (doc == null) {
-            return "";
+    // Whether a regenerated feed has anything the saved one doesn't. The saved one also
+    // holds older items merged in over time, so it's normally the longer of the two.
+    public static bool has_new_items(string old_feed, string new_feed) {
+        var known = item_signatures(old_feed);
+        foreach (var signature in item_signatures(new_feed)) {
+            if (!known.contains(signature)) return true;
         }
+        return false;
+    }
+
+    private static Gee.HashSet<string> item_signatures(string feed_xml) {
+        var signatures = new Gee.HashSet<string>();
+        Xml.Doc* doc = RssValidatorUtils.parse_feed_xml(feed_xml);
+        if (doc == null) return signatures;
 
         Xml.Node* root = doc->get_root_element();
-        if (root == null) {
-            delete doc;
-            return "";
-        }
-
-        // Find all <item> or <entry> elements
-        for (Xml.Node* node = root->children; node != null; node = node->next) {
+        for (Xml.Node* node = root != null ? root->children : null; node != null; node = node->next) {
             if (node->type != Xml.ElementType.ELEMENT_NODE) continue;
-
-            // Handle RSS <channel> wrapper
             if (node->name == "channel") {
                 for (Xml.Node* item = node->children; item != null; item = item->next) {
-                    if (item->type != Xml.ElementType.ELEMENT_NODE) continue;
-                    if (item->name == "item") {
-                        extract_item_signature(item, signature);
-                    }
+                    if (item->type == Xml.ElementType.ELEMENT_NODE && item->name == "item") signatures.add(item_signature(item));
                 }
-            }
-            // Handle Atom <entry> elements directly under root
-            else if (node->name == "entry") {
-                extract_item_signature(node, signature);
+            } else if (node->name == "entry") {
+                signatures.add(item_signature(node));
             }
         }
-
         delete doc;
-        
-        return signature.str;
+        return signatures;
     }
-    
-    /**
-     * Extract signature from a single RSS item or Atom entry
-     */
+
     // Generated feed file written by an older version of the generator.
     private bool is_outdated_generated_feed(Paperboy.RssSource source) {
         if (!source.url.has_prefix("file://")) return false;
@@ -835,12 +819,11 @@ public class FeedUpdateManager : GLib.Object {
         return !feed_xml.contains("<generator>" + Paperboy.GeneratedFeedService.GENERATOR_VERSION + "</generator>");
     }
 
-    private void extract_item_signature(Xml.Node* item, StringBuilder signature) {
+    // Dates are included so a regeneration that newly finds them isn't treated as unchanged.
+    private static string item_signature(Xml.Node* item) {
+        var signature = new StringBuilder();
         for (Xml.Node* child = item->children; child != null; child = child->next) {
             if (child->type != Xml.ElementType.ELEMENT_NODE) continue;
-            
-            // Look for GUID, link, or id elements
-            // Dates included so a regeneration that newly finds them isn't treated as unchanged.
             if (child->name == "guid" || child->name == "link" || child->name == "id" ||
                 child->name == "pubDate" || child->name == "published" || child->name == "updated") {
                 string? content = child->get_content();
@@ -850,15 +833,16 @@ public class FeedUpdateManager : GLib.Object {
                 }
             }
         }
+        return signature.str;
     }
-    
+
     /**
      * Merge two RSS feeds, combining items from both while avoiding duplicates
      * @param old_feed The old RSS feed XML
      * @param new_feed The new RSS feed XML
      * @return Merged RSS feed XML with items from both feeds
      */
-    private string merge_rss_feeds(string old_feed, string new_feed) {
+    public static string merge_rss_feeds(string old_feed, string new_feed) {
         try {
             // Parse both feeds
             Xml.Doc* old_doc = RssValidatorUtils.parse_feed_xml(old_feed);
@@ -955,7 +939,7 @@ public class FeedUpdateManager : GLib.Object {
      * @param item The RSS item node
      * @return The item's unique identifier or null
      */
-    private string? extract_item_id(Xml.Node* item) {
+    private static string? extract_item_id(Xml.Node* item) {
         for (Xml.Node* child = item->children; child != null; child = child->next) {
             if (child->type != Xml.ElementType.ELEMENT_NODE) continue;
 

@@ -232,6 +232,17 @@ public class AppPrefsPage : Adw.PreferencesPage {
         rss_row.notify["active"].connect(() => { prefs.notifications_rss = rss_row.get_active(); });
         group.add(rss_row);
 
+        // Built anew each time it's opened, since feeds can be renamed or removed in the Sources tab.
+        var choose_row = new Adw.ActionRow();
+        choose_row.set_title(_("Feeds and podcasts"));
+        // Also runs on the way back from that page or the Sources tab
+        choose_row.map.connect(() => choose_row.set_subtitle(NotificationPrefsPage.summary(prefs)));
+        PrefsRows.make_nav_row(ctx.dialog, choose_row, () => NotificationPrefsPage.build(prefs));
+        group.add(choose_row);
+        foreach (var row in new Adw.SwitchRow[] { podcasts_row, rss_row }) {
+            row.notify["active"].connect(() => choose_row.set_subtitle(NotificationPrefsPage.summary(prefs)));
+        }
+
         // Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
         var quiet_row = new Adw.SwitchRow();
         quiet_row.set_title(_("Quiet hours"));
@@ -252,7 +263,7 @@ public class AppPrefsPage : Adw.PreferencesPage {
             quiet_row.bind_property("active", row, "visible", GLib.BindingFlags.SYNC_CREATE);
         }
 
-        foreach (var row in new Gtk.Widget[] { breaking_row, podcasts_row, rss_row, quiet_row, start_row, end_row }) {
+        foreach (var row in new Gtk.Widget[] { breaking_row, podcasts_row, rss_row, choose_row, quiet_row, start_row, end_row }) {
             enabled_row.bind_property("active", row, "sensitive", GLib.BindingFlags.SYNC_CREATE);
         }
         return group;
