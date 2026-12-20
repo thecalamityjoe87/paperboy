@@ -1,24 +1,38 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Usage: ./packaging/appimage/build-appimage.sh [AppImageBase] [--meson-version|-M]
+# Usage: ./packaging/appimage/build-appimage.sh [AppImageBase] [--release|--debug] [--meson-version|-M]
 # Examples:
-#   ./packaging/appimage/build-appimage.sh                -> paperboy-<ver>-<arch>.AppImage (if meson version found)
-#   ./packaging/appimage/build-appimage.sh paperboy       -> paperboy.AppImage
-#   ./packaging/appimage/build-appimage.sh paperboy -M    -> paperboy-<ver>-<arch>.AppImage
+#   ./packaging/appimage/build-appimage.sh                -> paperboy.AppImage
+#   ./packaging/appimage/build-appimage.sh -M             -> paperboy-<ver>-<arch>.AppImage
+#   ./packaging/appimage/build-appimage.sh -M --debug     -> paperboy-<ver>-debug-<arch>.AppImage
+#   ./packaging/appimage/build-appimage.sh mybuild        -> mybuild.AppImage
+# --release (the default) compiles an optimized, stripped binary in build-release/.
+# --debug compiles the everyday build/ folder and keeps its debug info.
 # Default base name (when not provided) is `paperboy`.
 APP_BASE_DEFAULT="paperboy"
 USE_MESON_VERSION=0
+BUILD_TYPE="release"
 APP_BASE=""
 
-# Simple args parsing: accept one optional non-flag base name and a --meson-version / -M flag
+# Simple args parsing: accept one optional non-flag base name and the flags above
 for arg in "$@"; do
   case "$arg" in
     --meson-version|-M)
       USE_MESON_VERSION=1
       ;;
+    --release)
+      BUILD_TYPE="release"
+      ;;
+    --debug)
+      BUILD_TYPE="debug"
+      ;;
     --help|-h)
-      echo "Usage: $0 [AppImageBase] [--meson-version|-M]" && exit 0
+      echo "Usage: $0 [AppImageBase] [--release|--debug] [--meson-version|-M]" && exit 0
+      ;;
+    -*)
+      echo "Unknown option: $arg (see --help)" >&2
+      exit 1
       ;;
     *)
       # First non-flag arg is treated as base name
@@ -34,25 +48,32 @@ if [ -z "$APP_BASE" ]; then
   APP_BASE="$APP_BASE_DEFAULT"
 fi
 
+# Marks debug AppImages, so one can't be mistaken for a release
+SUFFIX=""
+if [ "$BUILD_TYPE" = "debug" ]; then
+  SUFFIX="-debug"
+fi
 
-
-# If user passed a full filename (ending with .AppImage) as the single positional
-# arg and did not request meson versioning, allow using that directly.
-if [ "$#" -eq 1 ] && [ "$USE_MESON_VERSION" -eq 0 ] && [[ "$APP_BASE" == *.AppImage || "$APP_BASE" == *.appimage ]]; then
+# If user passed a full filename (ending with .AppImage) and did not request
+# meson versioning, use that directly.
+if [ "$USE_MESON_VERSION" -eq 0 ] && [[ "$APP_BASE" == *.AppImage || "$APP_BASE" == *.appimage ]]; then
   APP="$APP_BASE"
 else
-  APP="${APP_BASE}.AppImage"
+  APP="${APP_BASE}${SUFFIX}.AppImage"
 fi
 
 # When run from packaging/appimage, repository root is two levels up
 ROOT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
-BUILD_DIR="$ROOT_DIR/build"
+if [ "$BUILD_TYPE" = "release" ]; then
+  BUILD_DIR="$ROOT_DIR/build-release"
+else
+  BUILD_DIR="$ROOT_DIR/build"
+fi
 APPDIR="$ROOT_DIR/AppDir"
 
-# If the user requested meson-based versioning (or provided no explicit filename),
-# try to read the project version from meson.build and use it to set a sensible
-# output filename like `paperboy-<version>-<arch>.AppImage`.
-if [ "$USE_MESON_VERSION" -eq 1 ] || ( [ "$#" -eq 0 ] && [ -z "$APP_BASE" ] ); then
+# If the user requested meson-based versioning, try to read the project version
+# from meson.build and use it to set a sensible output filename like `paperboy-<version>-<arch>.AppImage`.
+if [ "$USE_MESON_VERSION" -eq 1 ]; then
   # Normalize host architecture for inclusion in the filename
   UNAME_M=$(uname -m)
   case "$UNAME_M" in
@@ -67,14 +88,21 @@ if [ "$USE_MESON_VERSION" -eq 1 ] || ( [ "$#" -eq 0 ] && [ -z "$APP_BASE" ] ); t
   if [ -f "$MESON_FILE" ]; then
     VERSION=$(sed -n "s/.*version *: *'\([^']*\)'.*/\1/p" "$MESON_FILE" | head -n1)
     if [ -n "$VERSION" ]; then
-      APP="${APP_BASE}-${VERSION}-${ARCH}.AppImage"
+      APP="${APP_BASE}-${VERSION}${SUFFIX}-${ARCH}.AppImage"
     else
-      APP="${APP_BASE}-${ARCH}.AppImage"
+      APP="${APP_BASE}${SUFFIX}-${ARCH}.AppImage"
     fi
   else
-    APP="${APP_BASE}-${ARCH}.AppImage"
+    APP="${APP_BASE}${SUFFIX}-${ARCH}.AppImage"
   fi
 fi
+
+# Compile first, so a failed build leaves the previous AppDir alone
+if [ ! -f "$BUILD_DIR/build.ninja" ]; then
+  meson setup "$BUILD_DIR" "$ROOT_DIR" --buildtype="$BUILD_TYPE"
+fi
+echo "Compiling the $BUILD_TYPE build in $BUILD_DIR"
+meson compile -C "$BUILD_DIR"
 
 echo "Building AppDir at $APPDIR"
 rm -rf "$APPDIR"
@@ -89,11 +117,13 @@ mkdir -p "$APPDIR/usr/share/paperboy/images"
 # Copy the built binary
 if [ ! -x "$BUILD_DIR/paperboy" ]; then
   echo "Error: built binary not found at $BUILD_DIR/paperboy"
-  echo "Run: ninja -C build/"
   exit 1
 fi
 cp "$BUILD_DIR/paperboy" "$APPDIR/usr/bin/paperboy"
 chmod +x "$APPDIR/usr/bin/paperboy"
+if [ "$BUILD_TYPE" = "release" ]; then
+  strip "$APPDIR/usr/bin/paperboy"
+fi
 
 # Copy adblock stylesheet into AppDir data dir so DataPaths finds it at runtime
 if [ -f "$ROOT_DIR/data/resources/adblock.css" ]; then
@@ -139,7 +169,7 @@ done
 DESKTOP_SRC="$BUILD_DIR/io.github.thecalamityjoe87.Paperboy.desktop"
 if [ ! -f "$DESKTOP_SRC" ]; then
   echo "Error: built desktop file not found at $DESKTOP_SRC"
-  echo "Run: ninja -C build/"
+  echo "Run: meson compile -C $BUILD_DIR"
   exit 1
 fi
 cp "$DESKTOP_SRC" "$APPDIR/usr/share/applications/io.github.thecalamityjoe87.Paperboy.desktop"

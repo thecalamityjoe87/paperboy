@@ -5,6 +5,7 @@
 - Fixed feeds generated from a website leaving out many of its main stories, on sites that keep their articles under "/news"
 - Fixed generated feeds sometimes failing to update because one article page didn't respond, or because the site was still loading
 - Generated feeds with nothing new are no longer counted as updated, and quiet ones are checked less often
+- Paperboy is now released as an optimized release build instead of a debug build, so you may notice it running faster
 
 # v0.15.1a - Notification Fix for the AppImage, and Notification Icons
 
