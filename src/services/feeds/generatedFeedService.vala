@@ -62,13 +62,14 @@ namespace Paperboy {
             run(job.url, (owned) job.on_done);
         }
         // Bump when extraction improves; older feed files get regenerated once (see FeedUpdateManager).
-        public const string GENERATOR_VERSION = "Paperboy 2";
-        // Only a failed/timed-out page load is worth retrying right away; anything later is deterministic.
+        public const string GENERATOR_VERSION = "Paperboy 3";
+        // Timeouts and failed loads are usually gone on a second try with a fresh page.
         public const string LOAD_TIMEOUT_ERROR = "Timed out waiting for page to load";
         public const string LOAD_FAILED_ERROR = "Failed to load page";
+        public const string JS_TIMEOUT_ERROR = "JavaScript execution timeout";
 
         public static bool is_retryable_error(string? error) {
-            return error != null && (error == LOAD_TIMEOUT_ERROR || error.has_prefix(LOAD_FAILED_ERROR));
+            return error != null && (error == LOAD_TIMEOUT_ERROR || error == JS_TIMEOUT_ERROR || error.has_prefix(LOAD_FAILED_ERROR));
         }
 
         private const uint SETTLE_DELAY_MS = 2000;
@@ -76,8 +77,11 @@ namespace Paperboy {
         // per-candidate title-verification fetches (up to 20, in parallel)
         // that run after the page settles.
         private const uint OVERALL_TIMEOUT_MS = 35000;
-        // Heavy homepages (e.g. AP News) take 11-13s to extract.
-        private const uint JS_TIMEOUT_MS = 20000;
+        // For every extraction attempt together. Heavy homepages (e.g. AP News) take 11-13s.
+        private const uint JS_TIMEOUT_MS = 30000;
+        // A page can still be rendering, or be a browser check that reloads into the real one.
+        private const int MAX_EXTRACT_ATTEMPTS = 3;
+        private const uint EMPTY_RETRY_DELAY_MS = 3000;
 
         // Mirrors html2rss's own priority order: JSON-LD article data first
         // (most sites that have it give clean title/link/image/date),
@@ -112,8 +116,14 @@ namespace Paperboy {
 
             var RE_DATE_PATH = /\/\d{4}\/\d{1,2}\/\d{1,2}\//;
             var RE_ARTICLE_PATH = /\/(article|articles|story|stories|entry)\/|\/\d{4}-\d{2}-\d{2}/i;
-            var SECTION_KEYWORDS = ['/news', '/section/', '/category/', '/topic/', '/topics/', '/tag/', '/tags/'];
-            // Same shape html2rss's is_listing_page used: reject the
+            var SECTION_KEYWORDS = ['/section/', '/category/', '/topic/', '/topics/', '/tag/', '/tags/'];
+            // Many sites keep their articles under /news too. Those have a dated URL or a
+            // headline in it (4+ words), where a section has a short name.
+            function isArticleUnderNews(path) {
+                return /\/\d{4}\/\d{1,2}\//.test(path) || RE_ARTICLE_PATH.test(path)
+                    || path.split('/').some(function(s) { return s.split('-').length >= 4; });
+            }
+            // Based on html2rss's is_listing_page: reject the
             // homepage, section/category index pages, and any short (<=2
             // segment) path that doesn't look like an article/dated URL -
             // this is what keeps nav links and section fronts out of the feed.
@@ -125,6 +135,7 @@ namespace Paperboy {
                 for (var i = 0; i < SECTION_KEYWORDS.length; i++) {
                     if (lower.indexOf(SECTION_KEYWORDS[i]) !== -1) return true;
                 }
+                if (lower.indexOf('/news') !== -1) return !isArticleUnderNews(lower);
                 var segs = path.split('/').filter(function(s) { return s.length > 0; });
                 if (segs.length <= 2 && !RE_DATE_PATH.test(path) && !RE_ARTICLE_PATH.test(path)) return true;
                 return false;
@@ -307,11 +318,21 @@ namespace Paperboy {
                 // lightweight text fetch (no JS execution needed, just the
                 // static <head> metadata), run in parallel so this stays
                 // fast even for ~20 candidates.
-                await Promise.all(candidates.map(function(cand) {
-                    return fetch(cand.link).then(function(resp) {
+                // One that never answers must not hold up the rest. Not an abort signal,
+                // since sites that wrap fetch() may ignore it.
+                var PAGE_TIMEOUT_MS = 12000;
+                function fetchPage(link) {
+                    var page = fetch(link).then(function(resp) {
                         if (!resp.ok) throw new Error('bad status ' + resp.status);
                         return resp.text();
-                    }).then(function(html) {
+                    });
+                    var timeout = new Promise(function(resolve, reject) {
+                        setTimeout(function() { reject(new Error('timed out')); }, PAGE_TIMEOUT_MS);
+                    });
+                    return Promise.race([page, timeout]);
+                }
+                await Promise.all(candidates.map(function(cand) {
+                    return fetchPage(cand.link).then(function(html) {
                         var meta = extractPageMeta(html);
                         var title = (meta && meta.title) ? meta.title : cand.fallbackTitle;
                         var image = (meta && meta.image) ? meta.image : cand.fallbackImage;
@@ -399,10 +420,6 @@ namespace Paperboy {
                 Timeout.add(SETTLE_DELAY_MS, () => {
                     if (done) return false;
 
-                    // call_async_javascript_function() wraps `body` in an async
-                    // function and awaits its returned Promise itself -
-                    // evaluate_javascript() does not: it hands back the Promise
-                    // object as-is, which fails with "Unsupported result type".
                     GLib.print("GeneratedFeedService: calling JS extraction for %s\n", url);
                     // The page has loaded; from here only the JS timeout applies.
                     if (timeout_id != 0) {
@@ -412,31 +429,16 @@ namespace Paperboy {
                     uint js_timeout_id = Timeout.add(JS_TIMEOUT_MS, () => {
                         if (!done) {
                             GLib.warning("GeneratedFeedService: JS timeout for %s", url);
-                            finish(false, null, "JavaScript execution timeout");
+                            finish(false, null, JS_TIMEOUT_ERROR);
                         }
                         return false;
                     });
 
-                    webview.call_async_javascript_function.begin(EXTRACT_JS, -1, null, null, null, js_cancellable, (obj, res) => {
-                        GLib.print("GeneratedFeedService: JS extraction callback fired\n");
+                    extract_items.begin(webview, url, js_cancellable, (obj, res) => {
+                        var items = extract_items.end(res);
                         if (done) return;
-
-                        string? json_str = null;
-                        try {
-                            GLib.print("GeneratedFeedService: ending JS call\n");
-                            var value = webview.call_async_javascript_function.end(res);
-                            GLib.print("GeneratedFeedService: converting to string\n");
-                            json_str = value.to_string();
-                            GLib.print("GeneratedFeedService: JSON string obtained: %s\n", json_str.substring(0, int.min(100, json_str.length)));
-                        } catch (GLib.Error e) {
-                            GLib.warning("GeneratedFeedService: JS evaluation failed for %s: %s", url, e.message);
-                        }
-
-                        GLib.print("GeneratedFeedService: removing timeouts\n");
                         Source.remove(js_timeout_id);
 
-                        GLib.print("GeneratedFeedService: parsing items\n");
-                        var items = parse_items(json_str);
                         GLib.print("GeneratedFeedService: extracted %d item(s) from %s\n", items.size, url);
                         if (items.size == 0) {
                             finish(false, null, "No articles found");
@@ -469,6 +471,29 @@ namespace Paperboy {
             });
 
             webview.load_uri(url);
+        }
+
+        // Tries again on the same page if nothing turns up, until canceled or out of attempts.
+        private static async Gee.ArrayList<GeneratedFeedItem> extract_items(WebKit.WebView webview, string url, GLib.Cancellable cancellable) {
+            for (int attempt = 1; ; attempt++) {
+                string? json_str = null;
+                try {
+                    // Awaits the Promise the script returns. evaluate_javascript() hands it back
+                    // as-is, which fails with "Unsupported result type".
+                    var value = yield webview.call_async_javascript_function(EXTRACT_JS, -1, null, null, null, cancellable);
+                    json_str = value.to_string();
+                } catch (GLib.Error e) {
+                    if (!cancellable.is_cancelled()) GLib.warning("GeneratedFeedService: JS evaluation failed for %s: %s", url, e.message);
+                }
+
+                var items = parse_items(json_str);
+                if (items.size > 0 || attempt >= MAX_EXTRACT_ATTEMPTS || cancellable.is_cancelled()) return items;
+
+                GLib.print("GeneratedFeedService: nothing on %s yet, trying again\n", url);
+                GLib.Timeout.add(EMPTY_RETRY_DELAY_MS, extract_items.callback);
+                yield;
+                if (cancellable.is_cancelled()) return items;
+            }
         }
 
         private static Gee.ArrayList<GeneratedFeedItem> parse_items(string? json_str) {

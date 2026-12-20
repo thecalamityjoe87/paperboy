@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperboy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 13:12-0600\n"
+"POT-Creation-Date: 2026-12-19 17:57-0600\n"
 "PO-Revision-Date: 2026-10-05 18:38-0500\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:376
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:355
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
 msgid "Feeds"
 msgstr "Nguồn cấp"
 
@@ -645,15 +645,16 @@ msgstr ""
 "nguồn cấp RSS tùy chọn."
 
 #. TRANSLATORS: shown under the headline; %s is the news outlet, e.g. "Breaking news from NPR"
-#: src/managers/ui/notificationManager.vala:169
+#: src/managers/ui/notificationManager.vala:197
 #, c-format
 msgid "Breaking news from %s"
 msgstr "Tin nóng từ %s"
 
-#: src/managers/ui/notificationManager.vala:208
+#: src/managers/ui/notificationManager.vala:228
 #: src/managers/ui/sidebarManager.vala:396
 #: src/ui/controllers/myFeedExtrasController.vala:317
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:222
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:105
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:355
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:325
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:333
@@ -661,7 +662,7 @@ msgid "Podcasts"
 msgstr "Podcast"
 
 #. TRANSLATORS: notification title, e.g. "5 new from Ars Technica"
-#: src/managers/ui/notificationManager.vala:227
+#: src/managers/ui/notificationManager.vala:259
 #, c-format
 msgid "%d new from %s"
 msgid_plural "%d new from %s"
@@ -934,7 +935,7 @@ msgstr "Đóng bài viết"
 #: src/ui/components/articles/articleSheet.vala:165
 #: src/ui/components/articles/articleSheet.vala:352
 #: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1349
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
 msgid "Notes"
 msgstr "Ghi chú"
 
@@ -1871,7 +1872,7 @@ msgid_plural "%d magazines"
 msgstr[0] "%d tạp chí"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:284
-#: src/ui/dialogs/app/prefs/prefsRows.vala:240
+#: src/ui/dialogs/app/prefs/prefsRows.vala:242
 msgid "Drag to reorder"
 msgstr "Kéo để sắp xếp lại"
 
@@ -2126,6 +2127,7 @@ msgid "Notifications on for %s"
 msgstr "Đã bật thông báo cho %s"
 
 #: src/ui/menus/sidebarMenu.vala:176
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:93
 msgid "RSS notifications are turned off in Preferences"
 msgstr "Thông báo RSS đang tắt trong Tùy chỉnh"
 
@@ -2168,6 +2170,7 @@ msgid "Shows"
 msgstr "Chương trình"
 
 #: src/ui/sidebarView.vala:504
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:106
 msgid "Podcast notifications are turned off in Preferences"
 msgstr "Thông báo podcast đang tắt trong Tùy chỉnh"
 
@@ -2366,6 +2369,7 @@ msgstr ""
 "trong thanh bên để tắt thông báo."
 
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:229
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:92
 msgid "RSS feeds"
 msgstr "Nguồn cấp RSS"
 
@@ -2377,48 +2381,54 @@ msgstr ""
 "Bài viết mới trong các nguồn cấp bạn chọn. Nhấp chuột phải vào nguồn cấp "
 "trong thanh bên để bật thông báo."
 
-#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
+#. Built anew each time it's opened, since feeds can be renamed or removed in the Sources tab.
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:55
+msgid "Feeds and podcasts"
+msgstr "Nguồn cấp và podcast"
+
+#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:248
 msgid "Quiet hours"
 msgstr "Giờ yên tĩnh"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:238
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:249
 msgid "Anything new during these hours only shows in the sidebar"
 msgstr "Nội dung mới trong những giờ này chỉ hiện ở thanh bên"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:243
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:254
 msgid "From"
 msgstr "Từ"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:247
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:258
 msgid "To"
 msgstr "Đến"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:280
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:291
 msgid "Data"
 msgstr "Dữ liệu"
 
 #. Article content cache (MetaCache)
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:284
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:295
 msgid "Article content cache"
 msgstr "Bộ nhớ đệm nội dung bài viết"
 
 #. Sized off the main thread: it stats every cached file, which
 #. held up the dialog opening.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:287
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:298
 msgid "Calculating…"
 msgstr "Đang tính…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:298
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:331
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:309
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:342
 msgid "Clear"
 msgstr "Xóa"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:302
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:313
 msgid "Clear article content cache?"
 msgstr "Xóa bộ nhớ đệm nội dung bài viết?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:303
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:314
 msgid ""
 "This will delete cached article content and images. Previously read articles "
 "will need to be re-downloaded."
@@ -2426,28 +2436,28 @@ msgstr ""
 "Thao tác này sẽ xóa nội dung và hình ảnh bài viết trong bộ nhớ đệm. Các bài "
 "đã đọc sẽ cần được tải lại."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:304
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:337
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:348
 msgid "Clear Cache"
 msgstr "Xóa bộ nhớ đệm"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:308
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
 msgid "0 bytes"
 msgstr "0 byte"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:309
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:320
 msgid "Cache cleared successfully"
 msgstr "Đã xóa bộ nhớ đệm"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:330
 msgid "RSS feed cache"
 msgstr "Bộ nhớ đệm nguồn cấp RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:335
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:346
 msgid "Clear RSS Feed Cache?"
 msgstr "Xóa bộ nhớ đệm nguồn cấp RSS?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:347
 msgid ""
 "This will delete all cached RSS feed listings. Feeds will load from the "
 "network next time."
@@ -2455,19 +2465,19 @@ msgstr ""
 "Thao tác này sẽ xóa mọi danh sách nguồn cấp RSS trong bộ nhớ đệm. Lần sau "
 "nguồn cấp sẽ được tải từ mạng."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:339
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:350
 msgid "0 bytes (0 articles)"
 msgstr "0 byte (0 bài viết)"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:340
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:351
 msgid "RSS feed cache cleared"
 msgstr "Đã xóa bộ nhớ đệm nguồn cấp RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:353
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:364
 msgid "Backup &amp; Restore"
 msgstr "Sao lưu và khôi phục"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:356
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
 msgid ""
 "Export or import your custom RSS feeds and podcast subscriptions as an OPML "
 "file."
@@ -2475,34 +2485,36 @@ msgstr ""
 "Xuất hoặc nhập các nguồn cấp RSS tùy chọn và đăng ký podcast dưới dạng tệp "
 "OPML."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:358
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:369
 msgid "Export Feeds & Podcasts"
 msgstr "Xuất nguồn cấp và podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:359
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:370
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:377
 msgid "OPML files"
 msgstr "Tệp OPML"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:361
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:372
 msgid "Exported feeds and podcasts"
 msgstr "Đã xuất nguồn cấp và podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
 msgid "Import Feeds & Podcasts"
 msgstr "Nhập nguồn cấp và podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:378
 msgid "Importing feeds and podcasts…"
 msgstr "Đang nhập nguồn cấp và podcast…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:384
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:72
 #, c-format
 msgid "%d feed"
 msgid_plural "%d feeds"
 msgstr[0] "%d nguồn cấp"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:374
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:73
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:274
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
 #, c-format
@@ -2511,47 +2523,47 @@ msgid_plural "%d podcasts"
 msgstr[0] "%d podcast"
 
 #. TRANSLATORS: e.g. "Imported 3 feeds and 1 podcast"
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:387
 #, c-format
 msgid "Imported %s and %s"
 msgstr "Đã nhập %s và %s"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:383
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:394
 msgid "Export or import your article notes as a JSON file."
 msgstr "Xuất hoặc nhập ghi chú bài viết dưới dạng tệp JSON."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:396
 msgid "Export Notes"
 msgstr "Xuất ghi chú"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:386
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:397
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:404
 msgid "JSON files"
 msgstr "Tệp JSON"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:388
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:399
 msgid "Exported notes"
 msgstr "Đã xuất ghi chú"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:392
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:403
 msgid "Import Notes"
 msgstr "Nhập ghi chú"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:395
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:406
 #, c-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
 msgstr[0] "Đã nhập %d ghi chú"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:405
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
 msgid "Danger Zone"
 msgstr "Vùng nguy hiểm"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:408
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:419
 msgid "Reset app to factory settings"
 msgstr "Đặt lại ứng dụng về cài đặt gốc"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:409
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:420
 msgid ""
 "Erases all sources, saved articles, notes, settings, and cached data, then "
 "restarts Paperboy as if freshly installed."
@@ -2559,15 +2571,15 @@ msgstr ""
 "Xóa mọi nguồn, bài viết đã lưu, ghi chú, cài đặt và dữ liệu đệm, rồi khởi "
 "động lại Paperboy như vừa cài đặt."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:411
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:422
 msgid "Reset"
 msgstr "Đặt lại"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:415
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:426
 msgid "Reset to factory settings?"
 msgstr "Đặt lại về cài đặt gốc?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:427
 msgid ""
 "This permanently deletes all sources, saved articles, notes, and settings, "
 "and cannot be undone. Paperboy will restart as if freshly installed."
@@ -2575,19 +2587,19 @@ msgstr ""
 "Thao tác này xóa vĩnh viễn mọi nguồn, bài viết đã lưu, ghi chú và cài đặt, "
 "và không thể hoàn tác. Paperboy sẽ khởi động lại như vừa cài đặt."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:417
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:428
 msgid "Reset App"
 msgstr "Đặt lại ứng dụng"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:433
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:444
 msgid "Experimental"
 msgstr "Thử nghiệm"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:436
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:447
 msgid "Show article comments"
 msgstr "Hiện bình luận bài viết"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:437
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:448
 msgid ""
 "Show a comments button on the reader page for articles with a discoverable "
 "comment source (native feed, Disqus, or Hacker News discussion). Coverage is "
@@ -2596,6 +2608,14 @@ msgstr ""
 "Hiện nút bình luận trên trang đọc cho các bài viết có nguồn bình luận tìm "
 "được (nguồn cấp riêng, Disqus hoặc thảo luận trên Hacker News). Phạm vi còn "
 "hạn chế - nhiều trang không cung cấp bình luận theo cách nào trong số này."
+
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:47
+msgid "Search feeds and podcasts…"
+msgstr "Tìm nguồn cấp và podcast…"
+
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:84
+msgid "No matches"
+msgstr "Không có kết quả phù hợp"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:31
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:185
@@ -2823,11 +2843,11 @@ msgstr "Tự động (%s)"
 msgid "Country"
 msgstr "Quốc gia"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:267
+#: src/ui/dialogs/app/prefs/prefsRows.vala:269
 msgid "Export"
 msgstr "Xuất"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:271
+#: src/ui/dialogs/app/prefs/prefsRows.vala:273
 msgid "Import"
 msgstr "Nhập"
 
@@ -3657,7 +3677,7 @@ msgstr[0] "%d phút đọc"
 msgid "News Source"
 msgstr "Nguồn tin"
 
-#: src/managers/content/feedUpdateManager.vala:252
+#: src/managers/content/feedUpdateManager.vala:289
 #, c-format
 msgid "RSS feeds: %d updated"
 msgid_plural "RSS feeds: %d updated"
@@ -3817,7 +3837,7 @@ msgid "Markets Today"
 msgstr "Thị trường hôm nay"
 
 #. If either piece of data failed, return Unknown
-#: src/services/cache/metaCache.vala:315 src/services/cache/metaCache.vala:374
+#: src/services/cache/metaCache.vala:314 src/services/cache/metaCache.vala:373
 #: src/services/cache/rssArticleCache.vala:541
 msgid "Unknown"
 msgstr "Không xác định"

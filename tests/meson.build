@@ -2,6 +2,7 @@
 # runs under GLib.Test. Keep them offline - feed parsers fixture files,
 # never the network. Run with: meson test -C build
 test_names = [
+  'feedUpdate',
   'textUtils',
   'imageCache',
   'rssFeedProcessor',

@@ -1,5 +1,5 @@
 project('paperboy', 'vala',
-  version : '0.15.1a',
+  version : '0.15.2a',
   meson_version : '>=0.59.0'
 )
 
@@ -92,6 +92,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/ui/dialogs/app/onboardingDialog.vala',
     'src/ui/dialogs/app/prefsDialog.vala',
     'src/ui/dialogs/app/prefs/appPrefsPage.vala',
+    'src/ui/dialogs/app/prefs/notificationPrefsPage.vala',
     'src/ui/dialogs/app/prefs/personalizationPrefsPage.vala',
     'src/ui/dialogs/app/prefs/prefsRows.vala',
     'src/ui/dialogs/app/prefs/sourcesPrefsPage.vala',
