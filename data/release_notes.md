@@ -1,4 +1,4 @@
-# v0.15.2a - Choose What Notifies You, Faster Feed Notifications, and Fixes for Generated Feeds
+# v0.15.2a - Choose What Notifies You, Faster Feed Notifications, Fixes for Generated Feeds, and Optimized Builds
 
 - RSS feeds you've turned notifications on for are now checked about every 15 minutes, even if your update interval is longer. Feeds that Paperboy generates itself still follow your update interval, and are checked at most once an hour
 - Added a "Feeds and podcasts" page under Notifications in Preferences > App. See which of your feeds and podcasts notify you, and turn each one on or off
