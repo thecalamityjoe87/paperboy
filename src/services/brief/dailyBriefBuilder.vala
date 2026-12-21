@@ -1,0 +1,118 @@
+/*
+ * Copyright (C) 2025  Isaac Joseph <calamityjoe87@gmail.com>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+using GLib;
+
+namespace Paperboy {
+
+    /**
+     * DailyBriefBuilder - puts a Daily Brief together from the news, markets,
+     * sports and podcast services. Call from the main thread.
+     */
+    public class DailyBriefBuilder : GLib.Object {
+        // Enough to cover a day, even for an hourly show.
+        private const int EPISODES_PER_SHOW = 24;
+
+        // Null if the stories can't be loaded. Any other section that can't be is left empty.
+        public static async DailyBrief? build(Gee.List<PodcastSubscription> subscriptions, Soup.Session session) {
+            int64 now = GLib.get_real_time() / 1000000;
+            string edition = GoogleNewsUtils.ceid();
+            var stories = yield load_stories(GoogleNewsUtils.top_stories_url(), now);
+            if (stories == null) return null;
+
+            var brief = new DailyBrief(now, edition, stories);
+            brief.quotes = DailyBriefPicker.pick_quotes(yield load_quotes());
+            brief.games = DailyBriefPicker.pick_games(yield load_games(), now);
+            brief.episodes = DailyBriefPicker.pick_episodes(yield load_episodes(subscriptions, session), now);
+            return brief;
+        }
+
+        private static async Gee.ArrayList<TopStory>? load_stories(string feed_url, int64 now) {
+            Gee.ArrayList<TopStory>? picks = null;
+            new GLib.Thread<void*>("daily-brief", () => {
+                var stories = TopStoriesService.fetch_sync(feed_url);
+                if (stories != null) picks = TopStoriesService.pick(stories, now);
+                if (picks != null) foreach (var story in picks) TopStoriesService.add_details(story, now);
+                GLib.Idle.add(() => {
+                    load_stories.callback();
+                    return GLib.Source.REMOVE;
+                });
+                return null;
+            });
+            yield;
+            return picks != null && picks.size > 0 ? picks : null;
+        }
+
+        private static async Gee.ArrayList<MarketIndexQuote> load_quotes() {
+            var all = new Gee.ArrayList<MarketIndexQuote>();
+            MarketIndicesService.fetch_indices((quotes) => {
+                if (quotes != null) all.add_all(quotes);
+                load_quotes.callback();
+            });
+            yield;
+            return all;
+        }
+
+        // General results, so the leagues that are on by default rather than the reader's own choice.
+        private static async Gee.ArrayList<GameScore> load_games() {
+            var all = new Gee.ArrayList<GameScore>();
+            int pending = 0;
+            foreach (string league in SportsScoresService.league_keys()) {
+                if (!SportsScoresService.enabled_by_default(league)) continue;
+                pending++;
+                SportsScoresService.fetch_recent(league, (key, games) => {
+                    if (games != null) all.add_all(games);
+                    if (--pending == 0) load_games.callback();
+                });
+            }
+            if (pending > 0) yield;
+            return all;
+        }
+
+        // One show at a time, since there can be many.
+        private static async Gee.ArrayList<PodcastEpisode> load_episodes(Gee.List<PodcastSubscription> subscriptions, Soup.Session session) {
+            var all = new Gee.ArrayList<PodcastEpisode>();
+            foreach (var show in subscriptions) {
+                foreach (var episode in yield load_show(show, session)) {
+                    // Missing from the episodes of shows added by their feed's address.
+                    if (episode.feed_id == 0) episode.feed_id = show.feed_id;
+                    if (episode.show_title.length == 0) episode.show_title = show.title;
+                    if (episode.image_url == null) episode.image_url = show.image_url;
+                    all.add(episode);
+                }
+            }
+            return all;
+        }
+
+        private static async Gee.ArrayList<PodcastEpisode> load_show(PodcastSubscription show, Soup.Session session) {
+            var found = new Gee.ArrayList<PodcastEpisode>();
+            if (show.feed_id > 0) {
+                PodcastIndexService.get_instance().episodes_for_feed(show.feed_id, EPISODES_PER_SHOW, (episodes) => {
+                    found = episodes;
+                    load_show.callback();
+                });
+            } else {
+                PodcastFeedResolver.get_instance().fetch_episodes(show.feed_url, show.title, show.image_url, session, (episodes) => {
+                    found = episodes;
+                    load_show.callback();
+                });
+            }
+            yield;
+            return found;
+        }
+    }
+}

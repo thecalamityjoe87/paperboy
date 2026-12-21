@@ -382,6 +382,14 @@
       <description>Hour of the day (0-23) quiet hours end</description>
     </key>
 
+    <!-- Daily Brief -->
+    <key name="daily-brief-hour" type="i">
+      <range min="0" max="23"/>
+      <default>7</default>
+      <summary>Daily Brief hour</summary>
+      <description>Hour of the day (0-23) a new Daily Brief is built</description>
+    </key>
+
     <!-- Podcasts -->
     <key name="podcast-playback-speed" type="d">
       <default>1.0</default>

@@ -126,6 +126,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     public FeedUpdateManager? feed_updater;
     private Managers.BreakingNewsWatcher? breaking_news_watcher;
     public Managers.CategoryUpdateManager? category_updater;
+    public Managers.DailyBriefManager? daily_brief;
     // Manager instance for search with debouncing
     public Managers.SearchManager? search_manager;
 
@@ -952,6 +953,8 @@ public class NewsWindow : Adw.ApplicationWindow {
         category_updater = new Managers.CategoryUpdateManager(this);
         if (notification_manager != null) notification_manager.watch_categories(category_updater);
 
+        daily_brief = new Managers.DailyBriefManager(this);
+
         // Create session with timeout (max_conns properties are read-only in libsoup3)
         session = new Soup.Session() {
             timeout = 10 // Default timeout in seconds (reduced for faster failure recovery)
@@ -1095,6 +1098,7 @@ public class NewsWindow : Adw.ApplicationWindow {
             GLib.Timeout.add_seconds(45, () => {
                 feed_updater.start();
                 if (category_updater != null) category_updater.start();
+                if (daily_brief != null) daily_brief.start();
                 return false; // One-shot
             });
         }

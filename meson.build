@@ -123,6 +123,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/managers/content/feedUpdateManager.vala',
     'src/managers/content/breakingNewsWatcher.vala',
     'src/managers/content/categoryUpdateManager.vala',
+    'src/managers/content/dailyBriefManager.vala',
     'src/managers/content/imageManager.vala',
     'src/managers/content/searchManager.vala',
     'src/managers/content/sourceManager.vala',
@@ -176,6 +177,9 @@ paperboy_core = static_library('paperboy-core', [
     'src/services/video/videoEmbedResolver.vala',
     'src/services/video/videoPageServer.vala',
     'src/services/brief/topStoriesService.vala',
+    'src/services/brief/dailyBriefPicker.vala',
+    'src/services/brief/dailyBriefBuilder.vala',
+    'src/services/brief/dailyBriefStore.vala',
     'src/services/feeds/fetchContext.vala',
     'src/services/feeds/viewSession.vala',
     'src/services/feeds/generatedFeedService.vala',
@@ -236,6 +240,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/models/news/rssSource.vala',
     'src/models/news/sourceLabel.vala',
     'src/models/news/topStory.vala',
+    'src/models/news/dailyBrief.vala',
 
     # Utils
     'src/utils/core/appDebugger.vala',

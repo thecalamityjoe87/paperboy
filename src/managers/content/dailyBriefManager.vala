@@ -1,0 +1,117 @@
+/*
+ * Copyright (C) 2025  Isaac Joseph <calamityjoe87@gmail.com>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+using GLib;
+
+namespace Managers {
+
+    /**
+     * DailyBriefManager - builds the Daily Brief once a day, at the hour set in
+     * preferences or the next time Paperboy is running and online after it.
+     */
+    public class DailyBriefManager : GLib.Object {
+        private const uint TICK_SECONDS = 60;
+        private const int64 RETRY_SECONDS = 15 * 60;
+
+        private weak NewsWindow window;
+        private uint tick_id = 0;
+        private int64 last_failed_at = 0;
+
+        // The latest one, from an earlier day until today's is ready. Null before the first.
+        public Paperboy.DailyBrief? brief { get; private set; }
+        public bool building { get; private set; default = false; }
+
+        // Whether it worked or not; `brief` keeps the previous one if it didn't.
+        public signal void build_finished(bool ok);
+
+        public DailyBriefManager(NewsWindow window) {
+            this.window = window;
+            brief = Paperboy.DailyBriefStore.load();
+        }
+
+        ~DailyBriefManager() {
+            stop();
+        }
+
+        public void start() {
+            if (tick_id != 0) return;
+            tick();
+            tick_id = GLib.Timeout.add_seconds(TICK_SECONDS, () => {
+                tick();
+                return GLib.Source.CONTINUE;
+            });
+        }
+
+        public void stop() {
+            if (tick_id == 0) return;
+            GLib.Source.remove(tick_id);
+            tick_id = 0;
+        }
+
+        // The user asked to see the brief, so this works with manual updates too, and
+        // doesn't wait to try again after a failure.
+        public void build_if_due() {
+            if (building || !needs_build() || !is_online()) return;
+            build.begin();
+        }
+
+        private void tick() {
+            var updater = window.feed_updater;
+            if (updater == null || updater.is_paused() || updater.get_update_interval_seconds() < 0) return;
+            if (GLib.get_real_time() / 1000000 - last_failed_at < RETRY_SECONDS) return;
+            build_if_due();
+        }
+
+        private static bool is_online() {
+            return GLib.NetworkMonitor.get_default().get_network_available();
+        }
+
+        private bool needs_build() {
+            return brief == null || brief.edition != GoogleNewsUtils.ceid()
+                || is_due(new GLib.DateTime.now_local(), window.prefs.daily_brief_hour, brief.built_at);
+        }
+
+        // Whether the hour has come around since the last brief was built.
+        public static bool is_due(GLib.DateTime now, int hour, int64 built_at) {
+            // Built while the clock was wrong.
+            if (built_at > now.to_unix()) return true;
+            var latest = at_hour(now, hour);
+            if (latest.compare(now) > 0) latest = at_hour(now.add_days(-1), hour);
+            return built_at < latest.to_unix();
+        }
+
+        private static GLib.DateTime at_hour(GLib.DateTime day, int hour) {
+            return new GLib.DateTime(day.get_timezone(), day.get_year(), day.get_month(), day.get_day_of_month(), hour, 0, 0);
+        }
+
+        private async void build() {
+            building = true;
+            var subscriptions = Paperboy.PodcastSubscriptionStore.get_instance().get_all_subscriptions();
+            var built = yield Paperboy.DailyBriefBuilder.build(subscriptions, window.session);
+            building = false;
+            if (built != null) {
+                last_failed_at = 0;
+                brief = built;
+                Paperboy.DailyBriefStore.save(built);
+            } else {
+                last_failed_at = GLib.get_real_time() / 1000000;
+                debug("DailyBriefManager: couldn't build the brief, will try again");
+            }
+            build_finished(built != null);
+        }
+    }
+}

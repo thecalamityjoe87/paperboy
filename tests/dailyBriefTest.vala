@@ -1,5 +1,5 @@
 /* Tests for the Daily Brief: reading Google News' top stories feed, picking the
- * day's stories from it, and choosing the article each one leads with. */
+ * day's stories, scores, quotes and episodes, saving it, and when a new one is due. */
 
 using Paperboy;
 
@@ -153,6 +153,190 @@ void test_stand_in_images() {
     assert_nonnull(read_article("""<meta property="og:image" content="https://a.example/default/bridge.jpg?fallback=default">""").image_url);
 }
 
+// --- Scores, quotes and episodes ----------------------------------------
+
+GameScore game(string id, string league, string home, string away, string detail = "Final", int hours_ago = 10) {
+    var g = new GameScore(league, league.up(), id);
+    g.home_team = "Home";
+    g.away_team = "Away";
+    g.home_score = home;
+    g.away_score = away;
+    g.status = GameStatus.FINAL;
+    g.status_detail = detail;
+    g.start_time = new GLib.DateTime.from_unix_utc(NOW - hours_ago * 3600);
+    return g;
+}
+
+string game_ids(GameScore[] games) {
+    var all = new Gee.ArrayList<GameScore>();
+    foreach (var g in games) all.add(g);
+    string[] ids = {};
+    foreach (var g in DailyBriefPicker.pick_games(all, NOW)) ids += g.game_id;
+    return string.joinv(",", ids);
+}
+
+void test_games_one_per_league_first() {
+    GoogleNewsUtils.set_chosen("US:en");
+    assert_cmpstr(game_ids({ game("nba-far", "nba", "120", "90"), game("nba-close", "nba", "101", "100"), game("nba-mid", "nba", "110", "100"),
+        game("epl", "epl", "3", "0"), game("nfl", "nfl", "30", "3") }), GLib.CompareOperator.EQ, "nfl,nba-close,epl,nba-mid");
+    assert_cmpstr(game_ids({ game("nfl", "nfl", "21", "20"), game("nba-ot", "nba", "130", "120", "Final/OT"), game("nba", "nba", "101", "100") }),
+        GLib.CompareOperator.EQ, "nba-ot,nfl,nba");
+}
+
+void test_games_home_leagues_lead() {
+    GoogleNewsUtils.set_chosen("ES:es");
+    assert_cmpstr(game_ids({ game("epl", "epl", "1", "1"), game("laliga", "laliga", "4", "0") }), GLib.CompareOperator.EQ, "laliga,epl");
+    GoogleNewsUtils.set_chosen("US:en");
+}
+
+void test_games_finished_only() {
+    var live = game("live", "nba", "50", "49");
+    live.status = GameStatus.LIVE;
+    var postponed = game("postponed", "nhl", "0", "0", "Postponed");
+    postponed.no_result = true;
+    var golf = game("golf", "pga", "", "");
+    golf.field = new Gee.ArrayList<FieldEntry>();
+    var undated = game("undated", "epl", "1", "0");
+    undated.start_time = null;
+    var repeated = game("ok", "nfl", "20", "10");
+    assert_cmpstr(game_ids({ live, postponed, golf, undated, game("old", "mlb", "3", "2", "Final", 28), repeated, repeated }), GLib.CompareOperator.EQ, "ok");
+}
+
+void test_overtime() {
+    foreach (string detail in new string[] { "Final/OT", "Final/2OT", "FINAL/SO", "Final/11", "AET", "FT-Pens" }) assert_true(DailyBriefPicker.went_to_overtime(detail));
+    foreach (string detail in new string[] { "Final", "FT", "Final/7", "Scotland won by 5 wkts", "" }) assert_false(DailyBriefPicker.went_to_overtime(detail));
+}
+
+MarketIndexQuote quote(string symbol, double price) {
+    var q = new MarketIndexQuote(symbol, symbol + " name");
+    q.price = price;
+    return q;
+}
+
+void test_quotes() {
+    var all = new Gee.ArrayList<MarketIndexQuote>();
+    all.add(quote("VIXY", 20));
+    all.add(quote("DIA", 480.5));
+    all.add(quote("QQQ", 0));
+    all.add(quote("SPY", 690.25));
+    var picks = DailyBriefPicker.pick_quotes(all);
+    assert_cmpint(picks.size, GLib.CompareOperator.EQ, 2);
+    assert_cmpstr(picks[0].symbol, GLib.CompareOperator.EQ, "SPY");
+    assert_cmpstr(picks[1].symbol, GLib.CompareOperator.EQ, "DIA");
+}
+
+PodcastEpisode episode(string title, int64 feed_id, string? published) {
+    var e = new PodcastEpisode();
+    e.title = title;
+    e.feed_id = feed_id;
+    e.published = published;
+    return e;
+}
+
+string episode_titles(PodcastEpisode[] episodes) {
+    var all = new Gee.ArrayList<PodcastEpisode>();
+    foreach (var e in episodes) all.add(e);
+    string[] names = {};
+    foreach (var e in DailyBriefPicker.pick_episodes(all, NOW)) names += e.title;
+    return string.joinv(",", names);
+}
+
+void test_episodes() {
+    string hour_ago = (NOW - 3600).to_string(), two_ago = (NOW - 7200).to_string();
+    // Shows added by address keep their feed's own date.
+    assert_cmpstr(episode_titles({ episode("A1", 1, two_ago), episode("A2", 1, hour_ago), episode("B", -2, "Sun, 20 Dec 2026 05:00:00 GMT") }),
+        GLib.CompareOperator.EQ, "A2,B");
+    assert_cmpstr(episode_titles({ episode("A1", 1, two_ago), episode("A2", 1, hour_ago) }), GLib.CompareOperator.EQ, "A2,A1");
+    assert_cmpstr(episode_titles({ episode("Old", 1, (NOW - 25 * 3600).to_string()), episode("Later", 2, (NOW + 3600).to_string()),
+        episode("Undated", 3, null) }), GLib.CompareOperator.EQ, "");
+}
+
+// --- Saving -------------------------------------------------------------
+
+void test_save_and_load() {
+    // Left by an earlier run.
+    GLib.FileUtils.remove(GLib.Path.build_filename(GLib.Environment.get_user_data_dir(), "paperboy", "daily_brief.json"));
+    assert_null(DailyBriefStore.load());
+    var bridge = story("Brücke \"wieder\" geöffnet");
+    bridge.lead = bridge.articles[1];
+    bridge.lead.summary = "What happened";
+    var brief = new DailyBrief(NOW, "DE:de", list({ bridge, story("Two") }));
+    brief.quotes.add(quote("SPY", 690.25));
+    brief.games.add(game("g1", "nba", "101", "100", "Final/OT"));
+    brief.episodes.add(episode("Episode", -9007199254740993, (NOW - 60).to_string()));
+    DailyBriefStore.save(brief);
+
+    var loaded = DailyBriefStore.load();
+    assert_nonnull(loaded);
+    assert_true(loaded.built_at == NOW);
+    assert_cmpstr(loaded.edition, GLib.CompareOperator.EQ, "DE:de");
+    assert_cmpstr(titles(loaded.stories), GLib.CompareOperator.EQ, "Brücke \"wieder\" geöffnet|Two");
+    assert_true(loaded.stories[0].lead == loaded.stories[0].articles[1]);
+    assert_cmpstr(loaded.stories[0].lead.summary, GLib.CompareOperator.EQ, "What happened");
+    assert_null(loaded.stories[0].lead.image_url);
+    assert_cmpfloat(loaded.quotes[0].price, GLib.CompareOperator.EQ, 690.25);
+    assert_true(loaded.games[0].status == GameStatus.FINAL);
+    assert_cmpstr(loaded.games[0].status_detail, GLib.CompareOperator.EQ, "Final/OT");
+    assert_true(loaded.games[0].start_time.to_unix() == NOW - 36000);
+    assert_true(loaded.episodes[0].feed_id == -9007199254740993);
+    // Nothing is lost in between.
+    assert_cmpstr(DailyBriefStore.to_json(loaded), GLib.CompareOperator.EQ, DailyBriefStore.to_json(brief));
+}
+
+void test_load_unusable() {
+    assert_null(DailyBriefStore.from_json("[]"));
+    assert_null(DailyBriefStore.from_json("{}"));
+    assert_null(DailyBriefStore.from_json("{\"version\": 99, \"stories\": [{\"articles\": [{\"title\": \"T\"}]}]}"));
+    assert_null(DailyBriefStore.from_json("{\"version\": 1, \"stories\": []}"));
+    GLib.Test.expect_message(null, GLib.LogLevelFlags.LEVEL_WARNING, "*couldn't read the brief*");
+    assert_null(DailyBriefStore.from_json("{\"version\": 1, \"stor"));
+    GLib.Test.assert_expected_messages();
+}
+
+// --- When it's due ------------------------------------------------------
+
+GLib.DateTime at(string time) {
+    try {
+        return new GLib.DateTime.from_iso8601(time, new GLib.TimeZone.identifier("America/New_York"));
+    } catch (GLib.Error e) {
+        error("%s", e.message);
+    }
+}
+
+bool due(string now, string built, int hour = 7) {
+    return Managers.DailyBriefManager.is_due(at(now), hour, at(built).to_unix());
+}
+
+void test_due_at_hour() {
+    assert_false(due("2026-12-20T06:59:59", "2026-12-19T07:00:10"));
+    assert_true(due("2026-12-20T07:00:00", "2026-12-19T07:00:10"));
+    // The same all day, and past midnight.
+    assert_false(due("2026-12-20T07:01:00", "2026-12-20T07:00:10"));
+    assert_false(due("2026-12-20T23:59:00", "2026-12-20T07:00:10"));
+    assert_false(due("2026-12-21T06:00:00", "2026-12-20T07:00:10"));
+}
+
+void test_due_late() {
+    // Off or asleep at 7, then on in the afternoon.
+    assert_true(due("2026-12-20T15:00:00", "2026-12-19T07:00:10"));
+    assert_true(due("2026-12-21T07:00:00", "2026-12-20T15:00:00"));
+    // Off all of the day before: yesterday's never got built.
+    assert_true(due("2026-12-20T05:00:00", "2026-12-18T07:00:10"));
+}
+
+void test_due_other_hours() {
+    assert_true(due("2026-12-20T00:00:00", "2026-12-19T00:00:10", 0));
+    assert_false(due("2026-12-20T22:00:00", "2026-12-19T23:00:10", 23));
+    // Clocks go forward at 2 AM on Mar 14, 2027, and back on Nov 7.
+    assert_true(due("2027-03-14T07:00:00", "2027-03-13T07:00:10"));
+    assert_false(due("2027-11-07T06:59:00", "2027-11-06T07:00:10"));
+    assert_true(due("2027-11-07T07:00:00", "2027-11-06T07:00:10"));
+}
+
+void test_due_after_wrong_clock() {
+    assert_true(due("2026-12-20T09:00:00", "2030-01-01T07:00:00"));
+}
+
 int main(string[] args) {
     GLib.Test.init(ref args);
     GLib.Test.add_func("/brief/parse/coverage", test_parse_coverage);
@@ -169,5 +353,17 @@ int main(string[] args) {
     GLib.Test.add_func("/brief/lead/can-lead", test_can_lead);
     GLib.Test.add_func("/brief/lead/unreadable-date", test_unreadable_date_ignored);
     GLib.Test.add_func("/brief/lead/stand-in-images", test_stand_in_images);
+    GLib.Test.add_func("/brief/games/one-per-league-first", test_games_one_per_league_first);
+    GLib.Test.add_func("/brief/games/home-leagues-lead", test_games_home_leagues_lead);
+    GLib.Test.add_func("/brief/games/finished-only", test_games_finished_only);
+    GLib.Test.add_func("/brief/games/overtime", test_overtime);
+    GLib.Test.add_func("/brief/quotes", test_quotes);
+    GLib.Test.add_func("/brief/episodes", test_episodes);
+    GLib.Test.add_func("/brief/save/round-trip", test_save_and_load);
+    GLib.Test.add_func("/brief/save/unusable", test_load_unusable);
+    GLib.Test.add_func("/brief/due/at-hour", test_due_at_hour);
+    GLib.Test.add_func("/brief/due/late", test_due_late);
+    GLib.Test.add_func("/brief/due/other-hours", test_due_other_hours);
+    GLib.Test.add_func("/brief/due/wrong-clock", test_due_after_wrong_clock);
     return GLib.Test.run();
 }

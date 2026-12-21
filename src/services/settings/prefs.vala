@@ -420,6 +420,12 @@ public class NewsPreferences : GLib.Object {
         set { settings.set_int("notifications-quiet-end", value); }
     }
 
+    // Hour of the day, 0-23, the Daily Brief is built.
+    public int daily_brief_hour {
+        get { return settings.get_int("daily-brief-hour"); }
+        set { settings.set_int("daily-brief-hour", value); }
+    }
+
     // Feeds are opt-in, by NotificationManager.feed_key().
     public bool feed_notifications_enabled(string feed_key) {
         return feed_key in settings.get_strv("notifications-feeds");
