@@ -32,6 +32,8 @@ public class ContentView : GLib.Object {
     public Gtk.Overlay main_scroll_overlay;
     public Gtk.Box content_area;
     public Gtk.Box content_box;
+    // Limits how wide a page gets (see set_page_width()).
+    private Adw.Clamp content_clamp;
     public Gtk.Box main_content_container;
     public Gtk.Label podcasts_hero_title;
     public Gtk.Box hero_container;
@@ -769,7 +771,12 @@ public class ContentView : GLib.Object {
         error_message_box.set_visible(false);
 
         content_box.append(main_overlay);
-        content_area.append(content_box);
+        content_clamp = new Adw.Clamp();
+        content_clamp.set_unit(Adw.LengthUnit.PX);
+        content_clamp.set_hexpand(true);
+        content_clamp.set_child(content_box);
+        set_page_width(0);
+        content_area.append(content_clamp);
         main_scrolled.set_child(content_area);
         // Don't jump to whichever widget regains focus (e.g. when a dialog closes).
         var main_viewport = main_scrolled.get_child() as Gtk.Viewport;
@@ -1044,7 +1051,16 @@ public class ContentView : GLib.Object {
     // calls this before populating its own widgets, so leaving any page can
     // never leave its content showing over another page's - previously each
     // manager guarded a hand-copied, drifting subset of this list itself.
+    // Centers the page, header included, once there's more room than `width`. 0 for
+    // the full width, which hide_all_pages() goes back to.
+    public void set_page_width(int width) {
+        int limit = width > 0 ? width : int.MAX;
+        content_clamp.set_maximum_size(limit);
+        content_clamp.set_tightening_threshold(limit);
+    }
+
     public void hide_all_pages() {
+        set_page_width(0);
         clear_and_hide_box(hero_container);
         if (hero_container != null && featured_box != null) hero_container.append(featured_box);
 

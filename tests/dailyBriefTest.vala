@@ -337,6 +337,27 @@ void test_due_after_wrong_clock() {
     assert_true(due("2026-12-20T09:00:00", "2030-01-01T07:00:00"));
 }
 
+string next(string now, int hour = 7) {
+    return Managers.DailyBriefManager.next_hour(at(now), hour).format("%F %T");
+}
+
+void test_next_hour() {
+    assert_cmpstr(next("2026-12-20T06:59:59"), GLib.CompareOperator.EQ, "2026-12-20 07:00:00");
+    assert_cmpstr(next("2026-12-20T07:00:00"), GLib.CompareOperator.EQ, "2026-12-21 07:00:00");
+    assert_cmpstr(next("2026-12-31T23:30:00", 0), GLib.CompareOperator.EQ, "2027-01-01 00:00:00");
+}
+
+// --- The page -----------------------------------------------------------
+
+void test_column_width() {
+    assert_cmpint(ColumnsLayoutUtils.column_width(880, 2, 340, 24), GLib.CompareOperator.EQ, 428);
+    assert_cmpint(ColumnsLayoutUtils.column_width(704, 2, 340, 24), GLib.CompareOperator.EQ, 340);
+    // Too narrow, so they stack.
+    assert_cmpint(ColumnsLayoutUtils.column_width(703, 2, 340, 24), GLib.CompareOperator.EQ, 0);
+    assert_cmpint(ColumnsLayoutUtils.column_width(500, 1, 340, 24), GLib.CompareOperator.EQ, 500);
+    assert_cmpint(ColumnsLayoutUtils.column_width(500, 0, 340, 24), GLib.CompareOperator.EQ, 0);
+}
+
 int main(string[] args) {
     GLib.Test.init(ref args);
     GLib.Test.add_func("/brief/parse/coverage", test_parse_coverage);
@@ -365,5 +386,7 @@ int main(string[] args) {
     GLib.Test.add_func("/brief/due/late", test_due_late);
     GLib.Test.add_func("/brief/due/other-hours", test_due_other_hours);
     GLib.Test.add_func("/brief/due/wrong-clock", test_due_after_wrong_clock);
+    GLib.Test.add_func("/brief/due/next-hour", test_next_hour);
+    GLib.Test.add_func("/brief/page/column-width", test_column_width);
     return GLib.Test.run();
 }

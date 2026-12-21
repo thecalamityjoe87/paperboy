@@ -390,6 +390,12 @@
       <description>Hour of the day (0-23) a new Daily Brief is built</description>
     </key>
 
+    <key name="daily-brief-seen" type="x">
+      <default>0</default>
+      <summary>Last Daily Brief seen</summary>
+      <description>When the last Daily Brief the user has seen was built, in Unix time</description>
+    </key>
+
     <!-- Podcasts -->
     <key name="podcast-playback-speed" type="d">
       <default>1.0</default>

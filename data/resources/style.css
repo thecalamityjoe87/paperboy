@@ -316,7 +316,8 @@ dialog.video-player floating-sheet > sheet {
     font-size: 2.3em;
 }
 
-.hero-card .hero-snippet {
+.hero-card .hero-snippet,
+.brief-story-row .hero-snippet {
     font-size: 1em;
     line-height: 1.45;
     font-weight: 400;
@@ -1718,11 +1719,6 @@ navigation-split-view>widget.sidebar-pane headerbar:backdrop {
     margin-right: -5px;
 }
 
-/* Menu item styling for context menus */
-.menu-item label {
-    font-weight: normal;
-}
-
 /* Unread count badge sits on the sidebar's own background (not a photo), so
    unlike source-badge/category-chip it follows the window theme: plain text
    by default, no pill background. */
@@ -1900,17 +1896,44 @@ navigation-split-view>widget.sidebar-pane headerbar:backdrop {
     -gtk-icon-size: 14px;
 }
 
-/* Deeper shadow than the stock popover's faint one, so Paperboy's own
-   popovers - the reader view's add-note button and dictionary, plus the
-   sidebar/article/podcast context menus - read as sitting above whatever
-   they overlap. GTK's standard menus (e.g. a text view's right-click menu)
-   are left stock on purpose, to match the rest of the desktop. GtkPopover
+/* GTK draws a popover's arrow up to the contents' edge but not over it, which at
+   fractional display scales (e.g. 125%) leaves a line between them wherever
+   something light is behind. The arrow does cover the contents' border, so an
+   invisible one closes the gap. The add-note popover has no arrow. */
+popover:not(.reader-add-note-popover) > contents {
+    border: 1px solid transparent;
+    background-clip: border-box;
+}
+
+/* Not quite solid, which can't be seen, but keeps GTK from telling the desktop
+   that popovers are solid right up to their edges. At fractional display scales
+   the edges are partly see-through, and painting them as solid leaves lines there. */
+popover:not(.touch-selection):not(.magnifier) > contents {
+    background-color: alpha(@popover_bg_color, 0.995);
+}
+
+/* The app's menus (see MenuBuilder). GTK's own menu items provide the rest. */
+.menu-list {
+    padding: 6px;
+}
+
+.menu-list > modelbutton:focus:focus-visible {
+    background-color: alpha(currentColor, 0.1);
+}
+
+.menu-list > modelbutton.menu-destructive {
+    color: @destructive_color;
+}
+
+/* Deeper shadow than the stock popover's faint one, so the reader view's
+   add-note button and dictionary read as sitting above whatever they
+   overlap. Menus are left stock on purpose, to match the main menu and the
+   rest of the desktop. GtkPopover
    sizes its surface from the contents' shadow extents, so this doesn't get
    clipped. The last layer is a hairline edge for dark backgrounds, where a
    black shadow alone barely shows. */
 .reader-add-note-popover contents,
-.reader-definition-popover contents,
-.paperboy-menu-popover contents {
+.reader-definition-popover contents {
     box-shadow: 0 4px 12px 0 alpha(black, 0.26),
                 0 12px 32px 4px alpha(black, 0.18),
                 0 0 0 1px alpha(black, 0.10);
@@ -1983,4 +2006,108 @@ navigation-split-view>widget.sidebar-pane headerbar:backdrop {
        can still read as low-contrast against a dark reader background. */
     border: 1px solid alpha(white, 0.3);
     box-shadow: 0 1px 3px alpha(black, 0.4);
+}
+/* Daily Brief page (see DailyBriefPage) */
+/* Keeps libadwaita's own card shadow on hover: these are large, so .card:hover's
+   lighter one stands out. */
+.brief-page .card:hover,
+.brief-page .card.card-hover {
+    box-shadow: 0 0 0 1px rgba(0, 0, 6, 0.03), 0 1px 3px 1px rgba(0, 0, 6, 0.07), 0 2px 6px 2px rgba(0, 0, 6, 0.03);
+}
+
+/* Its corners are clipped by the card, and it's below the text in narrow windows. */
+.hero-card.brief-lead picture {
+    border-radius: 0;
+}
+
+.brief-story-row {
+    padding: 16px 20px;
+}
+
+/* The space below it is for badges on pictures. */
+.brief-story-row .source-badge {
+    margin-bottom: 0;
+}
+
+.brief-story-row:not(:last-child) {
+    border-bottom: 1px solid alpha(@borders, 0.7);
+}
+
+.brief-thumb {
+    border-radius: 9px;
+}
+
+.brief-story-row .brief-thumb {
+    border: 1px solid alpha(currentColor, 0.2);
+}
+
+.card .brief-thumb picture {
+    border-radius: 0;
+}
+
+/* Level with the heading beside it, which has its own margin (.top-stories-title). */
+.brief-stories-note {
+    margin-bottom: 26px;
+}
+
+/* Lined up with the text above it. */
+.brief-coverage > button {
+    padding: 2px 6px;
+    margin-left: -6px;
+    min-height: 24px;
+}
+
+/* After the time here, so it keeps its distance. */
+.brief-story-row .brief-coverage > button {
+    margin-left: 0;
+}
+
+/* Room for its two lines (see MenuBuilder for the rest). */
+.brief-coverage-text {
+    padding: 8px 0;
+}
+
+.brief-episode {
+    padding: 14px;
+}
+
+.brief-market-card {
+    color: white;
+    padding: 16px 20px;
+}
+
+.brief-market-name {
+    font-weight: 700;
+}
+
+.brief-market-up,
+.brief-market-down {
+    font-size: 1.6em;
+    font-weight: 800;
+}
+
+/* Fixed, since the card is dark in both themes. */
+.brief-market-up {
+    color: #8ff0a4;
+}
+
+.brief-market-down {
+    color: #ff938c;
+}
+
+.brief-market-price {
+    font-size: 0.9em;
+    opacity: 0.75;
+}
+
+.brief-footer {
+    border-top: 1px solid alpha(@borders, 0.7);
+    padding-top: 36px;
+}
+
+.brief-done {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+    border-radius: 999px;
+    padding: 10px;
 }

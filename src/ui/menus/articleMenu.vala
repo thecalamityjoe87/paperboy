@@ -31,9 +31,8 @@ public class ArticleMenu : GLib.Object {
     private bool is_saved;
     private bool is_viewed;
     private NewsWindow? parent_window;
-    // Unowned: menu_box owns the button, and the button's own clicked
-    // closure holds this menu - a strong field here would be a cycle.
-    private unowned Gtk.Button? save_btn;
+    // Weak: the menu's rows hold this object.
+    private GLib.WeakRef save_row;
     // Skippable for callers already showing the article in app (e.g. the
     // reader sheet's own options menu), where the option is a no-op.
     public bool show_view_in_app = true;
@@ -45,185 +44,59 @@ public class ArticleMenu : GLib.Object {
         parent_window = window;
     }
 
-    public Gtk.Box create_menu_box(Gtk.Popover? popover) {
-        // The buttons' closures use this unowned alias, never `popover`:
-        // Vala refs captured parameters, and the buttons live inside the
-        // popover, so a strong capture would keep every popover alive.
-        unowned Gtk.Popover? pop = popover;
-        var menu_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
-        menu_box.add_css_class("menu");
-
-        // View in app
-        if (show_view_in_app) {
-            var view_btn = create_menu_item("view-reveal-symbolic", _("View article in app"));
-            view_btn.clicked.connect(() => {
-                open_in_app_requested(article_url);
-                if (pop != null) pop.popdown();
-            });
-            menu_box.append(view_btn);
-        }
-
-        // Open in browser
-        var browser_btn = create_menu_item("web-browser-symbolic", _("Open article in browser"));
-        browser_btn.clicked.connect(() => {
-            open_in_browser_requested(article_url);
-            if (pop != null) pop.popdown();
-        });
-        menu_box.append(browser_btn);
-
-        /* Follow this source
-        var follow_btn = create_menu_item("list-add-symbolic", _("Follow this source"));
-        bool is_builtin = SourceManager.is_article_from_builtin(article_url);
-        follow_btn.set_sensitive(!is_builtin);
-        follow_btn.clicked.connect(() => {
-            follow_source_requested(article_url, article_source_name);
-            if (pop != null) pop.popdown();
-        });
-        menu_box.append(follow_btn);*/
+    private MenuBuilder create_builder() {
+        var items = new MenuBuilder();
+        if (show_view_in_app) items.add("view-reveal-symbolic", _("View article in app"), () => { open_in_app_requested(article_url); });
+        items.add("web-browser-symbolic", _("Open article in browser"), () => { open_in_browser_requested(article_url); });
 
         // Follow this source, or enable a built-in one that's switched off
         bool is_builtin = SourceManager.is_article_from_builtin(article_url);
-        bool builtin_enabled = is_builtin && CardBuilder.is_source_followed(article_url);
-        string label = !is_builtin ? _("Follow this source") : (builtin_enabled ? _("Built-in source") : _("Enable built-in source"));
-        string icon = builtin_enabled ? "emblem-default-symbolic" : "list-add-symbolic";
-        var follow_btn = create_menu_item(icon, label);
-        if (builtin_enabled) {
-            follow_btn.set_sensitive(false);
-            follow_btn.set_tooltip_text(_("This is a built-in source. You can enable or disable it in preferences."));
+        if (is_builtin && CardBuilder.is_source_followed(article_url)) {
+            var row = items.add("emblem-default-symbolic", _("Built-in source"), () => {});
+            row.set_sensitive(false);
+            row.set_tooltip_text(_("This is a built-in source. You can enable or disable it in preferences."));
         } else {
-            follow_btn.clicked.connect(() => {
-            follow_source_requested(article_url, article_source_name);
-            if (pop != null) pop.popdown();
-        });
+            items.add("list-add-symbolic", is_builtin ? _("Enable built-in source") : _("Follow this source"), () => {
+                follow_source_requested(article_url, article_source_name);
+            });
         }
-        menu_box.append(follow_btn);
 
-        // Save/Remove from saved
-        var save_item = create_menu_item(
-            is_saved ? "user-trash-symbolic" : "user-bookmarks-symbolic",
-            is_saved ? _("Remove from saved") : _("Add to saved")
-        );
-        save_item.clicked.connect(() => {
-            save_for_later_requested(article_url);
-            if (pop != null) pop.popdown();
-        });
-        menu_box.append(save_item);
-        save_btn = save_item;
+        save_row.set(items.add(save_icon(is_saved), save_label(is_saved), () => { save_for_later_requested(article_url); }));
+        // Only for an article that's been read
+        items.add("edit-undo-symbolic", _("Mark as unread"), () => { mark_unread_requested(article_url); }).set_sensitive(is_viewed);
+        items.add("share-symbolic", _("Share this article"), () => { share_requested(article_url); });
 
-        // Mark as unread (only active when article is currently viewed)
-        var unread_btn = create_menu_item("edit-undo-symbolic", _("Mark as unread"));
-        // Option should be enabled only when the article is currently viewed
-        unread_btn.set_sensitive(is_viewed);
-        unread_btn.clicked.connect(() => {
-            mark_unread_requested(article_url);
-            if (pop != null) pop.popdown();
-        });
-        menu_box.append(unread_btn);
-
-        // Share
-        var share_btn = create_menu_item("share-symbolic", _("Share this article"));
-        share_btn.clicked.connect(() => {
-            share_requested(article_url);
-            if (pop != null) pop.popdown();
-        });
-        menu_box.append(share_btn);
-
-        // Connect to saved/unsaved signals so the save menu item reflects
-        // runtime changes immediately.
-        _connect_saved_signals();
-
-        return menu_box;
+        connect_saved_signals();
+        return items;
     }
 
-    private void _connect_saved_signals() {
-        if (parent_window == null) return;
-        if (parent_window.article_state_store == null) return;
-
-        parent_window.article_state_store.saved_article_added.connect((url) => {
-            string n1 = UrlUtils.normalize_article_url(url);
-            string n2 = UrlUtils.normalize_article_url(article_url);
-            if (n1 != n2) return;
-
-            if (save_btn != null) {
-                Gtk.Widget? child = save_btn.get_child();
-                if (child != null && child is Gtk.Box) {
-                    var box = (Gtk.Box) child;
-                    Gtk.Widget? c = box.get_first_child();
-                    while (c != null) {
-                        if (c is Gtk.Image) {
-                            var img = (Gtk.Image) c;
-                            img.set_from_icon_name("user-trash-symbolic");
-                        } else if (c is Gtk.Label) {
-                            var lbl = (Gtk.Label) c;
-                            lbl.set_text(_("Remove from saved"));
-                        }
-                        c = c.get_next_sibling();
-                    }
-                }
-            }
-        });
-
-        parent_window.article_state_store.saved_article_removed.connect((url) => {
-            string n1 = UrlUtils.normalize_article_url(url);
-            string n2 = UrlUtils.normalize_article_url(article_url);
-            if (n1 != n2) return;
-
-            if (save_btn != null) {
-                Gtk.Widget? child = save_btn.get_child();
-                if (child != null && child is Gtk.Box) {
-                    var box = (Gtk.Box) child;
-                    Gtk.Widget? c = box.get_first_child();
-                    while (c != null) {
-                        if (c is Gtk.Image) {
-                            var img = (Gtk.Image) c;
-                            img.set_from_icon_name("user-bookmarks-symbolic");
-                        } else if (c is Gtk.Label) {
-                            var lbl = (Gtk.Label) c;
-                            lbl.set_text(_("Add to saved"));
-                        }
-                        c = c.get_next_sibling();
-                    }
-                }
-            }
-        });
+    private static string save_label(bool saved) {
+        return saved ? _("Remove from saved") : _("Add to saved");
     }
 
-    public Gtk.Popover create_popover(Gtk.Widget parent, double x, double y) {
-        var popover = new Gtk.Popover();
-        popover.add_css_class("paperboy-menu-popover");
-        popover.set_parent(parent);
-        popover.set_has_arrow(false);
-        popover.set_pointing_to({ (int)x, (int)y, 1, 1 });
-
-        var menu_box = create_menu_box(popover);
-        popover.set_child(menu_box);
-        return popover;
+    private static string save_icon(bool saved) {
+        return saved ? "user-trash-symbolic" : "user-bookmarks-symbolic";
     }
 
-    private Gtk.Button create_menu_item(string icon_name, string label_text) {
-        // Create a menu button that extends
-        // from edge-to-edge of the popover menu
-        var btn = new Gtk.Button();
-        btn.set_halign(Gtk.Align.FILL);
-        btn.set_hexpand(true);
+    // The preview's options menu stays around while its article is saved or removed.
+    private void connect_saved_signals() {
+        if (parent_window == null || parent_window.article_state_store == null) return;
+        parent_window.article_state_store.saved_article_added.connect((url) => { update_save_item(url, true); });
+        parent_window.article_state_store.saved_article_removed.connect((url) => { update_save_item(url, false); });
+    }
 
-        var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
-        box.set_halign(Gtk.Align.FILL);
-        box.set_hexpand(true);
-        
-        var icon = new Gtk.Image.from_icon_name(icon_name);
-        var label = new Gtk.Label(label_text);
-        label.set_xalign(0);
-        label.set_halign(Gtk.Align.START);
+    private void update_save_item(string url, bool saved) {
+        if (UrlUtils.normalize_article_url(url) != UrlUtils.normalize_article_url(article_url)) return;
+        var row = save_row.get() as Gtk.Button;
+        if (row != null) MenuBuilder.set_item(row, save_icon(saved), save_label(saved));
+    }
 
-        box.append(icon);
-        box.append(label);
+    // For a menu button.
+    public Gtk.Popover create_button_popover() {
+        return create_builder().build();
+    }
 
-        btn.set_child(box);
-
-        btn.add_css_class("flat");
-        btn.add_css_class("menu-item");
-
-        return btn;
+    public Gtk.Popover create_popover(Gtk.Widget parent, double x = -1, double y = -1) {
+        return create_builder().build_for(parent, x, y);
     }
 }

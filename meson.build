@@ -60,6 +60,9 @@ paperboy_core = static_library('paperboy-core', [
     'src/ui/components/articles/heroCard.vala',
     'src/ui/components/articles/heroCarousel.vala',
     'src/ui/components/articles/historyCard.vala',
+    'src/ui/components/brief/briefStoryCard.vala',
+    'src/ui/components/brief/briefMarketCard.vala',
+    'src/ui/components/brief/briefEpisodeCard.vala',
     'src/ui/components/common/marqueeLabel.vala',
     'src/ui/components/common/scrollNavButtons.vala',
     'src/ui/components/common/toastWidget.vala',
@@ -108,6 +111,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/ui/dialogs/notes/notesBrowserDialog.vala',
 
     # UI menus
+    'src/ui/menus/menuBuilder.vala',
     'src/ui/menus/articleMenu.vala',
     'src/ui/menus/podcastMenu.vala',
     'src/ui/menus/sidebarMenu.vala',
@@ -124,6 +128,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/managers/content/breakingNewsWatcher.vala',
     'src/managers/content/categoryUpdateManager.vala',
     'src/managers/content/dailyBriefManager.vala',
+    'src/managers/content/dailyBriefPage.vala',
     'src/managers/content/imageManager.vala',
     'src/managers/content/searchManager.vala',
     'src/managers/content/sourceManager.vala',
@@ -262,6 +267,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/utils/ui/checkIconUtils.vala',
     'src/utils/ui/dialogUtils.vala',
     'src/utils/ui/fixedSizeLayoutUtils.vala',
+    'src/utils/ui/columnsLayoutUtils.vala',
     'src/utils/ui/pixbufUtils.vala',
     'src/utils/ui/podcastImageUtils.vala',
     'src/utils/validation/pdfValidatorUtils.vala',

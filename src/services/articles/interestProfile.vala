@@ -201,7 +201,7 @@ public class InterestProfile : GLib.Object {
         if (cat == null || cat.length == 0) return null;
         switch (cat) {
             case "frontpage": case "topten": case "saved": case "history":
-            case "myfeed": case "local_news":
+            case "myfeed": case "local_news": case Managers.DailyBriefPage.CATEGORY_ID:
                 return null;
             // Front Page API ids vs. sidebar ids for the same topic
             case "world": return "general";

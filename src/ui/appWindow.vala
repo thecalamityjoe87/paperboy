@@ -127,6 +127,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     private Managers.BreakingNewsWatcher? breaking_news_watcher;
     public Managers.CategoryUpdateManager? category_updater;
     public Managers.DailyBriefManager? daily_brief;
+    private Managers.DailyBriefPage? daily_brief_page;
     // Manager instance for search with debouncing
     public Managers.SearchManager? search_manager;
 
@@ -954,6 +955,9 @@ public class NewsWindow : Adw.ApplicationWindow {
         if (notification_manager != null) notification_manager.watch_categories(category_updater);
 
         daily_brief = new Managers.DailyBriefManager(this);
+        daily_brief_page = new Managers.DailyBriefPage(this, content_view, daily_brief, podcast_playback);
+        daily_brief.unseen_changed.connect(() => { sidebar_manager.update_brief_new_dot(); });
+        sidebar_manager.update_brief_new_dot();
 
         // Create session with timeout (max_conns properties are read-only in libsoup3)
         session = new Soup.Session() {
@@ -1518,6 +1522,10 @@ public class NewsWindow : Adw.ApplicationWindow {
         }
         if (prefs.category == "magazines") {
             if (magazine_manager != null) magazine_manager.show();
+            return;
+        }
+        if (prefs.category == Managers.DailyBriefPage.CATEGORY_ID) {
+            if (daily_brief_page != null) daily_brief_page.show();
             return;
         }
 

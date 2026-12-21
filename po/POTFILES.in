@@ -1,5 +1,6 @@
 src/builders/cardBuilder.vala
 src/managers/content/categoryManager.vala
+src/managers/content/dailyBriefPage.vala
 src/managers/media/magazineLibraryManager.vala
 src/managers/media/podcastManager.vala
 src/managers/ui/headerManager.vala
@@ -17,6 +18,8 @@ src/ui/components/articles/categorySection.vala
 src/ui/components/articles/heroCard.vala
 src/ui/components/articles/heroCarousel.vala
 src/ui/components/articles/recommendedSection.vala
+src/ui/components/brief/briefEpisodeCard.vala
+src/ui/components/brief/briefStoryCard.vala
 src/ui/components/common/scrollNavButtons.vala
 src/ui/components/magazines/magazineCard.vala
 src/ui/components/magazines/magazineReaderSheet.vala

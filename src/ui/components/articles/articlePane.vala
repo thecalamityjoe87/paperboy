@@ -330,17 +330,12 @@ public class ArticlePane : GLib.Object {
                 parent_window.view_state.refresh_viewed_badge_for_url(nurl);
         });
         
-        // Create the popover and menu box
-        var menu_popover = new Gtk.Popover();
-        var menu_box = current_article_menu.create_menu_box(menu_popover);
-        menu_popover.set_child(menu_box);
-
         var open_menu_btn = new Gtk.MenuButton();
         var menu_content = new Adw.ButtonContent();
         menu_content.set_icon_name("view-more-symbolic");
         menu_content.set_label(_("Article options"));
         open_menu_btn.set_child(menu_content);
-        open_menu_btn.set_popover(menu_popover);
+        open_menu_btn.set_popover(current_article_menu.create_button_popover());
         open_menu_btn.set_hexpand(true);
         open_menu_btn.add_css_class("suggested-action");
         open_menu_btn.set_tooltip_text(_("Article view and source options"));

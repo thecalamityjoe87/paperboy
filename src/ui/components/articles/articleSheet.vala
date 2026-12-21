@@ -564,10 +564,7 @@ public class ArticleSheet : GLib.Object {
             parent_window.show_share_dialog(article_url);
         });
 
-        var popover = new Gtk.Popover();
-        popover.set_parent(options_btn);
-        popover.set_child(menu.create_menu_box(popover));
-        popover.popup();
+        menu.create_popover(options_btn).popup();
     }
 
     private void setup_webview() {

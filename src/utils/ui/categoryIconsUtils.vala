@@ -97,6 +97,7 @@ public class CategoryIconsUtils : GLib.Object {
     public static string? icon_file_for(string cat) {
         switch (cat) {
             case "topten": return "topten-mono.svg";
+            case Managers.DailyBriefPage.CATEGORY_ID: return "brief-mono.svg";
             case "frontpage": return "frontpage-mono.svg";
             case "myfeed": return "myfeed-mono.svg";
             case "saved": return "saved-mono.svg";
@@ -265,6 +266,7 @@ public class CategoryIconsUtils : GLib.Object {
             // whichever category was on screen before searching.
             case "search": filename = "search-mono.svg"; break;
             case "topten": filename = "topten-mono.svg"; break;
+            case Managers.DailyBriefPage.CATEGORY_ID: filename = "brief-mono.svg"; break;
             case "frontpage": filename = "frontpage-mono.svg"; break;
             case "myfeed": filename = "myfeed-mono.svg"; break;
             case "saved": filename = "saved-mono.svg"; break;

@@ -1194,6 +1194,26 @@ namespace Managers {
             );
         }
 
+        // Hover, click and right-click wiring for a Daily Brief story, the same as this
+        // view's other cards get. A hero always opens the preview, as in wire_hero_card().
+        public void wire_brief_story(Gtk.Box root, string title, string url, string? thumbnail_url, string? source_name, string? published, bool is_hero) {
+            string norm = window.normalize_article_url(url);
+            window.view_state.register_card_for_url(norm, root);
+            if (window.article_state_store != null && window.article_state_store.is_viewed(norm)) window.view_state.refresh_viewed_badge_for_url(url);
+
+            var a = new CardArticle(title, url, thumbnail_url, source_name, null, published);
+            ArticleCard.wire_interactions(
+                root, url, window.article_state_store, window, source_name,
+                (s) => { if (is_hero) show_preview(a); else open_from_card(a, s); },
+                (u) => { open_in_app(a, u, null); },
+                (u) => { open_in_browser(a, u); },
+                (u, src) => { follow_feed(u, src); },
+                (u) => { toggle_saved(a, u, null, null); },
+                (u) => { window.show_share_dialog(u); },
+                (u) => { open_in_app(a, u, true); }
+            );
+        }
+
         // Source badge (followable on the Front Page) and like/dislike buttons.
         private void attach_badge_and_feedback(Gtk.Widget root, Gtk.Overlay overlay, string title, string url, string? category_id, string? source_name) {
             var badge = window.build_source_badge_dynamic(source_name, url, category_id);

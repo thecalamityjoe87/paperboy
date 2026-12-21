@@ -426,6 +426,12 @@ public class NewsPreferences : GLib.Object {
         set { settings.set_int("daily-brief-hour", value); }
     }
 
+    // When the last Daily Brief the user has seen was built (Unix time).
+    public int64 daily_brief_seen {
+        get { return settings.get_int64("daily-brief-seen"); }
+        set { settings.set_int64("daily-brief-seen", value); }
+    }
+
     // Feeds are opt-in, by NotificationManager.feed_key().
     public bool feed_notifications_enabled(string feed_key) {
         return feed_key in settings.get_strv("notifications-feeds");

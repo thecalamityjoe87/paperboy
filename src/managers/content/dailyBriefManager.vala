@@ -37,6 +37,8 @@ namespace Managers {
 
         // Whether it worked or not; `brief` keeps the previous one if it didn't.
         public signal void build_finished(bool ok);
+        // For the sidebar's dot.
+        public signal void unseen_changed();
 
         public DailyBriefManager(NewsWindow window) {
             this.window = window;
@@ -71,7 +73,7 @@ namespace Managers {
 
         private void tick() {
             var updater = window.feed_updater;
-            if (updater == null || updater.is_paused() || updater.get_update_interval_seconds() < 0) return;
+            if (updater == null || updater.is_paused() || is_manual()) return;
             if (GLib.get_real_time() / 1000000 - last_failed_at < RETRY_SECONDS) return;
             build_if_due();
         }
@@ -80,7 +82,21 @@ namespace Managers {
             return GLib.NetworkMonitor.get_default().get_network_available();
         }
 
-        private bool needs_build() {
+        public bool is_manual() {
+            return window.feed_updater != null && window.feed_updater.get_update_interval_seconds() < 0;
+        }
+
+        public bool has_unseen() {
+            return brief != null && brief.built_at != window.prefs.daily_brief_seen;
+        }
+
+        public void mark_seen() {
+            if (!has_unseen()) return;
+            window.prefs.daily_brief_seen = brief.built_at;
+            unseen_changed();
+        }
+
+        public bool needs_build() {
             return brief == null || brief.edition != GoogleNewsUtils.ceid()
                 || is_due(new GLib.DateTime.now_local(), window.prefs.daily_brief_hour, brief.built_at);
         }
@@ -92,6 +108,12 @@ namespace Managers {
             var latest = at_hour(now, hour);
             if (latest.compare(now) > 0) latest = at_hour(now.add_days(-1), hour);
             return built_at < latest.to_unix();
+        }
+
+        // The next time a brief is due after `now`.
+        public static GLib.DateTime next_hour(GLib.DateTime now, int hour) {
+            var next = at_hour(now, hour);
+            return next.compare(now) > 0 ? next : at_hour(now.add_days(1), hour);
         }
 
         private static GLib.DateTime at_hour(GLib.DateTime day, int hour) {
@@ -112,6 +134,7 @@ namespace Managers {
                 debug("DailyBriefManager: couldn't build the brief, will try again");
             }
             build_finished(built != null);
+            if (built != null) unseen_changed();
         }
     }
 }

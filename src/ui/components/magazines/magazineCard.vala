@@ -297,6 +297,8 @@ public class MagazineCard : GLib.Object {
             menu.append(_("Remove from Library"), "magazine.remove");
             var popover = new Gtk.PopoverMenu.from_model(menu);
             popover.set_parent(r);
+            // Like the other cards' menus (see MenuBuilder).
+            popover.set_has_arrow(false);
             Gdk.Rectangle rect = { (int) x, (int) y, 1, 1 };
             popover.set_pointing_to(rect);
 
