@@ -224,6 +224,12 @@ public class AppPrefsPage : Adw.PreferencesPage {
         brief_row.set_active(prefs.notifications_daily_brief);
         brief_row.notify["active"].connect(() => { prefs.notifications_daily_brief = brief_row.get_active(); });
         group.add(brief_row);
+        // The brief itself is turned on and off in the Personalization tab.
+        void update_brief_row() {
+            brief_row.set_sensitive(prefs.notifications_enabled && prefs.daily_brief_enabled);
+        }
+        brief_row.map.connect(() => update_brief_row());
+        enabled_row.notify["active"].connect(() => update_brief_row());
 
         var podcasts_row = new Adw.SwitchRow();
         podcasts_row.set_title(_("Podcasts"));
@@ -277,7 +283,7 @@ public class AppPrefsPage : Adw.PreferencesPage {
             quiet_row.bind_property("active", row, "visible", GLib.BindingFlags.SYNC_CREATE);
         }
 
-        foreach (var row in new Gtk.Widget[] { breaking_row, brief_row, podcasts_row, rss_row, categories_row, choose_row, quiet_row, start_row, end_row }) {
+        foreach (var row in new Gtk.Widget[] { breaking_row, podcasts_row, rss_row, categories_row, choose_row, quiet_row, start_row, end_row }) {
             enabled_row.bind_property("active", row, "sensitive", GLib.BindingFlags.SYNC_CREATE);
         }
         return group;

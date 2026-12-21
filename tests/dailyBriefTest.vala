@@ -293,6 +293,38 @@ void test_load_unusable() {
     GLib.Test.assert_expected_messages();
 }
 
+// --- Empty sections -----------------------------------------------------
+
+void test_gaps() {
+    var brief = new DailyBrief(NOW, "US:en", list({ story("One") }));
+    assert_true(DailyBriefBuilder.has_gaps(brief, false));
+    brief.quotes.add(quote("SPY", 690.25));
+    assert_true(DailyBriefBuilder.has_gaps(brief, false));
+    brief.games.add(game("g1", "nba", "101", "100", "Final"));
+    // Without podcasts there's nothing to load.
+    assert_false(DailyBriefBuilder.has_gaps(brief, false));
+    assert_true(DailyBriefBuilder.has_gaps(brief, true));
+    brief.episodes.add(episode("Episode", 1, (NOW - 60).to_string()));
+    assert_false(DailyBriefBuilder.has_gaps(brief, true));
+}
+
+// Neither the stories nor when it was built may change, or it would count as a new brief.
+void test_nothing_to_fill() {
+    var brief = new DailyBrief(NOW, "US:en", list({ story("One") }));
+    brief.quotes.add(quote("SPY", 690.25));
+    brief.games.add(game("g1", "nba", "101", "100", "Final"));
+    string before = DailyBriefStore.to_json(brief);
+    var loop = new GLib.MainLoop();
+    bool filled = true;
+    DailyBriefBuilder.fill_gaps.begin(brief, new Gee.ArrayList<PodcastSubscription>(), new Soup.Session(), (obj, result) => {
+        filled = DailyBriefBuilder.fill_gaps.end(result);
+        loop.quit();
+    });
+    loop.run();
+    assert_false(filled);
+    assert_cmpstr(DailyBriefStore.to_json(brief), GLib.CompareOperator.EQ, before);
+}
+
 // --- When it's due ------------------------------------------------------
 
 GLib.DateTime at(string time) {
@@ -382,6 +414,8 @@ int main(string[] args) {
     GLib.Test.add_func("/brief/episodes", test_episodes);
     GLib.Test.add_func("/brief/save/round-trip", test_save_and_load);
     GLib.Test.add_func("/brief/save/unusable", test_load_unusable);
+    GLib.Test.add_func("/brief/gaps/found", test_gaps);
+    GLib.Test.add_func("/brief/gaps/nothing-to-fill", test_nothing_to_fill);
     GLib.Test.add_func("/brief/due/at-hour", test_due_at_hour);
     GLib.Test.add_func("/brief/due/late", test_due_late);
     GLib.Test.add_func("/brief/due/other-hours", test_due_other_hours);

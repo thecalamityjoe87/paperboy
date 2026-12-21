@@ -389,6 +389,12 @@
     </key>
 
     <!-- Daily Brief -->
+    <key name="daily-brief-enabled" type="b">
+      <default>true</default>
+      <summary>Daily Brief enabled</summary>
+      <description>Whether a new Daily Brief is built each day</description>
+    </key>
+
     <key name="daily-brief-hour" type="i">
       <range min="0" max="23"/>
       <default>7</default>

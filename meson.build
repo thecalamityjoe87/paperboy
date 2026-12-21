@@ -1,5 +1,5 @@
 project('paperboy', 'vala',
-  version : '0.15.4a',
+  version : '0.16.0b',
   meson_version : '>=0.59.0'
 )
 

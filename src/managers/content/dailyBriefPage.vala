@@ -45,7 +45,9 @@ namespace Managers {
         private FetchContext? context = null;
         private Gee.ArrayList<BriefEpisodeCard> episode_cards = new Gee.ArrayList<BriefEpisodeCard>();
         private Gtk.Label? next_brief_label = null;
-        private Gtk.Widget? markets = null;
+        // The page only says how to turn the brief on.
+        private bool shows_prompt = false;
+        private Gtk.Box? markets = null;
         // Sports and podcasts, side by side.
         private Gtk.Box? halves = null;
         // Of the stories on the page, whose cards ViewStateManager tracks.
@@ -57,6 +59,7 @@ namespace Managers {
             this.manager = manager;
             this.playback = playback;
             manager.build_finished.connect(on_build_finished);
+            manager.gaps_filled.connect(on_gaps_filled);
             playback.playback_state_changed.connect(() => { update_play_buttons(); });
             playback.episode_changed.connect(() => { update_play_buttons(); });
             // A brief can arrive while the window is closed to the background or behind others.
@@ -74,14 +77,20 @@ namespace Managers {
 
         public void show() {
             begin();
+            if (!window.prefs.daily_brief_enabled) {
+                shows_prompt = true;
+                window.update_personalization_ui(); // has the prompt, shared with My Feed
+                return;
+            }
             manager.build_if_due();
+            manager.fill_gaps_if_any();
             if (manager.brief != null) render(manager.brief);
             else if (manager.building) show_spinner();
             else render_failure();
         }
 
         private void on_build_finished(bool ok) {
-            if (!is_active()) return;
+            if (!is_active() || shows_prompt) return;
             if (ok) {
                 begin();
                 content_view.main_scrolled.get_vadjustment().set_value(0);
@@ -94,9 +103,18 @@ namespace Managers {
             }
         }
 
+        private void on_gaps_filled() {
+            if (is_active() && !shows_prompt) update_sections(manager.brief);
+        }
+
         // From Preferences, with the page still open behind it.
         private void on_settings_changed() {
-            if (!is_active() || manager.brief == null) return;
+            if (!is_active()) return;
+            if (window.prefs.daily_brief_enabled == shows_prompt) {
+                show();
+                return;
+            }
+            if (shows_prompt || manager.brief == null) return;
             window.update_content_header_now(); // has the weather
             update_sections(manager.brief);
             manager.build_if_due();
@@ -113,6 +131,7 @@ namespace Managers {
             content_view.category_sections_container.set_visible(true);
             window.update_content_header_now();
             release_widgets();
+            shows_prompt = false;
             context.session.on_close("daily-brief", () => {
                 release_story_cards();
                 release_widgets();
@@ -140,10 +159,8 @@ namespace Managers {
             page.add_css_class("brief-page");
             page.set_margin_bottom(SECTION_SPACING);
             page.append(build_stories(brief));
-            if (brief.quotes.size > 0) {
-                markets = build_markets(brief);
-                page.append(markets);
-            }
+            markets = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+            page.append(markets);
             halves = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
             Paperboy.ColumnsLayoutUtils.apply(halves, MIN_HALF_WIDTH, 24);
             page.append(halves);
@@ -157,7 +174,8 @@ namespace Managers {
         // Shows the sections chosen in Preferences that have something in them.
         private void update_sections(Paperboy.DailyBrief brief) {
             var prefs = window.prefs;
-            if (markets != null) markets.set_visible(prefs.daily_brief_markets);
+            if (markets.get_first_child() == null && brief.quotes.size > 0) markets.append(build_markets(brief));
+            markets.set_visible(prefs.daily_brief_markets && brief.quotes.size > 0);
 
             episode_cards.clear();
             Gtk.Widget? half;

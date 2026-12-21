@@ -811,11 +811,12 @@ public class NewsWindow : Adw.ApplicationWindow {
         });
     }
 
-    // My Feed overlay: wire the "Configure personalization" button to open
-    // preferences directly on the Personalization page.
+    // My Feed and Daily Brief overlay: wire its button to open preferences
+    // directly on the Personalization page.
     if (loading_state.personalized_message_action != null) {
         loading_state.personalized_message_action.clicked.connect(() => {
-            PrefsDialog.show_preferences_dialog(this, true);
+            bool is_brief = prefs.category == Managers.DailyBriefPage.CATEGORY_ID;
+            PrefsDialog.show_preferences_dialog(this, true, false, false, false, is_brief);
         });
     }
 

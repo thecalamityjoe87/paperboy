@@ -41,6 +41,30 @@ namespace Paperboy {
             return brief;
         }
 
+        // Whether a section is empty that might not have to be.
+        public static bool has_gaps(DailyBrief brief, bool follows_podcasts) {
+            return brief.quotes.size == 0 || brief.games.size == 0 || (brief.episodes.size == 0 && follows_podcasts);
+        }
+
+        // Loads the empty sections again and leaves the rest as it is. True if any has something in it now.
+        public static async bool fill_gaps(DailyBrief brief, Gee.List<PodcastSubscription> subscriptions, Soup.Session session) {
+            int64 now = GLib.get_real_time() / 1000000;
+            bool filled = false;
+            if (brief.quotes.size == 0) {
+                brief.quotes = DailyBriefPicker.pick_quotes(yield load_quotes());
+                filled = brief.quotes.size > 0;
+            }
+            if (brief.games.size == 0) {
+                brief.games = DailyBriefPicker.pick_games(yield load_games(), now);
+                filled = filled || brief.games.size > 0;
+            }
+            if (brief.episodes.size == 0) {
+                brief.episodes = DailyBriefPicker.pick_episodes(yield load_episodes(subscriptions, session), now);
+                filled = filled || brief.episodes.size > 0;
+            }
+            return filled;
+        }
+
         private static async Gee.ArrayList<TopStory>? load_stories(string feed_url, int64 now) {
             Gee.ArrayList<TopStory>? picks = null;
             new GLib.Thread<void*>("daily-brief", () => {

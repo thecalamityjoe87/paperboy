@@ -59,6 +59,7 @@ An all-in-one news app written in Vala, built with GTK4 and Libadwaita. My motiv
 - 📰 **Curated sources out of the box** – The Guardian, BBC, FOX News, NPR, PBS, ABC News, Bloomberg, the NYT, and the WSJ.
 - ⚡ **Powered by PaperboyAPI** – fetches articles from multiple sources and categories seamlessly.
 - 📡 **RSS feeds** – add any RSS feed, follow a site straight from its article cards, rename feeds, and import/export them as OPML.
+- 🌅 **Daily Brief** – the day's top stories from many outlets, with markets, sports results, and new podcast episodes, put together once a day at the time you choose.
 - 🛠️ **My Feed** – mix and match sources and categories into your own stream, with optional preview rows for sports, markets, podcasts, and magazines.
 - 🌍 **Local News** – follow up to 5 cities, each with its own sidebar entry, unread count, and current local weather.
 - 🔍 **Global search** – fuzzy search across every cached article's title, source, and URL.
@@ -84,7 +85,7 @@ An all-in-one news app written in Vala, built with GTK4 and Libadwaita. My motiv
 - 🔋 **Considerate refreshing** – feeds refresh on an adaptive schedule that backs off on failures and slows down on metered connections and in power-saver mode.
 
 ### WARNING
-This app is very much so in an alpha state. It will definitely eat your dogs and throw your kittens outside. It's functional, but it's still very much so a WIP.
+This app is very much so in a beta state. It will definitely eat your dogs and throw your kittens outside. It's functional, but it's still very much so a WIP.
 
 ## Build dependencies
 Paperboy is built with Meson (0.59 or newer), Ninja, the Vala compiler, a C compiler, and `pkg-config`. It links against:
@@ -182,6 +183,6 @@ Put [`appimagetool`](https://github.com/AppImage/appimagetool) somewhere on your
 ./packaging/appimage/build-appimage.sh -M
 ```
 
-`-M` names the output after the version in `meson.build` (for example `paperboy-0.15.4a-x86_64.AppImage`); leave it off to get a plain `paperboy.AppImage`.
+`-M` names the output after the version in `meson.build` (for example `paperboy-0.16.0b-x86_64.AppImage`); leave it off to get a plain `paperboy.AppImage`.
 
 The script compiles Paperboy itself: an optimized release build in `build-release/` by default. Add `--debug` to package the debug build from `build/` instead, which gets `-debug` in its name.

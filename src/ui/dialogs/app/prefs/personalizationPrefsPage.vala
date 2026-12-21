@@ -25,7 +25,7 @@ public class PersonalizationPrefsPage : Adw.PreferencesPage {
 
     public SportsPrefsGroup sports_group { get; private set; }
     // Focused when Preferences is opened from the Daily Brief's Customize button.
-    public Adw.ComboRow brief_first_row { get; private set; }
+    public Adw.SwitchRow brief_first_row { get; private set; }
 
     public PersonalizationPrefsPage(PrefsContext ctx) {
         this.ctx = ctx;
@@ -53,11 +53,18 @@ public class PersonalizationPrefsPage : Adw.PreferencesPage {
         group.set_title(_("Daily Brief"));
         group.set_description(_("When your brief is ready, and what it shows along with the top stories"));
 
+        var enabled_row = new Adw.SwitchRow();
+        enabled_row.set_title(_("Enable Daily Brief"));
+        enabled_row.set_subtitle(_("A page with the day's top stories, put together once a day"));
+        enabled_row.set_active(prefs.daily_brief_enabled);
+        enabled_row.notify["active"].connect(() => { prefs.daily_brief_enabled = enabled_row.get_active(); });
+        group.add(enabled_row);
+        brief_first_row = enabled_row;
+
         var time_row = PrefsRows.hour_row(_("Time"), prefs.daily_brief_hour);
         time_row.set_subtitle(_("When a new brief is put together each day"));
         time_row.notify["selected"].connect(() => { prefs.daily_brief_hour = (int) time_row.get_selected(); });
         group.add(time_row);
-        brief_first_row = time_row;
 
         var weather_row = new Adw.SwitchRow();
         weather_row.set_title(_("Weather"));
@@ -86,6 +93,10 @@ public class PersonalizationPrefsPage : Adw.PreferencesPage {
         podcasts_row.set_active(prefs.daily_brief_podcasts);
         podcasts_row.notify["active"].connect(() => { prefs.daily_brief_podcasts = podcasts_row.get_active(); });
         group.add(podcasts_row);
+
+        foreach (var row in new Gtk.Widget[] { time_row, weather_row, markets_row, sports_row, podcasts_row }) {
+            enabled_row.bind_property("active", row, "sensitive", GLib.BindingFlags.SYNC_CREATE);
+        }
         return group;
     }
 

@@ -425,8 +425,14 @@ public class NewsPreferences : GLib.Object {
         set { settings.set_int("notifications-quiet-end", value); }
     }
 
-    // Its hour, or which sections it shows.
+    // Whether it's on, its hour, or which sections it shows.
     public signal void daily_brief_changed();
+
+    // When off, none are built, and its page says how to turn it on.
+    public bool daily_brief_enabled {
+        get { return settings.get_boolean("daily-brief-enabled"); }
+        set { set_brief_switch("daily-brief-enabled", value); }
+    }
 
     // Hour of the day, 0-23, the Daily Brief is built.
     public int daily_brief_hour {
@@ -438,30 +444,30 @@ public class NewsPreferences : GLib.Object {
         }
     }
 
-    private void set_brief_section(string key, bool shown) {
-        if (shown == settings.get_boolean(key)) return;
-        settings.set_boolean(key, shown);
+    private void set_brief_switch(string key, bool on) {
+        if (on == settings.get_boolean(key)) return;
+        settings.set_boolean(key, on);
         daily_brief_changed();
     }
 
     public bool daily_brief_weather {
         get { return settings.get_boolean("daily-brief-weather"); }
-        set { set_brief_section("daily-brief-weather", value); }
+        set { set_brief_switch("daily-brief-weather", value); }
     }
 
     public bool daily_brief_markets {
         get { return settings.get_boolean("daily-brief-markets"); }
-        set { set_brief_section("daily-brief-markets", value); }
+        set { set_brief_switch("daily-brief-markets", value); }
     }
 
     public bool daily_brief_sports {
         get { return settings.get_boolean("daily-brief-sports"); }
-        set { set_brief_section("daily-brief-sports", value); }
+        set { set_brief_switch("daily-brief-sports", value); }
     }
 
     public bool daily_brief_podcasts {
         get { return settings.get_boolean("daily-brief-podcasts"); }
-        set { set_brief_section("daily-brief-podcasts", value); }
+        set { set_brief_switch("daily-brief-podcasts", value); }
     }
 
     // When the last Daily Brief the user has seen was built (Unix time).

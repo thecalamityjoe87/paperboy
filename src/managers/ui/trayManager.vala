@@ -45,6 +45,7 @@ namespace Managers {
             this.window = window;
             this.app = app;
             window.prefs.run_in_background_changed.connect(sync_visibility);
+            window.prefs.daily_brief_changed.connect(queue_update);
             Paperboy.RssSourceStore.get_instance().items_loaded.connect(queue_update);
             if (window.article_state_store != null) window.article_state_store.viewed_status_changed.connect(queue_update);
             window.podcast_playback.playback_state_changed.connect(queue_update);
@@ -136,10 +137,12 @@ namespace Managers {
                     if (window != null) window.podcast_playback.toggle_play_pause();
                 }));
             }
-            items.add(new Paperboy.TrayMenuItem(_("Today's brief"), "brief", () => {
-                use_activation_token();
-                if (app != null) app.activate_action("open-category", new GLib.Variant.string(DailyBriefPage.CATEGORY_ID));
-            }));
+            if (window.prefs.daily_brief_enabled) {
+                items.add(new Paperboy.TrayMenuItem(_("Today's brief"), "brief", () => {
+                    use_activation_token();
+                    if (app != null) app.activate_action("open-category", new GLib.Variant.string(DailyBriefPage.CATEGORY_ID));
+                }));
+            }
             items.add(new Paperboy.TrayMenuItem(_("Refresh news"), "refresh", () => {
                 if (window != null) window.refresh_quietly();
             }));

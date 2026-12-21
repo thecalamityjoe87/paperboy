@@ -422,6 +422,18 @@ public class LoadingStateManager : GLib.Object {
             } else {
                 show_message = false;
             }
+            if (personalized_message_action != null) personalized_message_action.set_label(_("Personalize My Feed"));
+        } else if (prefs.category == Managers.DailyBriefPage.CATEGORY_ID && !prefs.daily_brief_enabled) {
+            if (personalized_message_label != null) personalized_message_label.set_text(_("Daily Brief is turned off."));
+            if (personalized_message_sub_label != null) {
+                personalized_message_sub_label.set_text(_("Open the main menu (☰) → choose Preferences → 'Personalization' tab → 'Enable Daily Brief' toggle to get a new brief each day."));
+                personalized_message_sub_label.set_visible(true);
+            }
+            if (personalized_message_action != null) {
+                personalized_message_action.set_label(_("Set Up Daily Brief"));
+                personalized_message_action.set_visible(true);
+            }
+            show_message = true;
         } else {
             show_message = false;
         }

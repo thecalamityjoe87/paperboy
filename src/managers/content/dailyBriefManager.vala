@@ -30,6 +30,8 @@ namespace Managers {
         private weak NewsWindow window;
         private uint tick_id = 0;
         private int64 last_failed_at = 0;
+        private int64 last_filled_at = 0;
+        private bool filling = false;
 
         // The latest one, from an earlier day until today's is ready. Null before the first.
         public Paperboy.DailyBrief? brief { get; private set; }
@@ -37,12 +39,26 @@ namespace Managers {
 
         // Whether it worked or not; `brief` keeps the previous one if it didn't.
         public signal void build_finished(bool ok);
+        // Sections of `brief` that were empty have something in them now.
+        public signal void gaps_filled();
         // For the sidebar's dot.
         public signal void unseen_changed();
 
         public DailyBriefManager(NewsWindow window) {
             this.window = window;
             brief = Paperboy.DailyBriefStore.load();
+            window.prefs.daily_brief_changed.connect(on_settings_changed);
+            Paperboy.PodcastSubscriptionStore.get_instance().subscription_added.connect(on_podcast_added);
+        }
+
+        // Its episodes can fill an empty section right away.
+        private void on_podcast_added() {
+            last_filled_at = 0;
+        }
+
+        // Nothing counts as unseen while it's off.
+        private void on_settings_changed() {
+            unseen_changed();
         }
 
         ~DailyBriefManager() {
@@ -67,8 +83,29 @@ namespace Managers {
         // The user asked to see the brief, so this works with manual updates too, and
         // doesn't wait to try again after a failure.
         public void build_if_due() {
-            if (building || !needs_build() || !is_online()) return;
+            if (!window.prefs.daily_brief_enabled || building || !needs_build() || !is_online()) return;
             build.begin();
+        }
+
+        // Sections can be empty because they couldn't be loaded, or a first show has been
+        // followed since. Often there's just nothing new, so not each time the page opens.
+        public void fill_gaps_if_any() {
+            if (!window.prefs.daily_brief_enabled || building || filling || needs_build() || !is_online()) return;
+            if (GLib.get_real_time() / 1000000 - last_filled_at < RETRY_SECONDS) return;
+            var subscriptions = Paperboy.PodcastSubscriptionStore.get_instance().get_all_subscriptions();
+            if (Paperboy.DailyBriefBuilder.has_gaps(brief, subscriptions.size > 0)) fill_gaps.begin(subscriptions);
+        }
+
+        private async void fill_gaps(Gee.List<Paperboy.PodcastSubscription> subscriptions) {
+            filling = true;
+            last_filled_at = GLib.get_real_time() / 1000000;
+            var current = brief;
+            bool filled = yield Paperboy.DailyBriefBuilder.fill_gaps(current, subscriptions, window.session);
+            filling = false;
+            // A new one can have been built meanwhile.
+            if (!filled || current != brief) return;
+            Paperboy.DailyBriefStore.save(current);
+            gaps_filled();
         }
 
         private void tick() {
@@ -87,7 +124,7 @@ namespace Managers {
         }
 
         public bool has_unseen() {
-            return brief != null && brief.built_at != window.prefs.daily_brief_seen;
+            return window.prefs.daily_brief_enabled && brief != null && brief.built_at != window.prefs.daily_brief_seen;
         }
 
         public void mark_seen() {

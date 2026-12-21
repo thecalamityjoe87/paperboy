@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperboy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 17:57-0600\n"
+"POT-Creation-Date: 2026-12-20 22:32-0600\n"
 "PO-Revision-Date: 2026-10-05 18:38-0500\n"
 "Last-Translator: \n"
 "Language-Team: Ukrainian\n"
@@ -16,19 +16,19 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:376
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
+#: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:402
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:372
 msgid "Feeds"
 msgstr "Стрічки"
 
 #. The untranslated Local News key (see SourceManager) is shown translated
 #: src/builders/cardBuilder.vala:201
 #: src/managers/content/categoryManager.vala:206
-#: src/managers/ui/headerManager.vala:479
-#: src/managers/ui/sidebarManager.vala:343
+#: src/managers/ui/headerManager.vala:486
+#: src/managers/ui/sidebarManager.vala:369
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:423
 #: src/services/feeds/unreadFetchService.vala:226
-#: src/ui/controllers/fetchNewsController.vala:1068
+#: src/ui/controllers/fetchNewsController.vala:1069
 #: src/services/articles/articleSnippetService.vala:239
 msgid "Local News"
 msgstr "Місцеві новини"
@@ -36,9 +36,9 @@ msgstr "Місцеві новини"
 #. Turn a host like "example-news.co.uk" into a friendly display string
 #. such as "Example News". This is intentionally simple and is only
 #. used as a fallback when no explicit source name is available.
-#: src/builders/cardBuilder.vala:230 src/managers/ui/headerManager.vala:485
-#: src/managers/ui/headerManager.vala:487
-#: src/managers/ui/headerManager.vala:517
+#: src/builders/cardBuilder.vala:230 src/managers/ui/headerManager.vala:492
+#: src/managers/ui/headerManager.vala:494
+#: src/managers/ui/headerManager.vala:524
 #: src/services/fetchers/fetcherUtils.vala:39 src/utils/net/urlUtils.vala:115
 #: src/utils/net/urlUtils.vala:117 src/utils/net/urlUtils.vala:147
 msgid "News"
@@ -47,7 +47,7 @@ msgstr "Новини"
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
 #: src/ui/components/articles/articleSheet.vala:540
-#: src/managers/content/articleManager.vala:1289
+#: src/managers/content/articleManager.vala:1309
 msgid "Searching for feed..."
 msgstr "Пошук стрічки..."
 
@@ -86,7 +86,7 @@ msgctxt "follow button tooltip"
 msgid "Following this source"
 msgstr "Ви стежите за цим джерелом"
 
-#: src/builders/cardBuilder.vala:424 src/ui/menus/articleMenu.vala:87
+#: src/builders/cardBuilder.vala:424 src/ui/menus/articleMenu.vala:59
 msgid "Follow this source"
 msgstr "Стежити за цим джерелом"
 
@@ -115,14 +115,14 @@ msgid "U.S."
 msgstr "США"
 
 #: src/managers/content/categoryManager.vala:192
-#: src/managers/ui/headerManager.vala:465
+#: src/managers/ui/headerManager.vala:472
 #: src/services/fetchers/bbcFetcher.vala:72
 #: src/services/fetchers/fetcherUtils.vala:27
 msgid "Technology"
 msgstr "Технології"
 
 #: src/managers/content/categoryManager.vala:193
-#: src/managers/ui/headerManager.vala:466
+#: src/managers/ui/headerManager.vala:473
 #: src/services/fetchers/bbcFetcher.vala:73
 #: src/services/fetchers/fetcherUtils.vala:28
 #: src/services/fetchers/pbsFetcher.vala:73
@@ -130,7 +130,7 @@ msgid "Business"
 msgstr "Бізнес"
 
 #: src/managers/content/categoryManager.vala:194
-#: src/managers/ui/headerManager.vala:468
+#: src/managers/ui/headerManager.vala:475
 #: src/services/fetchers/bbcFetcher.vala:74
 #: src/services/fetchers/fetcherUtils.vala:32
 #: src/services/fetchers/pbsFetcher.vala:74
@@ -138,14 +138,16 @@ msgid "Science"
 msgstr "Наука"
 
 #: src/managers/content/categoryManager.vala:195
-#: src/managers/ui/headerManager.vala:467
+#: src/managers/content/dailyBriefPage.vala:289
+#: src/managers/ui/headerManager.vala:474
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:84
 #: src/services/fetchers/bbcFetcher.vala:75
 #: src/services/fetchers/fetcherUtils.vala:33
 msgid "Sports"
 msgstr "Спорт"
 
 #: src/managers/content/categoryManager.vala:196
-#: src/managers/ui/headerManager.vala:469
+#: src/managers/ui/headerManager.vala:476
 #: src/services/fetchers/bbcFetcher.vala:76
 #: src/services/fetchers/fetcherUtils.vala:34
 #: src/services/fetchers/pbsFetcher.vala:75
@@ -153,7 +155,7 @@ msgid "Health"
 msgstr "Здоров’я"
 
 #: src/managers/content/categoryManager.vala:197
-#: src/managers/ui/headerManager.vala:470
+#: src/managers/ui/headerManager.vala:477
 #: src/services/fetchers/bbcFetcher.vala:79
 #: src/services/fetchers/fetcherUtils.vala:35
 #: src/services/fetchers/pbsFetcher.vala:77
@@ -161,7 +163,7 @@ msgid "Entertainment"
 msgstr "Розваги"
 
 #: src/managers/content/categoryManager.vala:198
-#: src/managers/ui/headerManager.vala:471
+#: src/managers/ui/headerManager.vala:478
 #: src/services/fetchers/bbcFetcher.vala:78
 #: src/services/fetchers/fetcherUtils.vala:36
 #: src/services/fetchers/pbsFetcher.vala:76
@@ -169,66 +171,145 @@ msgid "Politics"
 msgstr "Політика"
 
 #: src/managers/content/categoryManager.vala:199
-#: src/managers/ui/headerManager.vala:472
+#: src/managers/ui/headerManager.vala:479
 #: src/services/fetchers/fetcherUtils.vala:37
 msgid "Lifestyle"
 msgstr "Стиль життя"
 
 #: src/managers/content/categoryManager.vala:200
-#: src/managers/ui/headerManager.vala:473
+#: src/managers/content/dailyBriefPage.vala:256
+#: src/managers/ui/headerManager.vala:480
 #: src/ui/controllers/myFeedExtrasController.vala:302
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:354
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:77
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:412
 #: src/services/fetchers/fetcherUtils.vala:29
 msgid "Markets"
 msgstr "Ринки"
 
 #: src/managers/content/categoryManager.vala:201
-#: src/managers/ui/headerManager.vala:474
+#: src/managers/ui/headerManager.vala:481
 #: src/services/fetchers/fetcherUtils.vala:30
 msgid "Industries"
 msgstr "Галузі"
 
 #: src/managers/content/categoryManager.vala:202
-#: src/managers/ui/headerManager.vala:475
+#: src/managers/ui/headerManager.vala:482
 #: src/services/fetchers/fetcherUtils.vala:31
 msgid "Economics"
 msgstr "Економіка"
 
 #. If this removed source was selected, fall back to Front Page
 #: src/managers/content/categoryManager.vala:203
-#: src/managers/ui/headerManager.vala:457
-#: src/managers/ui/sidebarManager.vala:331
-#: src/managers/ui/sidebarManager.vala:738 src/managers/ui/trayManager.vala:144
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:385
+#: src/managers/content/dailyBriefPage.vala:369
+#: src/managers/ui/headerManager.vala:464
+#: src/managers/ui/sidebarManager.vala:357
+#: src/managers/ui/sidebarManager.vala:884 src/managers/ui/trayManager.vala:168
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:443
 #: src/services/fetchers/paperboyFetcher.vala:140
 msgid "Front Page"
 msgstr "Головна сторінка"
 
 #: src/managers/content/categoryManager.vala:204
-#: src/managers/ui/headerManager.vala:458
+#: src/managers/ui/headerManager.vala:465
 msgid "Trending"
 msgstr "Популярне"
 
 #. use URL, not name, for source filtering
 #: src/managers/content/categoryManager.vala:205
-#: src/managers/ui/headerManager.vala:476
-#: src/managers/ui/sidebarManager.vala:332 src/managers/ui/trayManager.vala:144
+#: src/managers/ui/headerManager.vala:483
+#: src/managers/ui/sidebarManager.vala:358 src/managers/ui/trayManager.vala:168
 #: src/services/fetchers/fetcherUtils.vala:24
-#: src/ui/controllers/fetchNewsController.vala:569
+#: src/ui/controllers/fetchNewsController.vala:570
 msgid "My Feed"
 msgstr "Моя стрічка"
 
 #: src/managers/content/categoryManager.vala:207
-#: src/managers/ui/headerManager.vala:459
-#: src/managers/ui/sidebarManager.vala:334
+#: src/managers/ui/headerManager.vala:466
+#: src/managers/ui/sidebarManager.vala:360
 msgid "Saved"
 msgstr "Збережене"
 
 #: src/managers/content/categoryManager.vala:208
-#: src/managers/ui/headerManager.vala:460
-#: src/managers/ui/sidebarManager.vala:335
+#: src/managers/ui/headerManager.vala:467
+#: src/managers/ui/sidebarManager.vala:361
 msgid "History"
 msgstr "Історія"
+
+#: src/managers/content/dailyBriefPage.vala:226
+msgid "Top Stories"
+msgstr "Головні новини"
+
+#: src/managers/content/dailyBriefPage.vala:228
+#, c-format
+msgid "Top story from the last 24 hours"
+msgid_plural "Top %d stories from the last 24 hours"
+msgstr[0] "%d головна новина за останні 24 години"
+msgstr[1] "%d головні новини за останні 24 години"
+msgstr[2] "%d головних новин за останні 24 години"
+
+#. TRANSLATORS: when stock prices are from, e.g. "As of Fri 4:00 PM"
+#: src/managers/content/dailyBriefPage.vala:255
+#, c-format
+msgid "As of %s"
+msgstr "Дані: %s"
+
+#: src/managers/content/dailyBriefPage.vala:311
+msgid "New Episodes"
+msgstr "Нові випуски"
+
+#: src/managers/content/dailyBriefPage.vala:351
+msgid "You're all caught up"
+msgstr "Ви в курсі всіх подій"
+
+#: src/managers/content/dailyBriefPage.vala:365
+msgid "Go to Front Page"
+msgstr "Перейти на головну"
+
+#: src/managers/content/dailyBriefPage.vala:373
+msgid "Customize"
+msgstr "Налаштувати"
+
+#: src/managers/content/dailyBriefPage.vala:382
+msgid "A new brief is on its way."
+msgstr "Новий огляд уже в дорозі."
+
+#: src/managers/content/dailyBriefPage.vala:383
+msgid "Couldn't get a newer brief. Paperboy will try again."
+msgstr "Не вдалося отримати новіший огляд. Paperboy спробує ще раз."
+
+#. TRANSLATORS: %s is a time of day, e.g. "7:00 AM"
+#: src/managers/content/dailyBriefPage.vala:389
+#, c-format
+msgid "Open this page after %s for your next brief."
+msgstr "Відкрийте цю сторінку після %s, щоб побачити наступний огляд."
+
+#. TRANSLATORS: %s is a time of day, e.g. "7:00 AM"
+#: src/managers/content/dailyBriefPage.vala:391
+#, c-format
+msgid "Your next brief will be ready today at %s."
+msgstr "Наступний огляд буде готовий сьогодні о %s."
+
+#. TRANSLATORS: %s is a time of day, e.g. "7:00 AM"
+#: src/managers/content/dailyBriefPage.vala:393
+#, c-format
+msgid "Your next brief will be ready tomorrow at %s."
+msgstr "Наступний огляд буде готовий завтра о %s."
+
+#: src/managers/content/dailyBriefPage.vala:400
+msgid "Putting your brief together..."
+msgstr "Готуємо ваш огляд..."
+
+#: src/managers/content/dailyBriefPage.vala:411
+msgid "Couldn't Load Your Brief"
+msgstr "Не вдалося завантажити огляд"
+
+#: src/managers/content/dailyBriefPage.vala:412
+msgid "Check your internet connection and try again."
+msgstr "Перевірте з’єднання з інтернетом і спробуйте ще раз."
+
+#: src/managers/content/dailyBriefPage.vala:414
+msgid "Try Again"
+msgstr "Спробувати ще раз"
 
 #: src/managers/media/magazineLibraryManager.vala:154
 #, c-format
@@ -272,7 +353,7 @@ msgstr "Видалити (%d)"
 
 #: src/managers/media/magazineLibraryManager.vala:650
 #: src/managers/media/magazineLibraryManager.vala:670
-#: src/ui/contentView.vala:852
+#: src/ui/contentView.vala:859
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:364
 msgid "Delete"
 msgstr "Видалити"
@@ -313,12 +394,12 @@ msgstr "напр. Технології, Історія, Комікси"
 #: src/managers/media/magazineLibraryManager.vala:725
 #: src/managers/media/magazineLibraryManager.vala:781
 #: src/managers/media/magazineLibraryManager.vala:917
-#: src/ui/contentView.vala:849 src/ui/dialogs/app/locationDialog.vala:125
+#: src/ui/contentView.vala:856 src/ui/dialogs/app/locationDialog.vala:125
 #: src/ui/dialogs/content/feedRenameDialog.vala:42
 #: src/ui/dialogs/content/shareDialog.vala:222
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:331
-#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:825
-#: src/ui/sidebarView.vala:938 src/utils/ui/dialogUtils.vala:26
+#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:847
+#: src/ui/sidebarView.vala:960 src/utils/ui/dialogUtils.vala:26
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -327,7 +408,7 @@ msgid "Set"
 msgstr "Задати"
 
 #: src/managers/media/magazineLibraryManager.vala:747
-#: src/ui/contentView.vala:244
+#: src/ui/contentView.vala:246
 msgid "Add Magazines"
 msgstr "Додати журнали"
 
@@ -449,11 +530,11 @@ msgstr[2] "Результати пошуку: знайдено %d подкаст
 #. Same as MagazineLibraryManager - Podcasts skips begin_fetch(),
 #. so clear any empty-state/error overlay from the previous view.
 #. Shared with My Library, which titles this row "Up Next".
-#: src/managers/media/podcastManager.vala:293 src/ui/contentView.vala:342
+#: src/managers/media/podcastManager.vala:293 src/ui/contentView.vala:344
 msgid "<span size='26000'><b>START LISTENING</b></span>"
 msgstr "<span size='26000'><b>ПОЧНІТЬ СЛУХАТИ</b></span>"
 
-#: src/managers/media/podcastManager.vala:469 src/ui/contentView.vala:947
+#: src/managers/media/podcastManager.vala:469 src/ui/contentView.vala:954
 msgid "Loading..."
 msgstr "Завантаження..."
 
@@ -463,17 +544,17 @@ msgid "Show More Categories"
 msgstr "Показати більше категорій"
 
 #. TRANSLATORS: today's high and low temperatures, e.g. "H 75° · L 58°"; keep the <b></b> markup
-#: src/managers/ui/headerManager.vala:131
+#: src/managers/ui/headerManager.vala:133
 #, c-format
 msgid "H <b>%s</b> · L <b>%s</b>"
 msgstr "Макс. <b>%s</b> · мін. <b>%s</b>"
 
-#: src/managers/ui/headerManager.vala:134
+#: src/managers/ui/headerManager.vala:136
 #, c-format
 msgid "Weather in %s"
 msgstr "Погода: %s"
 
-#: src/managers/ui/headerManager.vala:135
+#: src/managers/ui/headerManager.vala:137
 msgid ""
 "\n"
 "Open Weather for the full forecast"
@@ -481,25 +562,25 @@ msgstr ""
 "\n"
 "Відкрийте «Погоду», щоб побачити повний прогноз"
 
-#: src/managers/ui/headerManager.vala:153
+#: src/managers/ui/headerManager.vala:155
 msgid "Clear history?"
 msgstr "Очистити історію?"
 
-#: src/managers/ui/headerManager.vala:154
+#: src/managers/ui/headerManager.vala:156
 msgid ""
 "This will permanently delete your reading history. This can't be undone."
 msgstr "Історію читання буде остаточно видалено. Цю дію не можна скасувати."
 
 #. History page action - lives in the title row since the date row is hidden there.
-#: src/managers/ui/headerManager.vala:154 src/ui/contentView.vala:164
+#: src/managers/ui/headerManager.vala:156 src/ui/contentView.vala:166
 msgid "Clear History"
 msgstr "Очистити історію"
 
-#: src/managers/ui/headerManager.vala:157
+#: src/managers/ui/headerManager.vala:159
 msgid "History cleared"
 msgstr "Історію очищено"
 
-#: src/managers/ui/headerManager.vala:189
+#: src/managers/ui/headerManager.vala:191
 msgid "Browse podcasts"
 msgstr "Огляд подкастів"
 
@@ -510,25 +591,25 @@ msgstr "Огляд подкастів"
 #. the description text next to the cover art, even though the
 #. button isn't anywhere near that text visually. Lock the width
 #. to whichever label is widest so toggling never reflows the row.
-#: src/managers/ui/headerManager.vala:199
-#: src/ui/components/podcasts/podcastCard.vala:251
-#: src/ui/components/podcasts/podcastPane.vala:462
-#: src/ui/dialogs/media/podcastDetailDialog.vala:164
-#: src/ui/dialogs/media/podcastDetailDialog.vala:180
+#: src/managers/ui/headerManager.vala:201
+#: src/ui/components/podcasts/podcastCard.vala:252
+#: src/ui/components/podcasts/podcastPane.vala:456
+#: src/ui/dialogs/media/podcastDetailDialog.vala:167
+#: src/ui/dialogs/media/podcastDetailDialog.vala:183
 msgid "Subscribed"
 msgstr "Ви підписані"
 
-#: src/managers/ui/headerManager.vala:199 src/ui/contentView.vala:216
+#: src/managers/ui/headerManager.vala:201 src/ui/contentView.vala:218
 msgid "Add podcast"
 msgstr "Додати подкаст"
 
 #. TRANSLATORS: %s is the reason, e.g. "Couldn't add podcast: no episodes found"
-#: src/managers/ui/headerManager.vala:254
+#: src/managers/ui/headerManager.vala:256
 #, c-format
 msgid "Couldn't add podcast: %s"
 msgstr "Не вдалося додати подкаст: %s"
 
-#: src/managers/ui/headerManager.vala:254
+#: src/managers/ui/headerManager.vala:256
 msgid "unknown error"
 msgstr "невідома помилка"
 
@@ -537,12 +618,12 @@ msgstr "невідома помилка"
 #. the terminal state change, and SidebarManager already
 #. listens to PodcastSubscriptionStore.subscription_added
 #. and rebuilds on its own.
-#: src/managers/ui/headerManager.vala:260 src/ui/sidebarView.vala:970
+#: src/managers/ui/headerManager.vala:262 src/ui/sidebarView.vala:992
 #, c-format
 msgid "Podcast added: %s"
 msgstr "Подкаст додано: %s"
 
-#: src/managers/ui/headerManager.vala:434
+#: src/managers/ui/headerManager.vala:436
 #, c-format
 msgid "%d saved article"
 msgid_plural "%d saved articles"
@@ -550,15 +631,22 @@ msgstr[0] "%d збережена стаття"
 msgstr[1] "%d збережені статті"
 msgstr[2] "%d збережених статей"
 
-#: src/managers/ui/headerManager.vala:445
-#: src/managers/ui/headerManager.vala:453
+#: src/managers/ui/headerManager.vala:451
+#: src/managers/ui/headerManager.vala:459
 msgid "RSS Feed"
 msgstr "RSS-стрічка"
 
+#: src/managers/ui/headerManager.vala:463
+#: src/managers/ui/sidebarManager.vala:354
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:222
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:53
+msgid "Daily Brief"
+msgstr "Огляд дня"
+
 #. Create horizontal box for category label and source info
 #. Add category label (bigger size) - left aligned
-#: src/managers/ui/headerManager.vala:461
-#: src/managers/ui/headerManager.vala:463 src/ui/contentView.vala:144
+#: src/managers/ui/headerManager.vala:468
+#: src/managers/ui/headerManager.vala:470 src/ui/contentView.vala:146
 #: src/services/fetchers/bbcFetcher.vala:80
 #: src/services/fetchers/fetcherUtils.vala:25
 #: src/services/fetchers/pbsFetcher.vala:78
@@ -566,31 +654,31 @@ msgid "World News"
 msgstr "Світові новини"
 
 #. id stays "podcasts" (the routing key) - only title/icon change.
-#: src/managers/ui/headerManager.vala:480
-#: src/managers/ui/sidebarManager.vala:404
+#: src/managers/ui/headerManager.vala:487
+#: src/managers/ui/sidebarManager.vala:430
 msgid "Find Podcasts"
 msgstr "Знайти подкасти"
 
-#: src/managers/ui/headerManager.vala:481
-#: src/managers/ui/sidebarManager.vala:400
+#: src/managers/ui/headerManager.vala:488
+#: src/managers/ui/sidebarManager.vala:426
 msgid "My Library"
 msgstr "Моя бібліотека"
 
-#: src/managers/ui/headerManager.vala:482
-#: src/managers/ui/sidebarManager.vala:333
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:356
+#: src/managers/ui/headerManager.vala:489
+#: src/managers/ui/sidebarManager.vala:359
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:414
 msgid "Magazine Rack"
 msgstr "Полиця журналів"
 
 #: src/managers/ui/loadingStateManager.vala:185
-#: src/managers/ui/loadingStateManager.vala:654
-#: src/managers/ui/loadingStateManager.vala:660 src/ui/appWindow.vala:1417
-#: src/ui/contentView.vala:1034 src/managers/ui/layoutManager.vala:498
+#: src/managers/ui/loadingStateManager.vala:666
+#: src/managers/ui/loadingStateManager.vala:672 src/ui/appWindow.vala:1432
+#: src/ui/contentView.vala:1041 src/managers/ui/layoutManager.vala:498
 msgid "<b>No more articles</b>"
 msgstr "<b>Більше статей немає</b>"
 
 #: src/managers/ui/loadingStateManager.vala:185
-#: src/managers/ui/loadingStateManager.vala:654 src/ui/contentView.vala:1034
+#: src/managers/ui/loadingStateManager.vala:666 src/ui/contentView.vala:1041
 #: src/managers/ui/layoutManager.vala:498
 msgid "No more articles"
 msgstr "Більше статей немає"
@@ -661,25 +749,59 @@ msgstr ""
 "→ увімкніть «Персоналізована стрічка» й натисніть значок налаштувань, щоб "
 "вибрати категорії, або стежте за власними RSS-стрічками."
 
+#: src/managers/ui/loadingStateManager.vala:425 src/ui/contentView.vala:691
+msgid "Personalize My Feed"
+msgstr "Налаштувати мою стрічку"
+
+#: src/managers/ui/loadingStateManager.vala:427
+msgid "Daily Brief is turned off."
+msgstr "Огляд дня вимкнено."
+
+#: src/managers/ui/loadingStateManager.vala:429
+msgid ""
+"Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
+"'Enable Daily Brief' toggle to get a new brief each day."
+msgstr ""
+"Відкрийте головне меню (☰) → виберіть «Параметри» → вкладка «Персоналізація» "
+"→ увімкніть «Увімкнути огляд дня», щоб щодня отримувати новий огляд."
+
+#: src/managers/ui/loadingStateManager.vala:433
+msgid "Set Up Daily Brief"
+msgstr "Налаштувати огляд дня"
+
+#. TRANSLATORS: notification title; %s is a news category, e.g. "12 new in Technology"
+#: src/managers/ui/notificationManager.vala:260
+#, c-format
+msgid "%d new in %s"
+msgid_plural "%d new in %s"
+msgstr[0] "%d новий матеріал у категорії «%s»"
+msgstr[1] "%d нові матеріали в категорії «%s»"
+msgstr[2] "%d нових матеріалів у категорії «%s»"
+
 #. TRANSLATORS: shown under the headline; %s is the news outlet, e.g. "Breaking news from NPR"
-#: src/managers/ui/notificationManager.vala:197
+#: src/managers/ui/notificationManager.vala:310
 #, c-format
 msgid "Breaking news from %s"
 msgstr "Термінова новина: %s"
 
-#: src/managers/ui/notificationManager.vala:228
-#: src/managers/ui/sidebarManager.vala:396
+#: src/managers/ui/notificationManager.vala:351
+msgid "Your Daily Brief is ready"
+msgstr "Ваш огляд дня готовий"
+
+#: src/managers/ui/notificationManager.vala:380
+#: src/managers/ui/sidebarManager.vala:422
 #: src/ui/controllers/myFeedExtrasController.vala:317
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:222
-#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:105
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:355
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:235
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:128
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:91
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:413
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:325
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:333
 msgid "Podcasts"
 msgstr "Подкасти"
 
 #. TRANSLATORS: notification title, e.g. "5 new from Ars Technica"
-#: src/managers/ui/notificationManager.vala:259
+#: src/managers/ui/notificationManager.vala:411
 #, c-format
 msgid "%d new from %s"
 msgid_plural "%d new from %s"
@@ -687,28 +809,34 @@ msgstr[0] "%d новий матеріал: %s"
 msgstr[1] "%d нові матеріали: %s"
 msgstr[2] "%d нових матеріалів: %s"
 
-#: src/managers/ui/sidebarManager.vala:363
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:86
+#: src/managers/ui/sidebarManager.vala:389
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:249
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:115
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:144
 msgid "Categories"
 msgstr "Категорії"
 
-#: src/managers/ui/trayManager.vala:118
+#: src/managers/ui/trayManager.vala:136
 msgid "Pause podcast"
 msgstr "Призупинити подкаст"
 
-#: src/managers/ui/trayManager.vala:118
+#: src/managers/ui/trayManager.vala:136
 msgid "Resume podcast"
 msgstr "Продовжити подкаст"
 
-#: src/managers/ui/trayManager.vala:122 src/ui/appWindow.vala:318
+#: src/managers/ui/trayManager.vala:141
+msgid "Today's brief"
+msgstr "Сьогоднішній огляд"
+
+#: src/managers/ui/trayManager.vala:146 src/ui/appWindow.vala:321
 msgid "Refresh news"
 msgstr "Оновити новини"
 
-#: src/managers/ui/trayManager.vala:125
+#: src/managers/ui/trayManager.vala:149
 msgid "Open Paperboy"
 msgstr "Відкрити Paperboy"
 
-#: src/managers/ui/trayManager.vala:126 src/ui/appWindow.vala:336
+#: src/managers/ui/trayManager.vala:150 src/ui/appWindow.vala:339
 msgid "Quit"
 msgstr "Вийти"
 
@@ -793,57 +921,57 @@ msgstr "Гроза з градом"
 msgid "No title"
 msgstr "Без назви"
 
-#: src/processors/rssFeedProcessor.vala:671
+#: src/processors/rssFeedProcessor.vala:674
 msgid "Error loading feed — invalid (empty) URL"
 msgstr "Помилка завантаження стрічки — неправильна (порожня) адреса"
 
-#: src/processors/rssFeedProcessor.vala:676
+#: src/processors/rssFeedProcessor.vala:679
 msgid "Error loading feed — invalid URL"
 msgstr "Помилка завантаження стрічки — неправильна адреса"
 
-#: src/processors/rssFeedProcessor.vala:693
+#: src/processors/rssFeedProcessor.vala:696
 msgid "Failed to read local RSS file"
 msgstr "Не вдалося прочитати локальний файл RSS"
 
-#: src/processors/rssFeedProcessor.vala:756
+#: src/processors/rssFeedProcessor.vala:759
 msgid "Error loading feed — network/DNS error"
 msgstr "Помилка завантаження стрічки — помилка мережі/DNS"
 
-#: src/processors/rssFeedProcessor.vala:768
+#: src/processors/rssFeedProcessor.vala:771
 msgid "Error loading feed — empty response"
 msgstr "Помилка завантаження стрічки — порожня відповідь"
 
-#: src/processors/rssFeedProcessor.vala:778
+#: src/processors/rssFeedProcessor.vala:781
 msgid "Error loading feed"
 msgstr "Помилка завантаження стрічки"
 
 #. Main menu, on the sidebar's trailing (right) side
-#: src/ui/appWindow.vala:332 src/ui/dialogs/app/prefsDialog.vala:39
+#: src/ui/appWindow.vala:335 src/ui/dialogs/app/prefsDialog.vala:39
 msgid "Preferences"
 msgstr "Параметри"
 
-#: src/ui/appWindow.vala:333 src/ui/sidebarView.vala:267
+#: src/ui/appWindow.vala:336 src/ui/sidebarView.vala:272
 msgid "Manage Locations"
 msgstr "Керування місцями"
 
-#: src/ui/appWindow.vala:334
+#: src/ui/appWindow.vala:337
 msgid "Show Welcome Tour"
 msgstr "Показати вітальний огляд"
 
-#: src/ui/appWindow.vala:335 src/ui/dialogs/app/aboutDialog.vala:100
+#: src/ui/appWindow.vala:338 src/ui/dialogs/app/aboutDialog.vala:100
 #: src/ui/dialogs/app/aboutDialog.vala:257
 msgid "About Paperboy"
 msgstr "Про Paperboy"
 
-#: src/ui/appWindow.vala:341
+#: src/ui/appWindow.vala:344
 msgid "Main Menu"
 msgstr "Головне меню"
 
-#: src/ui/appWindow.vala:355
+#: src/ui/appWindow.vala:358
 msgid "Toggle Sidebar"
 msgstr "Показати або сховати бічну панель"
 
-#: src/ui/appWindow.vala:362 src/ui/appWindow.vala:555
+#: src/ui/appWindow.vala:365 src/ui/appWindow.vala:558
 msgid "Search news for keywords…"
 msgstr "Пошук новин за ключовими словами…"
 
@@ -865,23 +993,30 @@ msgstr "Пошук новин за ключовими словами…"
 #. Calling fetch_news() here instead would leave the loading
 #. spinner stuck forever, since nothing in that pipeline
 #. recognizes "podcasts" or ever calls fetch_finished().
-#: src/ui/appWindow.vala:527 src/ui/appWindow.vala:1053
+#: src/ui/appWindow.vala:530 src/ui/appWindow.vala:1066
 msgid "Search podcasts…"
 msgstr "Пошук подкастів…"
 
 #. Same containers and same reasoning as Find Podcasts above.
-#: src/ui/appWindow.vala:538 src/ui/appWindow.vala:1056
+#: src/ui/appWindow.vala:541 src/ui/appWindow.vala:1069
 msgid "Search your library…"
 msgstr "Пошук у бібліотеці…"
 
 #. Same reasoning as the podcasts branch above - Magazines
 #. isn't a FetchNewsController category either.
-#: src/ui/appWindow.vala:555 src/ui/appWindow.vala:1061
+#: src/ui/appWindow.vala:558 src/ui/appWindow.vala:1074
 msgid "Search magazines…"
 msgstr "Пошук журналів…"
 
+#: src/ui/appWindow.vala:1179
+msgid ""
+"Couldn't build a feed for this site right now. Paperboy will try again later."
+msgstr ""
+"Зараз не вдається створити стрічку для цього сайту. Paperboy спробує ще раз "
+"пізніше."
+
 #. Also show a user-visible toast for immediate feedback
-#: src/ui/appWindow.vala:1333
+#: src/ui/appWindow.vala:1348
 msgid "Failed to load articles. Please try again."
 msgstr "Не вдалося завантажити статті. Спробуйте ще раз."
 
@@ -897,36 +1032,36 @@ msgstr "Завантаження уривка…"
 #: src/ui/components/articles/articleSheet.vala:151
 #: src/ui/components/magazines/magazineReaderSheet.vala:418
 #: src/ui/dialogs/content/imageViewerDialog.vala:306
-#: src/ui/dialogs/media/podcastDetailDialog.vala:201
+#: src/ui/dialogs/media/podcastDetailDialog.vala:208
 #: src/ui/dialogs/media/videoPlayerDialog.vala:126
 msgid "Close"
 msgstr "Закрити"
 
 #: src/ui/components/articles/articlePane.vala:302
 #: src/ui/components/articles/articleSheet.vala:547
-#: src/managers/content/articleManager.vala:1308
+#: src/managers/content/articleManager.vala:1328
 msgid "Removed article from saved"
 msgstr "Статтю вилучено зі збереженого"
 
 #: src/ui/components/articles/articlePane.vala:309
 #: src/ui/components/articles/articleSheet.vala:552
-#: src/managers/content/articleManager.vala:1302
+#: src/managers/content/articleManager.vala:1322
 msgid "Added article to saved"
 msgstr "Статтю збережено"
 
-#: src/ui/components/articles/articlePane.vala:341
+#: src/ui/components/articles/articlePane.vala:336
 #: src/ui/components/articles/articleSheet.vala:158
 msgid "Article options"
 msgstr "Параметри статті"
 
-#: src/ui/components/articles/articlePane.vala:346
+#: src/ui/components/articles/articlePane.vala:341
 msgid "Article view and source options"
 msgstr "Параметри перегляду статті та джерела"
 
 #. Fetch snippet asynchronously. ArticlePreviewService will consult any
 #. provided article buffer (cached feed entries) for quick results.
 #. Ensure the preview UI is still present before mutating widgets
-#: src/ui/components/articles/articlePane.vala:398
+#: src/ui/components/articles/articlePane.vala:393
 msgid "No preview available. Open the article to read more."
 msgstr "Попередній перегляд недоступний. Відкрийте статтю, щоб читати далі."
 
@@ -953,8 +1088,8 @@ msgstr "Закрити статтю"
 
 #: src/ui/components/articles/articleSheet.vala:165
 #: src/ui/components/articles/articleSheet.vala:352
-#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1349
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
+#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1412
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:399
 msgid "Notes"
 msgstr "Нотатки"
 
@@ -983,15 +1118,15 @@ msgstr "Закрити нотатки"
 msgid "No notes yet."
 msgstr "Нотаток ще немає."
 
-#: src/ui/components/articles/articleSheet.vala:734
+#: src/ui/components/articles/articleSheet.vala:731
 msgid "9+"
 msgstr "9+"
 
-#: src/ui/components/articles/articleSheet.vala:837
+#: src/ui/components/articles/articleSheet.vala:834
 msgid "No comments yet."
 msgstr "Коментарів ще немає."
 
-#: src/ui/components/articles/articleSheet.vala:837
+#: src/ui/components/articles/articleSheet.vala:834
 msgid "Couldn't load comments."
 msgstr "Не вдалося завантажити коментарі."
 
@@ -1001,7 +1136,7 @@ msgstr "Не вдалося завантажити коментарі."
 #. "Live" pill shown to the left of the Sports category's count badge
 #. while SportsLiveIndicatorManager reports a game in progress.
 #: src/ui/components/articles/categorySection.vala:146
-#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:644
+#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:664
 msgid "Live"
 msgstr "Наживо"
 
@@ -1035,6 +1170,42 @@ msgstr "РЕКОМЕНДОВАНО ДЛЯ ВАС"
 #: src/ui/components/articles/recommendedSection.vala:79
 msgid "Picked from the topics and sites you read"
 msgstr "Дібрано за темами й сайтами, які ви читаєте"
+
+#. TRANSLATORS: a podcast's name and an episode's length, e.g. "Up First · 27 min"
+#: src/ui/components/brief/briefEpisodeCard.vala:73
+#, c-format
+msgid "%s · %d min"
+msgid_plural "%s · %d min"
+msgstr[0] "%s · %d хв"
+msgstr[1] "%s · %d хв"
+msgstr[2] "%s · %d хв"
+
+#: src/ui/components/brief/briefEpisodeCard.vala:98
+msgid "Pause"
+msgstr "Призупинити"
+
+#: src/ui/components/brief/briefEpisodeCard.vala:98
+#: src/ui/components/podcasts/podcastCard.vala:162
+#: src/ui/components/podcasts/podcastHeroCard.vala:97
+#: src/ui/components/podcasts/podcastHeroCard.vala:261
+#: src/ui/menus/podcastMenu.vala:51
+msgid "Play"
+msgstr "Відтворити"
+
+#. TRANSLATORS: outlets that also have a story, after the ones named: "BBC, NPR, CNN and 2 more"
+#: src/ui/components/brief/briefStoryCard.vala:217
+#, c-format
+msgid "%s and %d more"
+msgid_plural "%s and %d more"
+msgstr[0] "%s і ще %d"
+msgstr[1] "%s і ще %d"
+msgstr[2] "%s і ще %d"
+
+#. TRANSLATORS: %s is a list of news outlets
+#: src/ui/components/brief/briefStoryCard.vala:220
+#, c-format
+msgid "Also covered by %s"
+msgstr "Про це також пишуть: %s"
 
 #. No standard GTK/Adwaita icon actually renders as a literal arrow
 #. (shaft + head) - go-previous/pan-start/media-playback-start all
@@ -1133,75 +1304,64 @@ msgstr "%d"
 
 #. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
 #: src/ui/components/podcasts/podcastCard.vala:96
-#: src/ui/components/podcasts/podcastPane.vala:165
-#: src/ui/components/podcasts/podcastPane.vala:524
+#: src/ui/components/podcasts/podcastPane.vala:169
+#: src/ui/components/podcasts/podcastPane.vala:517
 #: src/ui/components/sports/highlightCard.vala:124
 #: src/ui/components/sports/scoreCard.vala:125
 #: src/ui/components/sports/scoreCard.vala:135
 #: src/ui/components/sports/scoreCard.vala:177
 #: src/ui/components/sports/scoreCard.vala:179
-#: src/ui/dialogs/media/podcastDetailDialog.vala:374
+#: src/ui/dialogs/media/podcastDetailDialog.vala:372
 #: src/ui/dialogs/media/podcastPickerDialog.vala:60
 #, c-format
 msgid "%s · %s"
 msgstr "%s · %s"
 
 #: src/ui/components/podcasts/podcastCard.vala:104
-#: src/ui/components/podcasts/podcastPane.vala:598
-#: src/ui/dialogs/media/podcastDetailDialog.vala:445
+#: src/ui/components/podcasts/podcastPane.vala:591
+#: src/ui/dialogs/media/podcastDetailDialog.vala:443
 #, c-format
 msgid "%lldh %lldm"
 msgstr "%lld год %lld хв"
 
 #: src/ui/components/podcasts/podcastCard.vala:105
-#: src/ui/components/podcasts/podcastPane.vala:599
-#: src/ui/dialogs/media/podcastDetailDialog.vala:446
+#: src/ui/components/podcasts/podcastPane.vala:592
+#: src/ui/dialogs/media/podcastDetailDialog.vala:444
 #, c-format
 msgid "%lldm"
 msgstr "%lld хв"
-
-#: src/ui/components/podcasts/podcastCard.vala:162
-#: src/ui/components/podcasts/podcastHeroCard.vala:96
-#: src/ui/components/podcasts/podcastHeroCard.vala:261
-#: src/ui/menus/podcastMenu.vala:60
-msgid "Play"
-msgstr "Відтворити"
 
 #: src/ui/components/podcasts/podcastCard.vala:180
 msgid "Click for details"
 msgstr "Натисніть, щоб дізнатися більше"
 
-#. TRANSLATORS: count of new episodes on a podcast card, e.g. "3 New"
-#: src/ui/components/podcasts/podcastCard.vala:227
-#, c-format
-msgid "%d New"
-msgid_plural "%d New"
-msgstr[0] "%d новий"
-msgstr[1] "%d нові"
-msgstr[2] "%d нових"
-
-#: src/ui/components/podcasts/podcastCard.vala:251
-#: src/ui/components/podcasts/podcastPane.vala:462
-#: src/ui/dialogs/media/podcastDetailDialog.vala:164
-#: src/ui/menus/podcastMenu.vala:100
-msgid "Subscribe"
-msgstr "Підписатися"
-
+#. "New" pill in the cover's top-right corner - My Library's show
+#. cards only (it has new episodes).
+#. Returns the badge, to show or hide later.
+#. Shown when new_episodes_changed arrives.
+#: src/ui/components/podcasts/podcastCard.vala:226
 #: src/ui/components/podcasts/podcastHeroCard.vala:196
-#: src/ui/components/podcasts/podcastPane.vala:507
-#: src/ui/dialogs/media/podcastDetailDialog.vala:364
+#: src/ui/components/podcasts/podcastPane.vala:501
+#: src/ui/dialogs/media/podcastDetailDialog.vala:363
 msgid "New"
 msgstr "Новий"
 
+#: src/ui/components/podcasts/podcastCard.vala:252
+#: src/ui/components/podcasts/podcastPane.vala:456
+#: src/ui/dialogs/media/podcastDetailDialog.vala:167
+#: src/ui/menus/podcastMenu.vala:59
+msgid "Subscribe"
+msgstr "Підписатися"
+
 #. TRANSLATORS: %s is the time remaining in an episode, e.g. "12:34 left"
-#: src/ui/components/podcasts/podcastPane.vala:164
-#: src/ui/components/podcasts/podcastPane.vala:521
+#: src/ui/components/podcasts/podcastPane.vala:168
+#: src/ui/components/podcasts/podcastPane.vala:514
 #, c-format
 msgid "%s left"
 msgstr "Залишилося %s"
 
-#: src/ui/components/podcasts/podcastPane.vala:451
-#: src/ui/dialogs/media/podcastDetailDialog.vala:228
+#: src/ui/components/podcasts/podcastPane.vala:445
+#: src/ui/dialogs/media/podcastDetailDialog.vala:235
 msgid "No episodes found for this show."
 msgstr "Для цієї програми не знайдено випусків."
 
@@ -1390,28 +1550,24 @@ msgstr "Учора"
 msgid "Tomorrow"
 msgstr "Завтра"
 
-#: src/ui/contentView.vala:241
+#: src/ui/contentView.vala:243
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:48
 msgid "Organize Rack"
 msgstr "Упорядкувати полицю"
 
-#: src/ui/contentView.vala:386
+#: src/ui/contentView.vala:388
 msgid "TRENDING"
 msgstr "ПОПУЛЯРНЕ"
 
-#: src/ui/contentView.vala:458
+#: src/ui/contentView.vala:460
 msgid "MY TEAMS"
 msgstr "МОЇ КОМАНДИ"
 
-#: src/ui/contentView.vala:689
-msgid "Personalize My Feed"
-msgstr "Налаштувати мою стрічку"
-
-#: src/ui/contentView.vala:711
+#: src/ui/contentView.vala:713
 msgid "To See Local News, Set Your Location in Preferences"
 msgstr "Щоб бачити місцеві новини, задайте своє місце в параметрах"
 
-#: src/ui/contentView.vala:720
+#: src/ui/contentView.vala:722
 msgid ""
 "Open the main menu (☰) → choose 'Manage locations' to configure your city or "
 "postal code."
@@ -1419,23 +1575,23 @@ msgstr ""
 "Відкрийте головне меню (☰) → виберіть «Керування місцями», щоб задати місто "
 "або поштовий індекс."
 
-#: src/ui/contentView.vala:728
+#: src/ui/contentView.vala:730
 msgid "Set Location"
 msgstr "Задати місце"
 
-#: src/ui/contentView.vala:754
+#: src/ui/contentView.vala:756
 msgid "Something went wrong. Try refreshing..."
 msgstr "Щось пішло не так. Спробуйте оновити..."
 
-#: src/ui/contentView.vala:762 src/ui/dialogs/app/prefsDialog.vala:82
+#: src/ui/contentView.vala:764 src/ui/dialogs/app/prefsDialog.vala:83
 msgid "Refresh"
 msgstr "Оновити"
 
-#: src/ui/contentView.vala:846
+#: src/ui/contentView.vala:853
 msgid "Select all"
 msgstr "Вибрати все"
 
-#: src/ui/contentView.vala:942 src/ui/contentView.vala:1017
+#: src/ui/contentView.vala:949 src/ui/contentView.vala:1024
 msgid "Load more articles"
 msgstr "Завантажити більше статей"
 
@@ -1446,17 +1602,17 @@ msgstr "Завантажити більше статей"
 #. icon on the transition into search mode (not every debounced
 #. keystroke) - update_category_icon() rebuilds/rasterizes it, and
 #. it's already correct for every keystroke after the first.
-#: src/ui/contentView.vala:1155 src/ui/contentView.vala:1156
+#: src/ui/contentView.vala:1171 src/ui/contentView.vala:1172
 msgid "Search results"
 msgstr "Результати пошуку"
 
-#: src/ui/contentView.vala:1193
+#: src/ui/contentView.vala:1209
 #, c-format
 msgid "No articles found matching \"%s\""
 msgstr "Не знайдено статей за запитом «%s»"
 
 #. Special switch when only one matching article is found
-#: src/ui/contentView.vala:1196
+#: src/ui/contentView.vala:1212
 #, c-format
 msgid "Search results: found %d article matching \"%s\""
 msgid_plural "Search results: found %d articles matching \"%s\""
@@ -1520,7 +1676,7 @@ msgstr "Зберегти"
 msgid "Add city"
 msgstr "Додати місто"
 
-#: src/ui/dialogs/app/locationDialog.vala:83 src/ui/menus/sidebarMenu.vala:60
+#: src/ui/dialogs/app/locationDialog.vala:83 src/ui/menus/sidebarMenu.vala:59
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:464
 msgid "Change location"
 msgstr "Змінити місце"
@@ -1713,17 +1869,17 @@ msgstr ""
 msgid "Set My Location"
 msgstr "Задати моє місце"
 
-#: src/ui/dialogs/app/prefsDialog.vala:78
+#: src/ui/dialogs/app/prefsDialog.vala:79
 msgid "Refresh Content?"
 msgstr "Оновити вміст?"
 
-#: src/ui/dialogs/app/prefsDialog.vala:79
+#: src/ui/dialogs/app/prefsDialog.vala:80
 msgid ""
 "Changes have been made to your news sources. Would you like to refresh the "
 "content now?"
 msgstr "Джерела новин змінено. Оновити вміст зараз?"
 
-#: src/ui/dialogs/app/prefsDialog.vala:81
+#: src/ui/dialogs/app/prefsDialog.vala:82
 msgid "Not Now"
 msgstr "Не зараз"
 
@@ -1737,7 +1893,7 @@ msgstr "Залиште порожнім, щоб використати типо�
 
 #: src/ui/dialogs/content/feedRenameDialog.vala:43
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:332
-#: src/ui/menus/sidebarMenu.vala:123
+#: src/ui/menus/sidebarMenu.vala:50
 msgid "Rename"
 msgstr "Перейменувати"
 
@@ -1897,7 +2053,7 @@ msgstr[1] "%d журнали"
 msgstr[2] "%d журналів"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:284
-#: src/ui/dialogs/app/prefs/prefsRows.vala:242
+#: src/ui/dialogs/app/prefs/prefsRows.vala:256
 msgid "Drag to reorder"
 msgstr "Перетягніть, щоб змінити порядок"
 
@@ -1947,7 +2103,7 @@ msgstr ""
 #. Rough heuristic for "probably got truncated by the 4-line cap
 #. above" - good enough to decide whether "See more" is worth
 #. showing without measuring the actual Pango layout.
-#: src/ui/dialogs/media/podcastDetailDialog.vala:146
+#: src/ui/dialogs/media/podcastDetailDialog.vala:149
 msgid "See more"
 msgstr "Більше"
 
@@ -2068,201 +2224,225 @@ msgstr ""
 msgid "Open article"
 msgstr "Відкрити статтю"
 
-#. View in app
-#: src/ui/menus/articleMenu.vala:58
+#: src/ui/menus/articleMenu.vala:49
 msgid "View article in app"
 msgstr "Переглянути статтю в застосунку"
 
-#. Open in browser
-#: src/ui/menus/articleMenu.vala:67
+#: src/ui/menus/articleMenu.vala:50
 msgid "Open article in browser"
 msgstr "Відкрити статтю в браузері"
 
-#: src/ui/menus/articleMenu.vala:87
+#: src/ui/menus/articleMenu.vala:55
 msgid "Built-in source"
 msgstr "Вбудоване джерело"
 
-#: src/ui/menus/articleMenu.vala:87
-msgid "Enable built-in source"
-msgstr "Увімкнути вбудоване джерело"
-
-#: src/ui/menus/articleMenu.vala:92
+#: src/ui/menus/articleMenu.vala:57
 msgid "This is a built-in source. You can enable or disable it in preferences."
 msgstr "Це вбудоване джерело. Його можна ввімкнути або вимкнути в параметрах."
 
-#: src/ui/menus/articleMenu.vala:104 src/ui/menus/articleMenu.vala:158
-msgid "Remove from saved"
-msgstr "Вилучити зі збереженого"
+#: src/ui/menus/articleMenu.vala:59
+msgid "Enable built-in source"
+msgstr "Увімкнути вбудоване джерело"
 
-#: src/ui/menus/articleMenu.vala:104 src/ui/menus/articleMenu.vala:182
-msgid "Add to saved"
-msgstr "Зберегти"
-
-#. Mark as unread (only active when article is currently viewed)
-#: src/ui/menus/articleMenu.vala:114
+#. Only for an article that's been read
+#: src/ui/menus/articleMenu.vala:66
 msgid "Mark as unread"
 msgstr "Позначити як непрочитане"
 
-#. Share
-#: src/ui/menus/articleMenu.vala:124
+#: src/ui/menus/articleMenu.vala:67
 msgid "Share this article"
 msgstr "Поділитися цією статтею"
 
-#: src/ui/menus/podcastMenu.vala:68
+#: src/ui/menus/articleMenu.vala:74
+msgid "Remove from saved"
+msgstr "Вилучити зі збереженого"
+
+#: src/ui/menus/articleMenu.vala:74
+msgid "Add to saved"
+msgstr "Зберегти"
+
+#: src/ui/menus/podcastMenu.vala:52
 msgid "More info"
 msgstr "Докладніше"
 
-#: src/ui/menus/podcastMenu.vala:79 src/ui/menus/sidebarMenu.vala:115
+#: src/ui/menus/podcastMenu.vala:53
+msgid "Mark all as played"
+msgstr "Позначити все як прослухане"
+
+#: src/ui/menus/podcastMenu.vala:56 src/ui/menus/sidebarMenu.vala:85
 msgid "Notify me"
 msgstr "Сповіщати мене"
 
-#: src/ui/menus/podcastMenu.vala:80 src/ui/menus/sidebarMenu.vala:114
+#: src/ui/menus/podcastMenu.vala:56 src/ui/menus/sidebarMenu.vala:85
 msgid "Stop notifying me"
 msgstr "Не сповіщати мене"
 
-#: src/ui/menus/podcastMenu.vala:89
+#: src/ui/menus/podcastMenu.vala:58
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:290
 msgid "Remove podcast"
 msgstr "Вилучити подкаст"
 
-#: src/ui/menus/sidebarMenu.vala:69
-#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:465
-msgid "Remove location"
-msgstr "Вилучити місце"
-
-#. Mark all as read
-#: src/ui/menus/sidebarMenu.vala:93
+#: src/ui/menus/sidebarMenu.vala:39
 msgid "Mark all as read"
 msgstr "Позначити все як прочитане"
 
-#. Mark all as unread
-#: src/ui/menus/sidebarMenu.vala:101
+#: src/ui/menus/sidebarMenu.vala:40
 msgid "Mark all as unread"
 msgstr "Позначити все як непрочитане"
 
-#. Remove this source
-#: src/ui/menus/sidebarMenu.vala:133
+#: src/ui/menus/sidebarMenu.vala:53
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:184
 msgid "Remove this source"
 msgstr "Вилучити це джерело"
 
-#: src/ui/menus/sidebarMenu.vala:172 src/ui/sidebarView.vala:500
+#: src/ui/menus/sidebarMenu.vala:64
+#: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:465
+msgid "Remove location"
+msgstr "Вилучити місце"
+
+#: src/ui/menus/sidebarMenu.vala:92 src/ui/menus/sidebarMenu.vala:105
+#: src/ui/sidebarView.vala:518
 #, c-format
 msgid "Notifications off for %s"
 msgstr "Сповіщення вимкнено: %s"
 
-#: src/ui/menus/sidebarMenu.vala:174 src/ui/sidebarView.vala:502
+#: src/ui/menus/sidebarMenu.vala:94 src/ui/menus/sidebarMenu.vala:107
+#: src/ui/sidebarView.vala:520
 #, c-format
 msgid "Notifications on for %s"
 msgstr "Сповіщення ввімкнено: %s"
 
-#: src/ui/menus/sidebarMenu.vala:176
-#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:93
+#: src/ui/menus/sidebarMenu.vala:96
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:103
 msgid "RSS notifications are turned off in Preferences"
 msgstr "Сповіщення RSS вимкнено в параметрах"
 
-#: src/ui/menus/sidebarMenu.vala:190
+#: src/ui/menus/sidebarMenu.vala:109
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:116
+msgid "Category notifications are turned off in Preferences"
+msgstr "Сповіщення про категорії вимкнено в параметрах"
+
+#: src/ui/menus/sidebarMenu.vala:123
 msgid "Marked all articles as read"
 msgstr "Усі статті позначено як прочитані"
 
-#: src/ui/menus/sidebarMenu.vala:204
+#: src/ui/menus/sidebarMenu.vala:137
 msgid "Marked all articles as unread"
 msgstr "Усі статті позначено як непрочитані"
 
-#: src/ui/menus/sidebarMenu.vala:213
+#: src/ui/menus/sidebarMenu.vala:146
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:186
 msgid "Remove this source?"
 msgstr "Вилучити це джерело?"
 
-#: src/ui/menus/sidebarMenu.vala:214
+#: src/ui/menus/sidebarMenu.vala:147
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:187
 #, c-format
 msgid "Are you sure you want to remove \"%s\" and all of its articles?"
 msgstr "Справді вилучити «%s» і всі його статті?"
 
-#: src/ui/menus/sidebarMenu.vala:214
+#: src/ui/menus/sidebarMenu.vala:147
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:188
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:293
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:381
 msgid "Remove"
 msgstr "Вилучити"
 
-#: src/ui/menus/sidebarMenu.vala:219
+#: src/ui/menus/sidebarMenu.vala:152
 msgid "Feed removed"
 msgstr "Стрічку вилучено"
 
-#: src/ui/sidebarView.vala:271
+#: src/ui/sidebarView.vala:276
 msgid "Manage Categories"
 msgstr "Керування категоріями"
 
-#: src/ui/sidebarView.vala:437
+#: src/ui/sidebarView.vala:318 src/ui/sidebarView.vala:608
+#: src/ui/sidebarView.vala:697
+msgid "New articles"
+msgstr "Нові статті"
+
+#: src/ui/sidebarView.vala:319 src/ui/sidebarView.vala:471
+#: src/ui/sidebarView.vala:604
+msgid "New episodes"
+msgstr "Нові випуски"
+
+#. TRANSLATORS: read aloud for the dot on the Categories title: new articles, a live game or an open stock market
+#: src/ui/sidebarView.vala:321
+msgid "New or live"
+msgstr "Нове або наживо"
+
+#: src/ui/sidebarView.vala:455
 msgid "Shows"
 msgstr "Програми"
 
-#: src/ui/sidebarView.vala:504
-#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:106
+#: src/ui/sidebarView.vala:522
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:129
 msgid "Podcast notifications are turned off in Preferences"
 msgstr "Сповіщення про подкасти вимкнено в параметрах"
+
+#: src/ui/sidebarView.vala:612
+msgid "New brief"
+msgstr "Новий огляд"
 
 #. "Open" pill shown to the left of the Business category's count badge
 #. while MarketStatusManager reports the US market as in its regular
 #. trading session. Same shape as Sports' ".live-pill" above, but its
 #. own green ".market-open-pill" class instead of that pill's red.
-#: src/ui/sidebarView.vala:657
+#: src/ui/sidebarView.vala:677
 msgid "Open"
 msgstr "Відкрито"
 
-#: src/ui/sidebarView.vala:790 src/ui/sidebarView.vala:809
+#: src/ui/sidebarView.vala:812 src/ui/sidebarView.vala:831
 msgid "Add RSS Feed"
 msgstr "Додати RSS-стрічку"
 
-#: src/ui/sidebarView.vala:810
+#: src/ui/sidebarView.vala:832
 msgid "Enter the RSS feed URL:"
 msgstr "Введіть адресу RSS-стрічки:"
 
-#: src/ui/sidebarView.vala:821
+#: src/ui/sidebarView.vala:843
 msgid "Feed name (optional)"
 msgstr "Назва стрічки (необов’язково)"
 
-#: src/ui/sidebarView.vala:826
+#: src/ui/sidebarView.vala:848
 msgid "Add Feed"
 msgstr "Додати стрічку"
 
 #. Use the centralized ToastManager instead of creating Adw.Toast directly
-#: src/ui/sidebarView.vala:846
+#: src/ui/sidebarView.vala:868
 msgid "Discovering feed..."
 msgstr "Пошук стрічки..."
 
-#: src/ui/sidebarView.vala:852
+#: src/ui/sidebarView.vala:874
 #, c-format
 msgid "RSS feed added: %s"
 msgstr "RSS-стрічку додано: %s"
 
-#: src/ui/sidebarView.vala:859
+#: src/ui/sidebarView.vala:881
 msgid "Failed to add RSS feed"
 msgstr "Не вдалося додати RSS-стрічку"
 
-#: src/ui/sidebarView.vala:907 src/ui/sidebarView.vala:926
+#: src/ui/sidebarView.vala:929 src/ui/sidebarView.vala:948
 msgid "Add a Podcast"
 msgstr "Додати подкаст"
 
-#: src/ui/sidebarView.vala:927
+#: src/ui/sidebarView.vala:949
 msgid "Enter the podcast's RSS feed URL:"
 msgstr "Введіть адресу RSS-стрічки подкасту:"
 
-#: src/ui/sidebarView.vala:939
+#: src/ui/sidebarView.vala:961
 msgid "Add Podcast"
 msgstr "Додати подкаст"
 
-#: src/ui/sidebarView.vala:956
+#: src/ui/sidebarView.vala:978
 msgid "Resolving podcast feed..."
 msgstr "Перевірка стрічки подкасту..."
 
-#: src/ui/sidebarView.vala:972
+#: src/ui/sidebarView.vala:994
 msgid "Failed to add podcast"
 msgstr "Не вдалося додати подкаст"
 
-#: src/ui/sidebarView.vala:1368
+#: src/ui/sidebarView.vala:1431
 msgid "Now Playing"
 msgstr "Зараз відтворюється"
 
@@ -2397,18 +2577,22 @@ msgstr ""
 "на день"
 
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:223
+msgid "When each day's brief is ready, or once quiet hours end"
+msgstr "Коли готовий огляд на день або коли закінчуються тихі години"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:236
 msgid ""
 "New episodes of your shows. Right-click a show in the sidebar to mute it."
 msgstr ""
 "Нові випуски ваших програм. Клацніть програму на бічній панелі правою "
 "кнопкою миші, щоб вимкнути її сповіщення."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:229
-#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:92
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:242
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:102
 msgid "RSS feeds"
 msgstr "RSS-стрічки"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:230
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:243
 msgid ""
 "New articles in feeds you choose. Right-click a feed in the sidebar to turn "
 "it on."
@@ -2416,54 +2600,62 @@ msgstr ""
 "Нові статті у вибраних стрічках. Клацніть стрічку на бічній панелі правою "
 "кнопкою миші, щоб увімкнути її сповіщення."
 
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:250
+msgid ""
+"New articles in categories you choose. Right-click a category in the sidebar "
+"to turn it on."
+msgstr ""
+"Нові статті у вибраних категоріях. Клацніть категорію на бічній панелі "
+"правою кнопкою миші, щоб увімкнути її сповіщення."
+
 #. Built anew each time it's opened, since feeds can be renamed or removed in the Sources tab.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
-#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:55
-msgid "Feeds and podcasts"
-msgstr "Стрічки та подкасти"
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:257
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:56
+msgid "Feeds, categories, and podcasts"
+msgstr "Стрічки, категорії та подкасти"
 
 #. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:248
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:268
 msgid "Quiet hours"
 msgstr "Тихі години"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:249
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:269
 msgid "Anything new during these hours only shows in the sidebar"
 msgstr "Усе нове в ці години з’являється лише на бічній панелі"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:254
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:274
 msgid "From"
 msgstr "Від"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:258
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:278
 msgid "To"
 msgstr "До"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:291
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:297
 msgid "Data"
 msgstr "Дані"
 
 #. Article content cache (MetaCache)
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:295
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:301
 msgid "Article content cache"
 msgstr "Кеш вмісту статей"
 
 #. Sized off the main thread: it stats every cached file, which
 #. held up the dialog opening.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:298
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:304
 msgid "Calculating…"
 msgstr "Обчислення…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:309
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:342
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:348
 msgid "Clear"
 msgstr "Очистити"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:313
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
 msgid "Clear article content cache?"
 msgstr "Очистити кеш вмісту статей?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:314
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:320
 msgid ""
 "This will delete cached article content and images. Previously read articles "
 "will need to be re-downloaded."
@@ -2471,28 +2663,28 @@ msgstr ""
 "Кешований вміст і зображення статей буде видалено. Раніше прочитані статті "
 "доведеться завантажити знову."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:348
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:321
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:354
 msgid "Clear Cache"
 msgstr "Очистити кеш"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:325
 msgid "0 bytes"
 msgstr "0 байтів"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:320
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:326
 msgid "Cache cleared successfully"
 msgstr "Кеш очищено"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:330
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
 msgid "RSS feed cache"
 msgstr "Кеш RSS-стрічок"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:346
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:352
 msgid "Clear RSS Feed Cache?"
 msgstr "Очистити кеш RSS-стрічок?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:347
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:353
 msgid ""
 "This will delete all cached RSS feed listings. Feeds will load from the "
 "network next time."
@@ -2500,19 +2692,19 @@ msgstr ""
 "Усі кешовані списки RSS-стрічок буде видалено. Наступного разу стрічки "
 "завантажаться з мережі."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:350
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:356
 msgid "0 bytes (0 articles)"
 msgstr "0 байтів (0 статей)"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:351
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:357
 msgid "RSS feed cache cleared"
 msgstr "Кеш RSS-стрічок очищено"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:364
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:370
 msgid "Backup &amp; Restore"
 msgstr "Резервне копіювання та відновлення"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
 msgid ""
 "Export or import your custom RSS feeds and podcast subscriptions as an OPML "
 "file."
@@ -2520,29 +2712,29 @@ msgstr ""
 "Експортуйте або імпортуйте власні RSS-стрічки й підписки на подкасти як файл "
 "OPML."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:369
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:375
 msgid "Export Feeds & Podcasts"
 msgstr "Експортувати стрічки й подкасти"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:370
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:377
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:383
 msgid "OPML files"
 msgstr "Файли OPML"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:372
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:378
 msgid "Exported feeds and podcasts"
 msgstr "Стрічки й подкасти експортовано"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
 msgid "Import Feeds & Podcasts"
 msgstr "Імпортувати стрічки й подкасти"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:378
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:384
 msgid "Importing feeds and podcasts…"
 msgstr "Імпортування стрічок і подкастів…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:384
-#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:72
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:390
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:79
 #, c-format
 msgid "%d feed"
 msgid_plural "%d feeds"
@@ -2550,8 +2742,8 @@ msgstr[0] "%d стрічку"
 msgstr[1] "%d стрічки"
 msgstr[2] "%d стрічок"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
-#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:73
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:391
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:80
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:274
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
 #, c-format
@@ -2562,33 +2754,33 @@ msgstr[1] "%d подкасти"
 msgstr[2] "%d подкастів"
 
 #. TRANSLATORS: e.g. "Imported 3 feeds and 1 podcast"
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:387
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
 #, c-format
 msgid "Imported %s and %s"
 msgstr "Імпортовано %s і %s"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:394
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:400
 msgid "Export or import your article notes as a JSON file."
 msgstr "Експортуйте або імпортуйте нотатки до статей як файл JSON."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:396
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:402
 msgid "Export Notes"
 msgstr "Експортувати нотатки"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:397
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:404
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:403
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:410
 msgid "JSON files"
 msgstr "Файли JSON"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:399
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:405
 msgid "Exported notes"
 msgstr "Нотатки експортовано"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:403
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:409
 msgid "Import Notes"
 msgstr "Імпортувати нотатки"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:406
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:412
 #, c-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
@@ -2596,15 +2788,15 @@ msgstr[0] "Імпортовано %d нотатку"
 msgstr[1] "Імпортовано %d нотатки"
 msgstr[2] "Імпортовано %d нотаток"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:422
 msgid "Danger Zone"
 msgstr "Небезпечна зона"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:419
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:425
 msgid "Reset app to factory settings"
 msgstr "Скинути застосунок до заводських налаштувань"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:420
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:426
 msgid ""
 "Erases all sources, saved articles, notes, settings, and cached data, then "
 "restarts Paperboy as if freshly installed."
@@ -2612,15 +2804,15 @@ msgstr ""
 "Стирає всі джерела, збережені статті, нотатки, налаштування й кешовані дані, "
 "а потім перезапускає Paperboy, наче його щойно встановлено."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:422
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:428
 msgid "Reset"
 msgstr "Скинути"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:426
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:432
 msgid "Reset to factory settings?"
 msgstr "Скинути до заводських налаштувань?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:427
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:433
 msgid ""
 "This permanently deletes all sources, saved articles, notes, and settings, "
 "and cannot be undone. Paperboy will restart as if freshly installed."
@@ -2629,19 +2821,19 @@ msgstr ""
 "видалено, і цю дію не можна скасувати. Paperboy перезапуститься, наче його "
 "щойно встановлено."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:428
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:434
 msgid "Reset App"
 msgstr "Скинути застосунок"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:444
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:450
 msgid "Experimental"
 msgstr "Експериментальне"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:447
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:453
 msgid "Show article comments"
 msgstr "Показувати коментарі до статей"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:448
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:454
 msgid ""
 "Show a comments button on the reader page for articles with a discoverable "
 "comment source (native feed, Disqus, or Hacker News discussion). Coverage is "
@@ -2652,37 +2844,85 @@ msgstr ""
 "Hacker News). Охоплення обмежене - багато сайтів не надають коментарів "
 "жодним із цих способів."
 
-#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:47
-msgid "Search feeds and podcasts…"
-msgstr "Пошук стрічок і подкастів…"
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:48
+msgid "Search feeds, categories, and podcasts…"
+msgstr "Пошук стрічок, категорій і подкастів…"
 
-#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:84
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:81
+#, c-format
+msgid "%d category"
+msgid_plural "%d categories"
+msgstr[0] "%d категорія"
+msgstr[1] "%d категорії"
+msgstr[2] "%d категорій"
+
+#: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:94
 msgid "No matches"
 msgstr "Нічого не знайдено"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:31
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:185
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:32
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:243
 msgid "Personalization"
 msgstr "Персоналізація"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:52
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:54
+msgid "When your brief is ready, and what it shows along with the top stories"
+msgstr "Коли готовий ваш огляд і що в ньому є, крім головних новин"
+
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:57
+msgid "Enable Daily Brief"
+msgstr "Увімкнути огляд дня"
+
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:58
+msgid "A page with the day's top stories, put together once a day"
+msgstr "Сторінка з головними новинами дня, яка готується раз на день"
+
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:64
+msgid "Time"
+msgstr "Час"
+
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:65
+msgid "When a new brief is put together each day"
+msgstr "Коли щодня готується новий огляд"
+
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:70
+msgid "Weather"
+msgstr "Погода"
+
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:71
+msgid "For your Local News location, at the top of the page"
+msgstr "Для вашого місця з розділу «Місцеві новини», угорі сторінки"
+
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:78
+msgid "How the main US stock indexes are doing"
+msgstr "Як змінюються основні фондові індекси США"
+
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:85
+msgid "The latest results from the major leagues"
+msgstr "Останні результати найбільших ліг"
+
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:92
+msgid "New episodes of your shows"
+msgstr "Нові випуски ваших програм"
+
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:110
 msgid "Region"
 msgstr "Регіон"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:53
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:111
 msgid "Your national news and Front Page come from this country"
 msgstr "Ваші національні новини й головна сторінка надходять із цієї країни"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:87
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:145
 msgid "The categories shown in the sidebar and used for My Feed"
 msgstr "Категорії на бічній панелі та в «Моїй стрічці»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:90
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:148
 msgid "Shown categories"
 msgstr "Показані категорії"
 
 #. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:101
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:159
 #, c-format
 msgid "All %d category"
 msgid_plural "All %d categories"
@@ -2691,12 +2931,12 @@ msgstr[1] "Усі %d категорії"
 msgstr[2] "Усі %d категорій"
 
 #. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:102
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:160
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:139
 msgid "None"
 msgstr "Жодної"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:103
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:161
 #, c-format
 msgid "%d of %d category"
 msgid_plural "%d of %d categories"
@@ -2704,7 +2944,7 @@ msgstr[0] "%d з %d категорії"
 msgstr[1] "%d з %d категорій"
 msgstr[2] "%d з %d категорій"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:112
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:170
 msgid ""
 "Choose the categories shown in the sidebar and used for My Feed. Drag a row "
 "by its handle to reorder."
@@ -2712,73 +2952,73 @@ msgstr ""
 "Виберіть категорії для бічної панелі та «Моєї стрічки». Перетягніть рядок за "
 "маркер, щоб змінити порядок."
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:188
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:246
 msgid "Enable personalized feed"
 msgstr "Увімкнути персоналізовану стрічку"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:189
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:247
 msgid "Enable a personalized feed based on your reading habits"
 msgstr "Увімкнути стрічку, персоналізовану за вашими звичками читання"
 
 #. Choosing which followed feeds show up in My Feed gets its own
 #. slide-in subpage. Rebuilt on each open so it reflects feeds
 #. followed since.
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:215
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:344
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:273
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:402
 msgid "Custom feeds in My Feed"
 msgstr "Власні стрічки в «Моїй стрічці»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:216
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:274
 msgid "Choose which followed RSS feeds appear in My Feed"
 msgstr "Виберіть, які з відстежуваних RSS-стрічок показувати в «Моїй стрічці»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:221
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:279
 msgid "Custom feeds only in My Feed"
 msgstr "Лише власні стрічки в «Моїй стрічці»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:222
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:280
 msgid "Only show followed RSS feeds in My Feed, hide built-in sources"
 msgstr ""
 "Показувати в «Моїй стрічці» лише відстежувані RSS-стрічки й ховати вбудовані "
 "джерела"
 
 #. ActionRow rather than SwitchRow, to fit a settings button
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:246
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:304
 msgid "Show unread count badges"
 msgstr "Показувати лічильники непрочитаних"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:247
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:305
 msgid "Display unread article counts in the sidebar"
 msgstr "Показувати кількість непрочитаних статей на бічній панелі"
 
 #. Popover with per-area badge visibility options
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:250
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:308
 msgid "Badge visibility settings"
 msgstr "Налаштування видимості лічильників"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:261
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:319
 msgid "Show on special categories"
 msgstr "Показувати в особливих категоріях"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:269
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:327
 msgid "Show on Feeds"
 msgstr "Показувати в стрічках"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:277
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:335
 msgid "Show on categories"
 msgstr "Показувати в категоріях"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:306
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:364
 msgid "Choose which of your followed RSS feeds appear in My Feed"
 msgstr ""
 "Виберіть, які з ваших відстежуваних RSS-стрічок показувати в «Моїй стрічці»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:315
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:373
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:155
 msgid "No feeds followed yet"
 msgstr "Ви ще не стежите за жодною стрічкою"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:316
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:374
 msgid ""
 "Follow a custom RSS feed in Preferences -> Feeds first, then come back here "
 "to include it in My Feed."
@@ -2786,11 +3026,11 @@ msgstr ""
 "Спершу почніть стежити за власною RSS-стрічкою в «Параметри» -> «Стрічки», а "
 "потім поверніться сюди, щоб додати її до «Моєї стрічки»."
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:351
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:409
 msgid "My Feed Extras"
 msgstr "Додатки «Моєї стрічки»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:352
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:410
 msgid ""
 "Show a preview row for other features at the top of My Feed, with a button "
 "to jump to the full page"
@@ -2798,30 +3038,30 @@ msgstr ""
 "Показувати вгорі «Моєї стрічки» рядок попереднього перегляду інших функцій "
 "із кнопкою переходу на повну сторінку"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:353
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:411
 msgid "Sports scores"
 msgstr "Спортивні результати"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:388
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:446
 msgid "Show recommendations"
 msgstr "Показувати рекомендації"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:389
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:447
 msgid ""
 "Suggest articles based on your reading history. This stays on your device."
 msgstr ""
 "Пропонувати статті на основі вашої історії читання. Ці дані залишаються на "
 "вашому пристрої."
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:405
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:463
 msgid "Reading"
 msgstr "Читання"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:408
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:466
 msgid "Open articles in reader view"
 msgstr "Відкривати статті в режимі читання"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:409
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:467
 msgid ""
 "Show an extracted, distraction-free view of the article text instead of the "
 "full webpage by default. You can still switch views per article."
@@ -2829,11 +3069,11 @@ msgstr ""
 "Типово показувати виокремлений текст статті без відволікань замість повної "
 "вебсторінки. Режим однаково можна перемикати для кожної статті."
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:417
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:475
 msgid "Clicking an article opens reader view directly"
 msgstr "Натискання статті одразу відкриває режим читання"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:418
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:476
 msgid ""
 "Skip the preview pane and jump straight into reader view when you click an "
 "article card"
@@ -2841,11 +3081,11 @@ msgstr ""
 "Пропускати панель попереднього перегляду й одразу переходити до режиму "
 "читання після натискання картки статті"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:426
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:484
 msgid "Show quick-open buttons on hover"
 msgstr "Показувати кнопки швидкого відкриття при наведенні"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:427
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:485
 msgid ""
 "Show reader view / preview buttons over an article card's image when you "
 "hover it"
@@ -2853,29 +3093,29 @@ msgstr ""
 "Показувати кнопки режиму читання / попереднього перегляду на зображенні "
 "картки статті при наведенні на неї"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:444
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:502
 msgid "Market Cards"
 msgstr "Ринкові картки"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:445
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:503
 msgid "Choose whether the Business category shows live market index cards"
 msgstr ""
 "Виберіть, чи показувати в категорії «Бізнес» картки ринкових індексів наживо"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:448
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:506
 msgid "Show market cards"
 msgstr "Показувати ринкові картки"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:449
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:507
 msgid "Turn off to hide the live market index cards from the Business category"
 msgstr ""
 "Вимкніть, щоб сховати картки ринкових індексів наживо з категорії «Бізнес»"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:463
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:521
 msgid "Show market status pill"
 msgstr "Показувати стан ринку"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:464
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:522
 msgid ""
 "Show an \"Open\" pill next to the Business sidebar count while the market is "
 "open"
@@ -2893,11 +3133,11 @@ msgstr "Автоматично (%s)"
 msgid "Country"
 msgstr "Країна"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:269
+#: src/ui/dialogs/app/prefs/prefsRows.vala:283
 msgid "Export"
 msgstr "Експортувати"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:273
+#: src/ui/dialogs/app/prefs/prefsRows.vala:287
 msgid "Import"
 msgstr "Імпортувати"
 
@@ -3703,8 +3943,12 @@ msgstr "Paperboy: помилка завантаження першої деся�
 msgid "Couldn't reach that page"
 msgstr "Не вдалося відкрити цю сторінку"
 
-#: src/ui/controllers/fetchNewsController.vala:296
-#: src/ui/controllers/fetchNewsController.vala:660
+#: src/ui/controllers/fetchNewsController.vala:280
+msgid "No network connection detected. Check your connection and try again."
+msgstr "Немає з’єднання з мережею. Перевірте з’єднання і спробуйте ще раз."
+
+#: src/ui/controllers/fetchNewsController.vala:297
+#: src/ui/controllers/fetchNewsController.vala:661
 msgid "Offline - showing cached articles"
 msgstr "Немає з’єднання - показано статті з кешу"
 

@@ -1,3 +1,20 @@
+paperboy (0.16.0b-1) unstable; urgency=low
+
+  * Move from alpha to beta: versions now end in "b"
+  * Add the Daily Brief: a page built once a day with up to five top stories, three market indices, sports results and new podcast episodes, saved so it's the same all day and available offline
+  * Top stories come from Google News' top stories feed for the chosen country, already grouped by story, so the other outlets with each story can be listed and opened
+  * Build the brief at a chosen hour (7 AM by default), or the next time Paperboy is running and online after it; with manual updates, build it when the page is opened
+  * Load the brief's empty sections again when it's opened, at most every 15 minutes, so a failed request or a first podcast subscription doesn't have to wait for the next brief
+  * Sidebar: add a Daily Brief row, with a dot while there's an unseen brief
+  * Notifications: announce a new brief, off by default, waiting for quiet hours to end if it arrives during them
+  * Preferences: add a Daily Brief group to Personalization, with the time and switches for the brief itself, weather, markets, sports and podcasts; while the brief is off, none are built and its page shows how to turn it on
+  * Tray: add "Today's brief" to the menu
+  * Menus: build every right-click menu with a shared MenuBuilder that matches the main menu, and fix the lines drawn at popover edges with fractional scaling
+  * Translate the new strings, and those left untranslated in 0.15.3a and 0.15.4a, into all 20 languages
+  * Add tests for picking, saving and scheduling the brief, and a brief-probe developer tool that prints one
+
+ -- Isaac Joseph <calamityjoe87@gmail.com>  Sun, 20 Dec 2026 00:00:00 +0000
+
 paperboy (0.15.4a-1) unstable; urgency=low
 
   * Podcasts: count unplayed episodes from the last 24 hours as new, and a show's latest for up to 30 days, including right after subscribing
