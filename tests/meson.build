@@ -10,6 +10,7 @@ test_names = [
   'notification',
   'podcast',
   'tray',
+  'dailyBrief',
 ]
 
 # Some code under test writes caches/databases under the XDG dirs; point

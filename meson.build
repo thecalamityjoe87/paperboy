@@ -175,6 +175,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/services/sports/sportsScoresService.vala',
     'src/services/video/videoEmbedResolver.vala',
     'src/services/video/videoPageServer.vala',
+    'src/services/brief/topStoriesService.vala',
     'src/services/feeds/fetchContext.vala',
     'src/services/feeds/viewSession.vala',
     'src/services/feeds/generatedFeedService.vala',
@@ -234,6 +235,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/models/news/newsArticle.vala',
     'src/models/news/rssSource.vala',
     'src/models/news/sourceLabel.vala',
+    'src/models/news/topStory.vala',
 
     # Utils
     'src/utils/core/appDebugger.vala',
@@ -280,6 +282,12 @@ paperboy_core_dep = declare_dependency(
 executable('paperboy', 'src/main.vala',
   dependencies : paperboy_core_dep,
   install : true,
+)
+
+# Developer tool, only built when asked for: ninja -C build brief-probe
+executable('brief-probe', 'tools/brief_probe.vala',
+  dependencies : paperboy_core_dep,
+  build_by_default : false,
 )
 
 subdir('tests')
