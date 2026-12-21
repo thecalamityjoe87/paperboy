@@ -1,3 +1,13 @@
+# v0.15.4a - Clearer Podcast Dots and Episode Counts, and a Notification Dot in the Tray
+
+- The dot and the "New" labels on podcasts now only show for episodes that just came out: anything from the last 24 hours, and a show's latest episode for up to 30 days. Older episodes no longer pile up as new
+- When you subscribe to a podcast, it gets a dot right away for its latest episode, unless the show has been quiet for over 30 days. Before, nothing counted as new until another episode came out
+- The number next to a podcast now counts every episode you haven't played, including ones from before you subscribed
+- Looking through a podcast's episodes never clears its dot or its number. Playing its new episodes clears the dot, and the number goes down with each one you play. To clear both at once, choose "Mark all as played" from its right-click menu
+- After updating, some of your podcasts may show a dot or a higher number, because episodes you opened but never played in older versions now count again
+- Fixed the "New" label not appearing on a podcast's episode until you reopened it after subscribing
+- The tray icon now shows a dot when Paperboy has sent a notification since you last opened it. The dot goes away when you open Paperboy, not when you clear the notification
+
 # v0.15.3a - Category Notifications, and New Article Dots for Feeds and Categories
 
 - Feeds in the sidebar now show a dot on their logo when new articles have arrived since you last opened them, just like podcasts do. When the Feeds section is collapsed, the dot appears next to its title instead

@@ -240,6 +240,16 @@ namespace Paperboy {
         public GLib.ObjectPath menu { owned get { return new GLib.ObjectPath(TrayIcon.MENU_PATH); } }
         public bool item_is_menu { get { return false; } }
 
+        // Tells the tray to read icon_name again.
+        public signal void new_icon();
+
+        [DBus (visible = false)]
+        public void change_icon(string icon_name) {
+            if (_icon_name == icon_name) return;
+            _icon_name = icon_name;
+            new_icon();
+        }
+
         [DBus (visible = false)]
         public signal void activated();
         // Lets the window take focus on Wayland. Trays send one before every click, and

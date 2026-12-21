@@ -40,6 +40,8 @@ namespace Managers {
         // Category glyphs on their circle; any larger and the Politics one is cut off.
         private const double GLYPH_SCALE = 0.7;
 
+        public signal void notification_sent();
+
         private weak NewsWindow window;
         private weak GLib.Application app;
         private Paperboy.NotificationStore store;
@@ -380,6 +382,7 @@ namespace Managers {
             notification.set_default_action_and_target_value("app." + action, target);
             app.send_notification(scope, notification);
             sent_scopes.add(scope);
+            notification_sent();
         }
 
         // Shaped like the sidebar's icons, since the desktop shows the image as it is.

@@ -48,6 +48,9 @@ public class PodcastDetailDialog : GLib.Object {
         var episode_rows = new Gee.HashMap<int64?, Gtk.Widget>((v) => { return (uint) v; }, (a, b) => { return a == b; });
         var episode_new_badges = new Gee.HashMap<int64?, Gtk.Widget>((v) => { return (uint) v; }, (a, b) => { return a == b; });
 
+        // Filled in by render_episodes() once the list has loaded.
+        var loaded_episodes = new Gee.ArrayList<Paperboy.PodcastEpisode>();
+
         // Cover/title/author/description/subscribe stay fixed at the top -
         // only the episode list below scrolls. The description is capped
         // at 4 lines with its own "See more" page, so the header never
@@ -190,6 +193,10 @@ public class PodcastDetailDialog : GLib.Object {
                 store.unsubscribe(show.feed_id);
             } else {
                 store.subscribe(show);
+                // The episodes are already here, so the dot and labels needn't wait.
+                if (loaded_episodes.size > 0) {
+                    Paperboy.PodcastPlaybackStateStore.get_instance().note_show_opened(show.feed_id, loaded_episodes);
+                }
             }
             update_subscribe_state();
         });
@@ -259,19 +266,24 @@ public class PodcastDetailDialog : GLib.Object {
         ulong played_handler = playback_state_store.episode_played_changed.connect((episode_id) => {
             mark_row_played(episode_id, episode_rows, episode_new_badges);
         });
+        ulong new_handler = playback_state_store.new_episodes_changed.connect((feed_id, new_ids) => {
+            if (feed_id != show.feed_id) return;
+            foreach (var entry in episode_new_badges.entries) entry.value.set_visible(new_ids.contains(entry.key));
+        });
 
         dialog.closed.connect(() => {
             playback.disconnect(state_handler);
             playback.disconnect(changed_handler);
             playback_state_store.disconnect(played_handler);
+            playback_state_store.disconnect(new_handler);
         });
 
-        render_episodes.begin(window, playback, show, episode_list_box, episode_spinner,
+        render_episodes.begin(window, playback, show, loaded_episodes, episode_list_box, episode_spinner,
             episode_empty_label, episode_play_buttons, episode_rows, episode_new_badges, update_episode_play_buttons);
     }
 
     private static async void render_episodes(NewsWindow? window, Managers.PodcastPlaybackManager playback,
-            Paperboy.PodcastShow show, Gtk.Box episode_list_box,
+            Paperboy.PodcastShow show, Gee.ArrayList<Paperboy.PodcastEpisode> loaded_episodes, Gtk.Box episode_list_box,
             Gtk.Spinner episode_spinner, Gtk.Label episode_empty_label,
             Gee.HashMap<int64?, Gtk.Button> episode_play_buttons,
             Gee.HashMap<int64?, Gtk.Widget> episode_rows, Gee.HashMap<int64?, Gtk.Widget> episode_new_badges,
@@ -310,22 +322,22 @@ public class PodcastDetailDialog : GLib.Object {
             return;
         }
 
+        loaded_episodes.add_all(episodes);
         playback.refresh_episode_queue(episodes);
 
         var state_store = Paperboy.PodcastPlaybackStateStore.get_instance();
         foreach (var episode in episodes) {
-            bool is_new = state_store.is_episode_new(show.feed_id, episode);
-            episode_list_box.append(build_episode_row(episode, episodes, show, playback, episode_play_buttons, episode_rows, episode_new_badges, is_new));
+            episode_list_box.append(build_episode_row(episode, episodes, show, playback, episode_play_buttons, episode_rows, episode_new_badges));
         }
         update_episode_play_buttons();
 
+        // Also shows the "New" labels, through new_episodes_changed.
         state_store.note_show_opened(show.feed_id, episodes);
     }
 
     private static Gtk.Widget build_episode_row(Paperboy.PodcastEpisode episode, Gee.ArrayList<Paperboy.PodcastEpisode> episodes, Paperboy.PodcastShow show,
             Managers.PodcastPlaybackManager playback, Gee.HashMap<int64?, Gtk.Button> episode_play_buttons,
-            Gee.HashMap<int64?, Gtk.Widget> episode_rows, Gee.HashMap<int64?, Gtk.Widget> episode_new_badges,
-            bool is_new) {
+            Gee.HashMap<int64?, Gtk.Widget> episode_rows, Gee.HashMap<int64?, Gtk.Widget> episode_new_badges) {
         var row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 10);
         row.add_css_class("podcast-episode-row");
         row.set_margin_top(8);
@@ -347,14 +359,12 @@ public class PodcastDetailDialog : GLib.Object {
         episode_title_label.set_ellipsize(Pango.EllipsizeMode.END);
         title_row.append(episode_title_label);
 
-        Gtk.Widget? new_badge = null;
-        if (is_new) {
-            var badge = new Gtk.Label(_("New"));
-            badge.add_css_class("podcast-episode-new-badge");
-            badge.set_valign(Gtk.Align.CENTER);
-            title_row.append(badge);
-            new_badge = badge;
-        }
+        // Shown when new_episodes_changed arrives.
+        var new_badge = new Gtk.Label(_("New"));
+        new_badge.add_css_class("podcast-episode-new-badge");
+        new_badge.set_valign(Gtk.Align.CENTER);
+        new_badge.set_visible(false);
+        title_row.append(new_badge);
         text_box.append(title_row);
 
         string duration_text = format_duration(episode.duration_seconds);
@@ -384,7 +394,7 @@ public class PodcastDetailDialog : GLib.Object {
         row.append(play_button);
         episode_play_buttons.set(episode.episode_id, play_button);
         episode_rows.set(episode.episode_id, row);
-        if (new_badge != null) episode_new_badges.set(episode.episode_id, new_badge);
+        episode_new_badges.set(episode.episode_id, new_badge);
 
         return row;
     }

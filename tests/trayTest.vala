@@ -159,6 +159,19 @@ void test_activation_token_waits_to_be_taken() {
     }
 }
 
+void test_change_icon() {
+    var item = new TrayItem("plain", "");
+    int updates = 0;
+    item.new_icon.connect(() => { updates++; });
+    item.change_icon("dot");
+    assert_true(item.icon_name == "dot" && updates == 1);
+    // A second notification leaves the dot as it is.
+    item.change_icon("dot");
+    assert_true(updates == 1);
+    item.change_icon("plain");
+    assert_true(item.icon_name == "plain" && updates == 2);
+}
+
 void test_pick_headlines() {
     var all = new Gee.ArrayList<RssArticleCache.CachedArticle?>();
     all.add(cached("old", "1000"));
@@ -195,6 +208,7 @@ int main(string[] args) {
     GLib.Test.add_func("/tray/menu/click-after-update", test_click_after_update_runs_clicked_item);
     GLib.Test.add_func("/tray/menu/opening", test_opening_can_update);
     GLib.Test.add_func("/tray/item/activation-token", test_activation_token_waits_to_be_taken);
+    GLib.Test.add_func("/tray/item/change-icon", test_change_icon);
     GLib.Test.add_func("/tray/headlines/pick", test_pick_headlines);
     GLib.Test.add_func("/tray/headlines/label", test_headline_label);
     return GLib.Test.run();

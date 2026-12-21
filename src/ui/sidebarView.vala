@@ -600,7 +600,7 @@ public class SidebarView : GLib.Object {
             }
         }
         if (item.id.has_prefix("podcastshow:")) {
-            var dot = build_corner_dot(_("New episodes"), item.unread_count > 0);
+            var dot = build_corner_dot(_("New episodes"), item.has_new);
             podcast_new_dots.set(item.id, dot);
             row_box.append(overlay_corner_dot(icon_holder, dot));
         } else if (item.item_type == SidebarItemType.CATEGORY) {
@@ -1133,6 +1133,10 @@ public class SidebarView : GLib.Object {
         } else if (category_new_dots.has_key(item_id)) {
             category_new_dots.get(item_id).set_visible(has_new);
             update_header_dot("popular_categories");
+        } else if (podcast_new_dots.has_key(item_id)) {
+            podcast_new_dots.get(item_id).set_visible(has_new);
+            update_header_dot("podcasts_entry");
+            update_header_dot("podcast_shows");
         }
     }
 
@@ -1211,11 +1215,6 @@ public class SidebarView : GLib.Object {
     }
     
     private void on_badge_updated(string item_id, int count, bool is_source) {
-        if (podcast_new_dots.has_key(item_id)) {
-            podcast_new_dots.get(item_id).set_visible(count > 0);
-            update_header_dot("podcasts_entry");
-            update_header_dot("podcast_shows");
-        }
         if (badge_widgets.has_key(item_id)) {
             var badge = badge_widgets.get(item_id);
             if (badge is Gtk.Label) {
