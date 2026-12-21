@@ -92,10 +92,12 @@ public class HeaderManager : GLib.Object {
         return window.search_manager != null && window.search_manager.get_query().strip().length > 0;
     }
 
-    // Pages showing the active local area's weather (My Feed only once it's enabled).
+    // Pages showing the active local area's weather (My Feed only once it's enabled,
+    // and the Daily Brief unless it's switched off there).
     private bool shows_weather(string? category) {
         if (category == "myfeed") return window.prefs.personalized_feed_enabled;
-        return category == "local_news" || category == Managers.DailyBriefPage.CATEGORY_ID;
+        if (category == Managers.DailyBriefPage.CATEGORY_ID) return window.prefs.daily_brief_weather;
+        return category == "local_news";
     }
 
     // Current conditions for the active local area, shown from cache right

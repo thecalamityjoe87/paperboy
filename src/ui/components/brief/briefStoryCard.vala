@@ -139,8 +139,6 @@ public class BriefStoryCard : GLib.Object {
             snippet.add_css_class("hero-snippet");
             text.append(snippet);
         }
-        var coverage = story.articles.size > 1 ? build_coverage_button(window, story, time_class) : null;
-        if (is_lead && coverage != null) text.append(coverage);
 
         var footer = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
         footer.set_vexpand(true);
@@ -150,9 +148,13 @@ public class BriefStoryCard : GLib.Object {
         time.add_css_class(time_class);
         time.set_xalign(0);
         footer.append(time);
-        // Rows are short, so it shares the time's line there.
-        if (!is_lead && coverage != null) {
+        if (story.articles.size > 1) {
+            var coverage = build_coverage_button(window, story, time_class);
             coverage.set_hexpand(true);
+            var divider = new Gtk.Separator(Gtk.Orientation.VERTICAL);
+            divider.set_valign(Gtk.Align.CENTER);
+            divider.add_css_class("brief-time-divider");
+            footer.append(divider);
             footer.append(coverage);
         } else {
             time.set_hexpand(true);

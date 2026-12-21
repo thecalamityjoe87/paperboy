@@ -956,6 +956,7 @@ public class NewsWindow : Adw.ApplicationWindow {
 
         daily_brief = new Managers.DailyBriefManager(this);
         daily_brief_page = new Managers.DailyBriefPage(this, content_view, daily_brief, podcast_playback);
+        if (notification_manager != null) notification_manager.watch_daily_brief(daily_brief);
         daily_brief.unseen_changed.connect(() => { sidebar_manager.update_brief_new_dot(); });
         sidebar_manager.update_brief_new_dot();
 

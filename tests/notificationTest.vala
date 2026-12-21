@@ -345,7 +345,10 @@ void test_icon_shapes() {
 
 // GNOME shows a "missing" icon for a notification without one.
 void test_category_icons() {
-    foreach (string category in NewsPreferences.ALL_CATEGORIES) {
+    var categories = new Gee.ArrayList<string>();
+    foreach (string category in NewsPreferences.ALL_CATEGORIES) categories.add(category);
+    categories.add(DailyBriefPage.CATEGORY_ID);
+    foreach (string category in categories) {
         string? path = CategoryIconsUtils.dark_icon_path(category);
         assert_nonnull(path);
         var icon = PixbufUtils.load_sidebar_style(path, 128, false, 0.7);

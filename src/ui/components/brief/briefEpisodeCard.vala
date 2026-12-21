@@ -23,7 +23,8 @@ using GLib;
  * button plays it (see DailyBriefPage, which keeps the button up to date).
  */
 public class BriefEpisodeCard : GLib.Object {
-    private const int COVER_SIZE = 62;
+    // Fills the height of the ScoreCard rows beside it without making them any taller.
+    private const int COVER_SIZE = 80;
 
     public Gtk.Widget root { get; private set; }
     public Gtk.Button play_button { get; private set; }
@@ -43,24 +44,29 @@ public class BriefEpisodeCard : GLib.Object {
         var card = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 14);
         card.add_css_class("card");
         card.add_css_class("brief-episode");
+        // Centered together, so the text stays level with the cover's top in a taller row.
+        var content = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 14);
+        content.set_valign(Gtk.Align.CENTER);
+        card.append(content);
 
         if (episode.image_url != null && episode.image_url.length > 0) {
             var frame = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
             frame.add_css_class("brief-thumb");
             frame.set_overflow(Gtk.Overflow.HIDDEN);
-            frame.set_valign(Gtk.Align.CENTER);
+            frame.set_valign(Gtk.Align.START);
             Paperboy.FixedSizeLayoutUtils.apply(frame, COVER_SIZE, COVER_SIZE);
             var cover = new Gtk.Picture();
             cover.set_content_fit(Gtk.ContentFit.COVER);
             cover.set_can_shrink(true);
             window.image_manager.load_image_async(cover, episode.image_url, COVER_SIZE, COVER_SIZE);
             frame.append(cover);
-            card.append(frame);
+            content.append(frame);
         }
 
         var text = new Gtk.Box(Gtk.Orientation.VERTICAL, 3);
         text.set_hexpand(true);
-        text.set_valign(Gtk.Align.CENTER);
+        text.set_valign(Gtk.Align.START);
+        text.add_css_class("brief-episode-text");
         string details = episode.show_title;
         int minutes = (int) ((episode.duration_seconds + 30) / 60);
         // TRANSLATORS: a podcast's name and an episode's length, e.g. "Up First · 27 min"
@@ -71,9 +77,9 @@ public class BriefEpisodeCard : GLib.Object {
         show.add_css_class("article-card-time");
         text.append(show);
 
-        text.append(BriefStoryCard.build_headline(episode.title, "article-card-title", 2));
+        text.append(BriefStoryCard.build_headline(episode.title, "article-card-title", 3));
         int64 feed_id = episode.feed_id;
-        card.append(text);
+        content.append(text);
         card.append(play_button);
 
         var click = new Gtk.GestureClick();

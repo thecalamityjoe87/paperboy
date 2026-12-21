@@ -20,8 +20,8 @@ using GLib;
 namespace Managers {
 
     /**
-     * NotificationManager - turns new feed and category articles, podcast episodes
-     * and breaking news into desktop notifications.
+     * NotificationManager - turns new feed and category articles, podcast episodes,
+     * breaking news and the Daily Brief into desktop notifications.
      *
      * Everything that arrives is recorded as seen, whether or not it's announced, so
      * turning a feed on later (or leaving quiet hours) doesn't release a backlog.
@@ -35,6 +35,9 @@ namespace Managers {
         private const string BREAKING_SCOPE = "breaking";
         private const int BREAKING_MAX_PER_DAY = 3;
 
+        private const string BRIEF_SCOPE = "daily-brief";
+        private const uint BRIEF_RETRY_SECONDS = 60;
+
         // The notification portal rejects icons over 512px.
         private const int ICON_SIZE = 128;
         // Category glyphs on their circle; any larger and the Politics one is cut off.
@@ -46,6 +49,8 @@ namespace Managers {
         private weak GLib.Application app;
         private Paperboy.NotificationStore store;
         private Gee.HashSet<string> sent_scopes = new Gee.HashSet<string>();
+        // Set while a brief waits for quiet hours to end.
+        private uint waiting_brief_id = 0;
 
         public NotificationManager(NewsWindow window, GLib.Application app) {
             this.window = window;
@@ -113,11 +118,14 @@ namespace Managers {
         }
 
         private bool can_interrupt() {
+            return window.prefs.notifications_enabled && !is_app_focused() && !is_quiet_now();
+        }
+
+        private bool is_quiet_now() {
             var prefs = window.prefs;
-            if (!prefs.notifications_enabled || is_app_focused()) return false;
             int hour = new GLib.DateTime.now_local().get_hour();
-            return !prefs.notifications_quiet_hours
-                || !in_quiet_hours(hour, prefs.notifications_quiet_start, prefs.notifications_quiet_end);
+            return prefs.notifications_quiet_hours
+                && in_quiet_hours(hour, prefs.notifications_quiet_start, prefs.notifications_quiet_end);
         }
 
         // Any window counts, e.g. a fullscreen video.
@@ -306,6 +314,45 @@ namespace Managers {
             store.add_breaking_alert(article.title, now);
         }
 
+        // ---- Daily Brief ----
+
+        public void watch_daily_brief(DailyBriefManager briefs) {
+            briefs.build_finished.connect(on_brief_built);
+            briefs.unseen_changed.connect(on_brief_unseen_changed);
+        }
+
+        // Unlike the rest, a brief that arrives in quiet hours is announced once they end.
+        private void on_brief_built(bool ok) {
+            if (!ok || announce_brief() || waiting_brief_id != 0) return;
+            // Checked often rather than timed, since the computer may sleep or the hours change.
+            waiting_brief_id = GLib.Timeout.add_seconds(BRIEF_RETRY_SECONDS, () => {
+                if (!announce_brief()) return GLib.Source.CONTINUE;
+                waiting_brief_id = 0;
+                return GLib.Source.REMOVE;
+            });
+        }
+
+        private void on_brief_unseen_changed() {
+            if (window != null && !window.daily_brief.has_unseen()) withdraw(BRIEF_SCOPE);
+        }
+
+        // False if it has to wait. True once it's sent, or there's no need to.
+        private bool announce_brief() {
+            if (window == null) return true;
+            var briefs = window.daily_brief;
+            if (!window.prefs.notifications_enabled || !window.prefs.notifications_daily_brief || !briefs.has_unseen()) return true;
+            if (is_quiet_now()) return false;
+            // The sidebar's dot is in view.
+            if (is_app_focused()) return true;
+
+            var titles = new Gee.ArrayList<string>();
+            foreach (var story in briefs.brief.stories) titles.add(story.lead.title);
+            var icon = load_icon(CategoryIconsUtils.dark_icon_path(DailyBriefPage.CATEGORY_ID), false, GLYPH_SCALE);
+            send_group(BRIEF_SCOPE, _("Your Daily Brief is ready"), titles, icon, "open-category",
+                new GLib.Variant.string(DailyBriefPage.CATEGORY_ID));
+            return true;
+        }
+
         // ---- Podcasts ----
 
         private void on_podcast_episodes_checked(int64 feed_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes) {
@@ -415,6 +462,8 @@ namespace Managers {
         // Called as the app closes: its actions go away with it, so a notification
         // left behind would do nothing when clicked.
         public void withdraw_all() {
+            if (waiting_brief_id != 0) GLib.Source.remove(waiting_brief_id);
+            waiting_brief_id = 0;
             if (app == null || sent_scopes.size == 0) return;
             foreach (var scope in sent_scopes) app.withdraw_notification(scope);
             sent_scopes.clear();

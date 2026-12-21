@@ -404,6 +404,11 @@ public class NewsPreferences : GLib.Object {
         set { settings.set_boolean("notifications-breaking", value); }
     }
 
+    public bool notifications_daily_brief {
+        get { return settings.get_boolean("notifications-daily-brief"); }
+        set { settings.set_boolean("notifications-daily-brief", value); }
+    }
+
     public bool notifications_quiet_hours {
         get { return settings.get_boolean("notifications-quiet-hours"); }
         set { settings.set_boolean("notifications-quiet-hours", value); }
@@ -420,10 +425,43 @@ public class NewsPreferences : GLib.Object {
         set { settings.set_int("notifications-quiet-end", value); }
     }
 
+    // Its hour, or which sections it shows.
+    public signal void daily_brief_changed();
+
     // Hour of the day, 0-23, the Daily Brief is built.
     public int daily_brief_hour {
         get { return settings.get_int("daily-brief-hour"); }
-        set { settings.set_int("daily-brief-hour", value); }
+        set {
+            if (value == daily_brief_hour) return;
+            settings.set_int("daily-brief-hour", value);
+            daily_brief_changed();
+        }
+    }
+
+    private void set_brief_section(string key, bool shown) {
+        if (shown == settings.get_boolean(key)) return;
+        settings.set_boolean(key, shown);
+        daily_brief_changed();
+    }
+
+    public bool daily_brief_weather {
+        get { return settings.get_boolean("daily-brief-weather"); }
+        set { set_brief_section("daily-brief-weather", value); }
+    }
+
+    public bool daily_brief_markets {
+        get { return settings.get_boolean("daily-brief-markets"); }
+        set { set_brief_section("daily-brief-markets", value); }
+    }
+
+    public bool daily_brief_sports {
+        get { return settings.get_boolean("daily-brief-sports"); }
+        set { set_brief_section("daily-brief-sports", value); }
+    }
+
+    public bool daily_brief_podcasts {
+        get { return settings.get_boolean("daily-brief-podcasts"); }
+        set { set_brief_section("daily-brief-podcasts", value); }
     }
 
     // When the last Daily Brief the user has seen was built (Unix time).

@@ -45,6 +45,9 @@ namespace Managers {
         private FetchContext? context = null;
         private Gee.ArrayList<BriefEpisodeCard> episode_cards = new Gee.ArrayList<BriefEpisodeCard>();
         private Gtk.Label? next_brief_label = null;
+        private Gtk.Widget? markets = null;
+        // Sports and podcasts, side by side.
+        private Gtk.Box? halves = null;
         // Of the stories on the page, whose cards ViewStateManager tracks.
         private Gee.ArrayList<string> story_urls = new Gee.ArrayList<string>();
 
@@ -56,12 +59,17 @@ namespace Managers {
             manager.build_finished.connect(on_build_finished);
             playback.playback_state_changed.connect(() => { update_play_buttons(); });
             playback.episode_changed.connect(() => { update_play_buttons(); });
-            // A brief can arrive while the window is closed to the background.
-            window.map.connect(() => { if (is_active() && manager.brief != null) manager.mark_seen(); });
+            // A brief can arrive while the window is closed to the background or behind others.
+            window.notify["is-active"].connect(() => { mark_seen_if_in_use(); });
+            window.prefs.daily_brief_changed.connect(on_settings_changed);
         }
 
         private bool is_active() {
             return window.prefs.category == CATEGORY_ID && context != null && context.still_owns_view();
+        }
+
+        private void mark_seen_if_in_use() {
+            if (window.is_active && is_active() && manager.brief != null) manager.mark_seen();
         }
 
         public void show() {
@@ -86,6 +94,15 @@ namespace Managers {
             }
         }
 
+        // From Preferences, with the page still open behind it.
+        private void on_settings_changed() {
+            if (!is_active() || manager.brief == null) return;
+            window.update_content_header_now(); // has the weather
+            update_sections(manager.brief);
+            manager.build_if_due();
+            next_brief_label.set_text(next_brief_text());
+        }
+
         // Starts the page afresh, with nothing on it.
         private void begin() {
             context = FetchContext.begin_new(window);
@@ -95,13 +112,18 @@ namespace Managers {
             if (window.loading_state != null) window.loading_state.hide_error_message();
             content_view.category_sections_container.set_visible(true);
             window.update_content_header_now();
-            episode_cards.clear();
-            next_brief_label = null;
+            release_widgets();
             context.session.on_close("daily-brief", () => {
                 release_story_cards();
-                episode_cards.clear();
-                next_brief_label = null;
+                release_widgets();
             });
+        }
+
+        private void release_widgets() {
+            episode_cards.clear();
+            next_brief_label = null;
+            markets = null;
+            halves = null;
         }
 
         // Not every page clears these when it opens, which would keep the old cards alive.
@@ -118,20 +140,36 @@ namespace Managers {
             page.add_css_class("brief-page");
             page.set_margin_bottom(SECTION_SPACING);
             page.append(build_stories(brief));
-            if (brief.quotes.size > 0) page.append(build_markets(brief));
-
-            var halves = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
+            if (brief.quotes.size > 0) {
+                markets = build_markets(brief);
+                page.append(markets);
+            }
+            halves = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
             Paperboy.ColumnsLayoutUtils.apply(halves, MIN_HALF_WIDTH, 24);
-            // The same number of rows on both sides, so they line up.
-            int row_count = int.max(game_row_count(brief), brief.episodes.size);
-            if (brief.games.size > 0) halves.append(build_games(brief, row_count));
-            if (brief.episodes.size > 0) halves.append(build_episodes(brief, row_count));
-            if (halves.get_first_child() != null) page.append(halves);
+            page.append(halves);
+            update_sections(brief);
 
             page.append(build_footer());
             content_view.category_sections_container.append(page);
+            mark_seen_if_in_use();
+        }
+
+        // Shows the sections chosen in Preferences that have something in them.
+        private void update_sections(Paperboy.DailyBrief brief) {
+            var prefs = window.prefs;
+            if (markets != null) markets.set_visible(prefs.daily_brief_markets);
+
+            episode_cards.clear();
+            Gtk.Widget? half;
+            while ((half = halves.get_first_child()) != null) halves.remove(half);
+            bool show_games = prefs.daily_brief_sports && brief.games.size > 0;
+            bool show_episodes = prefs.daily_brief_podcasts && brief.episodes.size > 0;
+            // The same number of rows on both sides, so they line up.
+            int row_count = int.max(show_games ? game_row_count(brief) : 0, show_episodes ? brief.episodes.size : 0);
+            if (show_games) halves.append(build_games(brief, row_count));
+            if (show_episodes) halves.append(build_episodes(brief, row_count));
+            halves.set_visible(show_games || show_episodes);
             update_play_buttons();
-            if (window.get_mapped()) manager.mark_seen();
         }
 
         // `note` sits at the other end of the title's line.
@@ -150,7 +188,8 @@ namespace Managers {
             line.append(label);
             if (note != null) {
                 var note_label = new Gtk.Label(note);
-                note_label.set_valign(Gtk.Align.END);
+                label.set_valign(Gtk.Align.BASELINE);
+                note_label.set_valign(Gtk.Align.BASELINE);
                 note_label.add_css_class("dim-label");
                 line.append(note_label);
             }
@@ -160,7 +199,7 @@ namespace Managers {
 
         private Gtk.Widget build_stories(Paperboy.DailyBrief brief) {
             var section = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
-            // Same look as the other pages' first heading (see HeroCarousel), whose spacing is in its class.
+            // Same look as the other pages' first heading (see HeroCarousel).
             var title = new Gtk.Label("");
             title.set_xalign(0);
             title.set_hexpand(true);
@@ -170,10 +209,12 @@ namespace Managers {
             int count = brief.stories.size;
             var note = new Gtk.Label(ngettext("Top story from the last 24 hours", "Top %d stories from the last 24 hours", count).printf(count));
             note.set_ellipsize(Pango.EllipsizeMode.END);
-            note.set_valign(Gtk.Align.END);
             note.add_css_class("dim-label");
-            note.add_css_class("brief-stories-note");
+            // On the same line of text, though the sizes differ.
+            title.set_valign(Gtk.Align.BASELINE);
+            note.set_valign(Gtk.Align.BASELINE);
             var line = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+            line.add_css_class("brief-stories-heading");
             line.append(title);
             line.append(note);
             section.append(line);
@@ -299,15 +340,23 @@ namespace Managers {
             next_brief_label.add_css_class("dim-label");
             footer.append(next_brief_label);
 
-            var button = new Gtk.Button.with_label(_("Go to Front Page"));
-            button.add_css_class("pill");
-            button.add_css_class("suggested-action");
-            button.set_halign(Gtk.Align.CENTER);
-            button.set_margin_top(12);
-            button.clicked.connect(() => {
+            var buttons = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+            buttons.set_halign(Gtk.Align.CENTER);
+            buttons.set_margin_top(12);
+
+            var front_page_button = new Gtk.Button.with_label(_("Go to Front Page"));
+            front_page_button.add_css_class("pill");
+            front_page_button.add_css_class("suggested-action");
+            front_page_button.clicked.connect(() => {
                 if (window.sidebar_manager != null) window.sidebar_manager.handle_item_activation("frontpage", _("Front Page"));
             });
-            footer.append(button);
+            buttons.append(front_page_button);
+
+            var customize_button = new Gtk.Button.with_label(_("Customize"));
+            customize_button.add_css_class("pill");
+            customize_button.clicked.connect(() => { PrefsDialog.show_preferences_dialog(window, false, false, false, false, true); });
+            buttons.append(customize_button);
+            footer.append(buttons);
             return footer;
         }
 

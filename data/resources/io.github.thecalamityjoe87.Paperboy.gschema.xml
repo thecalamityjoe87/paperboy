@@ -350,6 +350,12 @@
       <description>Whether to notify when several of the built-in news outlets report the same story</description>
     </key>
 
+    <key name="notifications-daily-brief" type="b">
+      <default>false</default>
+      <summary>Daily Brief notifications</summary>
+      <description>Whether to notify when a new Daily Brief is ready</description>
+    </key>
+
     <key name="notifications-feeds" type="as">
       <default>[]</default>
       <summary>Feeds with notifications on</summary>
@@ -388,6 +394,30 @@
       <default>7</default>
       <summary>Daily Brief hour</summary>
       <description>Hour of the day (0-23) a new Daily Brief is built</description>
+    </key>
+
+    <key name="daily-brief-weather" type="b">
+      <default>true</default>
+      <summary>Weather in the Daily Brief</summary>
+      <description>Whether the Daily Brief shows the local weather</description>
+    </key>
+
+    <key name="daily-brief-markets" type="b">
+      <default>true</default>
+      <summary>Markets in the Daily Brief</summary>
+      <description>Whether the Daily Brief shows stock market indices</description>
+    </key>
+
+    <key name="daily-brief-sports" type="b">
+      <default>true</default>
+      <summary>Sports in the Daily Brief</summary>
+      <description>Whether the Daily Brief shows sports results</description>
+    </key>
+
+    <key name="daily-brief-podcasts" type="b">
+      <default>true</default>
+      <summary>Podcasts in the Daily Brief</summary>
+      <description>Whether the Daily Brief shows new episodes of subscribed podcasts</description>
     </key>
 
     <key name="daily-brief-seen" type="x">

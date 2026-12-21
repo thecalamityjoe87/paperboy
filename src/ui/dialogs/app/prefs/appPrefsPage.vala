@@ -218,6 +218,13 @@ public class AppPrefsPage : Adw.PreferencesPage {
         breaking_row.notify["active"].connect(() => { prefs.notifications_breaking = breaking_row.get_active(); });
         group.add(breaking_row);
 
+        var brief_row = new Adw.SwitchRow();
+        brief_row.set_title(_("Daily Brief"));
+        brief_row.set_subtitle(_("When each day's brief is ready, or once quiet hours end"));
+        brief_row.set_active(prefs.notifications_daily_brief);
+        brief_row.notify["active"].connect(() => { prefs.notifications_daily_brief = brief_row.get_active(); });
+        group.add(brief_row);
+
         var podcasts_row = new Adw.SwitchRow();
         podcasts_row.set_title(_("Podcasts"));
         podcasts_row.set_subtitle(_("New episodes of your shows. Right-click a show in the sidebar to mute it."));
@@ -258,11 +265,11 @@ public class AppPrefsPage : Adw.PreferencesPage {
         quiet_row.notify["active"].connect(() => { prefs.notifications_quiet_hours = quiet_row.get_active(); });
         group.add(quiet_row);
 
-        var start_row = build_hour_row(_("From"), prefs.notifications_quiet_start);
+        var start_row = PrefsRows.hour_row(_("From"), prefs.notifications_quiet_start);
         start_row.notify["selected"].connect(() => { prefs.notifications_quiet_start = (int) start_row.get_selected(); });
         group.add(start_row);
 
-        var end_row = build_hour_row(_("To"), prefs.notifications_quiet_end);
+        var end_row = PrefsRows.hour_row(_("To"), prefs.notifications_quiet_end);
         end_row.notify["selected"].connect(() => { prefs.notifications_quiet_end = (int) end_row.get_selected(); });
         group.add(end_row);
 
@@ -270,24 +277,10 @@ public class AppPrefsPage : Adw.PreferencesPage {
             quiet_row.bind_property("active", row, "visible", GLib.BindingFlags.SYNC_CREATE);
         }
 
-        foreach (var row in new Gtk.Widget[] { breaking_row, podcasts_row, rss_row, categories_row, choose_row, quiet_row, start_row, end_row }) {
+        foreach (var row in new Gtk.Widget[] { breaking_row, brief_row, podcasts_row, rss_row, categories_row, choose_row, quiet_row, start_row, end_row }) {
             enabled_row.bind_property("active", row, "sensitive", GLib.BindingFlags.SYNC_CREATE);
         }
         return group;
-    }
-
-    // A row choosing an hour of the day; the selected index is the hour.
-    private static Adw.ComboRow build_hour_row(string title, int hour) {
-        var labels = new Gtk.StringList(null);
-        string format = DateUtils.clock_time_format();
-        for (int h = 0; h < 24; h++) {
-            labels.append(new GLib.DateTime.utc(2000, 1, 1, h, 0, 0).format(format) ?? "%02d:00".printf(h));
-        }
-        var row = new Adw.ComboRow();
-        row.set_title(title);
-        row.set_model(labels);
-        row.set_selected((uint) hour);
-        return row;
     }
 
     // ========== DATA ==========

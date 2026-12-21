@@ -2045,21 +2045,27 @@ popover:not(.touch-selection):not(.magnifier) > contents {
     border-radius: 0;
 }
 
-/* Level with the heading beside it, which has its own margin (.top-stories-title). */
-.brief-stories-note {
-    margin-bottom: 26px;
+/* Spaced here, since .top-stories-title's own margin would put the note beside it out of
+   line. A little less than that margin, as lining the two up makes the row 4px taller. */
+.brief-stories-heading {
+    margin: 9px 0 19px 0;
 }
 
-/* Lined up with the text above it. */
+.brief-stories-heading > .top-stories-title {
+    margin: 0;
+}
+
+/* With the button's padding and margin below, the same distance from the text on both sides. */
+.brief-time-divider {
+    min-height: 13px;
+    margin-left: 3px;
+    background-color: alpha(currentColor, 0.35);
+}
+
 .brief-coverage > button {
-    padding: 2px 6px;
-    margin-left: -6px;
+    padding: 2px 4px;
+    margin-left: -1px;
     min-height: 24px;
-}
-
-/* After the time here, so it keeps its distance. */
-.brief-story-row .brief-coverage > button {
-    margin-left: 0;
 }
 
 /* Room for its two lines (see MenuBuilder for the rest). */
@@ -2068,7 +2074,12 @@ popover:not(.touch-selection):not(.magnifier) > contents {
 }
 
 .brief-episode {
-    padding: 14px;
+    padding: 22px;
+}
+
+/* Takes up the space above the first line's letters, so they start level with the cover. */
+.brief-episode-text {
+    margin-top: -0.12em;
 }
 
 .brief-market-card {
