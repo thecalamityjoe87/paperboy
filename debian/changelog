@@ -1,3 +1,14 @@
+paperboy (0.15.4a-1) unstable; urgency=low
+
+  * Podcasts: count unplayed episodes from the last 24 hours as new, and a show's latest for up to 30 days, including right after subscribing
+  * Podcasts: count every unplayed episode in the sidebar's numbers, separately from the new ones behind the dot and "New" labels; My Library's cards say "New" instead of a count
+  * Podcasts: stop using the time a show was last opened, saved by versions before 0.15.3a, to clear its episodes; "Mark all as played" now has its own table
+  * Podcasts: drive the sidebar's dot and every "New" label from the same list, so they always agree, including when an episode gets too old to be new or the show is subscribed to
+  * Tray: show a dot on the icon after a notification is sent, until the window is next in use
+  * Update the podcast tests for unplayed and new episodes, and add one for changing the tray icon
+
+ -- Isaac Joseph <calamityjoe87@gmail.com>  Sun, 20 Dec 2026 00:00:00 +0000
+
 paperboy (0.15.3a-1) unstable; urgency=low
 
   * Sidebar: show a dot on a feed's logo when new articles have arrived since it was last opened, and on the Feeds title while the section is collapsed, as Podcasts does

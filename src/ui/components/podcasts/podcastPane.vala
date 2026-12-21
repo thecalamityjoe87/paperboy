@@ -121,6 +121,10 @@ public class PodcastPane : GLib.Object {
         Paperboy.PodcastPlaybackStateStore.get_instance().episode_played_changed.connect((episode_id) => {
             mark_row_played(episode_id);
         });
+        Paperboy.PodcastPlaybackStateStore.get_instance().new_episodes_changed.connect((feed_id, new_ids) => {
+            if (current_show == null || current_show.feed_id != feed_id) return;
+            foreach (var entry in episode_new_badges.entries) entry.value.set_visible(new_ids.contains(entry.key));
+        });
     }
 
     // Live-updates one already-built row when its episode gets marked
@@ -267,15 +271,13 @@ public class PodcastPane : GLib.Object {
         playback.refresh_episode_queue(episodes);
 
         var state_store = Paperboy.PodcastPlaybackStateStore.get_instance();
-        foreach (var episode in episodes) {
-            bool is_new = current_show != null && state_store.is_episode_new(current_show.feed_id, episode);
-            episode_list_box.append(build_episode_row(episode, is_new));
-        }
+        foreach (var episode in episodes) episode_list_box.append(build_episode_row(episode));
         // Sync icons immediately - e.g. reopening a show whose episode is
         // already playing in the background shouldn't show every row as
         // "play" until the next playback signal happens to fire.
         update_episode_play_buttons();
 
+        // Also shows the "New" labels, through new_episodes_changed.
         if (current_show != null) state_store.note_show_opened(current_show.feed_id, episodes);
     }
 
@@ -393,6 +395,10 @@ public class PodcastPane : GLib.Object {
                 store.unsubscribe(current_show.feed_id);
             } else {
                 store.subscribe(current_show);
+                // The episodes are already here, so the dot and labels needn't wait.
+                if (current_episodes != null) {
+                    Paperboy.PodcastPlaybackStateStore.get_instance().note_show_opened(current_show.feed_id, current_episodes);
+                }
             }
             update_subscribe_button_state();
         });
@@ -462,13 +468,14 @@ public class PodcastPane : GLib.Object {
             episode_list_box.remove(child);
             child = next;
         }
+        current_episodes = null;
         episode_play_buttons.clear();
         episode_rows.clear();
         episode_new_badges.clear();
         episode_progress_rows.clear();
     }
 
-    private Gtk.Widget build_episode_row(Paperboy.PodcastEpisode episode, bool is_new) {
+    private Gtk.Widget build_episode_row(Paperboy.PodcastEpisode episode) {
         var row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 10);
         row.add_css_class("podcast-episode-row");
         row.set_margin_top(8);
@@ -490,14 +497,12 @@ public class PodcastPane : GLib.Object {
         episode_title_label.set_ellipsize(Pango.EllipsizeMode.END);
         title_row.append(episode_title_label);
 
-        Gtk.Widget? new_badge = null;
-        if (is_new) {
-            var badge = new Gtk.Label(_("New"));
-            badge.add_css_class("podcast-episode-new-badge");
-            badge.set_valign(Gtk.Align.CENTER);
-            title_row.append(badge);
-            new_badge = badge;
-        }
+        // Shown when new_episodes_changed arrives.
+        var new_badge = new Gtk.Label(_("New"));
+        new_badge.add_css_class("podcast-episode-new-badge");
+        new_badge.set_valign(Gtk.Align.CENTER);
+        new_badge.set_visible(false);
+        title_row.append(new_badge);
         text_box.append(title_row);
 
         var progress = Paperboy.PodcastPlaybackStateStore.get_instance().get_episode_progress(episode.episode_id);
@@ -562,7 +567,7 @@ public class PodcastPane : GLib.Object {
         row.append(play_button);
         episode_play_buttons.set(episode.episode_id, play_button);
         episode_rows.set(episode.episode_id, row);
-        if (new_badge != null) episode_new_badges.set(episode.episode_id, new_badge);
+        episode_new_badges.set(episode.episode_id, new_badge);
 
         // Only play_button is clickable, not the whole row.
 

@@ -1,5 +1,5 @@
 project('paperboy', 'vala',
-  version : '0.15.3a',
+  version : '0.15.4a',
   meson_version : '>=0.59.0'
 )
 
@@ -330,6 +330,7 @@ install_data(
   'data/icons/hicolor/scalable/actions/io.github.thecalamityjoe87.Paperboy-check-bold-symbolic.svg',
   'data/icons/hicolor/scalable/actions/io.github.thecalamityjoe87.Paperboy-country-symbolic.svg',
   'data/icons/hicolor/scalable/actions/io.github.thecalamityjoe87.Paperboy-tray-symbolic.svg',
+  'data/icons/hicolor/scalable/actions/io.github.thecalamityjoe87.Paperboy-tray-unseen-symbolic.svg',
   install_dir: join_paths(get_option('datadir'), 'icons', 'hicolor', 'scalable', 'actions')
 )
 

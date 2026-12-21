@@ -33,7 +33,8 @@ public struct SidebarItemData {
     public bool is_selected;       // Currently active
     public SidebarItemType item_type;
     public string? image_url;      // Podcast show rows: cover art instead of an icon_key glyph
-    public bool has_new;           // Feed and category rows: unread articles arrived since it was last opened
+    public bool has_new;           // Feed and category rows: unread articles arrived since it was last opened.
+                                   // Podcast show rows: it has new episodes
 }
 
 public struct RssSourceItemData {
@@ -80,7 +81,7 @@ public class SidebarManager : GLib.Object {
     // Track unread counts (data only - no widgets)
     private Gee.HashMap<string, int> category_unread_counts;
     private Gee.HashMap<string, int> source_unread_counts;
-    // Ids of the new (see PodcastPlaybackStateStore.is_episode_new())
+    // Ids of the unplayed (see PodcastPlaybackStateStore.is_episode_unplayed())
     // episodes of each subscribed show, keyed by feed_id - filled in lazily by
     // refresh_podcast_new_count() below since it needs a network fetch,
     // unlike article unread counts which are already known locally.
@@ -88,8 +89,13 @@ public class SidebarManager : GLib.Object {
     // defaults to pointer identity on the boxed key, not value equality,
     // so has_key()/get() would never match a freshly-boxed int64 with the
     // same value as an existing key.
-    private Gee.HashMap<int64?, Gee.ArrayList<int64?>> podcast_new_episodes =
-        new Gee.HashMap<int64?, Gee.ArrayList<int64?>>((v) => { return (uint) v; }, (a, b) => { return a == b; });
+    private Gee.HashMap<int64?, Gee.HashSet<int64?>> podcast_unplayed_episodes =
+        new Gee.HashMap<int64?, Gee.HashSet<int64?>>((v) => { return (uint) v; }, (a, b) => { return a == b; });
+    // The ones that also count as new, and when each stops (see get_new_episodes()).
+    // The dot and every "New" label come from this.
+    private Gee.HashMap<int64?, Gee.HashMap<int64?, int64?>> podcast_new_episodes =
+        new Gee.HashMap<int64?, Gee.HashMap<int64?, int64?>>((v) => { return (uint) v; }, (a, b) => { return a == b; });
+    private const uint NEW_EXPIRY_CHECK_SECONDS = 60;
     // Periodic new-episode re-check, one show at a time; non-null while a sweep is running.
     private const uint PODCAST_RECHECK_SECONDS = 2 * 60 * 60;
     private Gee.ArrayList<Paperboy.PodcastSubscription>? podcast_recheck_queue = null;
@@ -182,7 +188,9 @@ public class SidebarManager : GLib.Object {
         podcast_store.subscription_removed.connect((feed_id) => {
             Idle.add(() => {
                 podcast_subscription_removed("podcastshow:" + feed_id.to_string());
+                podcast_unplayed_episodes.unset(feed_id);
                 podcast_new_episodes.unset(feed_id);
+                Paperboy.PodcastPlaybackStateStore.get_instance().new_episodes_changed(feed_id, new_episode_set());
                 update_library_badge();
                 return false;
             });
@@ -192,17 +200,17 @@ public class SidebarManager : GLib.Object {
         // have turned up newer episodes than the last periodic check.
         var playback_state_store = Paperboy.PodcastPlaybackStateStore.get_instance();
         playback_state_store.show_opened.connect((feed_id, episodes) => {
-            update_podcast_new_episodes(feed_id, episodes);
+            update_podcast_episodes(feed_id, episodes);
         });
         playback_state_store.show_played.connect((feed_id) => {
             Idle.add(() => {
-                if (podcast_new_episodes.has_key(feed_id)) set_podcast_new_episodes(feed_id, new_episode_list());
+                if (podcast_unplayed_episodes.has_key(feed_id)) set_podcast_episodes(feed_id, new_episode_set(), null);
                 return false;
             });
         });
         playback_state_store.episode_played_changed.connect((episode_id) => {
             Idle.add(() => {
-                remove_podcast_new_episode(episode_id);
+                remove_played_podcast_episode(episode_id);
                 return false;
             });
         });
@@ -217,6 +225,11 @@ public class SidebarManager : GLib.Object {
         GLib.Timeout.add_seconds(PODCAST_RECHECK_SECONDS, () => {
             if (window == null) return false;
             start_podcast_recheck();
+            return true;
+        });
+        GLib.Timeout.add_seconds(NEW_EXPIRY_CHECK_SECONDS, () => {
+            if (window == null) return false;
+            expire_new_podcast_episodes();
             return true;
         });
 
@@ -398,7 +411,7 @@ public class SidebarManager : GLib.Object {
         sections.add(followed_section);
 
         // Section 4: Podcasts - "My Library" (subscribed shows' page, badged
-        // with the total of new episodes), "Find Podcasts" (the discovery
+        // with the total of unplayed episodes), "Find Podcasts" (the discovery
         // page), then one row per subscribed show - SidebarView nests
         // those "podcastshow:" rows in their own collapsible "Shows" list.
         var podcasts_section = SidebarSectionData();
@@ -408,7 +421,7 @@ public class SidebarManager : GLib.Object {
         podcasts_section.is_expanded = podcasts_expanded;
         podcasts_section.items = new Gee.ArrayList<SidebarItemData?>();
         var library_item = create_item_data(_("My Library"), Managers.PodcastLibraryManager.CATEGORY_ID, SidebarItemType.SPECIAL);
-        library_item.unread_count = total_podcast_new_count();
+        library_item.unread_count = total_podcast_unplayed_count();
         podcasts_section.items.add(library_item);
         // id stays "podcasts" (the routing key) - only title/icon change.
         var discover_item = create_item_data(_("Find Podcasts"), "podcasts", SidebarItemType.SPECIAL);
@@ -536,13 +549,13 @@ public class SidebarManager : GLib.Object {
         item.image_url = sub.image_url;
         item.item_type = SidebarItemType.SPECIAL;
         item.is_selected = (currently_selected_id == item.id);
-        item.unread_count = podcast_new_episodes.has_key(sub.feed_id) ? podcast_new_episodes.get(sub.feed_id).size : 0;
+        item.unread_count = podcast_unplayed_episodes.has_key(sub.feed_id) ? podcast_unplayed_episodes.get(sub.feed_id).size : 0;
+        item.has_new = podcast_has_new(sub.feed_id);
         return item;
     }
 
-    // Fetches this show's most recent episodes and counts how many are
-    // both unplayed and published after the show was last opened, then
-    // updates the sidebar badge once the count is known. A synthetic
+    // Fetches this show's episodes to find the unplayed and new ones, then
+    // updates the sidebar's number and dot once they're known. A synthetic
     // (negative) feed_id means the show was added by direct feed URL
     // rather than discovered via PodcastIndex, so it has no real
     // PodcastIndex id to query episodes_for_feed() with - re-parse its own
@@ -588,51 +601,91 @@ public class SidebarManager : GLib.Object {
     private void apply_new_count(int64 feed_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes) {
         if (window != null && window.podcast_playback != null) window.podcast_playback.refresh_episode_queue(episodes);
         podcast_episodes_checked(feed_id, episodes);
-        update_podcast_new_episodes(feed_id, episodes);
+        update_podcast_episodes(feed_id, episodes);
     }
 
-    public void update_podcast_new_episodes(int64 feed_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes) {
+    public void update_podcast_episodes(int64 feed_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes) {
         // Nothing at all means the download failed, so what's known still stands.
         if (episodes.size == 0 || find_subscription_by_feed_id(feed_id) == null) return;
         var state_store = Paperboy.PodcastPlaybackStateStore.get_instance();
         state_store.note_episodes(feed_id, episodes);
-        var new_ids = new_episode_list();
+        var unplayed_ids = new_episode_set();
         foreach (var episode in episodes) {
-            if (state_store.is_episode_new(feed_id, episode)) new_ids.add(episode.episode_id);
+            if (state_store.is_episode_unplayed(feed_id, episode)) unplayed_ids.add(episode.episode_id);
         }
-        set_podcast_new_episodes(feed_id, new_ids);
+        set_podcast_episodes(feed_id, unplayed_ids, state_store.get_new_episodes(feed_id, episodes));
     }
 
-    private static Gee.ArrayList<int64?> new_episode_list() {
-        return new Gee.ArrayList<int64?>((a, b) => { return a == b; });
+    private static Gee.HashSet<int64?> new_episode_set() {
+        return new Gee.HashSet<int64?>((v) => { return (uint) v; }, (a, b) => { return a == b; });
     }
 
-    private void set_podcast_new_episodes(int64 feed_id, Gee.ArrayList<int64?> episode_ids) {
-        bool same_count = podcast_new_episodes.has_key(feed_id) && podcast_new_episodes.get(feed_id).size == episode_ids.size;
-        podcast_new_episodes.set(feed_id, episode_ids);
+    private void set_podcast_episodes(int64 feed_id, Gee.HashSet<int64?> unplayed_ids, Gee.HashMap<int64?, int64?>? new_episodes) {
+        string item_id = "podcastshow:" + feed_id.to_string();
+        bool same_count = podcast_unplayed_episodes.has_key(feed_id) && podcast_unplayed_episodes.get(feed_id).size == unplayed_ids.size;
+        podcast_unplayed_episodes.set(feed_id, unplayed_ids);
+        if (new_episodes != null) podcast_new_episodes.set(feed_id, new_episodes);
+        else podcast_new_episodes.unset(feed_id);
+        announce_new_podcast_episodes(feed_id);
         if (same_count) return;
-        badge_updated("podcastshow:" + feed_id.to_string(), episode_ids.size, false);
+        badge_updated(item_id, unplayed_ids.size, false);
         update_library_badge();
     }
 
     // An episode can be played without opening its show, e.g. from My Library.
-    private void remove_podcast_new_episode(int64 episode_id) {
-        foreach (var entry in podcast_new_episodes.entries) {
+    private void remove_played_podcast_episode(int64 episode_id) {
+        foreach (var entry in podcast_unplayed_episodes.entries) {
             if (!entry.value.remove(episode_id)) continue;
-            badge_updated("podcastshow:" + ((int64) entry.key).to_string(), entry.value.size, false);
+            int64 feed_id = (int64) entry.key;
+            string item_id = "podcastshow:" + feed_id.to_string();
+            badge_updated(item_id, entry.value.size, false);
             update_library_badge();
+            if (podcast_new_episodes.has_key(feed_id) && podcast_new_episodes.get(feed_id).unset(episode_id)) {
+                announce_new_podcast_episodes(feed_id);
+            }
             return;
         }
     }
 
-    private int total_podcast_new_count() {
+    public bool podcast_has_new(int64 feed_id) {
+        return podcast_new_episodes.has_key(feed_id) && podcast_new_episodes.get(feed_id).size > 0;
+    }
+
+    public bool podcast_episode_is_new(int64 feed_id, int64 episode_id) {
+        return podcast_new_episodes.has_key(feed_id) && podcast_new_episodes.get(feed_id).has_key(episode_id);
+    }
+
+    // Updates a show's dot and its "New" labels together.
+    private void announce_new_podcast_episodes(int64 feed_id) {
+        new_dot_updated("podcastshow:" + feed_id.to_string(), podcast_has_new(feed_id));
+        var new_ids = new_episode_set();
+        if (podcast_new_episodes.has_key(feed_id)) new_ids.add_all(podcast_new_episodes.get(feed_id).keys);
+        Paperboy.PodcastPlaybackStateStore.get_instance().new_episodes_changed(feed_id, new_ids);
+    }
+
+    // Episodes also stop being new just by getting old.
+    private void expire_new_podcast_episodes() {
+        int64 now = GLib.get_real_time() / 1000000;
+        var changed = new Gee.ArrayList<int64?>();
+        foreach (var show in podcast_new_episodes.entries) {
+            var expired = new Gee.ArrayList<int64?>();
+            foreach (var episode in show.value.entries) {
+                if (now >= (int64) episode.value) expired.add(episode.key);
+            }
+            foreach (var id in expired) show.value.unset(id);
+            if (expired.size > 0) changed.add(show.key);
+        }
+        foreach (var feed_id in changed) announce_new_podcast_episodes(feed_id);
+    }
+
+    private int total_podcast_unplayed_count() {
         int total = 0;
-        foreach (var episode_ids in podcast_new_episodes.values) total += episode_ids.size;
+        foreach (var episode_ids in podcast_unplayed_episodes.values) total += episode_ids.size;
         return total;
     }
 
     private void update_library_badge() {
-        badge_updated(Managers.PodcastLibraryManager.CATEGORY_ID, total_podcast_new_count(), false);
+        badge_updated(Managers.PodcastLibraryManager.CATEGORY_ID, total_podcast_unplayed_count(), false);
     }
 
     private Paperboy.PodcastSubscription? find_subscription_by_feed_id(int64 feed_id) {

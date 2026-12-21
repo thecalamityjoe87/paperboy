@@ -22,10 +22,12 @@ namespace Managers {
     /**
      * TrayManager - shows the tray icon while background mode is on, and keeps its
      * menu current: the latest unread headlines, podcast controls, and ways to
-     * refresh, open and quit Paperboy.
+     * refresh, open and quit Paperboy. The icon has a dot while there's a
+     * notification sent since the window was last in use.
      */
     public class TrayManager : GLib.Object {
         private const string ICON_NAME = "io.github.thecalamityjoe87.Paperboy-tray-symbolic";
+        private const string UNSEEN_ICON_NAME = "io.github.thecalamityjoe87.Paperboy-tray-unseen-symbolic";
         private const int MAX_HEADLINES = 5;
         private const int MAX_CANDIDATES = 1500;
         private const int MAX_LABEL_CHARS = 70;
@@ -35,6 +37,7 @@ namespace Managers {
         private weak GLib.Application app;
         private Paperboy.TrayIcon? icon = null;
         private uint update_id = 0;
+        private bool has_unseen = false;
 
         public delegate bool UrlTest(string url);
 
@@ -46,6 +49,8 @@ namespace Managers {
             if (window.article_state_store != null) window.article_state_store.viewed_status_changed.connect(queue_update);
             window.podcast_playback.playback_state_changed.connect(queue_update);
             window.podcast_playback.episode_changed.connect(queue_update);
+            if (window.notification_manager != null) window.notification_manager.notification_sent.connect(on_notification_sent);
+            window.notify["is-active"].connect(on_window_active_changed);
             sync_visibility();
         }
 
@@ -66,12 +71,25 @@ namespace Managers {
                 return;
             }
             if (icon != null) return;
-            icon = new Paperboy.TrayIcon(ICON_NAME, icon_folder());
+            icon = new Paperboy.TrayIcon(has_unseen ? UNSEEN_ICON_NAME : ICON_NAME, icon_folder());
             if (Gtk.Widget.get_default_direction() == Gtk.TextDirection.RTL) icon.menu.use_right_to_left();
             icon.menu.opening.connect(update_menu);
             icon.item.activated.connect(open_window);
             update_menu();
             icon.show();
+        }
+
+        private void on_notification_sent() {
+            set_unseen(true);
+        }
+
+        private void on_window_active_changed() {
+            if (window != null && window.is_active) set_unseen(false);
+        }
+
+        private void set_unseen(bool unseen) {
+            has_unseen = unseen;
+            if (icon != null) icon.item.change_icon(unseen ? UNSEEN_ICON_NAME : ICON_NAME);
         }
 
         // The folder holding the icon itself, not the theme folder above it: Ubuntu's tray

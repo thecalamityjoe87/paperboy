@@ -43,6 +43,7 @@ public class PodcastHeroCard : GLib.Object {
     // play_button/subscribe_button badges; time_pill plays instead.
     public Paperboy.PodcastEpisode? episode = null;
     public Gtk.Button? time_pill = null;
+    public Gtk.Label? new_badge = null;
     private Gtk.Image? time_pill_icon = null;
     private Gtk.Label? time_pill_label = null;
     private Gtk.ProgressBar? time_pill_progress = null;
@@ -192,12 +193,11 @@ public class PodcastHeroCard : GLib.Object {
         text_box.set_spacing(6);
 
         var eyebrow = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
-        if (is_new) {
-            var new_badge = new Gtk.Label(_("New"));
-            new_badge.add_css_class("podcast-episode-new-badge");
-            new_badge.set_valign(Gtk.Align.CENTER);
-            eyebrow.append(new_badge);
-        }
+        new_badge = new Gtk.Label(_("New"));
+        new_badge.add_css_class("podcast-episode-new-badge");
+        new_badge.set_valign(Gtk.Align.CENTER);
+        new_badge.set_visible(is_new);
+        eyebrow.append(new_badge);
         string when = DateUtils.time_ago(episode.published);
         if (when.length > 0) {
             var when_label = new Gtk.Label(when.up());
@@ -205,7 +205,7 @@ public class PodcastHeroCard : GLib.Object {
             when_label.set_valign(Gtk.Align.CENTER);
             eyebrow.append(when_label);
         }
-        if (eyebrow.get_first_child() != null) text_box.append(eyebrow);
+        text_box.append(eyebrow);
 
         title_label = new Gtk.Label(episode.title);
         title_label.add_css_class("hero-title");
