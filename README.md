@@ -14,8 +14,8 @@
 
 <table align="center">
   <tr>
-    <td><img src="images/screenshot.png" width="380" alt="Screenshot"/></td>
-    <td><img src="images/screenshot1.png" width="380" alt="Screenshot"/></td>
+    <td><img src="images/screenshot21.png" width="380" alt="Daily Brief top stories"/></td>
+    <td><img src="images/screenshot22.png" width="380" alt="Daily Brief markets, sports and new episodes"/></td>
   </tr>
   <tr>
     <td><img src="images/screenshot2.png" width="380" alt="Screenshot"/></td>
@@ -27,6 +27,10 @@
 <summary>More screenshots</summary>
 
 <table align="center">
+  <tr>
+    <td><img src="images/screenshot.png" width="380" alt="Screenshot"/></td>
+    <td><img src="images/screenshot1.png" width="380" alt="Screenshot"/></td>
+  </tr>
   <tr>
     <td><img src="images/screenshot4.png" width="380" alt="Screenshot"/></td>
     <td><img src="images/screenshot5.png" width="380" alt="Screenshot"/></td>
