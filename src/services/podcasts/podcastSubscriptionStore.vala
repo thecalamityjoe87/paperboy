@@ -65,6 +65,7 @@ namespace Paperboy {
                 db = null;
                 return;
             }
+            SqliteUtils.use_wal(db);
 
             string create_table = """
                 CREATE TABLE IF NOT EXISTS podcast_subscriptions (

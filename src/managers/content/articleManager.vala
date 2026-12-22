@@ -1229,9 +1229,11 @@ namespace Managers {
             window.view_state.register_card_for_url(norm, root);
         }
 
-        // Shows the viewed badge on a card for an article read before.
+        // Shows the viewed badge on a card for an article read before, or "New" for one
+        // that's new on this visit to a feed.
         private void restore_viewed_state(string norm) {
             if (window.article_state_store != null && window.article_state_store.is_viewed(norm)) window.mark_article_viewed(norm);
+            else if (window.view_state != null) window.view_state.show_new_badge_if_new(norm);
         }
 
         // Loads a card's thumbnail at `multiplier` times its display size.

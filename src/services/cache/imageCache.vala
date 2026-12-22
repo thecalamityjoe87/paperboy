@@ -103,9 +103,9 @@ public class ImageCache : GLib.Object {
         try {
             Gdk.Pixbuf? pb = null;
             if (w == 0 && h == 0) {
-                pb = new Gdk.Pixbuf.from_file(path);
+                pb = PixbufUtils.load_file(path);
             } else {
-                pb = new Gdk.Pixbuf.from_file_at_size(path, w, h);
+                pb = PixbufUtils.load_file(path, w, h);
             }
             if (pb != null) {
                 set(key, pb);

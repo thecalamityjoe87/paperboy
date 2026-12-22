@@ -119,7 +119,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     // Sidebar header refresh button's icon<->spinner Gtk.Stack, toggled by
     // loading_state.fetch_started/fetch_finished once loading_state exists.
     private Gtk.Stack? refresh_stack;
-    private Gtk.Spinner? refresh_spinner;
+    private Adw.Spinner? refresh_spinner;
     // Manager instance for entrance/animation handling
     public Managers.AnimationManager? animation_manager;
     // Manager instance for RSS feed updates
@@ -308,8 +308,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     // pattern of a reload action becoming its own progress indicator
     // rather than just disabling.
     var refresh_icon = new Gtk.Image.from_icon_name(bundled_icon_name("view-refresh-symbolic"));
-    refresh_spinner = new Gtk.Spinner();
-    refresh_spinner.set_size_request(16, 16);
+    refresh_spinner = SpinnerUtils.create();
     refresh_stack = new Gtk.Stack();
     refresh_stack.add_named(refresh_icon, "icon");
     refresh_stack.add_named(refresh_spinner, "spinner");
@@ -634,11 +633,9 @@ public class NewsWindow : Adw.ApplicationWindow {
     loading_state = new Managers.LoadingStateManager(this);
     loading_state.fetch_started.connect(() => {
         if (refresh_stack != null) refresh_stack.set_visible_child_name("spinner");
-        if (refresh_spinner != null) refresh_spinner.start();
     });
     loading_state.fetch_finished.connect(() => {
         if (refresh_stack != null) refresh_stack.set_visible_child_name("icon");
-        if (refresh_spinner != null) refresh_spinner.stop();
     });
     loading_state.loading_container = content_view.loading_container;
     loading_state.loading_spinner = content_view.loading_spinner;

@@ -31,13 +31,35 @@ namespace Paperboy {
         public static async DailyBrief? build(Gee.List<PodcastSubscription> subscriptions, Soup.Session session) {
             int64 now = GLib.get_real_time() / 1000000;
             string edition = GoogleNewsUtils.ceid();
-            var stories = yield load_stories(GoogleNewsUtils.top_stories_url(), now);
+            // All at once, so the brief takes as long as the slowest section, not all of them in turn.
+            Gee.ArrayList<TopStory>? stories = null;
+            var quotes = new Gee.ArrayList<MarketIndexQuote>();
+            var games = new Gee.ArrayList<GameScore>();
+            var episodes = new Gee.ArrayList<PodcastEpisode>();
+            int pending = 4;
+            load_stories.begin(GoogleNewsUtils.top_stories_url(), now, (obj, res) => {
+                stories = load_stories.end(res);
+                if (--pending == 0) build.callback();
+            });
+            load_quotes.begin((obj, res) => {
+                quotes = load_quotes.end(res);
+                if (--pending == 0) build.callback();
+            });
+            load_games.begin((obj, res) => {
+                games = load_games.end(res);
+                if (--pending == 0) build.callback();
+            });
+            load_episodes.begin(subscriptions, session, (obj, res) => {
+                episodes = load_episodes.end(res);
+                if (--pending == 0) build.callback();
+            });
+            yield;
             if (stories == null) return null;
 
             var brief = new DailyBrief(now, edition, stories);
-            brief.quotes = DailyBriefPicker.pick_quotes(yield load_quotes());
-            brief.games = DailyBriefPicker.pick_games(yield load_games(), now);
-            brief.episodes = DailyBriefPicker.pick_episodes(yield load_episodes(subscriptions, session), now);
+            brief.quotes = DailyBriefPicker.pick_quotes(quotes);
+            brief.games = DailyBriefPicker.pick_games(games, now);
+            brief.episodes = DailyBriefPicker.pick_episodes(episodes, now);
             return brief;
         }
 
@@ -70,7 +92,7 @@ namespace Paperboy {
             new GLib.Thread<void*>("daily-brief", () => {
                 var stories = TopStoriesService.fetch_sync(feed_url);
                 if (stories != null) picks = TopStoriesService.pick(stories, now);
-                if (picks != null) foreach (var story in picks) TopStoriesService.add_details(story, now);
+                if (picks != null) add_details(picks, now);
                 GLib.Idle.add(() => {
                     load_stories.callback();
                     return GLib.Source.REMOVE;
@@ -79,6 +101,19 @@ namespace Paperboy {
             });
             yield;
             return picks != null && picks.size > 0 ? picks : null;
+        }
+
+        // Each story's pages at the same time, since waiting for them is most of the build.
+        // Blocking - call off the main thread.
+        private static void add_details(Gee.List<TopStory> stories, int64 now) {
+            GLib.Thread<void*>[] threads = {};
+            foreach (var story in stories) {
+                threads += new GLib.Thread<void*>("daily-brief-story", () => {
+                    TopStoriesService.add_details(story, now);
+                    return null;
+                });
+            }
+            foreach (unowned GLib.Thread<void*> thread in threads) thread.join();
         }
 
         private static async Gee.ArrayList<MarketIndexQuote> load_quotes() {

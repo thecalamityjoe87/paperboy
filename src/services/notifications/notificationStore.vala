@@ -43,6 +43,7 @@ namespace Paperboy {
                 db = null;
                 return;
             }
+            SqliteUtils.use_wal(db);
             bool ok = exec("""
                 CREATE TABLE IF NOT EXISTS seen_scopes (
                     scope TEXT PRIMARY KEY,

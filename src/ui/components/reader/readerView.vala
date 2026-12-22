@@ -37,7 +37,7 @@ public class ReaderView : GLib.Object {
     private Gtk.ScrolledWindow scroller;
     private Gtk.Box source_header_bar;
     private Gtk.Box source_header_row;
-    private Gtk.Spinner spinner;
+    private Adw.Spinner spinner;
     private NewsWindow? parent_window;
     private Gtk.MenuButton settings_btn;
 
@@ -110,8 +110,7 @@ public class ReaderView : GLib.Object {
         var spinner_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 12);
         spinner_box.set_valign(Gtk.Align.CENTER);
         spinner_box.set_halign(Gtk.Align.CENTER);
-        spinner = new Gtk.Spinner();
-        spinner.set_size_request(32, 32);
+        spinner = SpinnerUtils.create(32);
         spinner_box.append(spinner);
         var loading_label = new Gtk.Label(_("Loading reader view…"));
         loading_label.add_css_class("dim-label");
@@ -750,12 +749,10 @@ public class ReaderView : GLib.Object {
     }
 
     public void show_loading() {
-        spinner.start();
         stack.set_visible_child_name("loading");
     }
 
     public void show_error() {
-        spinner.stop();
         stack.set_visible_child_name("error");
     }
 
@@ -791,8 +788,6 @@ public class ReaderView : GLib.Object {
     }
 
     public void show_article(ExtractedArticle article, string article_url, string? source_name_encoded = null) {
-        spinner.stop();
-
         clear_content();
         current_article_url = article_url;
 
@@ -987,7 +982,7 @@ public class ReaderView : GLib.Object {
         // for “…”"), so they're rebuilt on every selection change - which
         // also keeps them right however the menu gets opened (right-click,
         // Menu key, Shift+F10). Define is left out entirely, not just
-        // greyed, when the selection isn't a single word. Only touches the
+        // grayed, when the selection isn't a single word. Only touches the
         // menu when a label actually changes, since mark-set fires
         // continuously during a drag.
         string last_search_label = "";
@@ -1117,8 +1112,7 @@ public class ReaderView : GLib.Object {
         var spinner_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
         spinner_box.set_margin_top(4);
         spinner_box.set_margin_bottom(4);
-        var lookup_spinner = new Gtk.Spinner();
-        lookup_spinner.start();
+        var lookup_spinner = SpinnerUtils.create();
         spinner_box.append(lookup_spinner);
         var looking_label = new Gtk.Label(_("Looking up “%s”…").printf(word));
         looking_label.add_css_class("dim-label");

@@ -58,6 +58,7 @@ namespace Managers {
             this.content_view = content_view;
             this.manager = manager;
             this.playback = playback;
+            manager.notify["building"].connect(on_build_started);
             manager.build_finished.connect(on_build_finished);
             manager.gaps_filled.connect(on_gaps_filled);
             playback.playback_state_changed.connect(() => { update_play_buttons(); });
@@ -84,21 +85,28 @@ namespace Managers {
             }
             manager.build_if_due();
             manager.fill_gaps_if_any();
-            if (manager.brief != null) render(manager.brief);
-            else if (manager.building) show_spinner();
+            // While a new one is on its way the saved one is out of date, so it would look
+            // like the page had already updated.
+            if (manager.building) show_spinner();
+            else if (manager.brief != null) render(manager.brief);
             else render_failure();
+        }
+
+        // A build can start with a brief on the page, at the brief hour or from Preferences.
+        // on_build_finished() handles the end of it.
+        private void on_build_started() {
+            if (manager.building && is_active() && next_brief_label != null) next_brief_label.set_text(next_brief_text());
         }
 
         private void on_build_finished(bool ok) {
             if (!is_active() || shows_prompt) return;
-            if (ok) {
+            // Without a brief on the page it shows the spinner, or the failure.
+            if (ok || next_brief_label == null) {
                 begin();
                 content_view.main_scrolled.get_vadjustment().set_value(0);
-                render(manager.brief);
-            } else if (manager.brief == null) {
-                begin();
-                render_failure();
-            } else if (next_brief_label != null) {
+                if (manager.brief != null) render(manager.brief);
+                else render_failure();
+            } else {
                 next_brief_label.set_text(next_brief_text());
             }
         }
@@ -399,7 +407,6 @@ namespace Managers {
             content_view.category_sections_container.set_visible(false);
             content_view.loading_label.set_text(_("Putting your brief together..."));
             content_view.loading_container.set_visible(true);
-            content_view.loading_spinner.start();
             context.session.on_close("loading-spinner", () => {
                 if (window != null && window.loading_state != null) window.loading_state.close_spinner();
             });

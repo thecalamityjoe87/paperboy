@@ -46,6 +46,8 @@ public class FetchContext : GLib.Object {
     public int64 multi_source_started_at = 0;
     public uint multi_source_flush_id = 0;
     public bool multi_source_flushed = false;
+    // Publish times of the buffered articles, read once each (null when undated).
+    public Gee.HashMap<ArticleItem, int64?>? multi_source_times = null;
     public int frontpage_endpoints_done = 0;
 
     private FetchContext(uint sequence, NewsWindow? w) {

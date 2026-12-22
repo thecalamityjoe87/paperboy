@@ -156,8 +156,13 @@ namespace Managers {
             int64 now = GLib.get_real_time() / 1000000;
             var new_ids = store.record_new(scope, ids, now);
             // A background refresh doesn't add to the page, even with the feed open.
-            if (in_feed_page) store.clear_unopened(scope);
-            else store.add_unopened(scope, new_ids);
+            if (in_feed_page) {
+                store.clear_unopened(scope);
+                // Still new to whoever has the page open.
+                if (window.view_state != null) window.view_state.add_new_articles("rssfeed:" + source.url, new_ids);
+            } else {
+                store.add_unopened(scope, new_ids);
+            }
             if (window.sidebar_manager != null) window.sidebar_manager.update_feed_new_dot(source);
 
             var fresh = new Gee.ArrayList<ArticleItem>();

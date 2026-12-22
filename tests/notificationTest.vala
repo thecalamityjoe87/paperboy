@@ -366,6 +366,44 @@ void test_breaking_outlets_resolve() {
     }
 }
 
+
+// ---- "New" labels on a feed's page ----
+
+Gee.ArrayList<string> url_list(string[] urls) {
+    var list = new Gee.ArrayList<string>();
+    foreach (string url in urls) list.add(url);
+    return list;
+}
+
+void test_feed_visit_labels_snapshot() {
+    var visit = new FeedVisitNewArticles();
+    visit.begin("rssfeed:https://a.example/feed", url_list({ "https://a.example/1", "https://a.example/2" }));
+    assert_true(visit.is_new("rssfeed:https://a.example/feed", "https://a.example/1"));
+    assert_false(visit.is_new("rssfeed:https://a.example/feed", "https://a.example/3"));
+    // Not on another page, even with the same article.
+    assert_false(visit.is_new("myfeed", "https://a.example/1"));
+}
+
+void test_feed_visit_adds_arrivals_for_same_feed_only() {
+    var visit = new FeedVisitNewArticles();
+    visit.begin("rssfeed:https://a.example/feed", url_list({}));
+    assert_true(visit.add("rssfeed:https://a.example/feed", url_list({ "https://a.example/9" })));
+    assert_true(visit.is_new("rssfeed:https://a.example/feed", "https://a.example/9"));
+    assert_false(visit.add("rssfeed:https://b.example/feed", url_list({ "https://b.example/1" })));
+    assert_false(visit.is_new("rssfeed:https://b.example/feed", "https://b.example/1"));
+}
+
+void test_feed_visit_lasts_one_visit() {
+    var visit = new FeedVisitNewArticles();
+    visit.begin("rssfeed:https://a.example/feed", url_list({ "https://a.example/1", "https://a.example/2" }));
+    visit.forget("https://a.example/1");
+    assert_false(visit.is_new("rssfeed:https://a.example/feed", "https://a.example/1"));
+    assert_true(visit.is_new("rssfeed:https://a.example/feed", "https://a.example/2"));
+    // Opening the feed again starts over.
+    visit.begin("rssfeed:https://a.example/feed", url_list({}));
+    assert_false(visit.is_new("rssfeed:https://a.example/feed", "https://a.example/2"));
+}
+
 int main(string[] args) {
     GLib.Test.init(ref args);
     GLib.Test.add_func("/notifications/store/first-fetch-silent", test_first_fetch_is_silent);
@@ -398,5 +436,8 @@ int main(string[] args) {
     GLib.Test.add_func("/notifications/delivery/icon-shapes", test_icon_shapes);
     GLib.Test.add_func("/notifications/delivery/category-icons", test_category_icons);
     GLib.Test.add_func("/notifications/delivery/outlet-logos", test_breaking_outlets_resolve);
+    GLib.Test.add_func("/notifications/feed-visit/snapshot", test_feed_visit_labels_snapshot);
+    GLib.Test.add_func("/notifications/feed-visit/arrivals", test_feed_visit_adds_arrivals_for_same_feed_only);
+    GLib.Test.add_func("/notifications/feed-visit/one-visit", test_feed_visit_lasts_one_visit);
     return GLib.Test.run();
 }

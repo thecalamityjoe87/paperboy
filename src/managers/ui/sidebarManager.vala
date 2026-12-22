@@ -850,6 +850,11 @@ public class SidebarManager : GLib.Object {
             var source = store.get_source_by_url(url);
             if (source != null) {
                 mark_source_visited(source.name);
+                // The page labels these "New" for this visit; the dot goes off as before.
+                if (window.view_state != null) {
+                    string scope = Managers.NotificationManager.feed_scope(source);
+                    window.view_state.begin_feed_visit(id, Paperboy.NotificationStore.get_instance().get_unopened(scope));
+                }
                 clear_feed_new_dot(source);
             }
         }

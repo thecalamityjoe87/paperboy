@@ -93,7 +93,7 @@ public class ContentView : GLib.Object {
     public Gtk.Label category_subtitle;
     public Gtk.Overlay main_overlay;
     public Gtk.Box loading_container;
-    public Gtk.Spinner loading_spinner;
+    public Adw.Spinner loading_spinner;
     public Gtk.Label loading_label;
     public Gtk.Box personalized_message_box;
     public Gtk.Label personalized_message_label;
@@ -109,7 +109,7 @@ public class ContentView : GLib.Object {
     public Gtk.Button error_retry_button;
     
     private Gtk.Button? load_more_button_widget = null;
-    private Gtk.Spinner? load_more_button_spinner = null;
+    private Adw.Spinner? load_more_button_spinner = null;
     private Gtk.Label? load_more_button_label = null;
 
     public ContentView(NewsPreferences prefs) {
@@ -633,8 +633,7 @@ public class ContentView : GLib.Object {
         loading_container.set_vexpand(false);
         loading_container.set_visible(false);
 
-        loading_spinner = new Gtk.Spinner();
-        loading_spinner.set_size_request(48, 48);
+        loading_spinner = SpinnerUtils.create(48);
         loading_container.append(loading_spinner);
 
         // Constructed empty - loading_container is only ever made visible
@@ -943,7 +942,7 @@ public class ContentView : GLib.Object {
 
         var button_content = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
         button_content.set_halign(Gtk.Align.CENTER);
-        load_more_button_spinner = new Gtk.Spinner();
+        load_more_button_spinner = SpinnerUtils.create();
         load_more_button_spinner.set_visible(false);
         button_content.append(load_more_button_spinner);
         load_more_button_label = new Gtk.Label(_("Load more articles"));
@@ -953,7 +952,6 @@ public class ContentView : GLib.Object {
         load_more_button_widget.clicked.connect(() => {
             load_more_button_label.set_text(_("Loading..."));
             load_more_button_spinner.set_visible(true);
-            load_more_button_spinner.start();
             load_more_button_widget.set_sensitive(false);
             load_more_button_widget.remove_css_class("suggested-action");
             load_more_button_widget.add_css_class("loading");
@@ -1022,10 +1020,7 @@ public class ContentView : GLib.Object {
     public void reset_load_more_button() {
         if (load_more_button_widget == null) return;
         if (load_more_button_label != null) load_more_button_label.set_text(_("Load more articles"));
-        if (load_more_button_spinner != null) {
-            load_more_button_spinner.stop();
-            load_more_button_spinner.set_visible(false);
-        }
+        if (load_more_button_spinner != null) load_more_button_spinner.set_visible(false);
         load_more_button_widget.set_sensitive(true);
         load_more_button_widget.remove_css_class("loading");
         load_more_button_widget.add_css_class("suggested-action");

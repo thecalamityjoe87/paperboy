@@ -67,7 +67,7 @@ public class FetchNewsController {
         }
         var buffered = ctx.multi_source_buffer;
         buffered.add(item);
-        if (buffered.size > MULTI_SOURCE_BUFFER_CAP) evict_oldest_buffered_item(buffered);
+        if (buffered.size > MULTI_SOURCE_BUFFER_CAP) evict_oldest_buffered_item(ctx, buffered);
 
         ViewSession.remove_source(ref ctx.multi_source_flush_id);
 
@@ -85,24 +85,37 @@ public class FetchNewsController {
     // Evict the oldest item from whichever pool (myfeed vs. built-in) currently holds
     // more than its fair share, so a large custom-feed pool can't push built-in
     // articles out of the buffer entirely (or vice versa).
-    private static void evict_oldest_buffered_item(Gee.ArrayList<ArticleItem> items) {
+    private static void evict_oldest_buffered_item(FetchContext ctx, Gee.ArrayList<ArticleItem> items) {
         int myfeed_count = 0;
         foreach (var it in items) if (it.category_id == "myfeed") myfeed_count++;
         bool evict_myfeed = myfeed_count > (items.size - myfeed_count);
 
+        // Undated articles go first, then the oldest.
         int oldest_index = -1;
-        GLib.DateTime? oldest_dt = null;
+        int64? oldest_time = null;
         for (int i = 0; i < items.size; i++) {
             if ((items.get(i).category_id == "myfeed") != evict_myfeed) continue;
-            var dt = DateUtils.parse_published_datetime(items.get(i).published);
-            bool this_is_older = (oldest_index == -1) || (dt == null) ? (oldest_index == -1 || oldest_dt != null) : (oldest_dt != null && dt.compare(oldest_dt) < 0);
+            int64? time = published_time(ctx, items.get(i));
+            bool this_is_older = (oldest_index == -1 || time == null) ? (oldest_index == -1 || oldest_time != null) : (oldest_time != null && (int64) time < (int64) oldest_time);
             if (this_is_older) {
                 oldest_index = i;
-                oldest_dt = dt;
+                oldest_time = time;
             }
         }
         if (oldest_index == -1) return;
+        ctx.multi_source_times.unset(items.get(oldest_index));
         items.remove_at(oldest_index);
+    }
+
+    // Read once per article: once the buffer is full every arrival scans all of it, and
+    // parsing each date every time froze the UI, loading spinner included, on big feeds.
+    private static int64? published_time(FetchContext ctx, ArticleItem item) {
+        if (ctx.multi_source_times == null) ctx.multi_source_times = new Gee.HashMap<ArticleItem, int64?>();
+        if (ctx.multi_source_times.has_key(item)) return ctx.multi_source_times.get(item);
+        var dt = DateUtils.parse_published_datetime(item.published);
+        int64? time = dt != null ? (int64?) dt.to_unix() : null;
+        ctx.multi_source_times.set(item, time);
+        return time;
     }
 
     // sort newest-first (undated articles sort last, keeping arrival order among themselves)
@@ -113,13 +126,14 @@ public class FetchNewsController {
         if (items == null || !ctx.still_owns_view()) return;
 
         items.sort((a, b) => {
-            var da = DateUtils.parse_published_datetime(a.published);
-            var db = DateUtils.parse_published_datetime(b.published);
-            if (da == null && db == null) return 0;
-            if (da == null) return 1;
-            if (db == null) return -1;
-            return db.compare(da);
+            int64? ta = published_time(ctx, a);
+            int64? tb = published_time(ctx, b);
+            if (ta == null && tb == null) return 0;
+            if (ta == null) return 1;
+            if (tb == null) return -1;
+            return (int64) tb < (int64) ta ? -1 : ((int64) tb > (int64) ta ? 1 : 0);
         });
+        ctx.multi_source_times = null;
 
         // dispatch in small batches via Idle so building many cards doesn't block the main loop
         int index = 0;

@@ -52,6 +52,10 @@ public class ArticleStateStore : GLib.Object {
     // URLs that got a card in the last My Feed build, persisted so the badge survives restarts
     private Gee.HashSet<string> myfeed_displayed_urls;
     private GLib.Mutex article_tracking_lock = new GLib.Mutex();
+    // For save_article_tracking_to_disk(): one save at a time.
+    private GLib.Mutex tracking_save_lock = new GLib.Mutex();
+    private bool tracking_saving = false;
+    private bool tracking_save_again = false;
 
     // Track whether initial background metadata fetch has completed
     private bool initial_metadata_fetch_complete = false;
@@ -388,8 +392,30 @@ public class ArticleStateStore : GLib.Object {
     }
 
     // Explicitly save article tracking to disk
+    // On a worker thread: the file is a few MB of JSON, and writing it froze the UI each
+    // time a view finished loading. Calls while a save runs make it save once more after.
     public void save_article_tracking_to_disk() {
-        save_article_tracking();
+        tracking_save_lock.lock();
+        if (tracking_saving) {
+            tracking_save_again = true;
+            tracking_save_lock.unlock();
+            return;
+        }
+        tracking_saving = true;
+        tracking_save_lock.unlock();
+
+        new Thread<void*>("save-article-tracking", () => {
+            while (true) {
+                save_article_tracking();
+                tracking_save_lock.lock();
+                bool again = tracking_save_again;
+                tracking_save_again = false;
+                if (!again) tracking_saving = false;
+                tracking_save_lock.unlock();
+                if (!again) break;
+            }
+            return null;
+        });
     }
 
     // Mark a category as visited by the user
@@ -677,9 +703,31 @@ public class ArticleStateStore : GLib.Object {
     }
 
     // Save article tracking to disk
+    // Blocking. Copies the lists under the lock and writes the copy, so the slow part
+    // doesn't hold up the threads that add articles.
     private void save_article_tracking() {
         string tracking_file = Path.build_filename(cache_dir_path, "article_tracking.json");
+        var category_articles = new Gee.HashMap<string, Gee.ArrayList<string>>();
+        var source_articles = new Gee.HashMap<string, Gee.ArrayList<string>>();
+        var visited_categories = new Gee.ArrayList<string>();
+        var visited_sources = new Gee.ArrayList<string>();
+        var myfeed_displayed_urls = new Gee.ArrayList<string>();
         article_tracking_lock.lock();
+        foreach (var entry in this.category_articles.entries) {
+            var urls = new Gee.ArrayList<string>();
+            urls.add_all(entry.value);
+            category_articles[entry.key] = urls;
+        }
+        foreach (var entry in this.source_articles.entries) {
+            var urls = new Gee.ArrayList<string>();
+            urls.add_all(entry.value);
+            source_articles[entry.key] = urls;
+        }
+        visited_categories.add_all(this.visited_categories);
+        visited_sources.add_all(this.visited_sources);
+        myfeed_displayed_urls.add_all(this.myfeed_displayed_urls);
+        article_tracking_lock.unlock();
+
         try {
             var builder = new Json.Builder();
             builder.begin_object();
@@ -752,8 +800,6 @@ public class ArticleStateStore : GLib.Object {
             generator.to_file(tracking_file);
         } catch (GLib.Error e) {
             stderr.printf("Failed to save article tracking: %s\n", e.message);
-        } finally {
-            article_tracking_lock.unlock();
         }
     }
 
@@ -973,6 +1019,7 @@ public class ArticleStateStore : GLib.Object {
                 saved_db = null;
                 return;
             }
+            SqliteUtils.use_wal(saved_db);
 
             string create_table = """
                 CREATE TABLE IF NOT EXISTS saved_articles (
@@ -1188,6 +1235,7 @@ public class ArticleStateStore : GLib.Object {
                 history_db = null;
                 return;
             }
+            SqliteUtils.use_wal(history_db);
 
             string create_table = """
                 CREATE TABLE IF NOT EXISTS history_articles (

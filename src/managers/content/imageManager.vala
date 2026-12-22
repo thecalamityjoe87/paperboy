@@ -204,11 +204,8 @@ public class ImageManager : GLib.Object {
                         http_response.get_header("last-modified"), http_response.get_header("content-type"));
                 }
 
-                var loader = new Gdk.PixbufLoader();
-                loader.write(data);
-                loader.close();
-                var pixbuf = loader.get_pixbuf();
-                if (pixbuf != null) result = crop_to_target(cache, size_key, pixbuf, job.target_w, job.target_h, job.device_scale);
+                var pixbuf = PixbufUtils.decode(data);
+                result = crop_to_target(cache, size_key, pixbuf, job.target_w, job.target_h, job.device_scale);
             }
         } catch (GLib.Error e) {
             // Network or decode failure: outcome.ok stays false.

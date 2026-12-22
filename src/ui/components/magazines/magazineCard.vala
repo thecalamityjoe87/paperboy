@@ -56,7 +56,7 @@ public class MagazineCard : GLib.Object {
 
         if (entry.thumbnail_path != null) {
             try {
-                var pix = new Gdk.Pixbuf.from_file(entry.thumbnail_path);
+                var pix = PixbufUtils.load_file(entry.thumbnail_path);
                 image.set_data<Gdk.Pixbuf>("cover-pixbuf", pix);
                 image.queue_draw();
             } catch (GLib.Error e) {

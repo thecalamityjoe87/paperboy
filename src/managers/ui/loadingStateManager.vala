@@ -31,7 +31,7 @@ public class LoadingStateManager : GLib.Object {
 
     // UI widgets (public so NewsWindow can set them during construction)
     public Gtk.Widget? loading_container;
-    public Gtk.Spinner? loading_spinner;
+    public Adw.Spinner? loading_spinner;
     public Gtk.Label? loading_label;
     public Gtk.Box? personalized_message_box;
     public Gtk.Label? personalized_message_label;
@@ -199,7 +199,6 @@ public class LoadingStateManager : GLib.Object {
             }
 
             loading_container.set_visible(true);
-            loading_spinner.start();
             if (window.main_content_container != null) window.main_content_container.set_visible(false);
             ViewSession.current().on_close("loading-spinner", () => close_spinner());
         }
@@ -209,7 +208,6 @@ public class LoadingStateManager : GLib.Object {
         fetch_finished();
         if (loading_container != null && loading_spinner != null && loading_label != null) {
             loading_container.set_visible(false);
-            loading_spinner.stop();
             update_personalization_ui();
             update_local_news_ui();
 
@@ -328,7 +326,6 @@ public class LoadingStateManager : GLib.Object {
         ViewSession.remove_source(ref absolute_reveal_timeout_id);
         ViewSession.remove_source(ref backfill_grace_timeout_id);
         if (loading_container != null) loading_container.set_visible(false);
-        if (loading_spinner != null) loading_spinner.stop();
         fetch_finished();
         hide_error_message();
         if (window.main_content_container != null) window.main_content_container.set_visible(true);
@@ -338,7 +335,6 @@ public class LoadingStateManager : GLib.Object {
     // the view that showed it ends, so nothing it showed carries into the next view.
     public void close_spinner() {
         if (loading_container != null) loading_container.set_visible(false);
-        if (loading_spinner != null) loading_spinner.stop();
         fetch_finished();
         restore_content_area();
     }

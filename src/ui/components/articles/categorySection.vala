@@ -513,13 +513,10 @@ public class CategorySection : GLib.Object {
     // Swap the right nav button's arrow for a spinner while the next batch
     // of queued articles for this category is being added to the row.
     private static void show_load_more_spinner(Gtk.Button btn) {
-        var spinner = new Gtk.Spinner();
-        // Match the arrow glyph's footprint instead of the spinner's own
-        // larger default, so swapping in the spinner doesn't visibly
+        // The arrow glyph's size, so swapping in the spinner doesn't visibly
         // change the button's weight.
-        spinner.set_size_request(16, 16);
+        var spinner = SpinnerUtils.create(16);
         spinner.add_css_class("section-nav-spinner");
-        spinner.set_spinning(true);
         btn.set_child(spinner);
         btn.set_sensitive(false);
     }

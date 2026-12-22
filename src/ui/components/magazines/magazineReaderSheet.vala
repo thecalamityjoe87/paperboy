@@ -159,7 +159,7 @@ public class MagazineReaderSheet : GLib.Object {
     // Shown centered over the viewport only if a peek render is still
     // running after a short delay - avoids a flash on every swipe when
     // the render finishes in a frame or two, which is the common case.
-    private Gtk.Spinner peek_spinner;
+    private Adw.Spinner peek_spinner;
     private uint pending_peek_renders = 0;
     private uint peek_spinner_timeout_id = 0;
     // Rendered spreads for pages adjacent to current_page, keyed by page
@@ -499,10 +499,7 @@ public class MagazineReaderSheet : GLib.Object {
         content_row.append(scroller);
         root.append(content_row);
 
-        peek_spinner = new Gtk.Spinner();
-        peek_spinner.set_halign(Gtk.Align.CENTER);
-        peek_spinner.set_valign(Gtk.Align.CENTER);
-        peek_spinner.set_size_request(32, 32);
+        peek_spinner = SpinnerUtils.create(32);
         peek_spinner.set_visible(false);
         outer_overlay.add_overlay(peek_spinner);
         outer_overlay.set_measure_overlay(peek_spinner, false);
@@ -673,7 +670,6 @@ public class MagazineReaderSheet : GLib.Object {
 
     private void clear_peek_spinner() {
         pending_peek_renders = 0;
-        peek_spinner.stop();
         peek_spinner.set_visible(false);
         if (peek_spinner_timeout_id != 0) {
             GLib.Source.remove(peek_spinner_timeout_id);
@@ -791,7 +787,6 @@ public class MagazineReaderSheet : GLib.Object {
                 peek_spinner_timeout_id = 0;
                 if (pending_peek_renders > 0) {
                     peek_spinner.set_visible(true);
-                    peek_spinner.start();
                 }
                 return false;
             });

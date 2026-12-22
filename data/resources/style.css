@@ -659,16 +659,18 @@ dialog.video-player floating-sheet > sheet {
     opacity: 0.55;
 }
 
-/* Small inline "New" pill next to an unplayed episode published since the
-   show was last opened - same accent-pill convention as a selected
-   sidebar row's unread-count-badge. */
-.podcast-episode-new-badge {
+/* Small "New" badge: on new podcast episodes and shows, and on a feed's
+   articles that are new since it was last opened. Accent colors, like a
+   selected sidebar row's unread-count-badge. Rounded rect, the shape of
+   the article cards' .source-badge: its 8px corners are about a quarter of
+   its height, and 4px is the same here. */
+.new-badge {
     background-color: @accent_bg_color;
     color: @accent_fg_color;
     font-size: 0.7em;
     font-weight: 600;
     padding: 1px 6px;
-    border-radius: 8px;
+    border-radius: 4px;
 }
 
 /* "3 New" pill on a My Library show card's cover - a little larger than
@@ -676,8 +678,7 @@ dialog.video-player floating-sheet > sheet {
 .podcast-card-new-count {
     font-size: 0.78em;
     padding: 2px 8px;
-    /* Rounded-rect, not pill - same corners as the app's other small
-       badges at this size (.live-pill-header, .league-badge-live-pill). */
+    /* Taller than .new-badge, so 5px keeps .source-badge's shape (see .new-badge). */
     border-radius: 5px;
     box-shadow: 0 2px 6px alpha(black, 0.3);
 }

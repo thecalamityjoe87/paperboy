@@ -47,7 +47,7 @@ public class ImageViewerDialog : GLib.Object {
             Gdk.Pixbuf? pix = null;
 
             if (disk_path != null) {
-                try { pix = new Gdk.Pixbuf.from_file_at_scale(disk_path, FULL_RES_DIM, FULL_RES_DIM, true); } catch (GLib.Error e) { }
+                try { pix = PixbufUtils.load_file(disk_path, FULL_RES_DIM, FULL_RES_DIM); } catch (GLib.Error e) { }
             }
 
             // No raw file on disk (e.g. the original download's Content-Type
@@ -59,11 +59,7 @@ public class ImageViewerDialog : GLib.Object {
                     var options = new Paperboy.HttpClientUtils.RequestOptions().with_image_headers();
                     var response = client.fetch_sync(image_url, options);
                     if (response.status_code == Soup.Status.OK && response.body != null) {
-                        var loader = new Gdk.PixbufLoader();
-                        loader.write(response.get_body_data());
-                        loader.close();
-                        var full_pix = loader.get_pixbuf();
-                        if (full_pix != null) pix = scale_down_preserving_aspect(full_pix, FULL_RES_DIM);
+                        pix = scale_down_preserving_aspect(PixbufUtils.decode(response.get_body_data()), FULL_RES_DIM);
                     }
                 } catch (GLib.Error e) { }
             }
