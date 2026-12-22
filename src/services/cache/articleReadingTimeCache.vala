@@ -46,6 +46,7 @@ public class ArticleReadingTimeCache : GLib.Object {
             db = null;
             return;
         }
+        SqliteUtils.use_wal(db);
 
         db.exec("""
             CREATE TABLE IF NOT EXISTS reading_times (

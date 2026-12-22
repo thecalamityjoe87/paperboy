@@ -4,14 +4,32 @@
 
 <h1 align="center">Paperboy</h1>
 
+<p align="center">
+  <a href="https://github.com/thecalamityjoe87/paperboy/releases"><img src="https://img.shields.io/github/v/release/thecalamityjoe87/paperboy?include_prereleases&amp;label=release&amp;color=blue" alt="Latest release"/></a>
+  <a href="https://github.com/thecalamityjoe87/paperboy/blob/main/LICENSE"><img src="https://img.shields.io/github/license/thecalamityjoe87/paperboy?color=blue" alt="License: GPL-3.0"/></a>
+  <a href="https://github.com/thecalamityjoe87/paperboy"><img src="https://img.shields.io/github/stars/thecalamityjoe87/paperboy?style=flat&amp;color=blue" alt="GitHub stars"/></a>
+  <a href="https://github.com/thecalamityjoe87/paperboy/issues"><img src="https://img.shields.io/github/issues/thecalamityjoe87/paperboy?color=blue" alt="Open issues"/></a>
+  <a href="https://vala.dev"><img src="https://img.shields.io/badge/built%20with-Vala%20%7C%20GTK4-blue" alt="Built with Vala and GTK4"/></a>
+</p>
+
 <table align="center">
   <tr>
-    <td><img src="images/screenshot.png" width="380" alt="Screenshot"/></td>
-    <td><img src="images/screenshot1.png" width="380" alt="Screenshot"/></td>
+    <td><img src="images/screenshot21.png" width="380" alt="Daily Brief top stories"/></td>
+    <td><img src="images/screenshot22.png" width="380" alt="Daily Brief markets, sports and new episodes"/></td>
   </tr>
   <tr>
     <td><img src="images/screenshot2.png" width="380" alt="Screenshot"/></td>
     <td><img src="images/screenshot3.png" width="380" alt="Screenshot"/></td>
+  </tr>
+</table>
+
+<details>
+<summary>More screenshots</summary>
+
+<table align="center">
+  <tr>
+    <td><img src="images/screenshot.png" width="380" alt="Screenshot"/></td>
+    <td><img src="images/screenshot1.png" width="380" alt="Screenshot"/></td>
   </tr>
   <tr>
     <td><img src="images/screenshot4.png" width="380" alt="Screenshot"/></td>
@@ -50,41 +68,51 @@
   </tr>
 </table>
 
-## About
-An all-in-one news app written in Vala, built with GTK4 and Libadwaita. My motivation for building this app because I wanted to have a simple, but beautiful native GTK4 news application similar to Apple News. Feel free to test, change, and contribute back to this project.
+</details>
 
-## 🚀 Features
+## About
+Paperboy is an all-in-one news app written in Vala, built with GTK4 and Libadwaita. I built it because I wanted a simple but beautiful native GTK4 news app, similar to Apple News. Feel free to test it, change it, and contribute back to the project.
+
+Paperboy is in beta. It's ready for everyday use, but you may still run into bugs and rough edges. Your dogs and kittens should be safe now. If something breaks, please [open an issue](https://github.com/thecalamityjoe87/paperboy/issues).
+
+## Features
 
 ### News
-- 📰 **Curated sources out of the box** – The Guardian, BBC, FOX News, NPR, PBS, ABC News, Bloomberg, the NYT, and the WSJ.
-- ⚡ **Powered by PaperboyAPI** – fetches articles from multiple sources and categories seamlessly.
-- 📡 **RSS feeds** – add any RSS feed, follow a site straight from its article cards, rename feeds, and import/export them as OPML.
-- 🛠️ **My Feed** – mix and match sources and categories into your own stream, with optional preview rows for sports, markets, podcasts, and magazines.
-- 🌍 **Local News** – follow up to 5 cities, each with its own sidebar entry, unread count, and current local weather.
-- 🔍 **Global search** – fuzzy search across every cached article's title, source, and URL.
-- 🕘 **History & saved articles** – revisit what you've read and keep articles for later.
+- Articles from The Guardian, BBC, FOX News, NPR, PBS, ABC News, Bloomberg, the NYT, and the WSJ, organized into categories and powered by PaperboyAPI
+- A Daily Brief with the day's top stories, markets, sports results, and new podcast episodes, put together once a day at the time you choose
+- My Feed, your own mix of sources and categories, with optional rows for sports, markets, podcasts, and magazines
+- National news and a Front Page for your country, with 87 country and language editions to choose from
+- Local News for up to 5 cities, each with its own unread count and current weather
+- Any RSS feed you like. Follow a site straight from its article cards, rename feeds, and import or export them as OPML
+- Fuzzy search across the title, source, and URL of every cached article
+- Saved articles and a history of what you've read
 
 ### Reading
-- 📖 **Reader view** – a distraction-free reader with adjustable text size, font, and color scheme, plus a built-in ad blocker for web pages.
-- 🎬 **In-app video** – plays an article's lead video (publisher players, YouTube, Vimeo, Dailymotion, MP4 and HLS) without leaving the app.
-- 💬 **Native comments** – reads comments from RSS, Disqus, Hacker News, Coral, OpenWeb, and Viafoura in a slide-in pane.
-- 📝 **Notes** – attach rich-text notes to articles and browse them all from the Notes view.
-- ⏱️ **Reading times** – "N min read" on cards, using the site's own estimate when it publishes one.
-- 🖼️ **Image viewer** – open reader images full-size with pinch-to-zoom and panning.
-- 🔗 **Share articles** – quickly share articles to other apps.
+- A distraction-free reader with adjustable text size, font, and color scheme, and an ad blocker for web pages
+- Videos that play in the app, from publishers' own players, YouTube, Vimeo, Dailymotion, MP4, and HLS
+- Comments from RSS, Disqus, Hacker News, Coral, OpenWeb, and Viafoura
+- Rich-text notes on articles, with a view for browsing them all
+- Reading times on cards, using the site's own estimate when it publishes one
+- A full-size image viewer with pinch-to-zoom and panning
+- Sharing articles to other apps
 
-### More than news
-- 🏆 **Sports** – live and recent scores for your leagues and favorite teams, plus ESPN video highlights.
-- 📈 **Markets** – major indices and BTC with live intraday charts.
-- 🎙️ **Podcasts** – discover and subscribe to shows, with built-in playback, a persistent mini-player, played/new episode tracking, and GNOME media controls (MPRIS).
-- 📚 **Magazine Rack** – import and read PDF magazines with two-page spreads, zoom, a table of contents, and custom categories.
+### Sports, markets, podcasts, and magazines
+- Live and recent scores for your leagues and favorite teams, plus ESPN video highlights
+- Major market indices and BTC, with live intraday charts
+- Podcasts to discover, subscribe to, and play, with a mini-player, played and new episode tracking, and GNOME media controls (MPRIS)
+- A Magazine Rack for PDF magazines, with two-page spreads, zoom, a table of contents, and custom categories
 
-### Housekeeping
-- 💾 **Backup & restore** – export feeds and podcasts as OPML and notes as JSON, or factory reset from Preferences.
-- 🔋 **Considerate refreshing** – feeds refresh on an adaptive schedule that backs off on failures and slows down on metered connections and in power-saver mode.
+### Notifications and running in the background
+- Desktop notifications for new podcast episodes, RSS feeds, news categories, breaking news, and your Daily Brief. You choose which ones you get and can set quiet hours
+- Paperboy can keep running after you close the window, so it still checks for news and plays your podcast
+- A tray icon, on desktops that support one, with unread headlines, a way to pause your podcast, and a dot when there's something new
 
-### WARNING
-This app is very much so in an alpha state. It will definitely eat your dogs and throw your kittens outside. It's functional, but it's still very much so a WIP.
+### Languages
+- Translated into 20 languages besides English: Arabic, Chinese (Simplified, Traditional, and Hong Kong), Dutch, French, German, Hebrew, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Portugal and Brazil), Russian, Spanish, Turkish, Ukrainian, and Vietnamese
+
+### Backup and refreshing
+- Feeds and podcasts export as OPML and notes as JSON, and Preferences has a factory reset
+- Feeds refresh on a schedule that backs off after failures and slows down on metered connections and in power-saver mode
 
 ## Build dependencies
 Paperboy is built with Meson (0.59 or newer), Ninja, the Vala compiler, a C compiler, and `pkg-config`. It links against:
@@ -98,7 +126,8 @@ Paperboy is built with Meson (0.59 or newer), Ninja, the Vala compiler, a C comp
 
 To play podcasts you'll also want the GStreamer "good" plugins installed at runtime. Package names vary between distributions, so adjust the commands below if yours differ.
 
-Debian / Ubuntu:
+<details>
+<summary>Debian / Ubuntu</summary>
 
 ```bash
 sudo apt update
@@ -111,7 +140,10 @@ sudo apt install build-essential valac meson ninja-build pkg-config \
   gstreamer1.0-plugins-good
 ```
 
-Fedora:
+</details>
+
+<details>
+<summary>Fedora</summary>
 
 ```bash
 sudo dnf install @development-tools vala meson ninja-build pkgconf-pkg-config \
@@ -122,7 +154,10 @@ sudo dnf install @development-tools vala meson ninja-build pkgconf-pkg-config \
   gstreamer1-plugins-good
 ```
 
-Arch Linux:
+</details>
+
+<details>
+<summary>Arch Linux</summary>
 
 ```bash
 sudo pacman -S --needed base-devel vala meson ninja pkgconf \
@@ -131,7 +166,10 @@ sudo pacman -S --needed base-devel vala meson ninja pkgconf \
   poppler-glib cairo
 ```
 
-openSUSE Tumbleweed:
+</details>
+
+<details>
+<summary>openSUSE Tumbleweed</summary>
 
 ```bash
 sudo zypper in -t pattern devel_basis
@@ -144,6 +182,8 @@ sudo zypper in meson vala \
   gstreamer-plugins-good
 ```
 
+</details>
+
 ## Building
 
 ```bash
@@ -153,14 +193,25 @@ meson setup build
 # compile
 meson compile -C build
 
-# run the built binary
-./build/paperboy
+# install, so Paperboy can find its settings
+sudo meson install -C build
+
+# run it
+paperboy
 ```
 
-### Installing system-wide (optional)
+Don't skip the install step the first time: Paperboy needs its settings file installed and won't start without it. After that you can run new builds with `./build/paperboy`, and only need to install again when a change adds or edits a setting.
+
+To uninstall, run `sudo ninja -C build uninstall`.
+
+### Running without installing
+
+To try a build without installing anything, compile the settings file into the build directory and point Paperboy at it:
 
 ```bash
-sudo meson install -C build
+mkdir -p build/schemas
+glib-compile-schemas --targetdir=build/schemas data/resources
+GSETTINGS_SCHEMA_DIR=build/schemas ./build/paperboy
 ```
 
 ### Flatpak
@@ -182,6 +233,6 @@ Put [`appimagetool`](https://github.com/AppImage/appimagetool) somewhere on your
 ./packaging/appimage/build-appimage.sh -M
 ```
 
-`-M` names the output after the version in `meson.build` (for example `paperboy-0.15.4a-x86_64.AppImage`); leave it off to get a plain `paperboy.AppImage`.
+`-M` names the output after the version in `meson.build` (for example `paperboy-0.16.0b-x86_64.AppImage`); leave it off to get a plain `paperboy.AppImage`.
 
 The script compiles Paperboy itself: an optimized release build in `build-release/` by default. Add `--debug` to package the debug build from `build/` instead, which gets `-debug` in its name.

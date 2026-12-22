@@ -226,11 +226,8 @@ public class PodcastDetailDialog : GLib.Object {
         var episode_list_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
         episode_scroller.set_child(episode_list_box);
 
-        var episode_spinner = new Gtk.Spinner();
-        episode_spinner.set_size_request(24, 24);
-        episode_spinner.set_halign(Gtk.Align.CENTER);
+        var episode_spinner = SpinnerUtils.create(24);
         episode_spinner.set_margin_top(20);
-        episode_spinner.start();
 
         var episode_empty_label = new Gtk.Label(_("No episodes found for this show."));
         episode_empty_label.add_css_class("dim-label");
@@ -284,7 +281,7 @@ public class PodcastDetailDialog : GLib.Object {
 
     private static async void render_episodes(NewsWindow? window, Managers.PodcastPlaybackManager playback,
             Paperboy.PodcastShow show, Gee.ArrayList<Paperboy.PodcastEpisode> loaded_episodes, Gtk.Box episode_list_box,
-            Gtk.Spinner episode_spinner, Gtk.Label episode_empty_label,
+            Adw.Spinner episode_spinner, Gtk.Label episode_empty_label,
             Gee.HashMap<int64?, Gtk.Button> episode_play_buttons,
             Gee.HashMap<int64?, Gtk.Widget> episode_rows, Gee.HashMap<int64?, Gtk.Widget> episode_new_badges,
             owned VoidFunc update_episode_play_buttons) {
@@ -314,7 +311,6 @@ public class PodcastDetailDialog : GLib.Object {
             episodes = resolved ?? new Gee.ArrayList<Paperboy.PodcastEpisode>();
         }
 
-        episode_spinner.stop();
         episode_spinner.set_visible(false);
 
         if (episodes.size == 0) {
@@ -361,7 +357,7 @@ public class PodcastDetailDialog : GLib.Object {
 
         // Shown when new_episodes_changed arrives.
         var new_badge = new Gtk.Label(_("New"));
-        new_badge.add_css_class("podcast-episode-new-badge");
+        new_badge.add_css_class("new-badge");
         new_badge.set_valign(Gtk.Align.CENTER);
         new_badge.set_visible(false);
         title_row.append(new_badge);

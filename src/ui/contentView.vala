@@ -32,6 +32,8 @@ public class ContentView : GLib.Object {
     public Gtk.Overlay main_scroll_overlay;
     public Gtk.Box content_area;
     public Gtk.Box content_box;
+    // Limits how wide a page gets (see set_page_width()).
+    private Adw.Clamp content_clamp;
     public Gtk.Box main_content_container;
     public Gtk.Label podcasts_hero_title;
     public Gtk.Box hero_container;
@@ -91,7 +93,7 @@ public class ContentView : GLib.Object {
     public Gtk.Label category_subtitle;
     public Gtk.Overlay main_overlay;
     public Gtk.Box loading_container;
-    public Gtk.Spinner loading_spinner;
+    public Adw.Spinner loading_spinner;
     public Gtk.Label loading_label;
     public Gtk.Box personalized_message_box;
     public Gtk.Label personalized_message_label;
@@ -107,7 +109,7 @@ public class ContentView : GLib.Object {
     public Gtk.Button error_retry_button;
     
     private Gtk.Button? load_more_button_widget = null;
-    private Gtk.Spinner? load_more_button_spinner = null;
+    private Adw.Spinner? load_more_button_spinner = null;
     private Gtk.Label? load_more_button_label = null;
 
     public ContentView(NewsPreferences prefs) {
@@ -631,8 +633,7 @@ public class ContentView : GLib.Object {
         loading_container.set_vexpand(false);
         loading_container.set_visible(false);
 
-        loading_spinner = new Gtk.Spinner();
-        loading_spinner.set_size_request(48, 48);
+        loading_spinner = SpinnerUtils.create(48);
         loading_container.append(loading_spinner);
 
         // Constructed empty - loading_container is only ever made visible
@@ -769,7 +770,12 @@ public class ContentView : GLib.Object {
         error_message_box.set_visible(false);
 
         content_box.append(main_overlay);
-        content_area.append(content_box);
+        content_clamp = new Adw.Clamp();
+        content_clamp.set_unit(Adw.LengthUnit.PX);
+        content_clamp.set_hexpand(true);
+        content_clamp.set_child(content_box);
+        set_page_width(0);
+        content_area.append(content_clamp);
         main_scrolled.set_child(content_area);
         // Don't jump to whichever widget regains focus (e.g. when a dialog closes).
         var main_viewport = main_scrolled.get_child() as Gtk.Viewport;
@@ -936,7 +942,7 @@ public class ContentView : GLib.Object {
 
         var button_content = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
         button_content.set_halign(Gtk.Align.CENTER);
-        load_more_button_spinner = new Gtk.Spinner();
+        load_more_button_spinner = SpinnerUtils.create();
         load_more_button_spinner.set_visible(false);
         button_content.append(load_more_button_spinner);
         load_more_button_label = new Gtk.Label(_("Load more articles"));
@@ -946,7 +952,6 @@ public class ContentView : GLib.Object {
         load_more_button_widget.clicked.connect(() => {
             load_more_button_label.set_text(_("Loading..."));
             load_more_button_spinner.set_visible(true);
-            load_more_button_spinner.start();
             load_more_button_widget.set_sensitive(false);
             load_more_button_widget.remove_css_class("suggested-action");
             load_more_button_widget.add_css_class("loading");
@@ -1015,10 +1020,7 @@ public class ContentView : GLib.Object {
     public void reset_load_more_button() {
         if (load_more_button_widget == null) return;
         if (load_more_button_label != null) load_more_button_label.set_text(_("Load more articles"));
-        if (load_more_button_spinner != null) {
-            load_more_button_spinner.stop();
-            load_more_button_spinner.set_visible(false);
-        }
+        if (load_more_button_spinner != null) load_more_button_spinner.set_visible(false);
         load_more_button_widget.set_sensitive(true);
         load_more_button_widget.remove_css_class("loading");
         load_more_button_widget.add_css_class("suggested-action");
@@ -1044,7 +1046,16 @@ public class ContentView : GLib.Object {
     // calls this before populating its own widgets, so leaving any page can
     // never leave its content showing over another page's - previously each
     // manager guarded a hand-copied, drifting subset of this list itself.
+    // Centers the page, header included, once there's more room than `width`. 0 for
+    // the full width, which hide_all_pages() goes back to.
+    public void set_page_width(int width) {
+        int limit = width > 0 ? width : int.MAX;
+        content_clamp.set_maximum_size(limit);
+        content_clamp.set_tightening_threshold(limit);
+    }
+
     public void hide_all_pages() {
+        set_page_width(0);
         clear_and_hide_box(hero_container);
         if (hero_container != null && featured_box != null) hero_container.append(featured_box);
 

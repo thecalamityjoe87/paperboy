@@ -226,45 +226,50 @@ public class stripHtmlUtils {
         return tag.substring(qstart, qend - qstart);
     }
 
+    private const int SNIPPET_LENGTH = 280;
+    private const string[] DESCRIPTION_META = { "og:description", "description", "twitter:description" };
+    private const string[] IMAGE_META = { "og:image", "twitter:image", "twitter:image:src" };
+
+    // The page's own description, or "" - never its first paragraph, which can be a menu or a notice.
+    public static string page_description(string html) {
+        return truncate_snippet(strip_html(meta_content(strip_script_and_style(html), DESCRIPTION_META)).strip(), SNIPPET_LENGTH);
+    }
+
+    // The address of the page's main picture, or "".
+    public static string page_image(string html) {
+        return strip_html(meta_content(strip_script_and_style(html), IMAGE_META)).strip();
+    }
+
+    // The content of the first <meta> with one of these names or properties, or "".
+    private static string meta_content(string html, string[] keys) {
+        string lower = html.down();
+        int pos = 0;
+        while ((pos = lower.index_of("<meta", pos)) >= 0) {
+            int end = lower.index_of(">", pos);
+            if (end < 0) break;
+            string tag = html.substring(pos, end - pos + 1);
+
+            // Compare the attribute's value, not a quoted literal: some sites
+            // (e.g. usatoday.com) leave it unquoted, which is valid HTML5.
+            if (extract_attr(tag, "name").down() in keys || extract_attr(tag, "property").down() in keys) {
+                string content = extract_attr(tag, "content").strip();
+                if (content.length > 0) return content;
+            }
+            pos = end + 1;
+        }
+        return "";
+    }
+
     public static string extract_snippet_from_html(string raw_html) {
         // Strip scripts/styles from the whole document first - a bundled
         // script containing a stray "<p"/"</p>"-looking substring would
         // otherwise get picked up by the fallback search below and return
         // garbled JS instead of an actual paragraph.
         string html = strip_script_and_style(raw_html);
+        string description = meta_content(html, DESCRIPTION_META);
+        if (description.length > 0) return truncate_snippet(strip_html(description), SNIPPET_LENGTH);
+
         string lower = html.down();
-        int pos = 0;
-
-        // Try <meta> descriptions
-        while ((pos = lower.index_of("<meta", pos)) >= 0) {
-            int end = lower.index_of(">", pos);
-            if (end < 0) break;
-
-            string tag = html.substring(pos, end - pos + 1);
-
-            // Compare the tag's actual name/property attribute value rather
-            // than substring-matching a quoted literal - some sites (e.g.
-            // usatoday.com) serve these unquoted (<meta name=description
-            // ...>, valid HTML5), which a quoted substring search misses
-            // entirely and used to silently fall through to the <p> fallback
-            // below, picking up nav/boilerplate text instead of the real
-            // description.
-            string name_attr = extract_attr(tag, "name").down();
-            string prop_attr = extract_attr(tag, "property").down();
-            bool matches =
-                prop_attr == "og:description" ||
-                name_attr == "description" ||
-                name_attr == "twitter:description";
-
-            if (matches) {
-                string content = extract_attr(tag, "content");
-                if (content != null && content.strip().length > 0)
-                    return truncate_snippet(strip_html(content), 280);
-            }
-
-            pos = end + 1;
-        }
-
         // Fallback: first <p>...</p>
         int p1 = lower.index_of("<p");
         if (p1 >= 0) {
@@ -273,7 +278,7 @@ public class stripHtmlUtils {
                 int p2 = lower.index_of("</p>", p1end);
                 if (p2 > p1end) {
                     string inner = html.substring(p1end + 1, p2 - (p1end + 1));
-                    return truncate_snippet(strip_html(inner), 280);
+                    return truncate_snippet(strip_html(inner), SNIPPET_LENGTH);
                 }
             }
         }
@@ -281,8 +286,12 @@ public class stripHtmlUtils {
         return "";
     }
 
+    // maxlen is in bytes.
     public static string truncate_snippet(string s, int maxlen) {
         if (s.length <= maxlen) return s;
-        return s.substring(0, maxlen - 1) + "…";
+        int end = maxlen - 1;
+        // Not in the middle of a character
+        while (end > 0 && ((uint8) s[end] & 0xC0) == 0x80) end--;
+        return s.substring(0, end) + "…";
     }
 }

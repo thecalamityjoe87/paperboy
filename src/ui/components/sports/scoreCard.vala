@@ -343,11 +343,7 @@ public class ScoreCard : GLib.Object {
                 // been shown. Downscale before texturing, same as article
                 // thumbnails elsewhere - LOGO_DECODE_DIM leaves headroom for
                 // HiDPI displays without keeping the full source resolution.
-                var loader = new Gdk.PixbufLoader();
-                loader.write(response.body.get_data());
-                loader.close();
-                var pixbuf = loader.get_pixbuf();
-                if (pixbuf == null) return;
+                var pixbuf = PixbufUtils.decode(response.body.get_data());
                 if (pixbuf.get_width() > LOGO_DECODE_DIM || pixbuf.get_height() > LOGO_DECODE_DIM) {
                     pixbuf = pixbuf.scale_simple(LOGO_DECODE_DIM, LOGO_DECODE_DIM, Gdk.InterpType.HYPER);
                     if (pixbuf == null) return;

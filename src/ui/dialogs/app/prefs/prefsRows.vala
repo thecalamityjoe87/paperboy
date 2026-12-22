@@ -90,6 +90,20 @@ public class PrefsRows : GLib.Object {
         return row;
     }
 
+    // A row choosing an hour of the day; the selected index is the hour.
+    public static Adw.ComboRow hour_row(string title, int hour) {
+        var labels = new Gtk.StringList(null);
+        string format = DateUtils.clock_time_format();
+        for (int h = 0; h < 24; h++) {
+            labels.append(new GLib.DateTime.utc(2000, 1, 1, h, 0, 0).format(format) ?? "%02d:00".printf(h));
+        }
+        var row = new Adw.ComboRow();
+        row.set_title(title);
+        row.set_model(labels);
+        row.set_selected((uint) hour);
+        return row;
+    }
+
     // Wraps preferences content for push_subpage(). Adw.HeaderBar shows its
     // own contextual back chevron inside pushed-subpage content, so no
     // manual back button is added (it would double up). `top_bar` stays in

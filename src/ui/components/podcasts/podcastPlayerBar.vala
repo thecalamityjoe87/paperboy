@@ -216,7 +216,7 @@ public class PodcastPlayerBar : GLib.Object {
             // as the network path's pre-scaled texture already does.
             if (episode.cover_local_path != null) {
                 try {
-                    var pixbuf = new Gdk.Pixbuf.from_file_at_scale(episode.cover_local_path, COVER_SIZE, COVER_SIZE, false);
+                    var pixbuf = PixbufUtils.load_file(episode.cover_local_path, COVER_SIZE, COVER_SIZE, false);
                     cover.set_paintable(Gdk.Texture.for_pixbuf(pixbuf));
                     return;
                 } catch (GLib.Error e) {

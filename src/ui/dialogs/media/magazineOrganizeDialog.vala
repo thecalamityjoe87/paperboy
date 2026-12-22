@@ -516,7 +516,7 @@ public class MagazineOrganizeDialog : GLib.Object {
         if (entry.thumbnail_path != null) {
             Gdk.Texture? texture = null;
             try {
-                var scaled = new Gdk.Pixbuf.from_file_at_scale(entry.thumbnail_path, -1, CHIP_THUMB_HEIGHT, true);
+                var scaled = PixbufUtils.load_file(entry.thumbnail_path, -1, CHIP_THUMB_HEIGHT);
                 texture = Gdk.Texture.for_pixbuf(scaled);
             } catch (GLib.Error e) { }
 

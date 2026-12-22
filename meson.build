@@ -1,5 +1,5 @@
 project('paperboy', 'vala',
-  version : '0.15.4a',
+  version : '0.16.0b',
   meson_version : '>=0.59.0'
 )
 
@@ -60,6 +60,9 @@ paperboy_core = static_library('paperboy-core', [
     'src/ui/components/articles/heroCard.vala',
     'src/ui/components/articles/heroCarousel.vala',
     'src/ui/components/articles/historyCard.vala',
+    'src/ui/components/brief/briefStoryCard.vala',
+    'src/ui/components/brief/briefMarketCard.vala',
+    'src/ui/components/brief/briefEpisodeCard.vala',
     'src/ui/components/common/marqueeLabel.vala',
     'src/ui/components/common/scrollNavButtons.vala',
     'src/ui/components/common/toastWidget.vala',
@@ -108,6 +111,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/ui/dialogs/notes/notesBrowserDialog.vala',
 
     # UI menus
+    'src/ui/menus/menuBuilder.vala',
     'src/ui/menus/articleMenu.vala',
     'src/ui/menus/podcastMenu.vala',
     'src/ui/menus/sidebarMenu.vala',
@@ -123,6 +127,8 @@ paperboy_core = static_library('paperboy-core', [
     'src/managers/content/feedUpdateManager.vala',
     'src/managers/content/breakingNewsWatcher.vala',
     'src/managers/content/categoryUpdateManager.vala',
+    'src/managers/content/dailyBriefManager.vala',
+    'src/managers/content/dailyBriefPage.vala',
     'src/managers/content/imageManager.vala',
     'src/managers/content/searchManager.vala',
     'src/managers/content/sourceManager.vala',
@@ -175,6 +181,10 @@ paperboy_core = static_library('paperboy-core', [
     'src/services/sports/sportsScoresService.vala',
     'src/services/video/videoEmbedResolver.vala',
     'src/services/video/videoPageServer.vala',
+    'src/services/brief/topStoriesService.vala',
+    'src/services/brief/dailyBriefPicker.vala',
+    'src/services/brief/dailyBriefBuilder.vala',
+    'src/services/brief/dailyBriefStore.vala',
     'src/services/feeds/fetchContext.vala',
     'src/services/feeds/viewSession.vala',
     'src/services/feeds/generatedFeedService.vala',
@@ -234,12 +244,15 @@ paperboy_core = static_library('paperboy-core', [
     'src/models/news/newsArticle.vala',
     'src/models/news/rssSource.vala',
     'src/models/news/sourceLabel.vala',
+    'src/models/news/topStory.vala',
+    'src/models/news/dailyBrief.vala',
 
     # Utils
     'src/utils/core/appDebugger.vala',
     'src/utils/core/dataPathsUtils.vala',
     'src/utils/core/memoryUtils.vala',
     'src/utils/core/regionUtils.vala',
+    'src/utils/core/sqliteUtils.vala',
     'src/utils/core/workerPool.vala',
     'src/utils/lookup/majorCitiesUtils.vala',
     'src/utils/net/browserUtils.vala',
@@ -253,8 +266,10 @@ paperboy_core = static_library('paperboy-core', [
     'src/utils/text/stripHtmlUtils.vala',
     'src/utils/ui/categoryIconsUtils.vala',
     'src/utils/ui/checkIconUtils.vala',
+    'src/utils/ui/spinnerUtils.vala',
     'src/utils/ui/dialogUtils.vala',
     'src/utils/ui/fixedSizeLayoutUtils.vala',
+    'src/utils/ui/columnsLayoutUtils.vala',
     'src/utils/ui/pixbufUtils.vala',
     'src/utils/ui/podcastImageUtils.vala',
     'src/utils/validation/pdfValidatorUtils.vala',
@@ -280,6 +295,12 @@ paperboy_core_dep = declare_dependency(
 executable('paperboy', 'src/main.vala',
   dependencies : paperboy_core_dep,
   install : true,
+)
+
+# Developer tool, only built when asked for: ninja -C build brief-probe
+executable('brief-probe', 'tools/brief_probe.vala',
+  dependencies : paperboy_core_dep,
+  build_by_default : false,
 )
 
 subdir('tests')

@@ -404,6 +404,11 @@ public class NewsPreferences : GLib.Object {
         set { settings.set_boolean("notifications-breaking", value); }
     }
 
+    public bool notifications_daily_brief {
+        get { return settings.get_boolean("notifications-daily-brief"); }
+        set { settings.set_boolean("notifications-daily-brief", value); }
+    }
+
     public bool notifications_quiet_hours {
         get { return settings.get_boolean("notifications-quiet-hours"); }
         set { settings.set_boolean("notifications-quiet-hours", value); }
@@ -418,6 +423,57 @@ public class NewsPreferences : GLib.Object {
     public int notifications_quiet_end {
         get { return settings.get_int("notifications-quiet-end"); }
         set { settings.set_int("notifications-quiet-end", value); }
+    }
+
+    // Whether it's on, its hour, or which sections it shows.
+    public signal void daily_brief_changed();
+
+    // When off, none are built, and its page says how to turn it on.
+    public bool daily_brief_enabled {
+        get { return settings.get_boolean("daily-brief-enabled"); }
+        set { set_brief_switch("daily-brief-enabled", value); }
+    }
+
+    // Hour of the day, 0-23, the Daily Brief is built.
+    public int daily_brief_hour {
+        get { return settings.get_int("daily-brief-hour"); }
+        set {
+            if (value == daily_brief_hour) return;
+            settings.set_int("daily-brief-hour", value);
+            daily_brief_changed();
+        }
+    }
+
+    private void set_brief_switch(string key, bool on) {
+        if (on == settings.get_boolean(key)) return;
+        settings.set_boolean(key, on);
+        daily_brief_changed();
+    }
+
+    public bool daily_brief_weather {
+        get { return settings.get_boolean("daily-brief-weather"); }
+        set { set_brief_switch("daily-brief-weather", value); }
+    }
+
+    public bool daily_brief_markets {
+        get { return settings.get_boolean("daily-brief-markets"); }
+        set { set_brief_switch("daily-brief-markets", value); }
+    }
+
+    public bool daily_brief_sports {
+        get { return settings.get_boolean("daily-brief-sports"); }
+        set { set_brief_switch("daily-brief-sports", value); }
+    }
+
+    public bool daily_brief_podcasts {
+        get { return settings.get_boolean("daily-brief-podcasts"); }
+        set { set_brief_switch("daily-brief-podcasts", value); }
+    }
+
+    // When the last Daily Brief the user has seen was built (Unix time).
+    public int64 daily_brief_seen {
+        get { return settings.get_int64("daily-brief-seen"); }
+        set { settings.set_int64("daily-brief-seen", value); }
     }
 
     // Feeds are opt-in, by NotificationManager.feed_key().

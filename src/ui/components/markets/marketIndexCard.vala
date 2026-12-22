@@ -256,7 +256,7 @@ public class MarketIndexCard : GLib.Object {
 
     // Prices are in US dollars (the index ETFs and crypto all trade in USD),
     // with the locale's decimal separator and digit grouping.
-    private static string format_usd(double price) {
+    public static string format_usd(double price) {
         // TRANSLATORS: a price in US dollars; %s is the number, already formatted
         // for your locale. Put the dollar sign where your language does, e.g. "%s $"
         // or "US$ %s"

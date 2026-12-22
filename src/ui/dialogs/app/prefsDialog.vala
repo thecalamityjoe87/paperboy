@@ -32,7 +32,7 @@ public class PrefsDialog : GLib.Object {
         show_preferences_dialog(parent);
     }
 
-    public static void show_preferences_dialog(Gtk.Window parent, bool open_personalization = false, bool open_sports_settings = false, bool open_local_news = false, bool open_categories = false) {
+    public static void show_preferences_dialog(Gtk.Window parent, bool open_personalization = false, bool open_sports_settings = false, bool open_local_news = false, bool open_categories = false, bool open_brief_settings = false) {
         var win = (NewsWindow) parent;
 
         var dialog = new Adw.PreferencesDialog();
@@ -58,7 +58,7 @@ public class PrefsDialog : GLib.Object {
             if (win != null && ctx.sources_changed) offer_refresh(win);
         });
 
-        if (open_personalization || open_sports_settings || open_categories) {
+        if (open_personalization || open_sports_settings || open_categories || open_brief_settings) {
             dialog.set_visible_page(personalization_page);
         }
 
@@ -70,6 +70,7 @@ public class PrefsDialog : GLib.Object {
         // Land on the sports score cards settings after clicking the
         // Sports settings badge
         if (open_sports_settings) focus_when_mapped(personalization_page.sports_group.master_row);
+        if (open_brief_settings) focus_when_mapped(personalization_page.brief_first_row);
     }
 
     // Sources changed: ask whether to refresh now.

@@ -194,7 +194,7 @@ public class PodcastHeroCard : GLib.Object {
 
         var eyebrow = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
         new_badge = new Gtk.Label(_("New"));
-        new_badge.add_css_class("podcast-episode-new-badge");
+        new_badge.add_css_class("new-badge");
         new_badge.set_valign(Gtk.Align.CENTER);
         new_badge.set_visible(is_new);
         eyebrow.append(new_badge);

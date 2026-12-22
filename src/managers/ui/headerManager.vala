@@ -92,9 +92,11 @@ public class HeaderManager : GLib.Object {
         return window.search_manager != null && window.search_manager.get_query().strip().length > 0;
     }
 
-    // Pages showing the active local area's weather (My Feed only once it's enabled).
+    // Pages showing the active local area's weather (My Feed only once it's enabled,
+    // and the Daily Brief unless either is switched off).
     private bool shows_weather(string? category) {
         if (category == "myfeed") return window.prefs.personalized_feed_enabled;
+        if (category == Managers.DailyBriefPage.CATEGORY_ID) return window.prefs.daily_brief_enabled && window.prefs.daily_brief_weather;
         return category == "local_news";
     }
 
@@ -432,6 +434,10 @@ public class HeaderManager : GLib.Object {
         if (cat == "saved") {
             int count = window.article_state_store != null ? window.article_state_store.get_saved_count() : 0;
             view.date_label.set_text(ngettext("%d saved article", "%d saved articles", count).printf(count));
+        } else if (cat == Managers.DailyBriefPage.CATEGORY_ID && window.prefs.daily_brief_enabled
+                && window.daily_brief != null && window.daily_brief.brief != null) {
+            // Can still be an earlier day's, e.g. when offline.
+            view.date_label.set_text(DateUtils.full_date(new DateTime.from_unix_local(window.daily_brief.brief.built_at)));
         } else {
             view.date_label.set_text(DateUtils.full_date(new DateTime.now_local()));
         }
@@ -454,6 +460,7 @@ public class HeaderManager : GLib.Object {
         }
 
         switch (cat) {
+            case Managers.DailyBriefPage.CATEGORY_ID: return _("Daily Brief");
             case "frontpage": return _("Front Page");
             case "topten": return _("Trending");
             case "saved": return _("Saved");

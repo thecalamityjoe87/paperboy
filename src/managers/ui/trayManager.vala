@@ -22,7 +22,7 @@ namespace Managers {
     /**
      * TrayManager - shows the tray icon while background mode is on, and keeps its
      * menu current: the latest unread headlines, podcast controls, and ways to
-     * refresh, open and quit Paperboy. The icon has a dot while there's a
+     * open the Daily Brief, and to refresh, open and quit Paperboy. The icon has a dot while there's a
      * notification sent since the window was last in use.
      */
     public class TrayManager : GLib.Object {
@@ -45,6 +45,7 @@ namespace Managers {
             this.window = window;
             this.app = app;
             window.prefs.run_in_background_changed.connect(sync_visibility);
+            window.prefs.daily_brief_changed.connect(queue_update);
             Paperboy.RssSourceStore.get_instance().items_loaded.connect(queue_update);
             if (window.article_state_store != null) window.article_state_store.viewed_status_changed.connect(queue_update);
             window.podcast_playback.playback_state_changed.connect(queue_update);
@@ -134,6 +135,12 @@ namespace Managers {
                 bool playing = window.podcast_playback.is_playing();
                 items.add(new Paperboy.TrayMenuItem(playing ? _("Pause podcast") : _("Resume podcast"), "podcast", () => {
                     if (window != null) window.podcast_playback.toggle_play_pause();
+                }));
+            }
+            if (window.prefs.daily_brief_enabled) {
+                items.add(new Paperboy.TrayMenuItem(_("Today's brief"), "brief", () => {
+                    use_activation_token();
+                    if (app != null) app.activate_action("open-category", new GLib.Variant.string(DailyBriefPage.CATEGORY_ID));
                 }));
             }
             items.add(new Paperboy.TrayMenuItem(_("Refresh news"), "refresh", () => {

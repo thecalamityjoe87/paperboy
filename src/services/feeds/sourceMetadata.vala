@@ -471,10 +471,7 @@ public class SourceMetadata : GLib.Object {
                             return null;
                         }
 
-                        var loader = new PixbufLoader();
-                        loader.write(data);
-                        loader.close();
-                        var pb = loader.get_pixbuf();
+                        Gdk.Pixbuf? pb = PixbufUtils.decode(data);
                         
                         if (pb != null) {
                             try {

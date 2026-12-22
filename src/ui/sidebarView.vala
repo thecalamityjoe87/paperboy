@@ -73,6 +73,7 @@ public class SidebarView : GLib.Object {
     // "New articles" dots, one per feed row.
     private Gee.HashMap<string, Gtk.Widget> feed_new_dots = new Gee.HashMap<string, Gtk.Widget>();
     private Gee.HashMap<string, Gtk.Widget> category_new_dots = new Gee.HashMap<string, Gtk.Widget>();
+    private Gtk.Widget? brief_new_dot = null;
     // Dots on collapsed section headers, keyed by section_id (see update_header_dot()).
     private Gee.HashMap<string, Gtk.Widget> section_header_dots = new Gee.HashMap<string, Gtk.Widget>();
     
@@ -502,7 +503,7 @@ public class SidebarView : GLib.Object {
 
     // Right-click menu for a podcast subscription row - always
     // "subscribed", so Play, More info, Mark all as played, notifications and Remove podcast.
-    // Popped up with has_arrow=true, no pointing_to, matching SidebarMenu's own style.
+    // Points at the whole row, like SidebarMenu's.
     private void show_podcast_sidebar_menu(Gtk.Widget row_widget, string item_id, string item_title, double x, double y) {
         int64 feed_id = int64.parse(item_id.substring("podcastshow:".length));
         var menu = new PodcastMenu(true);
@@ -539,7 +540,7 @@ public class SidebarView : GLib.Object {
             Paperboy.PodcastSubscriptionStore.get_instance().unsubscribe(feed_id);
         });
 
-        var popover = menu.create_popover(row_widget, -1, -1, true);
+        var popover = menu.create_popover(row_widget);
         row_widget.set_data("podcast-current-menu", menu);
         row_widget.set_data("podcast-current-popover", popover);
         popover.popup();
@@ -607,6 +608,9 @@ public class SidebarView : GLib.Object {
             var dot = build_corner_dot(_("New articles"), item.has_new);
             category_new_dots.set(item.id, dot);
             row_box.append(overlay_corner_dot(icon_holder, dot));
+        } else if (item.id == Managers.DailyBriefPage.CATEGORY_ID) {
+            brief_new_dot = build_corner_dot(_("New brief"), item.has_new);
+            row_box.append(overlay_corner_dot(icon_holder, brief_new_dot));
         } else {
             row_box.append(icon_holder);
         }
@@ -1127,6 +1131,10 @@ public class SidebarView : GLib.Object {
     }
 
     private void on_new_dot_updated(string item_id, bool has_new) {
+        if (item_id == Managers.DailyBriefPage.CATEGORY_ID) {
+            if (brief_new_dot != null) brief_new_dot.set_visible(has_new);
+            return;
+        }
         if (feed_new_dots.has_key(item_id)) {
             feed_new_dots.get(item_id).set_visible(has_new);
             update_header_dot("followed_sources");
@@ -1542,6 +1550,7 @@ public class SidebarView : GLib.Object {
         podcast_new_dots.clear();
         feed_new_dots.clear();
         category_new_dots.clear();
+        brief_new_dot = null;
         section_header_dots.clear();
         live_pill_widgets.clear();
     }

@@ -18,13 +18,14 @@
 using Gtk;
 using Adw;
 
-// Preferences "Personalization" tab: My Feed, Front Page, reading
+// Preferences "Personalization" tab: My Feed, Front Page, Daily Brief, reading
 // behavior, and the market and sports cards.
 public class PersonalizationPrefsPage : Adw.PreferencesPage {
     private PrefsContext ctx;
 
     public SportsPrefsGroup sports_group { get; private set; }
-
+    // Focused when Preferences is opened from the Daily Brief's Customize button.
+    public Adw.SwitchRow brief_first_row { get; private set; }
 
     public PersonalizationPrefsPage(PrefsContext ctx) {
         this.ctx = ctx;
@@ -36,10 +37,67 @@ public class PersonalizationPrefsPage : Adw.PreferencesPage {
         add(build_my_feed_group());
         add(build_myfeed_extras_group());
         add(build_frontpage_group());
+        add(build_brief_group());
         add(build_reading_group());
         add(build_market_group());
         sports_group = new SportsPrefsGroup(ctx);
         add(sports_group);
+    }
+
+    // ========== DAILY BRIEF ==========
+
+    // Applied live by Managers.DailyBriefPage.
+    private Adw.PreferencesGroup build_brief_group() {
+        var prefs = ctx.prefs;
+        var group = new Adw.PreferencesGroup();
+        group.set_title(_("Daily Brief"));
+        group.set_description(_("When your brief is ready, and what it shows along with the top stories"));
+
+        var enabled_row = new Adw.SwitchRow();
+        enabled_row.set_title(_("Enable Daily Brief"));
+        enabled_row.set_subtitle(_("A page with the day's top stories, put together once a day"));
+        enabled_row.set_active(prefs.daily_brief_enabled);
+        enabled_row.notify["active"].connect(() => { prefs.daily_brief_enabled = enabled_row.get_active(); });
+        group.add(enabled_row);
+        brief_first_row = enabled_row;
+
+        var time_row = PrefsRows.hour_row(_("Time"), prefs.daily_brief_hour);
+        time_row.set_subtitle(_("When a new brief is put together each day"));
+        time_row.notify["selected"].connect(() => { prefs.daily_brief_hour = (int) time_row.get_selected(); });
+        group.add(time_row);
+
+        var weather_row = new Adw.SwitchRow();
+        weather_row.set_title(_("Weather"));
+        weather_row.set_subtitle(_("For your Local News location, at the top of the page"));
+        weather_row.set_active(prefs.daily_brief_weather);
+        weather_row.notify["active"].connect(() => { prefs.daily_brief_weather = weather_row.get_active(); });
+        group.add(weather_row);
+
+        var markets_row = new Adw.SwitchRow();
+        markets_row.set_title(_("Markets"));
+        markets_row.set_subtitle(_("How the main US stock indexes are doing"));
+        markets_row.set_active(prefs.daily_brief_markets);
+        markets_row.notify["active"].connect(() => { prefs.daily_brief_markets = markets_row.get_active(); });
+        group.add(markets_row);
+
+        var sports_row = new Adw.SwitchRow();
+        sports_row.set_title(_("Sports"));
+        sports_row.set_subtitle(_("The latest results from the major leagues"));
+        sports_row.set_active(prefs.daily_brief_sports);
+        sports_row.notify["active"].connect(() => { prefs.daily_brief_sports = sports_row.get_active(); });
+        group.add(sports_row);
+
+        var podcasts_row = new Adw.SwitchRow();
+        podcasts_row.set_title(_("Podcasts"));
+        podcasts_row.set_subtitle(_("New episodes of your shows"));
+        podcasts_row.set_active(prefs.daily_brief_podcasts);
+        podcasts_row.notify["active"].connect(() => { prefs.daily_brief_podcasts = podcasts_row.get_active(); });
+        group.add(podcasts_row);
+
+        foreach (var row in new Gtk.Widget[] { time_row, weather_row, markets_row, sports_row, podcasts_row }) {
+            enabled_row.bind_property("active", row, "sensitive", GLib.BindingFlags.SYNC_CREATE);
+        }
+        return group;
     }
 
     // ========== REGION ==========

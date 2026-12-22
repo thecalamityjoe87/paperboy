@@ -50,7 +50,7 @@ public class ArticleSheet : GLib.Object {
     private Gtk.Label? comments_count_badge;
     private Gtk.Stack? comments_stack;
     private Gtk.Box? comments_list_box;
-    private Gtk.Spinner? comments_spinner;
+    private Adw.Spinner? comments_spinner;
     private Gtk.Label? comments_status_label;
     private string? comments_loaded_url = null;
 
@@ -310,10 +310,7 @@ public class ArticleSheet : GLib.Object {
         comments_scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC);
         comments_scroller.set_child(comments_list_box);
 
-        comments_spinner = new Gtk.Spinner();
-        comments_spinner.set_size_request(32, 32);
-        comments_spinner.set_halign(Gtk.Align.CENTER);
-        comments_spinner.set_valign(Gtk.Align.CENTER);
+        comments_spinner = SpinnerUtils.create(32);
         comments_spinner.set_vexpand(true);
 
         comments_status_label = new Gtk.Label("");
@@ -564,10 +561,7 @@ public class ArticleSheet : GLib.Object {
             parent_window.show_share_dialog(article_url);
         });
 
-        var popover = new Gtk.Popover();
-        popover.set_parent(options_btn);
-        popover.set_child(menu.create_menu_box(popover));
-        popover.popup();
+        menu.create_popover(options_btn).popup();
     }
 
     private void setup_webview() {
@@ -717,7 +711,6 @@ public class ArticleSheet : GLib.Object {
         comments_loaded_url = current_url;
 
         comments_stack.set_visible_child_name("loading");
-        if (comments_spinner != null) comments_spinner.start();
 
         string url_snapshot = current_url;
         string? wfw_url = current_comments_url;
@@ -728,7 +721,6 @@ public class ArticleSheet : GLib.Object {
         // comments.
         void finish(Gee.ArrayList<FeedComment> comments, bool success) {
             if (is_destroyed || current_url != url_snapshot) return;
-            if (comments_spinner != null) comments_spinner.stop();
             if (comments_count_badge != null) {
                 if (success && comments.size > 0) {
                     comments_count_badge.set_text(comments.size > 9 ? _("9+") : comments.size.to_string());

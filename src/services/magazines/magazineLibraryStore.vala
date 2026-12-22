@@ -91,6 +91,7 @@ namespace Paperboy {
                 db = null;
                 return;
             }
+            SqliteUtils.use_wal(db);
 
             string create_sources = """
                 CREATE TABLE IF NOT EXISTS magazine_sources (

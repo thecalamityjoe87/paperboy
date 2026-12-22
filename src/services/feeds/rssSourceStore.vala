@@ -74,6 +74,7 @@ namespace Paperboy {
                 db = null;
                 return;
             }
+            SqliteUtils.use_wal(db);
 
             // Create the rss_sources table if it doesn't exist
             string create_table = """

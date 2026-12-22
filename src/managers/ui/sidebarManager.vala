@@ -351,6 +351,9 @@ public class SidebarManager : GLib.Object {
         special_section.is_expanded = true;
         special_section.items = new Gee.ArrayList<SidebarItemData?>();
 
+        var brief_item = create_item_data(_("Daily Brief"), Managers.DailyBriefPage.CATEGORY_ID, SidebarItemType.SPECIAL);
+        brief_item.has_new = brief_has_new();
+        special_section.items.add(brief_item);
         special_section.items.add(create_item_data(_("Front Page"), "frontpage", SidebarItemType.SPECIAL));
         special_section.items.add(create_item_data(_("My Feed"), "myfeed", SidebarItemType.SPECIAL));
         special_section.items.add(create_item_data(_("Magazine Rack"), "magazines", SidebarItemType.SPECIAL));
@@ -503,6 +506,14 @@ public class SidebarManager : GLib.Object {
 
     public bool category_has_new(string category) {
         return scope_has_new(Managers.NotificationManager.category_scope(category));
+    }
+
+    private bool brief_has_new() {
+        return window.daily_brief != null && window.daily_brief.has_unseen();
+    }
+
+    public void update_brief_new_dot() {
+        new_dot_updated(Managers.DailyBriefPage.CATEGORY_ID, brief_has_new());
     }
 
     public void update_feed_new_dot(Paperboy.RssSource source) {
@@ -839,6 +850,11 @@ public class SidebarManager : GLib.Object {
             var source = store.get_source_by_url(url);
             if (source != null) {
                 mark_source_visited(source.name);
+                // The page labels these "New" for this visit; the dot goes off as before.
+                if (window.view_state != null) {
+                    string scope = Managers.NotificationManager.feed_scope(source);
+                    window.view_state.begin_feed_visit(id, Paperboy.NotificationStore.get_instance().get_unopened(scope));
+                }
                 clear_feed_new_dot(source);
             }
         }
@@ -928,7 +944,7 @@ public class SidebarManager : GLib.Object {
             category_id == "myfeed" || category_id == "local_news" ||
             category_id == "saved" || category_id == "history" ||
             category_id == "podcasts" || category_id == "podcasts_library" ||
-            category_id == "magazines") {
+            category_id == "magazines" || category_id == Managers.DailyBriefPage.CATEGORY_ID) {
             return false;
         }
         // RSS feeds are not categories

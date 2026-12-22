@@ -571,7 +571,6 @@ namespace Managers {
                 || content_view.loading_spinner == null || content_view.loading_label == null) return;
             content_view.loading_label.set_text(_("Loading your library..."));
             content_view.loading_container.set_visible(true);
-            content_view.loading_spinner.start();
             ViewSession.current().on_close("loading-spinner", () => {
                 if (window != null && window.loading_state != null) window.loading_state.close_spinner();
             });
@@ -583,7 +582,6 @@ namespace Managers {
         private void hide_spinner() {
             if (content_view == null || content_view.loading_container == null || content_view.loading_spinner == null) return;
             content_view.loading_container.set_visible(false);
-            content_view.loading_spinner.stop();
         }
 
         private void animate_children(Gtk.Widget container) {

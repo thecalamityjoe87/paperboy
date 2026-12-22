@@ -350,6 +350,12 @@
       <description>Whether to notify when several of the built-in news outlets report the same story</description>
     </key>
 
+    <key name="notifications-daily-brief" type="b">
+      <default>false</default>
+      <summary>Daily Brief notifications</summary>
+      <description>Whether to notify when a new Daily Brief is ready</description>
+    </key>
+
     <key name="notifications-feeds" type="as">
       <default>[]</default>
       <summary>Feeds with notifications on</summary>
@@ -380,6 +386,50 @@
       <default>7</default>
       <summary>Quiet hours end</summary>
       <description>Hour of the day (0-23) quiet hours end</description>
+    </key>
+
+    <!-- Daily Brief -->
+    <key name="daily-brief-enabled" type="b">
+      <default>true</default>
+      <summary>Daily Brief enabled</summary>
+      <description>Whether a new Daily Brief is built each day</description>
+    </key>
+
+    <key name="daily-brief-hour" type="i">
+      <range min="0" max="23"/>
+      <default>7</default>
+      <summary>Daily Brief hour</summary>
+      <description>Hour of the day (0-23) a new Daily Brief is built</description>
+    </key>
+
+    <key name="daily-brief-weather" type="b">
+      <default>true</default>
+      <summary>Weather in the Daily Brief</summary>
+      <description>Whether the Daily Brief shows the local weather</description>
+    </key>
+
+    <key name="daily-brief-markets" type="b">
+      <default>true</default>
+      <summary>Markets in the Daily Brief</summary>
+      <description>Whether the Daily Brief shows stock market indices</description>
+    </key>
+
+    <key name="daily-brief-sports" type="b">
+      <default>true</default>
+      <summary>Sports in the Daily Brief</summary>
+      <description>Whether the Daily Brief shows sports results</description>
+    </key>
+
+    <key name="daily-brief-podcasts" type="b">
+      <default>true</default>
+      <summary>Podcasts in the Daily Brief</summary>
+      <description>Whether the Daily Brief shows new episodes of subscribed podcasts</description>
+    </key>
+
+    <key name="daily-brief-seen" type="x">
+      <default>0</default>
+      <summary>Last Daily Brief seen</summary>
+      <description>When the last Daily Brief the user has seen was built, in Unix time</description>
     </key>
 
     <!-- Podcasts -->

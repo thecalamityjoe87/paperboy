@@ -263,6 +263,85 @@ void test_meta_cache_finds_saved_images() {
     }
 }
 
+// --- PixbufUtils decoding ---------------------------------------------
+
+// A real JPEG with a segment put in right after its start marker.
+uint8[] jpeg_with_segment(uint8 marker, uint8[] payload) {
+    uint8[] jpeg = {};
+    try {
+        solid(8, 8, 0xff0000ff).save_to_buffer(out jpeg, "jpeg");
+    } catch (GLib.Error e) {
+        GLib.error("can't make a JPEG: %s", e.message);
+    }
+    var out_bytes = new GLib.ByteArray();
+    out_bytes.append(jpeg[0:2]);
+    int length = payload.length + 2;
+    uint8[] header = { 0xFF, marker, (uint8) (length >> 8), (uint8) (length & 0xFF) };
+    out_bytes.append(header);
+    out_bytes.append(payload);
+    out_bytes.append(jpeg[2:jpeg.length]);
+    return out_bytes.steal();
+}
+
+bool contains(uint8[] haystack, string needle) {
+    for (int i = 0; i + needle.length <= haystack.length; i++) {
+        if (GLib.Memory.cmp(&haystack[i], needle.data, needle.length) == 0) return true;
+    }
+    return false;
+}
+
+// "Exif\0\0", then a TIFF header pointing far past the end.
+uint8[] broken_exif() {
+    return { 'E', 'x', 'i', 'f', 0, 0, 'M', 'M', 0, 42, 0x7F, 0xFF, 0xFF, 0xFF };
+}
+
+// Glycin's EXIF reader aborted the app on a real cover; decoding must never see one.
+void test_without_exif_drops_only_exif() {
+    var exif = broken_exif();
+    var with_exif = jpeg_with_segment(0xE1, exif);
+    var stripped = PixbufUtils.without_exif(with_exif);
+    assert_cmpint(stripped.length, GLib.CompareOperator.EQ, with_exif.length - exif.length - 4);
+    assert_false(contains(stripped, "Exif"));
+
+    // XMP shares the APP1 marker and stays.
+    var with_xmp = jpeg_with_segment(0xE1, "http://ns.adobe.com/xap/1.0/ <x/>".data);
+    assert_cmpint(PixbufUtils.without_exif(with_xmp).length, GLib.CompareOperator.EQ, with_xmp.length);
+
+    // Not a JPEG: as it is.
+    uint8[] png = { 0x89, 'P', 'N', 'G', 1, 2, 3 };
+    assert_cmpint(PixbufUtils.without_exif(png).length, GLib.CompareOperator.EQ, png.length);
+}
+
+void test_decode_survives_broken_exif() {
+    try {
+        var pb = PixbufUtils.decode(jpeg_with_segment(0xE1, broken_exif()));
+        assert_cmpint(pb.get_width(), GLib.CompareOperator.EQ, 8);
+    } catch (GLib.Error e) {
+        GLib.error("decode failed: %s", e.message);
+    }
+}
+
+// Same sizes as Gdk.Pixbuf.from_file_at_scale(), which it replaced.
+void test_decode_scales_like_at_scale() {
+    uint8[] png = {};
+    try {
+        solid(200, 100, 0x00ff00ff).save_to_buffer(out png, "png");
+        var free_height = PixbufUtils.decode(png, 50, -1);
+        assert_cmpint(free_height.get_width(), GLib.CompareOperator.EQ, 50);
+        assert_cmpint(free_height.get_height(), GLib.CompareOperator.EQ, 25);
+        var fit = PixbufUtils.decode(png, 40, 40);
+        assert_cmpint(fit.get_width(), GLib.CompareOperator.EQ, 40);
+        assert_cmpint(fit.get_height(), GLib.CompareOperator.EQ, 20);
+        var exact = PixbufUtils.decode(png, 30, 30, false);
+        assert_cmpint(exact.get_width(), GLib.CompareOperator.EQ, 30);
+        assert_cmpint(exact.get_height(), GLib.CompareOperator.EQ, 30);
+        var own = PixbufUtils.decode(png);
+        assert_cmpint(own.get_width(), GLib.CompareOperator.EQ, 200);
+    } catch (GLib.Error e) {
+        GLib.error("decode failed: %s", e.message);
+    }
+}
+
 int main(string[] args) {
     GLib.Test.init(ref args);
     GLib.Test.add_func("/lru/evicts_lru", test_lru_evicts_least_recently_used);
@@ -286,5 +365,8 @@ int main(string[] args) {
     GLib.Test.add_func("/image_manager/cache_key", test_cache_key_format);
     GLib.Test.add_func("/image_manager/download_url_for", test_download_url_for);
     GLib.Test.add_func("/meta_cache/finds_saved_images", test_meta_cache_finds_saved_images);
+    GLib.Test.add_func("/pixbuf_utils/without_exif", test_without_exif_drops_only_exif);
+    GLib.Test.add_func("/pixbuf_utils/decode_survives_broken_exif", test_decode_survives_broken_exif);
+    GLib.Test.add_func("/pixbuf_utils/decode_scales", test_decode_scales_like_at_scale);
     return GLib.Test.run();
 }

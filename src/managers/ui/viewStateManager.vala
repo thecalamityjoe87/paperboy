@@ -21,8 +21,40 @@ using Gee;
 
 namespace Managers {
 
+    // Which articles get a "New" label on a feed's page: the ones new since the feed was
+    // last opened, plus any that arrive while it's open. It lasts one visit: opening the
+    // feed again starts over. URLs are normalized.
+    public class FeedVisitNewArticles : GLib.Object {
+        private string? category = null;
+        private Gee.HashSet<string> urls = new Gee.HashSet<string>();
+
+        // `category` is the feed's page, "rssfeed:<url>".
+        public void begin(string category, Gee.Collection<string> new_urls) {
+            this.category = category;
+            urls.clear();
+            urls.add_all(new_urls);
+        }
+
+        // False, and nothing added, if they're for a feed other than the one being visited.
+        public bool add(string category, Gee.Collection<string> new_urls) {
+            if (category != this.category) return false;
+            urls.add_all(new_urls);
+            return true;
+        }
+
+        public bool is_new(string category, string url) {
+            return category == this.category && urls.contains(url);
+        }
+
+        // Read since, so no longer new.
+        public void forget(string url) {
+            urls.remove(url);
+        }
+    }
+
     public class ViewStateManager : GLib.Object {
         private weak NewsWindow window;
+        private FeedVisitNewArticles new_articles = new FeedVisitNewArticles();
 
         public Gee.HashSet<string> viewed_articles;
         // Skip the auto-mark-viewed-on-close when the user explicitly marked it unread from the preview pane.
@@ -107,10 +139,14 @@ namespace Managers {
         }
 
         private void remove_viewed_badges_from(Gtk.Widget container) {
+            remove_badges_from(container, "viewed-badge");
+        }
+
+        private void remove_badges_from(Gtk.Widget container, string css_class) {
             Gtk.Widget? child = container.get_first_child();
             while (child != null) {
                 Gtk.Widget? next = child.get_next_sibling();
-                if (child.get_style_context().has_class("viewed-badge")) {
+                if (child.has_css_class(css_class)) {
                     if (container is Gtk.Overlay) ((Gtk.Overlay) container).remove_overlay(child);
                     else if (container is Gtk.Box) ((Gtk.Box) container).remove(child);
                 }
@@ -118,7 +154,41 @@ namespace Managers {
             }
         }
 
+        private static bool has_badge(Gtk.Widget container, string css_class) {
+            for (var child = container.get_first_child(); child != null; child = child.get_next_sibling()) {
+                if (child.has_css_class(css_class)) return true;
+            }
+            return false;
+        }
+
+        // ---- "New" on a feed's page (see FeedVisitNewArticles) ----
+
+        // When a feed's page is opened, with the articles new since it was last opened.
+        public void begin_feed_visit(string category, Gee.Collection<string> new_urls) {
+            new_articles.begin(category, new_urls);
+        }
+
+        // Articles that came in while the feed's page is open.
+        public void add_new_articles(string category, Gee.Collection<string> new_urls) {
+            if (!new_articles.add(category, new_urls)) return;
+            foreach (string url in new_urls) show_new_badge_if_new(url);
+        }
+
+        // In the card's badge slot, where "Read" replaces it once the article is read.
+        public void show_new_badge_if_new(string normalized) {
+            if (window == null || !new_articles.is_new(window.prefs.category, normalized)) return;
+            if (window.article_state_store != null && window.article_state_store.is_viewed(normalized)) return;
+            var cards = url_to_card.get(normalized);
+            if (cards == null) return;
+            foreach (var card in cards) {
+                var container = resolve_badge_container_for_card(card) as Gtk.Box;
+                if (container == null || has_badge(container, "new-badge") || has_badge(container, "viewed-badge")) continue;
+                container.append(CardBuilder.build_new_badge());
+            }
+        }
+
         private void add_viewed_badge_to(Gtk.Widget container) {
+            remove_badges_from(container, "new-badge");
             var badge = CardBuilder.build_viewed_badge();
             if (container is Gtk.Overlay) ((Gtk.Overlay) container).add_overlay(badge);
             else if (container is Gtk.Box) ((Gtk.Box) container).append(badge);
@@ -135,6 +205,7 @@ namespace Managers {
             if (n == null || n.length == 0) return;
             if (viewed_articles == null) viewed_articles = new Gee.HashSet<string>();
             viewed_articles.add(n);
+            new_articles.forget(n);
 
             if (window.article_state_store != null) {
                 window.article_state_store.mark_viewed(n);

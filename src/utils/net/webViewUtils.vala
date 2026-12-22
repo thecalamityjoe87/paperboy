@@ -59,6 +59,8 @@ public class WebViewUtils : GLib.Object {
     // busy loop never gets killed by it. This watches our web processes from outside.
     private const int64 WEB_PROCESS_MEMORY_LIMIT_KB = 1536 * 1024;
     private static uint watchdog_id = 0;
+    // 1 while a check runs, so a slow one doesn't pile up behind the next.
+    private static int checking = 0;
 
     private static void start_memory_watchdog() {
         if (watchdog_id != 0) return;
@@ -69,11 +71,20 @@ public class WebViewUtils : GLib.Object {
                 watchdog_id = 0;
                 return GLib.Source.REMOVE;
             }
-            kill_oversized_web_processes();
+            // Off the main thread: it reads every process in /proc, which froze the UI,
+            // loading spinner included, every second a web view was alive.
+            if (GLib.AtomicInt.compare_and_exchange(ref checking, 0, 1)) {
+                new GLib.Thread<void*>("web-memory-watchdog", () => {
+                    kill_oversized_web_processes();
+                    GLib.AtomicInt.set(ref checking, 0);
+                    return null;
+                });
+            }
             return GLib.Source.CONTINUE;
         });
     }
 
+    // Runs on the "web-memory-watchdog" thread.
     private static void kill_oversized_web_processes() {
         var parent_of = new Gee.HashMap<int, int>();
         var web_pids = new Gee.ArrayList<int>();

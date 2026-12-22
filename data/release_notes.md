@@ -1,3 +1,23 @@
+# v0.16.0b - Daily Brief: The Day's News on One Page
+
+- Paperboy is now in beta! From this version on, version numbers end in "b" instead of the "a" for alpha
+- Added the Daily Brief, a short page that catches you up on the day. It leads with up to five top stories from the last 24 hours, followed by how the markets are doing, the latest sports results, and new episodes of your podcasts. Find it near the top of the sidebar
+- The top stories are the biggest ones in your country's news, not picks based on what you read. When other outlets have the same story, choose "Also covered by" to see their headlines and open the one you'd like to read
+- A new brief is put together once a day, at 7 in the morning unless you pick another time. It takes a few seconds, and the page tells you while it's on its way. Its stories stay the same all day, and you can still open it when you're offline
+- A dot in the sidebar shows when there's a brief you haven't seen
+- Turn on "Daily Brief" under Notifications in Preferences > App to be told when it's ready. If that falls in your quiet hours, the notification waits until they end. It's off by default
+- Choose the time, and whether to show the weather, markets, sports, and podcasts, in Preferences > Personalization, or with the "Customize" button at the end of the brief
+- If you don't want it, turn off "Enable Daily Brief" in the same place. Its page in the sidebar then shows how to turn it back on
+- If you update your news manually, your brief is put together when you open it instead
+- The tray menu now has "Today's brief"
+- When you open a feed, articles that arrived since you last opened it are labeled "New". The label lasts until you read the article or leave the feed
+- The "New" labels on feeds and podcasts now have the same rounded shape as the outlet labels on article cards
+- Fixed the loading spinner freezing on every page after the first one
+- Switching between pages is smoother: several things that briefly froze Paperboy while a page loaded now happen in the background
+- Fixed Paperboy closing when it showed certain pictures, such as some podcast covers
+- Right-click menus throughout the app now look like the main menu
+- The Daily Brief is translated into all twenty languages Paperboy supports, along with text from the last two versions that was still in English, such as category notifications and "Mark all as played"
+
 # v0.15.4a - Clearer Podcast Dots and Episode Counts, and a Notification Dot in the Tray
 
 - The dot and the "New" labels on podcasts now only show for episodes that just came out: anything from the last 24 hours, and a show's latest episode for up to 30 days. Older episodes no longer pile up as new
@@ -134,7 +154,7 @@
 
 - Added a fixed footer to the bottom of the sidebar with Notes and a new Now Playing button, so they're always in reach without scrolling the list
 - Notes moved from the sidebar list into the new footer
-- Now Playing shows or hides the podcast controls without stopping playback. It's highlighted while the controls are open, and greyed out when nothing is loaded
+- Now Playing shows or hides the podcast controls without stopping playback. It's highlighted while the controls are open, and grayed out when nothing is loaded
 - Now Playing shows animated bars while a podcast is playing, lined up with the sidebar's unread counts
 - Added a minimize button next to the podcast controls' close button, so you can tuck them away without stopping playback. The close button's tooltip now says "Stop and close" to make the difference clear
 - The podcast controls now stay hidden when the next episode starts on its own, instead of popping back up

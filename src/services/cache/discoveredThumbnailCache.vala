@@ -41,6 +41,7 @@ public class DiscoveredThumbnailCache : GLib.Object {
             db = null;
             return;
         }
+        SqliteUtils.use_wal(db);
 
         db.exec("""
             CREATE TABLE IF NOT EXISTS discovered_thumbnails (

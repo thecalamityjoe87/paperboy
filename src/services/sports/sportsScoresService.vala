@@ -226,6 +226,16 @@ public class SportsScoresService : GLib.Object {
     // that entirely - each iteration's lambda is its own independently
     // ref-counted closure.
     public static void fetch_league(string league_key, owned LeagueResultCallback callback) {
+        fetch_days(league_key, 1, (owned) callback);
+    }
+
+    // The same, but with the day before instead of the next, for the latest results.
+    public static void fetch_recent(string league_key, owned LeagueResultCallback callback) {
+        fetch_days(league_key, -1, (owned) callback);
+    }
+
+    // The current scoreboard, plus the one `other_day` days from it.
+    private static void fetch_days(string league_key, int other_day, owned LeagueResultCallback callback) {
         bool found = false;
         League l = {};
         foreach (var candidate in get_leagues()) {
@@ -242,24 +252,24 @@ public class SportsScoresService : GLib.Object {
 
         fetch_json(url, l, (root) => {
             Gee.ArrayList<GameScore>? games = root != null ? parse_events(root, l.key, l.display_name) : null;
-            // Tennis scoreboards list the whole tournament whatever the date, so the next day adds nothing.
-            string? next_day = (games != null && l.sport_path != "tennis") ? next_scoreboard_day(root) : null;
-            if (next_day == null) {
+            // Tennis scoreboards list the whole tournament whatever the date, so another day adds nothing.
+            string? date = (games != null && l.sport_path != "tennis") ? scoreboard_date(root, other_day) : null;
+            if (date == null) {
                 callback(l.key, games);
                 return;
             }
 
-            // Daily scoreboards (everything but the weekly football ones) only cover one day; add the next.
-            string next_url = "%s?dates=%s%s".printf(base_url, next_day, extra.length > 0 ? "&" + extra : "");
-            fetch_json(next_url, l, (next_root) => {
-                if (next_root != null) merge_games(games, parse_events(next_root, l.key, l.display_name));
+            // Daily scoreboards (everything but the weekly football ones) only cover one day; add the other.
+            string other_url = "%s?dates=%s%s".printf(base_url, date, extra.length > 0 ? "&" + extra : "");
+            fetch_json(other_url, l, (other_root) => {
+                if (other_root != null) merge_games(games, parse_events(other_root, l.key, l.display_name));
                 callback(l.key, games);
             });
         });
     }
 
-    // "YYYYMMDD" for the day after a daily scoreboard's own "day", or null for weekly ones.
-    private static string? next_scoreboard_day(Json.Node root) {
+    // "YYYYMMDD" for a daily scoreboard's own "day" plus `offset` days, or null for weekly ones.
+    private static string? scoreboard_date(Json.Node root, int offset) {
         if (root.get_node_type() != Json.NodeType.OBJECT) return null;
         var obj = root.get_object();
         if (!obj.has_member("day")) return null;
@@ -269,7 +279,7 @@ public class SportsScoresService : GLib.Object {
         if (date == null) return null;
         var day = new GLib.DateTime.from_iso8601(date + "T00:00:00Z", null);
         if (day == null) return null;
-        return day.add_days(1).format("%Y%m%d");
+        return day.add_days(offset).format("%Y%m%d");
     }
 
     // Appends games not already present, then re-sorts.

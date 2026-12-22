@@ -85,6 +85,7 @@ namespace Paperboy {
                 db = null;
                 return;
             }
+            SqliteUtils.use_wal(db);
 
             // Create the rss_articles table
             string create_table = """
@@ -519,13 +520,22 @@ namespace Paperboy {
                         "standard::size",
                         GLib.FileQueryInfoFlags.NONE
                     );
-                    return info.get_size();
+                    return info.get_size() + wal_size();
                 }
             } catch (GLib.Error e) {
                 GLib.warning("Failed to get cache size: %s", e.message);
             }
 
             return -1;
+        }
+
+        // Writes not yet moved into the database file (see SqliteUtils.use_wal()).
+        private int64 wal_size() {
+            try {
+                return GLib.File.new_for_path(db_path + "-wal").query_info("standard::size", GLib.FileQueryInfoFlags.NONE).get_size();
+            } catch (GLib.Error e) {
+                return 0;
+            }
         }
 
         /*

@@ -136,9 +136,8 @@ public class LocationDialog : GLib.Object {
         var spinner_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
         spinner_box.set_halign(Gtk.Align.CENTER);
         spinner_box.set_valign(Gtk.Align.CENTER);
-        var spinner = new Gtk.Spinner();
+        var spinner = SpinnerUtils.create();
         var spinner_label = new Gtk.Label(_("Searching..."));
-        spinner.set_halign(Gtk.Align.CENTER);
         spinner_label.set_halign(Gtk.Align.CENTER);
         spinner_box.append(spinner);
         spinner_box.append(spinner_label);
@@ -239,7 +238,6 @@ public class LocationDialog : GLib.Object {
         void on_lookup_resolved(string resolved, string news_query_city) {
             if (!dialog_alive) return;
 
-            if (spinner != null) spinner.stop();
             if (spinner_box != null) spinner_box.hide();
             clear_choices();
 
@@ -302,7 +300,6 @@ public class LocationDialog : GLib.Object {
             last_detected_query = query;
             clear_choices();
             dialog.set_response_enabled("save", false);
-            if (spinner != null) spinner.start();
             if (spinner_box != null) spinner_box.show();
             dialog_alive = true;
             dialog.present(parent);

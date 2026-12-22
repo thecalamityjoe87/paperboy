@@ -20,6 +20,105 @@ using GLib;
 using Cairo;
 
 public class PixbufUtils {
+    // ---- Decoding: every image Paperboy didn't draw itself goes through these ----
+    //
+    // gdk-pixbuf hands images to glycin, whose EXIF reader can panic on real photos (a
+    // podcast cover made from an edited iPhone shot did), and a panic there aborts the
+    // whole app. So a JPEG's EXIF block is dropped before decoding. Nothing in Paperboy
+    // uses EXIF orientation. Safe to call from any thread.
+
+    // Like Gdk.Pixbuf.from_file_at_scale(): -1 leaves a side free, and both -1 keeps
+    // the image's own size.
+    public static Gdk.Pixbuf load_file(string path, int width = -1, int height = -1, bool keep_aspect = true) throws GLib.Error {
+        uint8[] data;
+        GLib.FileUtils.get_data(path, out data);
+        return decode(data, width, height, keep_aspect);
+    }
+
+    // The same, for an image already in memory, e.g. a download.
+    public static Gdk.Pixbuf decode(uint8[] data, int width = -1, int height = -1, bool keep_aspect = true) throws GLib.Error {
+        var loader = new Gdk.PixbufLoader();
+        ulong handler = 0;
+        if (width > 0 || height > 0) {
+            handler = loader.size_prepared.connect((image_width, image_height) => {
+                int w, h;
+                scaled_size(image_width, image_height, width, height, keep_aspect, out w, out h);
+                loader.set_size(w, h);
+            });
+        }
+        try {
+            loader.write(without_exif(data));
+            loader.close();
+        } finally {
+            // The handler holds the loader, which would never be freed otherwise.
+            if (handler != 0) loader.disconnect(handler);
+        }
+        var pixbuf = loader.get_pixbuf();
+        if (pixbuf == null) throw new GLib.IOError.INVALID_DATA("Not an image");
+        return pixbuf;
+    }
+
+    // The size Gdk.Pixbuf.from_file_at_scale() would give.
+    private static void scaled_size(int image_width, int image_height, int width, int height, bool keep_aspect,
+            out int out_width, out int out_height) {
+        double w = image_width, h = image_height;
+        if (keep_aspect) {
+            if (width <= 0) {
+                w = w * height / h;
+                h = height;
+            } else if (height <= 0) {
+                h = h * width / w;
+                w = width;
+            } else if (h * width > w * height) {
+                w = 0.5 + w * height / h;
+                h = height;
+            } else {
+                h = 0.5 + h * width / w;
+                w = width;
+            }
+        } else {
+            if (width > 0) w = width;
+            if (height > 0) h = height;
+        }
+        out_width = int.max((int) w, 1);
+        out_height = int.max((int) h, 1);
+    }
+
+    // A JPEG without its EXIF segments. Anything else, or a JPEG this can't follow, as it is.
+    public static uint8[] without_exif(uint8[] data) {
+        if (data.length < 4 || data[0] != 0xFF || data[1] != 0xD8) return data;
+        var kept = new GLib.ByteArray.sized(data.length);
+        kept.append(data[0:2]);
+        bool dropped = false;
+        int i = 2;
+        while (i + 4 <= data.length && data[i] == 0xFF) {
+            uint8 marker = data[i + 1];
+            // Padding before a marker.
+            if (marker == 0xFF) {
+                i++;
+                continue;
+            }
+            // Start of the image data: nothing after it is EXIF.
+            if (marker == 0xDA) break;
+            // Markers without a length.
+            if (marker == 0x01 || (marker >= 0xD0 && marker <= 0xD7)) {
+                kept.append(data[i:i + 2]);
+                i += 2;
+                continue;
+            }
+            int length = (data[i + 2] << 8) | data[i + 3];
+            if (length < 2 || i + 2 + length > data.length) return data;
+            bool exif = marker == 0xE1 && length >= 8 && data[i + 4] == 'E' && data[i + 5] == 'x'
+                && data[i + 6] == 'i' && data[i + 7] == 'f' && data[i + 8] == 0 && data[i + 9] == 0;
+            if (exif) dropped = true;
+            else kept.append(data[i:i + 2 + length]);
+            i += 2 + length;
+        }
+        if (!dropped) return data;
+        kept.append(data[i:data.length]);
+        return kept.steal();
+    }
+
     // Scales to a square and masks to a circle. border_width, if > 0,
     // strokes a ring around the edge so light/transparent logos don't
     // blend into the page.
@@ -83,12 +182,14 @@ public class PixbufUtils {
     public static Gdk.Pixbuf? load_sidebar_style(string path, int size, bool is_cover, double scale = 1.0) {
         Gdk.Pixbuf image;
         try {
-            int w = 0, h = 0;
-            Gdk.Pixbuf.get_file_info(path, out w, out h);
+            var original = load_file(path);
+            int w = original.get_width(), h = original.get_height();
             // Fit the longer side for a logo, the shorter one for a cover.
             bool fit_width = is_cover ? w <= h : w >= h;
             int fit = (int) (size * scale);
-            image = new Gdk.Pixbuf.from_file_at_scale(path, fit_width ? fit : -1, fit_width ? -1 : fit, true);
+            image = fit_width
+                ? original.scale_simple(fit, int.max((int) ((double) h * fit / w), 1), Gdk.InterpType.BILINEAR)
+                : original.scale_simple(int.max((int) ((double) w * fit / h), 1), fit, Gdk.InterpType.BILINEAR);
         } catch (GLib.Error e) {
             debug("PixbufUtils: can't load %s: %s", path, e.message);
             return null;
@@ -167,11 +268,7 @@ public class PixbufUtils {
         Paperboy.HttpClientUtils.get_default().fetch_bytes(url, null, (response) => {
             if (!response.is_success() || response.body == null) return;
             try {
-                var loader = new Gdk.PixbufLoader();
-                loader.write(response.body.get_data());
-                loader.close();
-                var pixbuf = loader.get_pixbuf();
-                if (pixbuf == null) return;
+                var pixbuf = decode(response.body.get_data());
                 var circular = scale_and_circularize(pixbuf, render_size, LOGO_RENDER_SCALE);
                 if (circular == null) return;
                 image.set_from_paintable(Gdk.Texture.for_pixbuf(circular));
@@ -191,7 +288,7 @@ public class PixbufUtils {
     // touching any widget, so it's safe to run off the main thread.
     public static Gdk.Pixbuf? circular_logo_from_file(string file_path, int display_size) {
         try {
-            var pixbuf = new Gdk.Pixbuf.from_file(file_path);
+            var pixbuf = load_file(file_path);
             return scale_and_circularize(pixbuf, display_size * LOGO_RENDER_SCALE, LOGO_RENDER_SCALE);
         } catch (GLib.Error e) {
             warning("Failed to load logo %s: %s", file_path, e.message);

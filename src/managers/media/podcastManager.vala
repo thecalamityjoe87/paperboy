@@ -45,7 +45,7 @@ namespace Managers {
         private Gee.ArrayList<string>? cached_available_categories = null;
         private Gee.HashSet<string> shown_category_names = new Gee.HashSet<string>();
         private Gtk.Button? show_more_button = null;
-        private Gtk.Spinner? show_more_button_spinner = null;
+        private Adw.Spinner? show_more_button_spinner = null;
         private Gtk.Label? show_more_button_label = null;
 
         // Dedupes shows that appear in more than one category row; reset per prepare_containers() call.
@@ -130,7 +130,6 @@ namespace Managers {
                 || content_view.loading_spinner == null || content_view.loading_label == null) return;
             content_view.loading_label.set_text(_("Loading podcasts..."));
             content_view.loading_container.set_visible(true);
-            content_view.loading_spinner.start();
             // Same spinner widget as LoadingStateManager's, so the same undo when Podcasts ends.
             ViewSession.current().on_close("loading-spinner", () => {
                 if (window != null && window.loading_state != null) window.loading_state.close_spinner();
@@ -144,7 +143,6 @@ namespace Managers {
         private void hide_podcast_spinner() {
             if (content_view == null || content_view.loading_container == null || content_view.loading_spinner == null) return;
             content_view.loading_container.set_visible(false);
-            content_view.loading_spinner.stop();
             if (content_view.podcasts_hero_title != null) content_view.podcasts_hero_title.set_visible(true);
             content_view.hero_container.set_visible(true);
             content_view.category_sections_container.set_visible(true);
@@ -468,13 +466,11 @@ namespace Managers {
             if (loading) {
                 show_more_button_label.set_text(_("Loading..."));
                 show_more_button_spinner.set_visible(true);
-                show_more_button_spinner.start();
                 show_more_button.set_sensitive(false);
                 show_more_button.remove_css_class("suggested-action");
                 show_more_button.add_css_class("loading");
             } else {
                 show_more_button_label.set_text(_("Show More Categories"));
-                show_more_button_spinner.stop();
                 show_more_button_spinner.set_visible(false);
                 show_more_button.set_sensitive(true);
                 show_more_button.remove_css_class("loading");
@@ -501,7 +497,7 @@ namespace Managers {
 
             var button_content = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
             button_content.set_halign(Gtk.Align.CENTER);
-            show_more_button_spinner = new Gtk.Spinner();
+            show_more_button_spinner = SpinnerUtils.create();
             show_more_button_spinner.set_visible(false);
             button_content.append(show_more_button_spinner);
             show_more_button_label = new Gtk.Label(_("Show More Categories"));

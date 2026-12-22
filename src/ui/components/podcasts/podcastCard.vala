@@ -225,7 +225,7 @@ public class PodcastCard : GLib.Object {
     public Gtk.Label add_new_badge(bool visible) {
         var badge = new Gtk.Label(_("New"));
         badge.set_visible(visible);
-        badge.add_css_class("podcast-episode-new-badge");
+        badge.add_css_class("new-badge");
         badge.add_css_class("podcast-card-new-count");
         badge.set_halign(Gtk.Align.END);
         badge.set_valign(Gtk.Align.START);

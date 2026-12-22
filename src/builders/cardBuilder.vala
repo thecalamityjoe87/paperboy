@@ -650,6 +650,14 @@ public class CardBuilder : GLib.Object {
     }
 
     // Eye icon represents that the article has been read/viewed.
+    // "New" in a card's badge slot, where "Read" goes once it's read (see ViewStateManager).
+    public static Gtk.Widget build_new_badge() {
+        var badge = new Gtk.Label(_("New"));
+        badge.add_css_class("new-badge");
+        badge.set_valign(Gtk.Align.CENTER);
+        return badge;
+    }
+
     public static Gtk.Widget build_viewed_badge() {
         var box = new Gtk.Box(Orientation.HORIZONTAL, 4);
         box.add_css_class("viewed-badge");

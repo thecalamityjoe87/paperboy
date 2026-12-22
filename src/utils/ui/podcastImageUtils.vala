@@ -66,12 +66,7 @@ namespace Paperboy {
                 var response = client.fetch_sync(url, options);
                 if (response.status_code != Soup.Status.OK || response.body == null) return null;
 
-                var loader = new Gdk.PixbufLoader();
-                loader.write(response.body.get_data());
-                loader.close();
-                var pixbuf = loader.get_pixbuf();
-                if (pixbuf == null) return null;
-
+                var pixbuf = PixbufUtils.decode(response.body.get_data());
                 var trimmed = trim_uniform_edges(pixbuf);
                 return ImageCache.get_global().get_or_scale_and_crop_pixbuf(cache_key, trimmed, target_w, target_h);
             } catch (GLib.Error e) {

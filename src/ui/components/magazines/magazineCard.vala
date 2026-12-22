@@ -56,7 +56,7 @@ public class MagazineCard : GLib.Object {
 
         if (entry.thumbnail_path != null) {
             try {
-                var pix = new Gdk.Pixbuf.from_file(entry.thumbnail_path);
+                var pix = PixbufUtils.load_file(entry.thumbnail_path);
                 image.set_data<Gdk.Pixbuf>("cover-pixbuf", pix);
                 image.queue_draw();
             } catch (GLib.Error e) {
@@ -297,6 +297,8 @@ public class MagazineCard : GLib.Object {
             menu.append(_("Remove from Library"), "magazine.remove");
             var popover = new Gtk.PopoverMenu.from_model(menu);
             popover.set_parent(r);
+            // Like the other cards' menus (see MenuBuilder).
+            popover.set_has_arrow(false);
             Gdk.Rectangle rect = { (int) x, (int) y, 1, 1 };
             popover.set_pointing_to(rect);
 

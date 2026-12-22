@@ -119,13 +119,15 @@ public class NewsWindow : Adw.ApplicationWindow {
     // Sidebar header refresh button's icon<->spinner Gtk.Stack, toggled by
     // loading_state.fetch_started/fetch_finished once loading_state exists.
     private Gtk.Stack? refresh_stack;
-    private Gtk.Spinner? refresh_spinner;
+    private Adw.Spinner? refresh_spinner;
     // Manager instance for entrance/animation handling
     public Managers.AnimationManager? animation_manager;
     // Manager instance for RSS feed updates
     public FeedUpdateManager? feed_updater;
     private Managers.BreakingNewsWatcher? breaking_news_watcher;
     public Managers.CategoryUpdateManager? category_updater;
+    public Managers.DailyBriefManager? daily_brief;
+    private Managers.DailyBriefPage? daily_brief_page;
     // Manager instance for search with debouncing
     public Managers.SearchManager? search_manager;
 
@@ -306,8 +308,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     // pattern of a reload action becoming its own progress indicator
     // rather than just disabling.
     var refresh_icon = new Gtk.Image.from_icon_name(bundled_icon_name("view-refresh-symbolic"));
-    refresh_spinner = new Gtk.Spinner();
-    refresh_spinner.set_size_request(16, 16);
+    refresh_spinner = SpinnerUtils.create();
     refresh_stack = new Gtk.Stack();
     refresh_stack.add_named(refresh_icon, "icon");
     refresh_stack.add_named(refresh_spinner, "spinner");
@@ -632,11 +633,9 @@ public class NewsWindow : Adw.ApplicationWindow {
     loading_state = new Managers.LoadingStateManager(this);
     loading_state.fetch_started.connect(() => {
         if (refresh_stack != null) refresh_stack.set_visible_child_name("spinner");
-        if (refresh_spinner != null) refresh_spinner.start();
     });
     loading_state.fetch_finished.connect(() => {
         if (refresh_stack != null) refresh_stack.set_visible_child_name("icon");
-        if (refresh_spinner != null) refresh_spinner.stop();
     });
     loading_state.loading_container = content_view.loading_container;
     loading_state.loading_spinner = content_view.loading_spinner;
@@ -809,11 +808,12 @@ public class NewsWindow : Adw.ApplicationWindow {
         });
     }
 
-    // My Feed overlay: wire the "Configure personalization" button to open
-    // preferences directly on the Personalization page.
+    // My Feed and Daily Brief overlay: wire its button to open preferences
+    // directly on the Personalization page.
     if (loading_state.personalized_message_action != null) {
         loading_state.personalized_message_action.clicked.connect(() => {
-            PrefsDialog.show_preferences_dialog(this, true);
+            bool is_brief = prefs.category == Managers.DailyBriefPage.CATEGORY_ID;
+            PrefsDialog.show_preferences_dialog(this, true, false, false, false, is_brief);
         });
     }
 
@@ -951,6 +951,12 @@ public class NewsWindow : Adw.ApplicationWindow {
 
         category_updater = new Managers.CategoryUpdateManager(this);
         if (notification_manager != null) notification_manager.watch_categories(category_updater);
+
+        daily_brief = new Managers.DailyBriefManager(this);
+        daily_brief_page = new Managers.DailyBriefPage(this, content_view, daily_brief, podcast_playback);
+        if (notification_manager != null) notification_manager.watch_daily_brief(daily_brief);
+        daily_brief.unseen_changed.connect(() => { sidebar_manager.update_brief_new_dot(); });
+        sidebar_manager.update_brief_new_dot();
 
         // Create session with timeout (max_conns properties are read-only in libsoup3)
         session = new Soup.Session() {
@@ -1095,6 +1101,7 @@ public class NewsWindow : Adw.ApplicationWindow {
             GLib.Timeout.add_seconds(45, () => {
                 feed_updater.start();
                 if (category_updater != null) category_updater.start();
+                if (daily_brief != null) daily_brief.start();
                 return false; // One-shot
             });
         }
@@ -1514,6 +1521,10 @@ public class NewsWindow : Adw.ApplicationWindow {
         }
         if (prefs.category == "magazines") {
             if (magazine_manager != null) magazine_manager.show();
+            return;
+        }
+        if (prefs.category == Managers.DailyBriefPage.CATEGORY_ID) {
+            if (daily_brief_page != null) daily_brief_page.show();
             return;
         }
 

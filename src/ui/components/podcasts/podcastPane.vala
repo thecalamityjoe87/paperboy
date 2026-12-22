@@ -74,7 +74,7 @@ public class PodcastPane : GLib.Object {
     private Gtk.Label description_label;
     private Gtk.Button subscribe_button;
     private Gtk.Box episode_list_box;
-    private Gtk.Spinner episode_spinner;
+    private Adw.Spinner episode_spinner;
     private Gtk.Label episode_empty_label;
 
     private Paperboy.PodcastShow? current_show = null;
@@ -230,7 +230,6 @@ public class PodcastPane : GLib.Object {
 
         clear_episode_list();
         episode_spinner.set_visible(true);
-        episode_spinner.start();
         episode_empty_label.set_visible(false);
 
         if (show.from_direct_feed && window != null) {
@@ -259,7 +258,6 @@ public class PodcastPane : GLib.Object {
     private void render_episodes(int64 request_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes) {
         if (request_id != open_request_id) return; // superseded by a newer open
 
-        episode_spinner.stop();
         episode_spinner.set_visible(false);
 
         if (episodes.size == 0) {
@@ -435,9 +433,7 @@ public class PodcastPane : GLib.Object {
         episode_scroller.set_child(episode_list_box);
         list_section.append(episode_scroller);
 
-        episode_spinner = new Gtk.Spinner();
-        episode_spinner.set_size_request(24, 24);
-        episode_spinner.set_halign(Gtk.Align.CENTER);
+        episode_spinner = SpinnerUtils.create(24);
         episode_spinner.set_margin_top(20);
         episode_spinner.set_visible(false);
         content_box.append(episode_spinner);
@@ -499,7 +495,7 @@ public class PodcastPane : GLib.Object {
 
         // Shown when new_episodes_changed arrives.
         var new_badge = new Gtk.Label(_("New"));
-        new_badge.add_css_class("podcast-episode-new-badge");
+        new_badge.add_css_class("new-badge");
         new_badge.set_valign(Gtk.Align.CENTER);
         new_badge.set_visible(false);
         title_row.append(new_badge);
