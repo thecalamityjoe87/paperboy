@@ -244,6 +244,43 @@ void test_download_url_for() {
         GLib.CompareOperator.EQ, "https://example.com/2000.jpg");
 }
 
+// --- DownloadWaiters --------------------------------------------------
+
+// Reloading a page while its pictures download: the first visit's download comes in
+// when only the new visit's cards are waiting. It used to be thrown away along with
+// them, so they stayed blank.
+void test_waiters_survive_a_reload() {
+    const string URL = "https://x.example/a.jpg";
+    var waiters = new DownloadWaiters();
+    var new_card = new GLib.Object();
+    assert_true(waiters.add(URL, new GLib.Object(), 1));
+    waiters.remove(URL);                             // the page is cleared to be rebuilt
+    assert_true(waiters.add(URL, new_card, 2));
+
+    assert_true(waiters.wanted_by(URL, 2));
+    assert_cmpint(waiters.pictures_for(URL).size, GLib.CompareOperator.EQ, 1);
+    assert_true(waiters.pictures_for(URL)[0] == new_card);
+}
+
+void test_waiters_from_a_left_page_are_not_wanted() {
+    var waiters = new DownloadWaiters();
+    waiters.add("https://x.example/a.jpg", new GLib.Object(), 1);
+    assert_false(waiters.wanted_by("https://x.example/a.jpg", 2));
+    assert_false(waiters.wanted_by("https://x.example/other.jpg", 1));
+}
+
+void test_waiters_share_one_download() {
+    var waiters = new DownloadWaiters();
+    assert_true(waiters.add("a", new GLib.Object(), 1));
+    // A page that asks for it while it's still on its way needs no second download.
+    assert_false(waiters.add("a", new GLib.Object(), 2));
+    assert_true(waiters.wanted_by("a", 2));
+    assert_cmpint(waiters.pictures_for("a").size, GLib.CompareOperator.EQ, 2);
+    assert_cmpint(waiters.size, GLib.CompareOperator.EQ, 1);
+    waiters.remove("a");
+    assert_cmpint(waiters.pictures_for("a").size, GLib.CompareOperator.EQ, 0);
+}
+
 // --- MetaCache --------------------------------------------------------
 
 // Saved images are found again whether or not the address ends in an extension
@@ -364,6 +401,9 @@ int main(string[] args) {
     GLib.Test.add_func("/image_manager/upgraded_dimension", test_upgraded_dimension);
     GLib.Test.add_func("/image_manager/cache_key", test_cache_key_format);
     GLib.Test.add_func("/image_manager/download_url_for", test_download_url_for);
+    GLib.Test.add_func("/image_manager/waiters_survive_reload", test_waiters_survive_a_reload);
+    GLib.Test.add_func("/image_manager/waiters_from_left_page", test_waiters_from_a_left_page_are_not_wanted);
+    GLib.Test.add_func("/image_manager/waiters_share_download", test_waiters_share_one_download);
     GLib.Test.add_func("/meta_cache/finds_saved_images", test_meta_cache_finds_saved_images);
     GLib.Test.add_func("/pixbuf_utils/without_exif", test_without_exif_drops_only_exif);
     GLib.Test.add_func("/pixbuf_utils/decode_survives_broken_exif", test_decode_survives_broken_exif);

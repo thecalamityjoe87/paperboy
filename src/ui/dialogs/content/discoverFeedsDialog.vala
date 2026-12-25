@@ -46,6 +46,12 @@ public class DiscoverFeedsDialog : GLib.Object {
     };
     private const int TOPICS_WIDTH = 782;
     private const int SHELF_FEEDS = 16;
+    private const int SHELF_SPACING = 24;
+    // On the title, the shelves and their separators, so they all line up.
+    private const int SIDE_PADDING = 16;
+    private const int TITLE_ICON_SIZE = 28;
+    // What CategorySection leaves under its cards for their shadow.
+    private const int CARD_SHADOW_ROOM = 8;
     private const int SEARCH_FEEDS = 40;
 
     private static DiscoverFeedsDialog? current = null;
@@ -58,7 +64,7 @@ public class DiscoverFeedsDialog : GLib.Object {
     private Gtk.DropDown language;
     private Gtk.Label credit = new Gtk.Label(null);
     private Gtk.Stack pages = new Gtk.Stack();
-    private Gtk.Box shelves = new Gtk.Box(Gtk.Orientation.VERTICAL, 24);
+    private Gtk.Box shelves = new Gtk.Box(Gtk.Orientation.VERTICAL, SHELF_SPACING);
     private Gtk.FlowBox results = new Gtk.FlowBox();
     private Gtk.ScrolledWindow results_scroller;
     private Adw.StatusPage status = new Adw.StatusPage();
@@ -96,14 +102,24 @@ public class DiscoverFeedsDialog : GLib.Object {
 
         var topics = new FloatingTopics();
         topics.topic_chosen.connect(search_topic);
-        var browse = new Gtk.Box(Gtk.Orientation.VERTICAL, 24);
+        var browse = new Gtk.Box(Gtk.Orientation.VERTICAL, SHELF_SPACING);
+        // Closer together than the rest of the page: the line belongs to the title.
+        var heading = new Gtk.Box(Gtk.Orientation.VERTICAL, 12);
+        heading.append(build_title());
+        heading.append(new Gtk.Separator(Gtk.Orientation.HORIZONTAL));
+        heading.set_margin_start(SIDE_PADDING);
+        heading.set_margin_end(SIDE_PADDING);
+        browse.append(heading);
         // Keeps the topics toward the center, but gives them all of a narrow window.
         var centered = new Adw.Clamp();
         centered.set_maximum_size(TOPICS_WIDTH);
         centered.set_tightening_threshold(TOPICS_WIDTH);
         centered.set_child(topics);
         browse.append(centered);
-        browse.append(new Gtk.Separator(Gtk.Orientation.HORIZONTAL));
+        // Twice the usual gap below the topics, as there's no line between them.
+        shelves.set_margin_top(SHELF_SPACING);
+        shelves.set_margin_start(SIDE_PADDING);
+        shelves.set_margin_end(SIDE_PADDING);
         browse.append(shelves);
 
         pages.add_named(build_page(browse), "shelves");
@@ -121,6 +137,24 @@ public class DiscoverFeedsDialog : GLib.Object {
         dialog.closed.connect(on_closed);
 
         load_shelves();
+    }
+
+    // The search takes the header bar's place for a title, so it's on the page, like the
+    // main window's.
+    private Gtk.Widget build_title() {
+        var title = new Gtk.Label(dialog.get_title());
+        title.add_css_class("title-1");
+        title.set_xalign(0);
+        title.set_wrap(true);
+        title.set_wrap_mode(Pango.WrapMode.WORD_CHAR);
+
+        // The one it has in the sidebar.
+        var icon = new Gtk.Image.from_icon_name("system-search-symbolic");
+        icon.set_pixel_size(TITLE_ICON_SIZE);
+        var row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
+        row.append(icon);
+        row.append(title);
+        return row;
     }
 
     private static Gtk.ScrolledWindow build_page(Gtk.Widget child) {
@@ -213,11 +247,21 @@ public class DiscoverFeedsDialog : GLib.Object {
     }
 
     private void add_shelf(string id, string title, Gee.List<DiscoveredFeed>? feeds, Gee.Set<string> followed) {
-        if (feeds == null) return;
+        if (feeds == null || feeds.size == 0) return;
+        if (shelves.get_first_child() != null) shelves.append(build_shelf_separator());
         var section = new CategorySection(window, title, "feeds:" + id, true);
         foreach (var feed in feeds) section.row.append(build_card(feed, followed));
         section.wrapper.set_visible(true);
+        // The separator does the spacing here.
+        section.wrapper.set_margin_bottom(0);
         shelves.append(section.wrapper);
+    }
+
+    private static Gtk.Widget build_shelf_separator() {
+        var separator = new Gtk.Separator(Gtk.Orientation.HORIZONTAL);
+        // As much space below the line as the shelf above it leaves over it.
+        separator.set_margin_bottom(CARD_SHADOW_ROOM);
+        return separator;
     }
 
     private void show_credit(FeedDiscoveryService.Origin origin) {

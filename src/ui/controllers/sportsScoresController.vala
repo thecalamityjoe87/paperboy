@@ -209,7 +209,7 @@ public class SportsScoresController : GLib.Object {
         if (win.content_view.highlights_separator != null) win.content_view.highlights_separator.set_visible(false);
         if (win.content_view.league_badge_carousel != null) win.content_view.league_badge_carousel.root.set_visible(false);
         if (win.content_view.hero_scores_separator != null) win.content_view.hero_scores_separator.set_visible(false);
-        if (win.content_view.scores_articles_separator != null) win.content_view.scores_articles_separator.set_visible(false);
+        if (win.content_view.scores_articles_heading != null) win.content_view.scores_articles_heading.set_visible(false);
     }
 
     // Re-schedules itself (rather than a single recurring GLib.Timeout) so
@@ -466,7 +466,7 @@ public class SportsScoresController : GLib.Object {
         container.set_visible(any_section);
         if (win.content_view.league_badge_carousel != null) win.content_view.league_badge_carousel.root.set_visible(any_section);
         if (win.content_view.hero_scores_separator != null) win.content_view.hero_scores_separator.set_visible(any_section);
-        if (win.content_view.scores_articles_separator != null) win.content_view.scores_articles_separator.set_visible(any_section);
+        if (win.content_view.scores_articles_heading != null) win.content_view.scores_articles_heading.set_visible(any_section);
     }
 
     // Shows only the selected league's score-card row/badge, hiding every

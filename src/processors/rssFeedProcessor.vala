@@ -99,6 +99,35 @@ public class RssFeedProcessor {
         return url.replace("&amp;", "&");
     }
 
+    // Takes a <media:thumbnail> or <media:content> picture if there's none yet, or if it's
+    // wider than the last one from the same tag: feeds often list several sizes, smallest
+    // first. Many give no width at all, which mustn't cost the article its picture.
+    private static void consider_media_image(Xml.Node* c, ref string? thumb, ref string? thumb_tag, ref int thumb_width) {
+        if (thumb != null && thumb_tag != c->name) return;
+        string? url = c->get_prop("url");
+        if (url == null || url.length == 0) return;
+        if (c->name == "content" && !is_media_image(c, url)) return;
+        string? width_text = c->get_prop("width");
+        int width = width_text != null ? int.parse(width_text) : -1;
+        if (thumb != null && width <= thumb_width) return;
+        thumb = url.has_prefix("//") ? "https:" + url : url;
+        thumb_tag = c->name;
+        thumb_width = width;
+    }
+
+    // <media:content> can also be video or audio.
+    private static bool is_media_image(Xml.Node* c, string url) {
+        string? type = c->get_prop("type");
+        if (type != null && type.has_prefix("image")) return true;
+        if (c->get_prop("medium") == "image") return true;
+        // Sizes and signatures often follow the file name, as in "photo.jpg?width=700".
+        string path = url.split_set("?#")[0].down();
+        foreach (string extension in new string[] { ".jpg", ".jpeg", ".png", ".webp", ".gif" }) {
+            if (path.has_suffix(extension)) return true;
+        }
+        return url.contains("images.wsj.net/im-");
+    }
+
     public static void parse_rss_and_display(
         string body,
         string source_name,
@@ -172,7 +201,7 @@ public class RssFeedProcessor {
                             // content:encoded / Atom <content>, for the reading-time estimate
                             string? full_html = null;
                             int thumb_width = -1;
-                            bool thumb_is_thumbnail_tag = false;
+                            string? thumb_tag = null;
                             for (Xml.Node* c = it->children; c != null; c = c->next) {
                                 if (c->type != Xml.ElementType.ELEMENT_NODE) continue;
                                 if (c->name == "title") {
@@ -195,51 +224,8 @@ public class RssFeedProcessor {
                                 } else if (c->name == "enclosure") {
                                     // Skip enclosure if we already have media:content (higher quality)
                                     if (thumb == null) thumb = enclosure_image_url(c);
-                                } else if (c->name == "thumbnail" && c->ns != null && c->ns->prefix == "media") {
-                                    // some feeds emit multiple media:thumbnail entries at different resolutions; keep the widest
-                                    if (thumb == null || thumb_is_thumbnail_tag) {
-                                        Xml.Attr* a2 = c->properties;
-                                        string? cand_url = null;
-                                        int cand_width = -1;
-                                        while (a2 != null) {
-                                            if (a2->name == "url") {
-                                                cand_url = a2->children != null ? (string) a2->children->content : null;
-                                            } else if (a2->name == "width") {
-                                                string? wstr = a2->children != null ? (string) a2->children->content : null;
-                                                if (wstr != null) cand_width = int.parse(wstr);
-                                            }
-                                            a2 = a2->next;
-                                        }
-                                        if (cand_url != null && cand_width > thumb_width) {
-                                            thumb = cand_url.has_prefix("//") ? "https:" + cand_url : cand_url;
-                                            thumb_width = cand_width;
-                                            thumb_is_thumbnail_tag = true;
-                                        }
-                                    }
-                                } else if (c->name == "content" && c->ns != null && c->ns->prefix == "media") {
-                                    // Only use media:content if we don't already have a thumbnail
-                                    // (description/content:encoded with srcset can have better resolution)
-                                    if (thumb == null) {
-                                        Xml.Attr* a3 = c->properties;
-                                        string? media_url = null;
-                                        string? media_type = null;
-                                        string? media_medium = null;
-                                        while (a3 != null) {
-                                            if (a3->name == "url") media_url = a3->children != null ? (string) a3->children->content : null;
-                                            else if (a3->name == "type") media_type = a3->children != null ? (string) a3->children->content : null;
-                                            else if (a3->name == "medium") media_medium = a3->children != null ? (string) a3->children->content : null;
-                                            a3 = a3->next;
-                                        }
-                                        if (media_url != null) {
-                                            bool is_image = false;
-                                            if (media_type != null && media_type.has_prefix("image")) is_image = true;
-                                            if (media_medium != null && media_medium == "image") is_image = true;
-                                            string mu_lower = media_url.down();
-                                            if (mu_lower.has_suffix(".jpg") || mu_lower.has_suffix(".jpeg") || mu_lower.has_suffix(".png") || mu_lower.has_suffix(".webp") || mu_lower.has_suffix(".gif")) is_image = true;
-                                            if (!is_image && media_url.contains("images.wsj.net/im-")) is_image = true;
-                                            if (is_image) thumb = media_url.has_prefix("//") ? "https:" + media_url : media_url;
-                                        }
-                                    }
+                                } else if ((c->name == "thumbnail" || c->name == "content") && c->ns != null && c->ns->prefix == "media") {
+                                    consider_media_image(c, ref thumb, ref thumb_tag, ref thumb_width);
                                 } else if (c->name == "description") {
                                     string? desc = c->get_content();
                                     if (desc != null && desc_text == null) {
@@ -374,7 +360,7 @@ public class RssFeedProcessor {
                                 string? item_source = null;
                                 string? item_source_label = null;
                                 int thumb_width = -1;
-                                bool thumb_is_thumbnail_tag = false;
+                                string? thumb_tag = null;
                                 for (Xml.Node* c = it->children; c != null; c = c->next) {
                                     if (c->type != Xml.ElementType.ELEMENT_NODE) continue;
                                     if (c->name == "title") {
@@ -404,51 +390,8 @@ public class RssFeedProcessor {
                                     } else if (c->name == "enclosure") {
                                         // Skip enclosure if we already have media:content (higher quality)
                                         if (thumb == null) thumb = enclosure_image_url(c);
-                                    } else if (c->name == "thumbnail" && c->ns != null && c->ns->prefix == "media") {
-                                        // some feeds emit multiple media:thumbnail entries at different resolutions; keep the widest
-                                        if (thumb == null || thumb_is_thumbnail_tag) {
-                                            Xml.Attr* a2 = c->properties;
-                                            string? cand_url = null;
-                                            int cand_width = -1;
-                                            while (a2 != null) {
-                                                if (a2->name == "url") {
-                                                    cand_url = a2->children != null ? (string) a2->children->content : null;
-                                                } else if (a2->name == "width") {
-                                                    string? wstr = a2->children != null ? (string) a2->children->content : null;
-                                                    if (wstr != null) cand_width = int.parse(wstr);
-                                                }
-                                                a2 = a2->next;
-                                            }
-                                            if (cand_url != null && cand_width > thumb_width) {
-                                                thumb = cand_url.has_prefix("//") ? "https:" + cand_url : cand_url;
-                                                thumb_width = cand_width;
-                                                thumb_is_thumbnail_tag = true;
-                                            }
-                                        }
-                                    } else if (c->name == "content" && c->ns != null && c->ns->prefix == "media") {
-                                        // Only use media:content if we don't already have a thumbnail
-                                        // (description/content:encoded with srcset can have better resolution)
-                                        if (thumb == null) {
-                                            Xml.Attr* a3 = c->properties;
-                                            string? media_url = null;
-                                            string? media_type = null;
-                                            string? media_medium = null;
-                                            while (a3 != null) {
-                                                if (a3->name == "url") media_url = a3->children != null ? (string) a3->children->content : null;
-                                                else if (a3->name == "type") media_type = a3->children != null ? (string) a3->children->content : null;
-                                                else if (a3->name == "medium") media_medium = a3->children != null ? (string) a3->children->content : null;
-                                                a3 = a3->next;
-                                            }
-                                            if (media_url != null) {
-                                                bool is_image = false;
-                                                if (media_type != null && media_type.has_prefix("image")) is_image = true;
-                                                if (media_medium != null && media_medium == "image") is_image = true;
-                                                string mu_lower = media_url.down();
-                                                if (mu_lower.has_suffix(".jpg") || mu_lower.has_suffix(".jpeg") || mu_lower.has_suffix(".png") || mu_lower.has_suffix(".webp") || mu_lower.has_suffix(".gif")) is_image = true;
-                                                if (!is_image && media_url.contains("images.wsj.net/im-")) is_image = true;
-                                                if (is_image) thumb = media_url.has_prefix("//") ? "https:" + media_url : media_url;
-                                            }
-                                        }
+                                    } else if ((c->name == "thumbnail" || c->name == "content") && c->ns != null && c->ns->prefix == "media") {
+                                        consider_media_image(c, ref thumb, ref thumb_tag, ref thumb_width);
                                     } else if (c->name == "description") {
                                         string? desc = c->get_content();
                                         if (desc != null && desc_text == null) {

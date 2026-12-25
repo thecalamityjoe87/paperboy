@@ -72,10 +72,10 @@ public class ContentView : GLib.Object {
     public Gtk.Box highlights_container;
     public LeagueBadgeCarousel league_badge_carousel;
     public Gtk.Separator hero_scores_separator;
-    public Gtk.Separator scores_articles_separator;
+    public Gtk.Box scores_articles_heading;
     public Gtk.Box stocks_ticker_container;
     public Gtk.Separator hero_stocks_separator;
-    public Gtk.Separator stocks_articles_separator;
+    public Gtk.Box stocks_articles_heading;
     public Gtk.Separator hero_frontpage_separator;
     public Gtk.Box category_icon_holder;
     public Gtk.Label category_label;
@@ -478,12 +478,8 @@ public class ContentView : GLib.Object {
         highlights_container.set_visible(false);
         main_content_container.append(highlights_container);
 
-        scores_articles_separator = new Gtk.Separator(Gtk.Orientation.HORIZONTAL);
-        scores_articles_separator.add_css_class("section-divider");
-        scores_articles_separator.set_margin_top(14);
-        scores_articles_separator.set_margin_bottom(14);
-        scores_articles_separator.set_visible(false);
-        main_content_container.append(scores_articles_separator);
+        scores_articles_heading = build_articles_heading();
+        main_content_container.append(scores_articles_heading);
 
         // Stocks ticker (Business category only): same additive pattern as
         // the Sports scores container above, owned entirely by
@@ -491,7 +487,8 @@ public class ContentView : GLib.Object {
         hero_stocks_separator = new Gtk.Separator(Gtk.Orientation.HORIZONTAL);
         hero_stocks_separator.add_css_class("section-divider");
         hero_stocks_separator.set_margin_top(14);
-        hero_stocks_separator.set_margin_bottom(14);
+        // Its title is as far below it as the Highlights and More Stories ones are.
+        hero_stocks_separator.set_margin_bottom(20);
         hero_stocks_separator.set_visible(false);
         main_content_container.append(hero_stocks_separator);
 
@@ -501,12 +498,8 @@ public class ContentView : GLib.Object {
         stocks_ticker_container.set_visible(false);
         main_content_container.append(stocks_ticker_container);
 
-        stocks_articles_separator = new Gtk.Separator(Gtk.Orientation.HORIZONTAL);
-        stocks_articles_separator.add_css_class("section-divider");
-        stocks_articles_separator.set_margin_top(14);
-        stocks_articles_separator.set_margin_bottom(14);
-        stocks_articles_separator.set_visible(false);
-        main_content_container.append(stocks_articles_separator);
+        stocks_articles_heading = build_articles_heading();
+        main_content_container.append(stocks_articles_heading);
 
         // Article grid - a real grid (FlowBox) so cards line up into even rows
         // and columns with consistent gutters, instead of independently
@@ -558,7 +551,7 @@ public class ContentView : GLib.Object {
 
         main_content_container.append(podcast_search_flow);
 
-        // Same faint divider as hero_scores_separator/scores_articles_separator,
+        // Same faint divider as hero_scores_separator/scores_articles_heading,
         // shown only alongside category_sections_container (see LayoutManager's
         // prepare_category_sections/teardown_category_sections) so it never
         // shows for the other views that use the flat columns_row instead.
@@ -1055,14 +1048,38 @@ public class ContentView : GLib.Object {
         if (highlights_separator != null) highlights_separator.set_visible(false);
         if (league_badge_carousel != null) league_badge_carousel.root.set_visible(false);
         if (hero_scores_separator != null) hero_scores_separator.set_visible(false);
-        if (scores_articles_separator != null) scores_articles_separator.set_visible(false);
+        if (scores_articles_heading != null) scores_articles_heading.set_visible(false);
 
         if (stocks_ticker_container != null) stocks_ticker_container.set_visible(false);
         if (hero_stocks_separator != null) hero_stocks_separator.set_visible(false);
-        if (stocks_articles_separator != null) stocks_articles_separator.set_visible(false);
+        if (stocks_articles_heading != null) stocks_articles_heading.set_visible(false);
 
         hide_load_more_button();
         remove_end_of_feed_message();
+    }
+
+    // A divider and a "More Stories" title, marking where the articles start below the
+    // Sports and Business cards. Hidden until there are some of those. The title looks
+    // like CategorySection's, and is as far from its cards.
+    private static Gtk.Box build_articles_heading() {
+        var separator = new Gtk.Separator(Gtk.Orientation.HORIZONTAL);
+        separator.add_css_class("section-divider");
+
+        var title = new Gtk.Label("");
+        title.set_xalign(0);
+        title.add_css_class("caption");
+        title.set_markup("<span size='18000'><b>%s</b></span>".printf(GLib.Markup.escape_text(_("More Stories").up())));
+
+        // As far apart as highlights_separator and its title: that one's 20px margin, plus
+        // main_content_container's own 12px between its children.
+        var heading = new Gtk.Box(Gtk.Orientation.VERTICAL, 32);
+        heading.append(separator);
+        heading.append(title);
+        heading.set_margin_top(14);
+        // With those 12px, the 20px CategorySection leaves between its title and cards.
+        heading.set_margin_bottom(8);
+        heading.set_visible(false);
+        return heading;
     }
 
     private void clear_and_hide_box(Gtk.Box? box) {

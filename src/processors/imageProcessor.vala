@@ -53,6 +53,15 @@ namespace Tools {
 			}
 		}
 
+	// Whether an address is for one of the invisible images that count readers. It has to be
+	// named as one: just having "pixel" in it could be a photo of a Google Pixel phone.
+	public static bool is_tracking_pixel(string url) {
+		string address = url.split_set("?#")[0].down();
+		return /^(https?:)?\/\/(pixels?|track|tracker|tracking)\./.match(address)
+			|| /\/(pixels?|track|tracker|tracking)\//.match(address)
+			|| /\/(pixels?|tracking|1x1|([^\/]*[-_])?(rss|feed|track|tracking)[-_]?pixel)\.[a-z]+$/.match(address);
+	}
+
 	// Extract image URL from an HTML snippet (like RSS description or content:encoded).
 	// Strategy: Collect candidates from both <a href> and <img src>, then pick the best one
 	// This handles cases like TechPowerUp where high-res images are in <a href> and low-res in <img src>
@@ -73,7 +82,7 @@ namespace Tools {
 				
 				string href_lower = href_url.down();
 				// Only accept if it's not tracking/thumbnail and looks valid
-				bool is_tracking = href_lower.contains("tracking") || href_lower.contains("pixel") || href_lower.contains("1x1");
+				bool is_tracking = is_tracking_pixel(href_url);
 				bool is_thumbnail = href_lower.contains("_thm.") || href_lower.contains("/thumb/") || href_lower.contains("/thumbnail/");
 				
 				if (!is_tracking && !is_thumbnail && href_url.length >= 20 && (href_url.has_prefix("http") || href_url.has_prefix("https:"))) {
@@ -128,11 +137,10 @@ namespace Tools {
 					continue;
 				}
 
-				bool is_tracking_pixel = img_url_lower.contains("tracking") || img_url_lower.contains("pixel") || img_url_lower.contains("1x1");
 				bool is_thumbnail = img_url_lower.contains("_thm.") || img_url_lower.contains("/thumb/") || img_url_lower.contains("/thumbnail/");
 				bool looks_like_image = img_url_lower.contains("jpg") || img_url_lower.contains("jpeg") || img_url_lower.contains("png") || img_url_lower.contains("webp") || img_url_lower.contains("gif");
 
-				if (!is_tracking_pixel && looks_like_image && (img_url.has_prefix("http") || img_url.has_prefix("https:"))) {
+				if (!is_tracking_pixel(img_url) && looks_like_image && (img_url.has_prefix("http") || img_url.has_prefix("https:"))) {
 					// Srcset has highest priority - return immediately
 					if (attr_name.has_suffix("srcset")) {
 						if (GLib.Environment.get_variable("PAPERBOY_DEBUG") != null) {

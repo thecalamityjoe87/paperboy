@@ -49,7 +49,7 @@
 
 /* Faint divider between the hero and Sports score sections, and between
    the score sections and the article grid below (see ContentView's
-   hero_scores_separator/scores_articles_separator). */
+   hero_scores_separator/scores_articles_heading). */
 .section-divider {
     min-height: 1px;
     background-color: alpha(@borders, 0.7);
