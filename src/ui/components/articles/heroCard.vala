@@ -271,6 +271,11 @@ public class HeroCard : GLib.Object {
     // Show (or update, or clear) the snippet line under the title. Called
     // once ArticleSnippetService resolves, since fetching it is an async
     // network request rather than something available at construction time.
+    // Whether the card is in the window, so set_snippet() will take.
+    public bool is_live() {
+        return title_box.get_root() != null;
+    }
+
     public void set_snippet(string? text) {
         // The snippet resolves asynchronously (a network fetch), so by the
         // time it arrives this card may already have been torn down (e.g.

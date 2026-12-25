@@ -61,33 +61,6 @@ namespace Managers {
         }
     }
 
-    // Drives one of the widget's four margins, clamped >= 0.
-    public enum BounceEdge { TOP, BOTTOM, START, END }
-    private class BounceMarginAdapter : GLib.Object {
-        public double offset { get; set; }
-        private weak Gtk.Widget? widget;
-        private BounceEdge edge;
-
-        public BounceMarginAdapter(Gtk.Widget w, BounceEdge edge) {
-            GLib.Object();
-            widget = w;
-            this.edge = edge;
-            this.notify.connect((o, pspec) => {
-                if (pspec.get_name() == "offset") {
-                    int m = (int) Math.round(double.max(0.0, this.offset));
-                    if (widget != null) {
-                        switch (this.edge) {
-                            case BounceEdge.TOP: widget.set_margin_top(m); break;
-                            case BounceEdge.BOTTOM: widget.set_margin_bottom(m); break;
-                            case BounceEdge.START: widget.set_margin_start(m); break;
-                            case BounceEdge.END: widget.set_margin_end(m); break;
-                        }
-                    }
-                }
-            });
-        }
-    }
-
     // Drives the save ribbon's Y position within its own Gtk.Fixed (see
     // CardBuilder.build_save_ribbon) - a Gtk.Fixed instead of a margin,
     // since GTK's layout system can't reconcile a negative margin against
@@ -428,9 +401,35 @@ namespace Managers {
             anim.play();
         }
 
+        // Ends every card fade-in at once, fully shown: for a page being left, whose
+        // picture should be the finished page.
+        public void finish_entrances() {
+            var running = new Gee.ArrayList<Adw.Animation>();
+            foreach (var obj in active_entrance_animations) {
+                var anim = obj as Adw.Animation;
+                if (anim != null) running.add(anim);
+            }
+            // Copied first: a finished animation takes itself off the list.
+            foreach (var anim in running) anim.skip();
+        }
+
+        // Off while Back or Forward puts a page back: its cards show as they were,
+        // without fading in again (NavigationManager).
+        public bool skip_entrances = false;
+
+        private static void show_card_now(Gtk.Widget widget) {
+            widget.set_visible(true);
+            widget.set_margin_top(0);
+            widget.set_opacity(1.0);
+        }
+
         // Opacity-only fade - margin-top forced a relayout every frame.
         public void animate_card_entrance(Gtk.Widget widget, uint delay_ms) {
             if (widget == null) return;
+            if (skip_entrances) {
+                show_card_now(widget);
+                return;
+            }
 
             widget.set_visible(true);
             widget.set_margin_top(0);
@@ -464,6 +463,10 @@ namespace Managers {
             var live = new Gee.ArrayList<Gtk.Widget>();
             foreach (var w in widgets) {
                 if (w == null) continue;
+                if (skip_entrances) {
+                    show_card_now(w);
+                    continue;
+                }
                 w.set_visible(true);
                 w.set_margin_top(0);
                 w.set_opacity(0.0);
@@ -485,37 +488,6 @@ namespace Managers {
             anim.done.connect(() => {
                 active_entrance_animations.remove(a);
                 active_entrance_animations.remove(t);
-            });
-
-            anim.play();
-        }
-
-        // Rubber-band edge bounce, guarded per-widget for concurrent rows.
-        private Gee.HashSet<Gtk.Widget> bouncing_widgets = new Gee.HashSet<Gtk.Widget>();
-        public void bounce_scroll_edge(Gtk.Widget content, BounceEdge edge, double velocity) {
-            if (content == null || bouncing_widgets.contains(content)) return;
-            bouncing_widgets.add(content);
-
-            var adapter = new BounceMarginAdapter(content, edge);
-            var target = new Adw.PropertyAnimationTarget((GLib.Object) adapter, "offset");
-            var spring_params = new Adw.SpringParams(0.7, 1.0, 160.0);
-            var anim = new Adw.SpringAnimation(content, 0.0, 0.0, spring_params, target);
-            // Floor + ceiling so even a gentle tick reads as a visible bounce.
-            anim.set_initial_velocity(double.min(double.max(Math.fabs(velocity), 400.0), 900.0));
-
-            active_entrance_animations.add(adapter);
-            active_entrance_animations.add(target);
-            active_entrance_animations.add(anim);
-            // Unowned - see animate_card_entrance().
-            unowned Adw.SpringAnimation a = anim;
-            unowned Adw.PropertyAnimationTarget t = target;
-            unowned BounceMarginAdapter ad = adapter;
-            unowned Gtk.Widget c = content;
-            anim.done.connect(() => {
-                active_entrance_animations.remove(a);
-                active_entrance_animations.remove(t);
-                active_entrance_animations.remove(ad);
-                bouncing_widgets.remove(c);
             });
 
             anim.play();

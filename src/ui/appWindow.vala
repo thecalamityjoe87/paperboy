@@ -29,6 +29,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     public Managers.LayoutManager layout_manager;
     // Article management is handled by ArticleManager
     public Managers.ArticleManager article_manager;
+    public Managers.NavigationManager navigation;
     // Hero container reference for responsive sizing
     private Gtk.Box hero_container;
     // Settings for persistent window geometry
@@ -202,6 +203,7 @@ public class NewsWindow : Adw.ApplicationWindow {
         category_manager = new CategoryManager(prefs, source_manager);
         // Initialize ArticleManager early (before any article-related code)
         article_manager = new Managers.ArticleManager(this);
+        navigation = new Managers.NavigationManager(this, prefs.category ?? "frontpage");
         // Initialize SearchManager for client-side article filtering
         search_manager = new Managers.SearchManager(this);
 
@@ -357,6 +359,18 @@ public class NewsWindow : Adw.ApplicationWindow {
     sidebar_toggle.set_tooltip_text(_("Toggle Sidebar"));
     content_header.pack_start(sidebar_toggle);
 
+    // Back and Forward between pages, like a browser's.
+    var back_button = new Gtk.Button.from_icon_name(bundled_icon_name("go-previous-symbolic"));
+    back_button.add_css_class("flat");
+    back_button.set_tooltip_text(_("Back"));
+    var forward_button = new Gtk.Button.from_icon_name(bundled_icon_name("go-next-symbolic"));
+    forward_button.add_css_class("flat");
+    forward_button.set_tooltip_text(_("Forward"));
+    content_header.pack_start(back_button);
+    content_header.pack_start(forward_button);
+    navigation.attach_buttons(back_button, forward_button);
+    navigation.attach_shortcuts();
+
     // Search bar in the center
     var search_container = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
 
@@ -501,6 +515,7 @@ public class NewsWindow : Adw.ApplicationWindow {
         // can push it tall enough to be mid-scroll when you tap a "Go to"
         // button, but this applies to every category switch.
         if (content_view != null && content_view.main_scrolled != null) {
+            content_view.forget_user_scroll();
             content_view.main_scrolled.get_vadjustment().set_value(0);
         }
 
@@ -695,7 +710,10 @@ public class NewsWindow : Adw.ApplicationWindow {
 
     // Wrap content in a NavigationView so we can slide in a preview page
     nav_view = new Adw.NavigationView();
-    var main_page = new Adw.NavigationPage(content_view.main_scroll_overlay, "Main");
+    // Swiping the page area goes Back and Forward (NavigationManager).
+    var page_swipe = new PageSwipeArea(content_view.main_scroll_overlay);
+    navigation.attach_swipe(page_swipe);
+    var main_page = new Adw.NavigationPage(page_swipe, "Main");
     nav_view.push(main_page);
 
     // Create a root overlay that wraps the NavigationView so we can
@@ -831,6 +849,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     // Create the in-app article sheet overlay (WebKit-based) and add it
     this.article_sheet = new ArticleSheet(this);
     root_overlay.add_overlay(this.article_sheet.get_widget());
+    this.article_sheet.enable_article_navigation();
 
     // Podcast detail pane: slides up from the bottom edge of the content
     // view specifically (full width of this column, not the whole window

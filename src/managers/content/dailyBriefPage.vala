@@ -350,8 +350,8 @@ namespace Managers {
             var footer = new Gtk.Box(Gtk.Orientation.VERTICAL, 8);
             footer.add_css_class("brief-footer");
 
-            var check = new Gtk.Image.from_icon_name("io.github.thecalamityjoe87.Paperboy-check-bold-symbolic");
-            check.set_pixel_size(20);
+            // Through CheckIconUtils, which makes sure the bundled icon can be found.
+            var check = CheckIconUtils.new_image(20, true);
             check.set_halign(Gtk.Align.CENTER);
             check.add_css_class("brief-done");
             footer.append(check);

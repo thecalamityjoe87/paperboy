@@ -1,5 +1,5 @@
 project('paperboy', 'vala',
-  version : '0.16.1b',
+  version : '0.16.2b',
   meson_version : '>=0.59.0'
 )
 
@@ -122,6 +122,7 @@ paperboy_core = static_library('paperboy-core', [
 
     # Managers
     'src/managers/content/articleManager.vala',
+    'src/managers/content/articleSequence.vala',
     'src/managers/content/placementManager.vala',
     'src/managers/content/categoryManager.vala',
     'src/managers/content/feedUpdateManager.vala',
@@ -147,6 +148,10 @@ paperboy_core = static_library('paperboy-core', [
     'src/managers/ui/toastManager.vala',
     'src/managers/ui/trayManager.vala',
     'src/managers/ui/viewStateManager.vala',
+    'src/managers/ui/navigationHistory.vala',
+    'src/managers/ui/navigationManager.vala',
+    'src/ui/components/common/pageSwipeArea.vala',
+    'src/ui/components/common/overscrollBin.vala',
 
     # Services
     'src/services/articles/articleExtractorService.vala',
@@ -299,6 +304,12 @@ executable('paperboy', 'src/main.vala',
 
 # Developer tool, only built when asked for: ninja -C build brief-probe
 executable('brief-probe', 'tools/brief_probe.vala',
+  dependencies : paperboy_core_dep,
+  build_by_default : false,
+)
+
+# Developer tool, only built when asked for: ninja -C build reader-probe
+executable('reader-probe', 'tools/reader_probe.vala',
   dependencies : paperboy_core_dep,
   build_by_default : false,
 )

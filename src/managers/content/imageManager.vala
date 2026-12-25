@@ -273,7 +273,37 @@ public class ImageManager : GLib.Object {
         return window.image_cache ?? ImageCache.get_global();
     }
 
+    // While Back or Forward puts a page back: its pictures still loading, so it
+    // isn't shown until the ones in view are in (NavigationManager). Null otherwise.
+    public Gee.HashSet<Gtk.Picture>? restore_waits = null;
+    // While Back or Forward rebuilds a page: the images its cards showed when you
+    // left, by image URL, given straight back instead of loaded again. Null otherwise.
+    public Gee.HashMap<string, Gdk.Paintable>? replay_pictures = null;
+    private const string IMAGE_URL_KEY = "paperboy-image-url";
+
+    // Every picture asked to show an image since the page began, so the images
+    // can be kept when you leave it (NavigationManager). Emptied as a page begins.
+    private Gee.ArrayList<Gtk.Picture> page_pictures = new Gee.ArrayList<Gtk.Picture>();
+
+    public void forget_page_pictures() {
+        page_pictures.clear();
+    }
+
+    // The images the page's pictures are showing, by image URL, the largest of each.
+    public Gee.HashMap<string, Gdk.Paintable>? capture_page_pictures() {
+        var pictures = new Gee.HashMap<string, Gdk.Paintable>();
+        foreach (var pic in page_pictures) {
+            string? url = pic.get_data<string>(IMAGE_URL_KEY);
+            var paintable = pic.get_paintable();
+            if (url == null || paintable == null) continue;
+            var had = pictures.get(url);
+            if (had == null || paintable.get_intrinsic_width() > had.get_intrinsic_width()) pictures.set(url, paintable);
+        }
+        return pictures.size > 0 ? pictures : null;
+    }
+
     private void notify_loaded(Gtk.Picture pic) {
+        if (restore_waits != null) restore_waits.remove(pic);
         if (window.loading_state != null) window.loading_state.on_image_loaded(pic);
     }
 
@@ -448,6 +478,14 @@ public class ImageManager : GLib.Object {
     // ignore_fetch_context: for images not tied to the current view (e.g. the
     // podcast player cover), so a view switch doesn't discard them.
     public void load_image_async(Gtk.Picture image, string url, int target_w, int target_h, bool force = false, bool ignore_fetch_context = false) {
+        if (image.get_data<string>(IMAGE_URL_KEY) == null) page_pictures.add(image);
+        image.set_data<string>(IMAGE_URL_KEY, url);
+        var kept = replay_pictures != null ? replay_pictures.get(url) : null;
+        if (kept != null) {
+            image.set_paintable(kept);
+            notify_loaded(image);
+            return;
+        }
         if (!force && !image.get_visible()) {
             remember_requested_size(url, target_w, target_h);
             deferred_downloads.set(image, new DeferredRequest(url, target_w, target_h, ignore_fetch_context));
@@ -488,6 +526,7 @@ public class ImageManager : GLib.Object {
                 job.img_cache = window.image_cache;
                 job.ignore_fetch_context = ignore_fetch_context;
                 try {
+                    if (restore_waits != null) restore_waits.add(image);
                     cached_load_pool.add(job);
                 } catch (GLib.ThreadError e) {
                     warning("Failed to queue cached image load: %s", e.message);
@@ -503,6 +542,7 @@ public class ImageManager : GLib.Object {
     // Adds `image` to the waiters for `url`, starting a download if none is
     // in flight.
     private void network_fallback(Gtk.Picture image, string url, int target_w, int target_h, bool ignore_fetch_context = false) {
+        if (restore_waits != null) restore_waits.add(image);
         // pending_downloads is main-thread only, so this lock is defensive.
         // try/finally keeps the early return from leaving it locked.
         download_mutex.lock();

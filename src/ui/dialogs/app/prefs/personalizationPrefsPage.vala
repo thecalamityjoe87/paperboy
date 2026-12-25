@@ -462,15 +462,6 @@ public class PersonalizationPrefsPage : Adw.PreferencesPage {
         var group = new Adw.PreferencesGroup();
         group.set_title(_("Reading"));
 
-        var reader_view_row = new Adw.SwitchRow();
-        reader_view_row.set_title(_("Open articles in reader view"));
-        reader_view_row.set_subtitle(_("Show an extracted, distraction-free view of the article text instead of the full webpage by default. You can still switch views per article."));
-        reader_view_row.set_active(prefs.reader_view_enabled);
-        reader_view_row.notify["active"].connect(() => {
-            prefs.reader_view_enabled = reader_view_row.get_active();
-        });
-        group.add(reader_view_row);
-
         var article_click_row = new Adw.SwitchRow();
         article_click_row.set_title(_("Clicking an article opens reader view directly"));
         article_click_row.set_subtitle(_("Skip the preview pane and jump straight into reader view when you click an article card"));

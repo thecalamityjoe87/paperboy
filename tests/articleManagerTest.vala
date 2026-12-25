@@ -239,6 +239,43 @@ void test_carousel_accepts() {
     assert_false(ArticleManager.carousel_accepts_for("general", "rssfeed:https://x/feed", false, true, null, null));
 }
 
+// --- ArticleSequence (the reader's Previous and Next) ----------------------
+
+void test_sequence_steps_in_placement_order() {
+    var seq = new ArticleSequence<string>();
+    foreach (string t in new string[] { "a", "b", "c" }) seq.add(t, t.up());
+    assert_cmpstr(seq.adjacent("b", -1), GLib.CompareOperator.EQ, "A");
+    assert_cmpstr(seq.adjacent("b", 1), GLib.CompareOperator.EQ, "C");
+    // Nothing past either end.
+    assert_null(seq.adjacent("a", -1));
+    assert_null(seq.adjacent("c", 1));
+    // An article opened from elsewhere has no neighbors.
+    assert_null(seq.adjacent("missing", 1));
+}
+
+void test_sequence_keeps_first_copy() {
+    var seq = new ArticleSequence<string>();
+    assert_true(seq.add("a", "first"));
+    seq.add("b", "B");
+    // My Feed shows an article twice: the second card doesn't move or replace it.
+    assert_false(seq.add("a", "second"));
+    assert_cmpint(seq.size, GLib.CompareOperator.EQ, 2);
+    assert_cmpstr(seq.adjacent("b", -1), GLib.CompareOperator.EQ, "first");
+}
+
+void test_sequence_clear_signals_once() {
+    var seq = new ArticleSequence<string>();
+    int changes = 0;
+    seq.changed.connect(() => { changes++; });
+    seq.add("a", "A");
+    seq.add("a", "A");
+    seq.clear();
+    seq.clear();
+    assert_cmpint(changes, GLib.CompareOperator.EQ, 2);
+    assert_cmpint(seq.size, GLib.CompareOperator.EQ, 0);
+    assert_null(seq.adjacent("a", 1));
+}
+
 int main(string[] args) {
     GLib.Test.init(ref args);
     GLib.Test.add_func("/article/overflow/counts", test_overflow_counts_per_key);
@@ -259,5 +296,8 @@ int main(string[] args) {
     GLib.Test.add_func("/article/rules/view_allows", test_view_allows);
     GLib.Test.add_func("/article/rules/hero_slot", test_takes_hero_slot);
     GLib.Test.add_func("/article/rules/carousel", test_carousel_accepts);
+    GLib.Test.add_func("/article/sequence/order", test_sequence_steps_in_placement_order);
+    GLib.Test.add_func("/article/sequence/duplicates", test_sequence_keeps_first_copy);
+    GLib.Test.add_func("/article/sequence/clear", test_sequence_clear_signals_once);
     return GLib.Test.run();
 }

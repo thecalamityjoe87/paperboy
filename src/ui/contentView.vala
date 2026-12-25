@@ -31,6 +31,7 @@ public class ContentView : GLib.Object {
     // into the window (see appWindow.vala's Adw.NavigationPage).
     public Gtk.Overlay main_scroll_overlay;
     public Gtk.Box content_area;
+    private OverscrollBin main_overscroll;
     public Gtk.Box content_box;
     // Limits how wide a page gets (see set_page_width()).
     private Adw.Clamp content_clamp;
@@ -200,18 +201,13 @@ public class ContentView : GLib.Object {
 
         rss_podcast_button = new Gtk.Button();
         var podcast_button_content = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
-        string[] podcast_candidates = {
-            "icons/symbolic/podcast-mono-white.svg",
-            "icons/podcast-mono-white.svg"
-        };
-        string? podcast_icon_path = null;
-        foreach (var c in podcast_candidates) {
-            podcast_icon_path = DataPathsUtils.find_data_file(c);
-            if (podcast_icon_path != null) break;
-        }
+        // Symbolic (by its "-symbolic.svg" name), so GTK draws it in the button's
+        // text color: white on the blue "Add podcast", dark on the plain "Subscribed".
+        string? podcast_icon_path = DataPathsUtils.find_data_file("icons/symbolic/podcast-symbolic.svg");
         if (podcast_icon_path != null) {
-            var img = new Gtk.Image();
-            img.set_from_file(podcast_icon_path);
+            // At 2x: not on screen yet, the button can't say its scale, and 2x stays sharp on either.
+            var icon = new Gtk.IconPaintable.for_file(GLib.File.new_for_path(podcast_icon_path), 16, 2);
+            var img = new Gtk.Image.from_paintable(icon);
             img.set_pixel_size(16);
             podcast_button_content.append(img);
         }
@@ -776,7 +772,8 @@ public class ContentView : GLib.Object {
         content_clamp.set_child(content_box);
         set_page_width(0);
         content_area.append(content_clamp);
-        main_scrolled.set_child(content_area);
+        // The rubber band at the top and bottom of the page.
+        main_overscroll = new OverscrollBin(main_scrolled, content_area, Gtk.Orientation.VERTICAL);
         // Don't jump to whichever widget regains focus (e.g. when a dialog closes).
         var main_viewport = main_scrolled.get_child() as Gtk.Viewport;
         if (main_viewport != null) main_viewport.set_scroll_to_focus(false);
@@ -887,45 +884,15 @@ public class ContentView : GLib.Object {
         bottom_fade.set_visible(adj.get_value() < adj.get_upper() - adj.get_page_size() - 1.0);
     }
     
+    // The page is about to be moved for you: whatever you were scrolling is over,
+    // so it doesn't bounce off an edge it's moved to.
+    public void forget_user_scroll() {
+        if (main_overscroll != null) main_overscroll.forget_input();
+    }
+
     public void set_window(NewsWindow win) {
         window = win;
         if (league_badge_carousel != null) league_badge_carousel.set_window(win);
-
-        // Rubber-band bounce past the top/bottom - tied to value_changed
-        // since kinetic scrolls coast to the edge over several frames.
-        var vadj = main_scrolled.get_vadjustment();
-        bool was_at_top = vadj.get_value() <= vadj.get_lower() + 0.5;
-        bool was_at_bottom = vadj.get_value() >= vadj.get_upper() - vadj.get_page_size() - 0.5;
-        vadj.value_changed.connect(() => {
-            bool at_top = vadj.get_value() <= vadj.get_lower() + 0.5;
-            bool at_bottom = vadj.get_value() >= vadj.get_upper() - vadj.get_page_size() - 0.5;
-            if (window != null && window.animation_manager != null) {
-                if (at_top && !was_at_top) {
-                    window.animation_manager.bounce_scroll_edge(content_area, Managers.BounceEdge.TOP, 500.0);
-                }
-                if (at_bottom && !was_at_bottom) {
-                    window.animation_manager.bounce_scroll_edge(content_area, Managers.BounceEdge.BOTTOM, 500.0);
-                }
-            }
-            was_at_top = at_top;
-            was_at_bottom = at_bottom;
-        });
-
-        // Catches continued overscroll once already pinned (value_changed alone can't).
-        var scroll_controller = new Gtk.EventControllerScroll(Gtk.EventControllerScrollFlags.VERTICAL);
-        scroll_controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE);
-        main_scrolled.add_controller(scroll_controller);
-        scroll_controller.scroll.connect((dx, dy) => {
-            if (window == null || window.animation_manager == null) return false;
-            bool at_top = vadj.get_value() <= vadj.get_lower() + 0.5;
-            bool at_bottom = vadj.get_value() >= vadj.get_upper() - vadj.get_page_size() - 0.5;
-            if (dy < 0 && at_top) {
-                window.animation_manager.bounce_scroll_edge(content_area, Managers.BounceEdge.TOP, 500.0);
-            } else if (dy > 0 && at_bottom) {
-                window.animation_manager.bounce_scroll_edge(content_area, Managers.BounceEdge.BOTTOM, 500.0);
-            }
-            return false;
-        });
     }
 
     // Load more button UI handlers (called by ArticleManager signals)

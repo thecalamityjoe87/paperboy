@@ -66,6 +66,21 @@ namespace Managers {
         public bool featured_used = false;
 
         private bool load_more_button_visible = false;
+        // Times "Load more" was pressed on this page, so Back can bring the same cards back.
+        public int load_more_presses { get; private set; default = 0; }
+        // Every article given to this page, in order, for Back to show again (NavigationManager).
+        private Gee.ArrayList<RecordedArticle> page_record = new Gee.ArrayList<RecordedArticle>();
+
+        public Gee.ArrayList<RecordedArticle> copy_page_record() {
+            var copy = new Gee.ArrayList<RecordedArticle>();
+            copy.add_all(page_record);
+            return copy;
+        }
+
+        // The button is showing and there's more to place.
+        public bool can_load_more {
+            get { return load_more_button_visible && overflow.size > 0; }
+        }
         // Batches overflow reveals into one pass per idle.
         private bool reveal_pending = false;
 
@@ -100,6 +115,10 @@ namespace Managers {
             }
         }
 
+        // Cards on the page in placement order, for the reader's Previous and Next.
+        private ArticleSequence<CardArticle> page_articles = new ArticleSequence<CardArticle>();
+        public signal void page_articles_changed();
+
         private delegate void PlaceBatchFunc();
 
         public signal void request_show_load_more_button();
@@ -113,6 +132,7 @@ namespace Managers {
             article_buffer = new Gee.ArrayList<ArticleItem>();
             seen_urls = new Gee.HashSet<string>();
             trending_seen_urls = new Gee.HashSet<string>();
+            page_articles.changed.connect(() => { page_articles_changed(); });
         }
 
         // ---- Small helpers ----
@@ -168,9 +188,41 @@ namespace Managers {
 
         // ---- Opening articles ----
 
-        public void open_article_in_app_if_online(string article_url, bool? force_reader_view = null, string? source_name_encoded = null, string? title = null, string? thumbnail_url = null, string? published = null, string? category_id = null) {
+        public void open_article_in_app_if_online(string article_url, string? source_name_encoded = null, string? title = null, string? thumbnail_url = null, string? published = null, string? category_id = null) {
             if (!record_open(article_url, source_name_encoded, title, thumbnail_url, published, category_id)) return;
-            if (window.article_sheet != null) window.article_sheet.open(article_url, force_reader_view, source_name_encoded);
+            if (window.article_sheet != null) window.article_sheet.open(article_url, source_name_encoded);
+        }
+
+        // The reader's Previous and Next: whether there's an article `step` cards
+        // from this one on the page (-1 previous, 1 next), in the order they were placed.
+        public bool has_adjacent_article(string article_url, int step) {
+            return page_articles.adjacent(window.normalize_article_url(article_url), step) != null;
+        }
+
+        // Opens that article in the reader, the same as clicking its card. False if there isn't one.
+        public bool open_adjacent_article(string article_url, int step) {
+            CardArticle? a = page_articles.adjacent(window.normalize_article_url(article_url), step);
+            if (a == null) return false;
+            open_in_app(a, a.url);
+            return true;
+        }
+
+        // Scrolls the page just enough to show this article's card, e.g. the last
+        // one read in the reader. Does nothing if its card isn't on the page.
+        public void reveal_card(string article_url) {
+            var scrolled = window.main_scrolled;
+            var card = window.view_state != null ? window.view_state.get_card_for_url(window.normalize_article_url(article_url)) : null;
+            if (scrolled == null || card == null) return;
+            double top;
+            if (!NavigationManager.card_top(scrolled, card, out top)) return;
+
+            var adj = scrolled.get_vadjustment();
+            double bottom = top + card.get_height();
+            double view_top = adj.get_value();
+            double view_bottom = view_top + adj.get_page_size();
+            if (top >= view_top && bottom <= view_bottom) return;
+            const double MARGIN = 24;
+            adj.set_value(top < view_top ? top - MARGIN : bottom - adj.get_page_size() + MARGIN);
         }
 
         public void open_article_in_browser_if_online(string article_url, string? source_name = null, string? title = null, string? thumbnail_url = null, string? published = null, string? category_id = null) {
@@ -238,6 +290,9 @@ namespace Managers {
         // Entry point for fetched articles: caps, dedupe and filters, then a card
         // (or a held "Recommended for you" candidate).
         public void add_item(string title, string url, string? thumbnail_url, string category_id, string? source_name, string? published = null, string? snippet = null, bool is_trending = false) {
+            var recorded = new ArticleItem(title, url, thumbnail_url, category_id, source_name, published);
+            recorded.snippet = snippet;
+            page_record.add(new RecordedArticle(recorded, is_trending));
             if (!view_allows_item(category_id)) return;
             if (is_trending && (trending_full() || in_hero_carousel(url))) return;
             bool is_myfeed = window.category_manager.is_myfeed_view();
@@ -487,12 +542,13 @@ namespace Managers {
         }
 
         private void add_carousel_slide(string decoded_title, string url, string? thumbnail_url, string category_id, string? source_name, string? published) {
+            page_articles.add(window.normalize_article_url(url), new CardArticle(decoded_title, url, thumbnail_url, source_name, category_id, published));
             string category_text = window.category_chip_text(resolve_display_category(category_id, source_name));
             var components = hero_carousel.create_article_slide(
                 decoded_title, url, thumbnail_url, category_id, source_name, category_text,
                 (t, u, thumb, cat, src) => { window.article_pane.show_article_preview(t, u, thumb, cat, src); },
                 published,
-                (article_url) => { open_article_in_app_if_online(article_url, true, source_name, decoded_title, thumbnail_url, published, category_id); }
+                (article_url) => { open_article_in_app_if_online(article_url, source_name, decoded_title, thumbnail_url, published, category_id); }
             );
 
             var slide_hero = components.hero;
@@ -681,6 +737,7 @@ namespace Managers {
                 return;
             }
 
+            load_more_presses++;
             var lm = window.layout_manager;
             var containers = new Gee.ArrayList<Gtk.Widget>();
             if (lm != null && lm.featured_box != null) containers.add(lm.featured_box);
@@ -703,6 +760,20 @@ namespace Managers {
                 show_end_of_feed_unless_loading();
             });
             gate.begin();
+        }
+
+        // Back/Forward: the batches "Load more" had placed, all at once and shown right
+        // away, so the card you were on is there to scroll to.
+        public void restore_load_more(int presses) {
+            for (int i = 0; i < presses && overflow.size > 0; i++) {
+                load_more_presses++;
+                foreach (var item in overflow.take(LOAD_MORE_BATCH_SIZE)) place_queued(item);
+            }
+            if (overflow.size == 0 && load_more_button_visible) {
+                request_hide_load_more_button();
+                load_more_button_visible = false;
+                show_end_of_feed_unless_loading();
+            }
         }
 
         private void show_end_of_feed_unless_loading() {
@@ -1054,6 +1125,7 @@ namespace Managers {
             }
 
             var a = new CardArticle(decoded_title, url, thumbnail_url, source_name, category_id, published);
+            page_articles.add(window.normalize_article_url(url), a);
             var card_root = article_card.root;
             var card_save_ribbon = article_card.save_ribbon;
             // Unowned: a strong capture of the card's own widgets is a reference
@@ -1063,12 +1135,12 @@ namespace Managers {
             ArticleCard.wire_interactions(
                 card_root, url, window.article_state_store, window, source_name,
                 (s) => { open_from_card(a, s); },
-                (u) => { open_in_app(a, u, null); },
+                (u) => { open_in_app(a, u); },
                 (u) => { open_in_browser(a, u); },
                 (u, src) => { follow_feed(u, src); },
                 (u) => { toggle_saved(a, u, root_ref, ribbon_ref); },
                 (u) => { window.show_share_dialog(u); },
-                (u) => { open_in_app(a, u, true); }
+                (u) => { open_in_app(a, u); }
             );
 
             if (window.loading_state != null && window.loading_state.initial_phase) window.mark_initial_items_populated();
@@ -1130,6 +1202,7 @@ namespace Managers {
             if (window.article_state_store != null) window.article_state_store.register_article(norm, category_id, source_name);
 
             var a = new CardArticle(decoded_title, url, thumbnail_url, source_name, category_id, published);
+            page_articles.add(window.normalize_article_url(url), a);
             var hero_root = hero_card.root;
             var hero_save_ribbon = hero_card.save_ribbon;
             // Unowned for the same reason as in place_regular_article_card().
@@ -1139,12 +1212,12 @@ namespace Managers {
                 hero_root, url, enable_hero_context_menu, window.article_state_store, window, source_name, category_id, thumbnail_url,
                 hero_card.title_label, hero_card.image, hero_card.viewed_badge_slot, hero_card.footer_box, hero_card.overlay,
                 (s) => { show_preview(a); },
-                (u) => { open_in_app(a, u, null); },
+                (u) => { open_in_app(a, u); },
                 (u) => { open_in_browser(a, u); },
                 (u, src) => { follow_feed(u, src); },
                 (u) => { toggle_saved(a, u, root_ref, ribbon_ref); },
                 (u) => { window.show_share_dialog(u); },
-                (u) => { open_in_app(a, u, true); }
+                (u) => { open_in_app(a, u); }
             );
         }
 
@@ -1182,15 +1255,16 @@ namespace Managers {
             history_card.thumbnail_url = thumbnail_url;
 
             var a = new CardArticle(decoded_title, url, thumbnail_url, source_name, original_category, published);
+            page_articles.add(window.normalize_article_url(url), a);
             ArticleCard.wire_interactions(
                 history_card.root, url, window.article_state_store, window, source_name,
                 (s) => { open_from_card(a, s); },
-                (u) => { open_in_app(a, u, null); },
+                (u) => { open_in_app(a, u); },
                 (u) => { open_in_browser(a, u); },
                 (u, src) => { follow_feed(u, src); },
                 (u) => { toggle_saved(a, u, null, null); },
                 (u) => { window.show_share_dialog(u); },
-                (u) => { open_in_app(a, u, true); }
+                (u) => { open_in_app(a, u); }
             );
         }
 
@@ -1202,15 +1276,16 @@ namespace Managers {
             if (window.article_state_store != null && window.article_state_store.is_viewed(norm)) window.view_state.refresh_viewed_badge_for_url(url);
 
             var a = new CardArticle(title, url, thumbnail_url, source_name, null, published);
+            page_articles.add(window.normalize_article_url(url), a);
             ArticleCard.wire_interactions(
                 root, url, window.article_state_store, window, source_name,
                 (s) => { if (is_hero) show_preview(a); else open_from_card(a, s); },
-                (u) => { open_in_app(a, u, null); },
+                (u) => { open_in_app(a, u); },
                 (u) => { open_in_browser(a, u); },
                 (u, src) => { follow_feed(u, src); },
                 (u) => { toggle_saved(a, u, null, null); },
                 (u) => { window.show_share_dialog(u); },
-                (u) => { open_in_app(a, u, true); }
+                (u) => { open_in_app(a, u); }
             );
         }
 
@@ -1289,7 +1364,7 @@ namespace Managers {
         // Card click: reader view if the user prefers it, else the preview pane.
         private void open_from_card(CardArticle a, string article_url) {
             if (window.prefs != null && window.prefs.article_click_opens_reader) {
-                open_in_app(a, article_url, true);
+                open_in_app(a, article_url);
             } else {
                 show_preview(a);
             }
@@ -1299,8 +1374,8 @@ namespace Managers {
             if (window.article_pane != null) window.article_pane.show_article_preview(a.title, a.url, a.thumbnail_url, a.category_id, a.source_name);
         }
 
-        private void open_in_app(CardArticle a, string article_url, bool? force_reader_view) {
-            open_article_in_app_if_online(article_url, force_reader_view, a.source_name, a.title, a.thumbnail_url, a.published, a.category_id);
+        private void open_in_app(CardArticle a, string article_url) {
+            open_article_in_app_if_online(article_url, a.source_name, a.title, a.thumbnail_url, a.published, a.category_id);
         }
 
         private void open_in_browser(CardArticle a, string article_url) {
@@ -1346,6 +1421,8 @@ namespace Managers {
             overflow.clear();
             articles_shown = 0;
             row_cards.clear();
+            page_articles.clear();
+            load_more_presses = 0;
             seen_urls.clear();
             trending_seen_urls.clear();
             trending_hero_count = 0;
@@ -1360,6 +1437,9 @@ namespace Managers {
         // Call at the start of fetch_news().
         public void reset_for_new_fetch() {
             clear_articles();
+            page_record.clear();
+            // Rebuilt in place (a refresh, a setting changed): the old cards' pictures are gone.
+            if (window.image_manager != null) window.image_manager.forget_page_pictures();
             reset_featured_state();
             // Clears the whole box: the carousel's "FEATURED" label is a sibling of its container.
             if (window.layout_manager != null) window.layout_manager.clear_featured_box();
@@ -1404,6 +1484,7 @@ namespace Managers {
         ) {
             string? category_label_text = has_text(hero_category_id) ? window.category_chip_text(hero_category_id) : null;
             var article_card = new ArticleCard(hero_title, hero_url, col_w, img_h, category_label_text, state_store, window);
+            article_card.fit_to_grid();
             if (hero_paintable != null) article_card.image.set_paintable(hero_paintable);
 
             article_card.source_name = hero_source_name;
@@ -1436,6 +1517,7 @@ namespace Managers {
             }
 
             var a = new CardArticle(title, url, thumbnail_url, source_name, category_id, null);
+            page_articles.add(window.normalize_article_url(url), a);
             var card_root = article_card.root;
             var card_save_ribbon = article_card.save_ribbon;
             // The save callback finds the card by URL instead of capturing card_root,
@@ -1444,7 +1526,7 @@ namespace Managers {
             ArticleCard.wire_interactions(
                 card_root, url, window.article_state_store, window, source_name,
                 (s) => { open_from_card(a, s); },
-                (u) => { open_in_app(a, u, null); },
+                (u) => { open_in_app(a, u); },
                 (u) => { open_in_browser(a, u); },
                 (u, src) => { follow_feed(u, src); },
                 (u) => {
@@ -1453,7 +1535,7 @@ namespace Managers {
                     toggle_saved(a, u, live_root, live_ribbon);
                 },
                 (u) => { window.show_share_dialog(u); },
-                (u) => { open_in_app(a, u, true); }
+                (u) => { open_in_app(a, u); }
             );
         }
     }

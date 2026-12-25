@@ -117,17 +117,6 @@ public class ReaderView : GLib.Object {
         spinner_box.append(loading_label);
         stack.add_named(spinner_box, "loading");
 
-        var error_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 12);
-        error_box.set_valign(Gtk.Align.CENTER);
-        error_box.set_halign(Gtk.Align.CENTER);
-        var error_label = new Gtk.Label(_("Couldn't extract a reader view for this article.\nTurn off reader view above to read it on the live webpage instead."));
-        error_label.add_css_class("dim-label");
-        error_label.set_wrap(true);
-        error_label.set_justify(Gtk.Justification.CENTER);
-        error_label.set_max_width_chars(40);
-        error_box.append(error_label);
-        stack.add_named(error_box, "error");
-
         scroller = new Gtk.ScrolledWindow();
         scroller.set_hexpand(true);
         scroller.set_vexpand(true);
@@ -172,7 +161,8 @@ public class ReaderView : GLib.Object {
         content_column.append(source_header_bar);
         content_column.append(clamp);
 
-        scroller.set_child(content_column);
+        // The same rubber band at the top and bottom as the main page.
+        new OverscrollBin(scroller, content_column, Gtk.Orientation.VERTICAL);
         stack.add_named(scroller, "content");
 
         // Prevent the auto-created Viewport from jumping the scroll
@@ -186,41 +176,6 @@ public class ReaderView : GLib.Object {
         // coordinates, so just hide it instead of trying to track it.
         scroller.get_vadjustment().value_changed.connect(hide_add_note_popover);
         scroller.get_vadjustment().value_changed.connect(hide_definition_popover);
-
-        // Same rubber-band bounce as the main feed (see ContentView.set_window()).
-        var reader_vadj = scroller.get_vadjustment();
-        bool reader_was_at_top = reader_vadj.get_value() <= reader_vadj.get_lower() + 0.5;
-        bool reader_was_at_bottom = reader_vadj.get_value() >= reader_vadj.get_upper() - reader_vadj.get_page_size() - 0.5;
-        reader_vadj.value_changed.connect(() => {
-            bool at_top = reader_vadj.get_value() <= reader_vadj.get_lower() + 0.5;
-            bool at_bottom = reader_vadj.get_value() >= reader_vadj.get_upper() - reader_vadj.get_page_size() - 0.5;
-            if (parent_window != null && parent_window.animation_manager != null) {
-                if (at_top && !reader_was_at_top) {
-                    parent_window.animation_manager.bounce_scroll_edge(content_column, Managers.BounceEdge.TOP, 500.0);
-                }
-                if (at_bottom && !reader_was_at_bottom) {
-                    parent_window.animation_manager.bounce_scroll_edge(content_column, Managers.BounceEdge.BOTTOM, 500.0);
-                }
-            }
-            reader_was_at_top = at_top;
-            reader_was_at_bottom = at_bottom;
-        });
-
-        // Catches continued overscroll once already pinned.
-        var reader_scroll_controller = new Gtk.EventControllerScroll(Gtk.EventControllerScrollFlags.VERTICAL);
-        reader_scroll_controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE);
-        scroller.add_controller(reader_scroll_controller);
-        reader_scroll_controller.scroll.connect((dx, dy) => {
-            if (parent_window == null || parent_window.animation_manager == null) return false;
-            bool at_top = reader_vadj.get_value() <= reader_vadj.get_lower() + 0.5;
-            bool at_bottom = reader_vadj.get_value() >= reader_vadj.get_upper() - reader_vadj.get_page_size() - 0.5;
-            if (dy < 0 && at_top) {
-                parent_window.animation_manager.bounce_scroll_edge(content_column, Managers.BounceEdge.TOP, 500.0);
-            } else if (dy > 0 && at_bottom) {
-                parent_window.animation_manager.bounce_scroll_edge(content_column, Managers.BounceEdge.BOTTOM, 500.0);
-            }
-            return false;
-        });
 
         setup_drag_autoscroll();
         build_settings_button();
@@ -750,10 +705,6 @@ public class ReaderView : GLib.Object {
 
     public void show_loading() {
         stack.set_visible_child_name("loading");
-    }
-
-    public void show_error() {
-        stack.set_visible_child_name("error");
     }
 
     // Stops any playing video, clears the article out, and scrolls back to
