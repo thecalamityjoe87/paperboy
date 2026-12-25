@@ -3,6 +3,8 @@
 - The welcome screens now include the Daily Brief: turn it on or off, pick when it's ready each day, and choose whether it shows the weather, markets, sports, and podcasts
 - They also let you choose your notifications for breaking news, the Daily Brief, and new podcast episodes, set quiet hours, and keep Paperboy running in the background so notifications keep coming after you close the window
 - Open the welcome screens again anytime from the main menu with "Show Welcome Tour"
+- Saving an article now sends a small copy of its card, with the article's picture and title, flying over to Saved in the sidebar, where it lands with a ripple. If Saved is scrolled out of view in the sidebar, the card heads for the edge of the sidebar instead of flying off the top of the window
+- Loading spinners are now softer, so they sit more quietly beside the loading text
 - The new welcome screens are translated into all twenty languages Paperboy supports
 
 # v0.16.0b - Daily Brief: The Day's News on One Page

@@ -26,8 +26,9 @@ using Gdk;
  * Current features:
  * - Card entrance animations: widgets fade and slide in when added to the UI.
  * - Save/unsave feedback (animate_save_toggle): the card's persistent save
- *   ribbon slides down/retracts, and saving flies a small ghost to the
- *   Saved sidebar entry, which pops once it lands.
+ *   ribbon slides down/retracts, and saving flies a mini copy of the card
+ *   (its article image + title) to the Saved sidebar entry, which pulses
+ *   once it lands.
  *
  */
 
@@ -131,43 +132,67 @@ namespace Managers {
         }
     }
 
-    // Drives the "fly to shelf" ghost: one progress value maps to both
-    // position and size, so they stay in lockstep on a single curve.
-    private class FlyShrinkAdapter : GLib.Object {
-        public double progress { get; set; }
-        private weak Gtk.Widget? widget;
-        private double start_x; private double start_y;
-        private double end_x; private double end_y;
-        private int start_w; private int start_h;
-        private int end_w; private int end_h;
+    private delegate void ProgressStep(double progress);
 
-        public FlyShrinkAdapter(Gtk.Widget w, double start_x, double start_y, double end_x, double end_y,
-                                 int start_w, int start_h, int end_w, int end_h) {
-            GLib.Object();
-            widget = w;
-            this.start_x = start_x; this.start_y = start_y;
-            this.end_x = end_x; this.end_y = end_y;
-            this.start_w = start_w; this.start_h = start_h;
-            this.end_w = end_w; this.end_h = end_h;
-            this.progress = 0.0;
-            apply();
-            this.notify.connect((o, pspec) => {
-                if (pspec.get_name() == "progress") apply();
-            });
+    // Forwards an animatable "progress" property to a callback, so one
+    // Adw.TimedAnimation can drive several values at once (position, scale,
+    // tilt, opacity) from a single 0..1 timeline. A plain setter rather
+    // than a notify handler, so it holds no reference back to itself.
+    private class ProgressDriver : GLib.Object {
+        private ProgressStep step;
+        private double _progress = 0.0;
+        public double progress {
+            get { return _progress; }
+            set { _progress = value; step(value); }
         }
 
-        private void apply() {
-            if (widget == null) return;
-            double t = this.progress;
-            double x = start_x + (end_x - start_x) * t;
-            double y = start_y + (end_y - start_y) * t;
-            int w = (int) Math.round(start_w + (end_w - start_w) * t);
-            int h = (int) Math.round(start_h + (end_h - start_h) * t);
-            if (w < 1) w = 1;
-            if (h < 1) h = 1;
-            widget.set_size_request(w, h);
-            widget.set_margin_start((int) Math.round(x));
-            widget.set_margin_top((int) Math.round(y));
+        public ProgressDriver(owned ProgressStep step) {
+            GLib.Object();
+            this.step = (owned) step;
+        }
+    }
+
+    // The article image on the save fly's mini card: always w x h whatever
+    // the image's own size, cropped to fill like Gtk.ContentFit.COVER. A
+    // Gtk.Picture would ask for the image's full pixel size instead, and
+    // Gtk.Fixed hands each child its natural size.
+    private class MiniCardImage : Gtk.Widget {
+        private Gdk.Paintable paintable;
+        private int w;
+        private int h;
+
+        public MiniCardImage(Gdk.Paintable paintable, int w, int h) {
+            GLib.Object();
+            this.paintable = paintable;
+            this.w = w;
+            this.h = h;
+        }
+
+        public override void measure(Gtk.Orientation orientation, int for_size,
+                                     out int minimum, out int natural,
+                                     out int minimum_baseline, out int natural_baseline) {
+            minimum = natural = orientation == Gtk.Orientation.HORIZONTAL ? w : h;
+            minimum_baseline = natural_baseline = -1;
+        }
+
+        public override void snapshot(Gtk.Snapshot snapshot) {
+            double width = get_width();
+            double height = get_height();
+            if (width <= 0 || height <= 0) return;
+            double ratio = paintable.get_intrinsic_aspect_ratio();
+            if (ratio <= 0) ratio = width / height;
+            double draw_w = width;
+            double draw_h = width / ratio;
+            if (draw_h < height) {
+                draw_h = height;
+                draw_w = height * ratio;
+            }
+            snapshot.push_clip(Graphene.Rect().init(0, 0, (float) width, (float) height));
+            snapshot.save();
+            snapshot.translate(Graphene.Point() { x = (float) ((width - draw_w) / 2.0), y = (float) ((height - draw_h) / 2.0) });
+            paintable.snapshot(snapshot, draw_w, draw_h);
+            snapshot.restore();
+            snapshot.pop();
         }
     }
 
@@ -540,7 +565,7 @@ namespace Managers {
             // A rapid re-click drops any in-flight ghost rather than
             // leaving it orphaned mid-flight.
             if (state.ghost != null) {
-                if (window.root_overlay != null) window.root_overlay.remove_overlay(state.ghost);
+                remove_from_fly_layer(state.ghost);
                 state.ghost = null;
             }
             if (state.ribbon_anim != null) state.ribbon_anim.skip();
@@ -615,115 +640,300 @@ namespace Managers {
             spawn_save_ghost(card, title, state, my_gen);
         }
 
-        // Builds the small "flying ghost" (icon + truncated title) at the
-        // card's position and animates it toward the Saved sidebar entry,
-        // shrinking and fading out, popping the sidebar and updating the
-        // Saved count only once it lands.
+        // Save fly timing: the whole trip, and the share of it spent lifting
+        // off the card before the flight toward the sidebar begins.
+        private const uint SAVE_FLY_MS = 900u;
+        private const double SAVE_FLY_LIFT = 0.22;
+        private const double SAVE_FLY_LIFT_RISE = 18.0;
+        private const double SAVE_FLY_TILT_DEG = 8.0;
+        private const int MINI_CARD_W = 132;
+        private const int MINI_CARD_IMG_H = 74;
+        private const int LANDING_RIPPLE_SIZE = 28;
+
+        // Full-window layer the save fly draws in. A Gtk.Fixed, so each piece
+        // moves, scales and tilts through a child transform without any
+        // relayout; it never takes clicks, so everything under it still works.
+        private Gtk.Fixed? fly_layer = null;
+
+        private Gtk.Fixed? get_fly_layer() {
+            if (window == null || window.root_overlay == null) return null;
+            if (fly_layer == null) {
+                fly_layer = new Gtk.Fixed();
+                fly_layer.set_can_target(false);
+                fly_layer.set_can_focus(false);
+                fly_layer.set_halign(Gtk.Align.FILL);
+                fly_layer.set_valign(Gtk.Align.FILL);
+                window.root_overlay.add_overlay(fly_layer);
+            }
+            return fly_layer;
+        }
+
+        private void remove_from_fly_layer(Gtk.Widget w) {
+            if (fly_layer != null && w.get_parent() == fly_layer) fly_layer.remove(w);
+        }
+
+        // Places a w x h child centered on (cx, cy), scaled and tilted about
+        // its own center.
+        private static Gsk.Transform? centered_transform(double cx, double cy, int w, int h, double scale, double angle_deg) {
+            var t = new Gsk.Transform();
+            t = t.translate(Graphene.Point() { x = (float) cx, y = (float) cy });
+            if (angle_deg != 0.0) t = t.rotate((float) angle_deg);
+            t = t.scale((float) scale, (float) scale);
+            t = t.translate(Graphene.Point() { x = -w / 2.0f, y = -h / 2.0f });
+            return t;
+        }
+
+        // The card's article image: its largest showing Gtk.Picture with an
+        // image (the others are small source logos and icons).
+        private Gtk.Picture? find_card_picture(Gtk.Widget root) {
+            Gtk.Picture? best = null;
+            int best_area = 0;
+            find_largest_picture(root, ref best, ref best_area);
+            return best;
+        }
+
+        private void find_largest_picture(Gtk.Widget w, ref Gtk.Picture? best, ref int best_area) {
+            var pic = w as Gtk.Picture;
+            if (pic != null && pic.get_paintable() != null && pic.get_mapped()) {
+                int area = pic.get_width() * pic.get_height();
+                if (area > best_area) {
+                    best_area = area;
+                    best = pic;
+                }
+            }
+            for (var child = w.get_first_child(); child != null; child = child.get_next_sibling()) {
+                find_largest_picture(child, ref best, ref best_area);
+            }
+        }
+
+        // The flying piece: a mini version of the card, its article image on
+        // top with a bookmark badge, and up to two lines of title below.
+        private Gtk.Widget build_mini_card(Gdk.Paintable? paintable, string title) {
+            var mini = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+            mini.add_css_class("save-ghost");
+            mini.set_overflow(Gtk.Overflow.HIDDEN);
+
+            var media = new Gtk.Overlay();
+            if (paintable != null) {
+                media.set_child(new MiniCardImage(paintable, MINI_CARD_W, MINI_CARD_IMG_H));
+            } else {
+                var placeholder = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+                placeholder.add_css_class("save-ghost-placeholder");
+                placeholder.set_size_request(MINI_CARD_W, MINI_CARD_IMG_H);
+                var placeholder_icon = new Gtk.Image.from_icon_name("image-x-generic-symbolic");
+                placeholder_icon.set_pixel_size(28);
+                placeholder_icon.set_vexpand(true);
+                placeholder_icon.set_valign(Gtk.Align.CENTER);
+                placeholder.append(placeholder_icon);
+                media.set_child(placeholder);
+            }
+
+            var badge = new Gtk.Image.from_icon_name("user-bookmarks-symbolic");
+            badge.set_pixel_size(12);
+            badge.add_css_class("save-ghost-badge");
+            badge.set_halign(Gtk.Align.END);
+            badge.set_valign(Gtk.Align.START);
+            badge.set_margin_top(6);
+            badge.set_margin_end(6);
+            media.add_overlay(badge);
+            mini.append(media);
+
+            var label = new Gtk.Label(title != null ? title : "");
+            label.add_css_class("save-ghost-title");
+            label.set_wrap(true);
+            label.set_wrap_mode(Pango.WrapMode.WORD_CHAR);
+            label.set_lines(2);
+            label.set_ellipsize(Pango.EllipsizeMode.END);
+            // Small, so the label never asks for more than the image's width;
+            // it still fills that width and wraps there.
+            label.set_max_width_chars(8);
+            label.set_xalign(0.0f);
+            label.set_margin_start(8);
+            label.set_margin_end(8);
+            label.set_margin_top(6);
+            label.set_margin_bottom(8);
+            mini.append(label);
+
+            return mini;
+        }
+
+        // Saving: a mini copy of the card lifts off the card's image, arcs
+        // over to the Saved sidebar icon while it shrinks and tilts into the
+        // turn, and fades into the icon. The landing then ripples on the
+        // icon, pulses the row and only then bumps the Saved count.
         private void spawn_save_ghost(Gtk.Widget card, string title, SaveAnimState state, uint my_gen) {
-            if (window == null || window.root_overlay == null) return;
+            var layer = get_fly_layer();
+            if (layer == null) return;
             if (card.get_root() == null) return; // card was torn down before this fired
 
-            double sx = 0.0, sy = 0.0;
-            if (!card.translate_coordinates(window.root_overlay, 0, 0, out sx, out sy)) return;
-            int card_h = card.get_allocated_height();
+            // Start over the card's image, so the mini card reads as that
+            // image lifting off, sized down from the image's width.
+            Gtk.Picture? card_pic = find_card_picture(card);
+            Gtk.Widget from = card_pic != null ? (Gtk.Widget) card_pic : card;
+            Graphene.Point from_center;
+            if (!from.compute_point(window.root_overlay, Graphene.Point() { x = from.get_width() / 2.0f, y = from.get_height() / 2.0f }, out from_center)) return;
+            double start_cx = from_center.x;
+            double start_cy = from_center.y;
+            double start_scale = card_pic != null
+                ? (card_pic.get_width() / (double) MINI_CARD_W).clamp(1.0, 2.4)
+                : 1.0;
 
-            var ghost = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
-            ghost.add_css_class("save-ghost");
-            var icon = new Gtk.Image.from_icon_name("user-bookmarks-symbolic");
-            icon.set_pixel_size(14);
-            ghost.append(icon);
-            string truncated = title != null ? title : "";
-            if (truncated.char_count() > 28) truncated = truncated.substring(0, 26) + "…";
-            var label = new Gtk.Label(truncated);
-            label.set_ellipsize(Pango.EllipsizeMode.END);
-            ghost.append(label);
-            ghost.set_halign(Gtk.Align.START);
-            ghost.set_valign(Gtk.Align.START);
-
-            int start_x = (int) Math.round(sx + 14);
-            int start_y = (int) Math.round(sy + card_h / 2.0 - 16);
-            ghost.set_margin_start(start_x);
-            ghost.set_margin_top(start_y);
-
-            window.root_overlay.add_overlay(ghost);
+            var ghost = build_mini_card(card_pic != null ? card_pic.get_paintable() : null, title);
+            ghost.set_opacity(0.0);
+            layer.put(ghost, 0, 0);
             state.ghost = ghost;
 
-            // Wait a frame so the ghost has a real allocated size before
-            // computing where its own center (and thus the fly target) is.
-            GLib.Idle.add(() => {
-                if (state.generation != my_gen || state.ghost != ghost) {
-                    // Superseded mid-setup - this ghost never got to fly.
-                    if (window.root_overlay != null) window.root_overlay.remove_overlay(ghost);
-                    return false;
-                }
+            Gtk.Requisition min_size, nat_size;
+            ghost.get_preferred_size(out min_size, out nat_size);
+            int ghost_w = nat_size.width > 0 ? nat_size.width : MINI_CARD_W;
+            int ghost_h = nat_size.height > 0 ? nat_size.height : MINI_CARD_IMG_H + 40;
 
-                int ghost_w = ghost.get_allocated_width();
-                int ghost_h = ghost.get_allocated_height();
-                if (ghost_w <= 0) ghost_w = 160;
-                if (ghost_h <= 0) ghost_h = 32;
+            // Target the row's icon, not the row itself (mostly empty
+            // space) or its count badge (hidden until nonzero).
+            Gtk.Widget? shelf = window.sidebar_view != null ? window.sidebar_view.get_icon_widget("saved") : null;
+            if (shelf == null || !shelf.get_mapped()) {
+                shelf = window.sidebar_view != null ? window.sidebar_view.get_item_widget("saved") : null;
+            }
+            Graphene.Point shelf_center = Graphene.Point() { x = 0, y = 0 };
+            bool have_target = shelf != null && shelf.get_mapped()
+                && shelf.compute_point(window.root_overlay, Graphene.Point() { x = shelf.get_width() / 2.0f, y = shelf.get_height() / 2.0f }, out shelf_center);
 
-                // Target the row's icon, not the row itself (mostly empty
-                // space) or its count badge (hidden until nonzero).
-                Gtk.Widget? shelf = window.sidebar_view != null ? window.sidebar_view.get_icon_widget("saved") : null;
-                if (shelf == null || !shelf.get_mapped()) {
-                    shelf = window.sidebar_view != null ? window.sidebar_view.get_item_widget("saved") : null;
-                }
-                double dx = 0.0, dy = 0.0;
-                bool have_target = shelf != null && shelf.get_mapped()
-                    && shelf.translate_coordinates(window.root_overlay, 0, 0, out dx, out dy);
-                double target_cx = have_target ? dx + shelf.get_allocated_width() / 2.0 : start_x + ghost_w / 2.0;
-                double target_cy = have_target ? dy + shelf.get_allocated_height() / 2.0 : start_y - 40;
-
-                int end_w = int.max(1, (int) Math.round(ghost_w * 0.25));
-                int end_h = int.max(1, (int) Math.round(ghost_h * 0.25));
-                double end_x = target_cx - end_w / 2.0;
-                double end_y = target_cy - end_h / 2.0;
-
-                var fly_adapter = new FlyShrinkAdapter(ghost, start_x, start_y, end_x, end_y, ghost_w, ghost_h, end_w, end_h);
-                var fly_target = new Adw.PropertyAnimationTarget((GLib.Object) fly_adapter, "progress");
-                var fly_anim = new Adw.TimedAnimation(ghost, 0.0, 1.0, 550u, fly_target);
-                fly_anim.set_easing(Adw.Easing.EASE_IN_OUT_CUBIC);
-
-                var fade_target = new Adw.PropertyAnimationTarget((GLib.Object) ghost, "opacity");
-                var fade_anim = new Adw.TimedAnimation(ghost, 1.0, 0.0, 550u, fade_target);
-                fade_anim.set_easing(Adw.Easing.EASE_IN);
-
-                // See active_entrance_animations above - without this the
-                // ghost previously stopped short instead of completing.
-                active_save_animations.add(fly_adapter);
-                active_save_animations.add(fly_target);
-                active_save_animations.add(fade_target);
-                active_save_animations.add(fly_anim);
-                active_save_animations.add(fade_anim);
-
-                // Unowned - see animate_card_entrance().
-                unowned Adw.TimedAnimation fly_a = fly_anim;
-                unowned Adw.PropertyAnimationTarget fly_t = fly_target;
-                unowned FlyShrinkAdapter fly_ad = fly_adapter;
-                unowned Adw.TimedAnimation fade_a = fade_anim;
-                unowned Adw.PropertyAnimationTarget fade_t = fade_target;
-                fly_anim.done.connect(() => {
-                    active_save_animations.remove(fly_a);
-                    active_save_animations.remove(fly_t);
-                    active_save_animations.remove(fly_ad);
-                    if (state.ghost == ghost) {
-                        if (window.root_overlay != null) window.root_overlay.remove_overlay(ghost);
-                        state.ghost = null;
+            // Saved row scrolled out of the sidebar: it still has a position,
+            // just off past the sidebar's top or bottom edge, and flying
+            // there went mostly straight up. Aim for that edge of the
+            // sidebar's visible area instead and fade into it there, with no
+            // landing ripple since the icon isn't on screen to land on.
+            bool target_visible = have_target;
+            if (have_target) {
+                var scroller = shelf.get_ancestor(typeof(Gtk.ScrolledWindow));
+                Graphene.Rect view = Graphene.Rect.zero();
+                if (scroller != null && scroller.compute_bounds(window.root_overlay, out view)) {
+                    double edge_pad = double.max(shelf.get_height(), 18) / 2.0 + 4.0;
+                    double top = view.origin.y + edge_pad;
+                    double bottom = view.origin.y + view.size.height - edge_pad;
+                    if (shelf_center.y < top || shelf_center.y > bottom) {
+                        target_visible = false;
+                        shelf_center.y = (float) ((double) shelf_center.y).clamp(top, bottom);
                     }
-                    if (state.generation != my_gen) return; // superseded meanwhile
+                }
+            }
 
-                    if (window.sidebar_manager != null) window.sidebar_manager.update_badge_for_category("saved");
-                    pop_sidebar_saved_row();
-                });
-                fade_anim.done.connect(() => {
-                    active_save_animations.remove(fade_a);
-                    active_save_animations.remove(fade_t);
-                });
+            double lift_cx = start_cx;
+            double lift_cy = start_cy - SAVE_FLY_LIFT_RISE;
+            // No sidebar showing: float up off the card and fade out there.
+            double end_cx = have_target ? shelf_center.x : start_cx;
+            double end_cy = have_target ? shelf_center.y : start_cy - 90;
+            double end_scale = have_target
+                ? (double.max(shelf.get_width(), 18) * 1.1 / ghost_w).clamp(0.1, 0.4)
+                : 0.5;
 
-                fly_anim.play();
-                fade_anim.play();
-                return false;
+            // Arc above both ends, higher for longer trips - but never so
+            // high the curve leaves the top of the window. A quadratic
+            // curve peaks about halfway between its control point and the
+            // midpoint of its ends.
+            double dist = Math.hypot(end_cx - lift_cx, end_cy - lift_cy);
+            double arc = (dist * 0.3).clamp(50.0, 200.0);
+            double ctrl_cx = (lift_cx + end_cx) / 2.0;
+            double ctrl_cy = double.min(lift_cy, end_cy) - arc;
+            double peak_floor = ghost_h / 2.0 + 8.0;
+            ctrl_cy = double.max(ctrl_cy, 2.0 * peak_floor - (lift_cy + end_cy) / 2.0);
+            // Lean into the direction of travel.
+            double tilt = end_cx < lift_cx ? -SAVE_FLY_TILT_DEG : SAVE_FLY_TILT_DEG;
+
+            var driver = new ProgressDriver((p) => {
+                if (ghost.get_parent() != layer) return; // dropped by a re-click
+                double cx, cy, scale, alpha, angle = 0.0;
+                if (p < SAVE_FLY_LIFT) {
+                    double q = p / SAVE_FLY_LIFT;
+                    double e = Adw.Easing.EASE_OUT_CUBIC.ease(q);
+                    cx = start_cx + (lift_cx - start_cx) * e;
+                    cy = start_cy + (lift_cy - start_cy) * e;
+                    scale = start_scale + (1.0 - start_scale) * e;
+                    alpha = double.min(1.0, q * 2.0);
+                } else {
+                    double u = (p - SAVE_FLY_LIFT) / (1.0 - SAVE_FLY_LIFT);
+                    double e = Adw.Easing.EASE_IN_OUT_CUBIC.ease(u);
+                    double k = 1.0 - e;
+                    cx = k * k * lift_cx + 2.0 * k * e * ctrl_cx + e * e * end_cx;
+                    cy = k * k * lift_cy + 2.0 * k * e * ctrl_cy + e * e * end_cy;
+                    scale = 1.0 + (end_scale - 1.0) * e;
+                    angle = tilt * Math.sin(Math.PI * u);
+                    alpha = u < 0.8 ? 1.0 : (1.0 - u) / 0.2;
+                }
+                ghost.set_opacity(alpha);
+                layer.set_child_transform(ghost, centered_transform(cx, cy, ghost_w, ghost_h, scale, angle));
             });
+            driver.progress = 0.0; // place it before the first frame
+
+            // Driven on the layer, which stays mapped, rather than the ghost.
+            var fly_target = new Adw.PropertyAnimationTarget((GLib.Object) driver, "progress");
+            var fly_anim = new Adw.TimedAnimation(layer, 0.0, 1.0, SAVE_FLY_MS, fly_target);
+            fly_anim.set_easing(Adw.Easing.LINEAR); // each phase eases itself above
+
+            // See active_entrance_animations above - without this the
+            // ghost previously stopped short instead of completing.
+            active_save_animations.add(driver);
+            active_save_animations.add(fly_target);
+            active_save_animations.add(fly_anim);
+
+            // Unowned - see animate_card_entrance().
+            unowned Adw.TimedAnimation fly_a = fly_anim;
+            unowned Adw.PropertyAnimationTarget fly_t = fly_target;
+            unowned ProgressDriver fly_d = driver;
+            fly_anim.done.connect(() => {
+                active_save_animations.remove(fly_a);
+                active_save_animations.remove(fly_t);
+                active_save_animations.remove(fly_d);
+                remove_from_fly_layer(ghost);
+                if (state.ghost == ghost) state.ghost = null;
+                if (state.generation != my_gen) return; // superseded meanwhile
+
+                if (target_visible) spawn_landing_ripple(end_cx, end_cy);
+                if (window.sidebar_manager != null) window.sidebar_manager.update_badge_for_category("saved");
+                pop_sidebar_saved_row();
+            });
+
+            fly_anim.play();
+        }
+
+        // An accent ring that spreads out from the Saved icon and fades,
+        // marking where the mini card landed.
+        private void spawn_landing_ripple(double cx, double cy) {
+            var layer = get_fly_layer();
+            if (layer == null) return;
+
+            var ring = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
+            ring.add_css_class("save-landing-ripple");
+            ring.set_size_request(LANDING_RIPPLE_SIZE, LANDING_RIPPLE_SIZE);
+            ring.set_opacity(0.0);
+            layer.put(ring, 0, 0);
+
+            var driver = new ProgressDriver((p) => {
+                if (ring.get_parent() != layer) return;
+                double scale = 0.4 + 1.4 * Adw.Easing.EASE_OUT_CUBIC.ease(p);
+                ring.set_opacity(0.9 * (1.0 - p));
+                layer.set_child_transform(ring, centered_transform(cx, cy, LANDING_RIPPLE_SIZE, LANDING_RIPPLE_SIZE, scale, 0.0));
+            });
+            driver.progress = 0.0;
+
+            var target = new Adw.PropertyAnimationTarget((GLib.Object) driver, "progress");
+            var anim = new Adw.TimedAnimation(layer, 0.0, 1.0, 450u, target);
+            anim.set_easing(Adw.Easing.LINEAR);
+            active_save_animations.add(driver);
+            active_save_animations.add(target);
+            active_save_animations.add(anim);
+
+            // Unowned - see animate_card_entrance().
+            unowned Adw.TimedAnimation a = anim;
+            unowned Adw.PropertyAnimationTarget t = target;
+            unowned ProgressDriver d = driver;
+            anim.done.connect(() => {
+                active_save_animations.remove(a);
+                active_save_animations.remove(t);
+                active_save_animations.remove(d);
+                remove_from_fly_layer(ring);
+            });
+            anim.play();
         }
 
         // Arrival feedback once the ghost lands: a soft background pulse

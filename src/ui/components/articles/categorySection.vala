@@ -516,6 +516,8 @@ public class CategorySection : GLib.Object {
         // The arrow glyph's size, so swapping in the spinner doesn't visibly
         // change the button's weight.
         var spinner = SpinnerUtils.create(16);
+        // Kept bright: SpinnerUtils dims every spinner, but this one stays solid white.
+        spinner.remove_css_class("spinner-dim");
         spinner.add_css_class("section-nav-spinner");
         btn.set_child(spinner);
         btn.set_sensitive(false);
