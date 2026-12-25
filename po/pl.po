@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperboy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 22:32-0600\n"
+"POT-Creation-Date: 2026-12-21 21:50-0600\n"
 "PO-Revision-Date: 2026-10-05 18:38-0500\n"
 "Last-Translator: \n"
 "Language-Team: Polish\n"
@@ -17,7 +17,7 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 
 #: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:402
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:372
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:354
 msgid "Feeds"
 msgstr "Kanały"
 
@@ -28,7 +28,7 @@ msgstr "Kanały"
 #: src/managers/ui/sidebarManager.vala:369
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:423
 #: src/services/feeds/unreadFetchService.vala:226
-#: src/ui/controllers/fetchNewsController.vala:1069
+#: src/ui/controllers/fetchNewsController.vala:1083
 #: src/services/articles/articleSnippetService.vala:239
 msgid "Local News"
 msgstr "Wiadomości lokalne"
@@ -46,8 +46,8 @@ msgstr "Wiadomości"
 
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
-#: src/ui/components/articles/articleSheet.vala:540
-#: src/managers/content/articleManager.vala:1309
+#: src/ui/components/articles/articleSheet.vala:537
+#: src/managers/content/articleManager.vala:1311
 msgid "Searching for feed..."
 msgstr "Wyszukiwanie kanału..."
 
@@ -102,7 +102,21 @@ msgstr "Obserwujesz: %s"
 msgid "Follow %s"
 msgstr "Obserwuj: %s"
 
-#: src/builders/cardBuilder.vala:664
+#. Eye icon represents that the article has been read/viewed.
+#. "New" in a card's badge slot, where "Read" goes once it's read (see ViewStateManager).
+#. "New" pill in the cover's top-right corner - My Library's show
+#. cards only (it has new episodes).
+#. Returns the badge, to show or hide later.
+#. Shown when new_episodes_changed arrives.
+#: src/builders/cardBuilder.vala:655
+#: src/ui/components/podcasts/podcastCard.vala:226
+#: src/ui/components/podcasts/podcastHeroCard.vala:196
+#: src/ui/components/podcasts/podcastPane.vala:497
+#: src/ui/dialogs/media/podcastDetailDialog.vala:359
+msgid "New"
+msgstr "Nowy"
+
+#: src/builders/cardBuilder.vala:672
 msgid "Read"
 msgstr "Przeczytane"
 
@@ -138,8 +152,9 @@ msgid "Science"
 msgstr "Nauka"
 
 #: src/managers/content/categoryManager.vala:195
-#: src/managers/content/dailyBriefPage.vala:289
+#: src/managers/content/dailyBriefPage.vala:297
 #: src/managers/ui/headerManager.vala:474
+#: src/ui/dialogs/app/onboardingDialog.vala:715
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:84
 #: src/services/fetchers/bbcFetcher.vala:75
 #: src/services/fetchers/fetcherUtils.vala:33
@@ -177,8 +192,9 @@ msgid "Lifestyle"
 msgstr "Styl życia"
 
 #: src/managers/content/categoryManager.vala:200
-#: src/managers/content/dailyBriefPage.vala:256
+#: src/managers/content/dailyBriefPage.vala:264
 #: src/managers/ui/headerManager.vala:480
+#: src/ui/dialogs/app/onboardingDialog.vala:713
 #: src/ui/controllers/myFeedExtrasController.vala:302
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:77
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:412
@@ -200,10 +216,10 @@ msgstr "Ekonomia"
 
 #. If this removed source was selected, fall back to Front Page
 #: src/managers/content/categoryManager.vala:203
-#: src/managers/content/dailyBriefPage.vala:369
+#: src/managers/content/dailyBriefPage.vala:377
 #: src/managers/ui/headerManager.vala:464
 #: src/managers/ui/sidebarManager.vala:357
-#: src/managers/ui/sidebarManager.vala:884 src/managers/ui/trayManager.vala:168
+#: src/managers/ui/sidebarManager.vala:889 src/managers/ui/trayManager.vala:168
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:443
 #: src/services/fetchers/paperboyFetcher.vala:140
 msgid "Front Page"
@@ -219,7 +235,7 @@ msgstr "Popularne"
 #: src/managers/ui/headerManager.vala:483
 #: src/managers/ui/sidebarManager.vala:358 src/managers/ui/trayManager.vala:168
 #: src/services/fetchers/fetcherUtils.vala:24
-#: src/ui/controllers/fetchNewsController.vala:570
+#: src/ui/controllers/fetchNewsController.vala:584
 msgid "My Feed"
 msgstr "Mój kanał"
 
@@ -235,11 +251,11 @@ msgstr "Zapisane"
 msgid "History"
 msgstr "Historia"
 
-#: src/managers/content/dailyBriefPage.vala:226
+#: src/managers/content/dailyBriefPage.vala:234
 msgid "Top Stories"
 msgstr "Najważniejsze wiadomości"
 
-#: src/managers/content/dailyBriefPage.vala:228
+#: src/managers/content/dailyBriefPage.vala:236
 #, c-format
 msgid "Top story from the last 24 hours"
 msgid_plural "Top %d stories from the last 24 hours"
@@ -248,66 +264,66 @@ msgstr[1] "%d najważniejsze wiadomości z ostatnich 24 godzin"
 msgstr[2] "%d najważniejszych wiadomości z ostatnich 24 godzin"
 
 #. TRANSLATORS: when stock prices are from, e.g. "As of Fri 4:00 PM"
-#: src/managers/content/dailyBriefPage.vala:255
+#: src/managers/content/dailyBriefPage.vala:263
 #, c-format
 msgid "As of %s"
 msgstr "Stan na: %s"
 
-#: src/managers/content/dailyBriefPage.vala:311
+#: src/managers/content/dailyBriefPage.vala:319
 msgid "New Episodes"
 msgstr "Nowe odcinki"
 
-#: src/managers/content/dailyBriefPage.vala:351
+#: src/managers/content/dailyBriefPage.vala:359
 msgid "You're all caught up"
 msgstr "Jesteś na bieżąco"
 
-#: src/managers/content/dailyBriefPage.vala:365
+#: src/managers/content/dailyBriefPage.vala:373
 msgid "Go to Front Page"
 msgstr "Przejdź do strony głównej"
 
-#: src/managers/content/dailyBriefPage.vala:373
+#: src/managers/content/dailyBriefPage.vala:381
 msgid "Customize"
 msgstr "Dostosuj"
 
-#: src/managers/content/dailyBriefPage.vala:382
+#: src/managers/content/dailyBriefPage.vala:390
 msgid "A new brief is on its way."
 msgstr "Nowy przegląd jest w drodze."
 
-#: src/managers/content/dailyBriefPage.vala:383
+#: src/managers/content/dailyBriefPage.vala:391
 msgid "Couldn't get a newer brief. Paperboy will try again."
 msgstr "Nie udało się pobrać nowszego przeglądu. Paperboy spróbuje ponownie."
 
 #. TRANSLATORS: %s is a time of day, e.g. "7:00 AM"
-#: src/managers/content/dailyBriefPage.vala:389
+#: src/managers/content/dailyBriefPage.vala:397
 #, c-format
 msgid "Open this page after %s for your next brief."
 msgstr "Otwórz tę stronę po %s, aby zobaczyć następny przegląd."
 
 #. TRANSLATORS: %s is a time of day, e.g. "7:00 AM"
-#: src/managers/content/dailyBriefPage.vala:391
+#: src/managers/content/dailyBriefPage.vala:399
 #, c-format
 msgid "Your next brief will be ready today at %s."
 msgstr "Następny przegląd będzie gotowy dzisiaj o %s."
 
 #. TRANSLATORS: %s is a time of day, e.g. "7:00 AM"
-#: src/managers/content/dailyBriefPage.vala:393
+#: src/managers/content/dailyBriefPage.vala:401
 #, c-format
 msgid "Your next brief will be ready tomorrow at %s."
 msgstr "Następny przegląd będzie gotowy jutro o %s."
 
-#: src/managers/content/dailyBriefPage.vala:400
+#: src/managers/content/dailyBriefPage.vala:408
 msgid "Putting your brief together..."
 msgstr "Przygotowywanie przeglądu..."
 
-#: src/managers/content/dailyBriefPage.vala:411
+#: src/managers/content/dailyBriefPage.vala:418
 msgid "Couldn't Load Your Brief"
 msgstr "Nie udało się wczytać przeglądu"
 
-#: src/managers/content/dailyBriefPage.vala:412
+#: src/managers/content/dailyBriefPage.vala:419
 msgid "Check your internet connection and try again."
 msgstr "Sprawdź połączenie z internetem i spróbuj ponownie."
 
-#: src/managers/content/dailyBriefPage.vala:414
+#: src/managers/content/dailyBriefPage.vala:421
 msgid "Try Again"
 msgstr "Spróbuj ponownie"
 
@@ -353,7 +369,7 @@ msgstr "Usuń (%d)"
 
 #: src/managers/media/magazineLibraryManager.vala:650
 #: src/managers/media/magazineLibraryManager.vala:670
-#: src/ui/contentView.vala:859
+#: src/ui/contentView.vala:858
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:364
 msgid "Delete"
 msgstr "Usuń"
@@ -394,7 +410,7 @@ msgstr "np. Technologia, Historia, Komiksy"
 #: src/managers/media/magazineLibraryManager.vala:725
 #: src/managers/media/magazineLibraryManager.vala:781
 #: src/managers/media/magazineLibraryManager.vala:917
-#: src/ui/contentView.vala:856 src/ui/dialogs/app/locationDialog.vala:125
+#: src/ui/contentView.vala:855 src/ui/dialogs/app/locationDialog.vala:125
 #: src/ui/dialogs/content/feedRenameDialog.vala:42
 #: src/ui/dialogs/content/shareDialog.vala:222
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:331
@@ -508,17 +524,17 @@ msgstr "Dodawanie czasopism…"
 msgid "Loading podcasts..."
 msgstr "Wczytywanie podcastów..."
 
-#: src/managers/media/podcastManager.vala:201
+#: src/managers/media/podcastManager.vala:199
 #, c-format
 msgid "Searching for \"%s\"..."
 msgstr "Wyszukiwanie „%s”..."
 
-#: src/managers/media/podcastManager.vala:263
+#: src/managers/media/podcastManager.vala:261
 #, c-format
 msgid "No podcasts found matching \"%s\""
 msgstr "Nie znaleziono podcastów pasujących do „%s”"
 
-#: src/managers/media/podcastManager.vala:264
+#: src/managers/media/podcastManager.vala:262
 #, c-format
 msgid "Search results: found %d podcast matching \"%s\""
 msgid_plural "Search results: found %d podcasts matching \"%s\""
@@ -529,16 +545,16 @@ msgstr[2] "Wyniki wyszukiwania: znaleziono %d podcastów pasujących do „%s”
 #. Same as MagazineLibraryManager - Podcasts skips begin_fetch(),
 #. so clear any empty-state/error overlay from the previous view.
 #. Shared with My Library, which titles this row "Up Next".
-#: src/managers/media/podcastManager.vala:293 src/ui/contentView.vala:344
+#: src/managers/media/podcastManager.vala:291 src/ui/contentView.vala:344
 msgid "<span size='26000'><b>START LISTENING</b></span>"
 msgstr "<span size='26000'><b>ZACZNIJ SŁUCHAĆ</b></span>"
 
-#: src/managers/media/podcastManager.vala:469 src/ui/contentView.vala:954
+#: src/managers/media/podcastManager.vala:467 src/ui/contentView.vala:953
 msgid "Loading..."
 msgstr "Wczytywanie..."
 
-#: src/managers/media/podcastManager.vala:476
-#: src/managers/media/podcastManager.vala:507
+#: src/managers/media/podcastManager.vala:473
+#: src/managers/media/podcastManager.vala:503
 msgid "Show More Categories"
 msgstr "Pokaż więcej kategorii"
 
@@ -593,7 +609,7 @@ msgstr "Przeglądaj podcasty"
 #. to whichever label is widest so toggling never reflows the row.
 #: src/managers/ui/headerManager.vala:201
 #: src/ui/components/podcasts/podcastCard.vala:252
-#: src/ui/components/podcasts/podcastPane.vala:456
+#: src/ui/components/podcasts/podcastPane.vala:452
 #: src/ui/dialogs/media/podcastDetailDialog.vala:167
 #: src/ui/dialogs/media/podcastDetailDialog.vala:183
 msgid "Subscribed"
@@ -638,7 +654,8 @@ msgstr "Kanał RSS"
 
 #: src/managers/ui/headerManager.vala:463
 #: src/managers/ui/sidebarManager.vala:354
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:222
+#: src/ui/dialogs/app/onboardingDialog.vala:749
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:204
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:53
 msgid "Daily Brief"
 msgstr "Przegląd dnia"
@@ -671,14 +688,14 @@ msgid "Magazine Rack"
 msgstr "Stojak z czasopismami"
 
 #: src/managers/ui/loadingStateManager.vala:185
-#: src/managers/ui/loadingStateManager.vala:666
-#: src/managers/ui/loadingStateManager.vala:672 src/ui/appWindow.vala:1432
-#: src/ui/contentView.vala:1041 src/managers/ui/layoutManager.vala:498
+#: src/managers/ui/loadingStateManager.vala:662
+#: src/managers/ui/loadingStateManager.vala:668 src/ui/appWindow.vala:1429
+#: src/ui/contentView.vala:1036 src/managers/ui/layoutManager.vala:498
 msgid "<b>No more articles</b>"
 msgstr "<b>Brak kolejnych artykułów</b>"
 
 #: src/managers/ui/loadingStateManager.vala:185
-#: src/managers/ui/loadingStateManager.vala:666 src/ui/contentView.vala:1041
+#: src/managers/ui/loadingStateManager.vala:662 src/ui/contentView.vala:1036
 #: src/managers/ui/layoutManager.vala:498
 msgid "No more articles"
 msgstr "Brak kolejnych artykułów"
@@ -691,7 +708,7 @@ msgstr "Wczytywanie wiadomości lokalnych..."
 msgid "Loading content..."
 msgstr "Wczytywanie treści..."
 
-#: src/managers/ui/loadingStateManager.vala:253
+#: src/managers/ui/loadingStateManager.vala:251
 msgid ""
 "No articles could be loaded. Try refreshing or check your source settings."
 msgstr ""
@@ -705,15 +722,15 @@ msgstr ""
 #. its Refresh button. Also ends the initial phase and cancels the reveal
 #. timeouts - left armed, INITIAL_MAX_WAIT_MS later fires
 #. show_error_message() over this since no items were ever populated.
-#: src/managers/ui/loadingStateManager.vala:267
+#: src/managers/ui/loadingStateManager.vala:265
 msgid "Nothing here yet"
 msgstr "Na razie nic tu nie ma"
 
-#: src/managers/ui/loadingStateManager.vala:399
+#: src/managers/ui/loadingStateManager.vala:395
 msgid "Personalized feed is disabled."
 msgstr "Kanał spersonalizowany jest wyłączony."
 
-#: src/managers/ui/loadingStateManager.vala:401
+#: src/managers/ui/loadingStateManager.vala:397
 msgid ""
 "Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
 "'Enable personalized feed' toggle to see content from your feeds."
@@ -721,11 +738,11 @@ msgstr ""
 "Otwórz menu główne (☰) → wybierz Preferencje → karta „Personalizacja” → "
 "włącz „Kanał spersonalizowany”, aby zobaczyć treści ze swoich kanałów."
 
-#: src/managers/ui/loadingStateManager.vala:407
+#: src/managers/ui/loadingStateManager.vala:403
 msgid "No custom RSS feeds followed."
 msgstr "Nie obserwujesz żadnych własnych kanałów RSS."
 
-#: src/managers/ui/loadingStateManager.vala:409
+#: src/managers/ui/loadingStateManager.vala:405
 msgid ""
 "You've enabled 'Custom sources only' mode. Follow and enable RSS feeds by "
 "clicking the button below or open the main menu (☰) → Preferences → "
@@ -734,12 +751,12 @@ msgstr ""
 "Włączono tryb „Tylko własne źródła”. Obserwuj i włącz kanały RSS przyciskiem "
 "poniżej albo otwórz menu główne (☰) → Preferencje → karta „Personalizacja”."
 
-#: src/managers/ui/loadingStateManager.vala:415
+#: src/managers/ui/loadingStateManager.vala:411
 msgid "Personalized Feed is enabled but no categories are selected."
 msgstr ""
 "Kanał spersonalizowany jest włączony, ale nie wybrano żadnych kategorii."
 
-#: src/managers/ui/loadingStateManager.vala:417
+#: src/managers/ui/loadingStateManager.vala:413
 msgid ""
 "Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
 "'Enable personalized feed' toggle and click its settings icon to select "
@@ -749,15 +766,15 @@ msgstr ""
 "włącz „Kanał spersonalizowany” i kliknij ikonę ustawień, aby wybrać "
 "kategorie, albo obserwuj własne kanały RSS."
 
-#: src/managers/ui/loadingStateManager.vala:425 src/ui/contentView.vala:691
+#: src/managers/ui/loadingStateManager.vala:421 src/ui/contentView.vala:690
 msgid "Personalize My Feed"
 msgstr "Dostosuj mój kanał"
 
-#: src/managers/ui/loadingStateManager.vala:427
+#: src/managers/ui/loadingStateManager.vala:423
 msgid "Daily Brief is turned off."
 msgstr "Przegląd dnia jest wyłączony."
 
-#: src/managers/ui/loadingStateManager.vala:429
+#: src/managers/ui/loadingStateManager.vala:425
 msgid ""
 "Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
 "'Enable Daily Brief' toggle to get a new brief each day."
@@ -765,12 +782,12 @@ msgstr ""
 "Otwórz menu główne (☰) → wybierz Preferencje → karta „Personalizacja” → "
 "włącz „Włącz przegląd dnia”, aby codziennie otrzymywać nowy przegląd."
 
-#: src/managers/ui/loadingStateManager.vala:433
+#: src/managers/ui/loadingStateManager.vala:429
 msgid "Set Up Daily Brief"
 msgstr "Skonfiguruj przegląd dnia"
 
 #. TRANSLATORS: notification title; %s is a news category, e.g. "12 new in Technology"
-#: src/managers/ui/notificationManager.vala:260
+#: src/managers/ui/notificationManager.vala:265
 #, c-format
 msgid "%d new in %s"
 msgid_plural "%d new in %s"
@@ -779,19 +796,21 @@ msgstr[1] "%d nowe pozycje w: %s"
 msgstr[2] "%d nowych pozycji w: %s"
 
 #. TRANSLATORS: shown under the headline; %s is the news outlet, e.g. "Breaking news from NPR"
-#: src/managers/ui/notificationManager.vala:310
+#: src/managers/ui/notificationManager.vala:315
 #, c-format
 msgid "Breaking news from %s"
 msgstr "Z ostatniej chwili: %s"
 
-#: src/managers/ui/notificationManager.vala:351
+#: src/managers/ui/notificationManager.vala:356
 msgid "Your Daily Brief is ready"
 msgstr "Twój przegląd dnia jest gotowy"
 
-#: src/managers/ui/notificationManager.vala:380
+#: src/managers/ui/notificationManager.vala:385
 #: src/managers/ui/sidebarManager.vala:422
+#: src/ui/dialogs/app/onboardingDialog.vala:717
+#: src/ui/dialogs/app/onboardingDialog.vala:759
 #: src/ui/controllers/myFeedExtrasController.vala:317
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:235
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:217
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:128
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:91
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:413
@@ -801,7 +820,7 @@ msgid "Podcasts"
 msgstr "Podcasty"
 
 #. TRANSLATORS: notification title, e.g. "5 new from Ars Technica"
-#: src/managers/ui/notificationManager.vala:411
+#: src/managers/ui/notificationManager.vala:416
 #, c-format
 msgid "%d new from %s"
 msgid_plural "%d new from %s"
@@ -810,7 +829,7 @@ msgstr[1] "%d nowe pozycje z %s"
 msgstr[2] "%d nowych pozycji z %s"
 
 #: src/managers/ui/sidebarManager.vala:389
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:249
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:231
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:115
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:144
 msgid "Categories"
@@ -828,7 +847,7 @@ msgstr "Wznów podcast"
 msgid "Today's brief"
 msgstr "Dzisiejszy przegląd"
 
-#: src/managers/ui/trayManager.vala:146 src/ui/appWindow.vala:321
+#: src/managers/ui/trayManager.vala:146 src/ui/appWindow.vala:320
 msgid "Refresh news"
 msgstr "Odśwież wiadomości"
 
@@ -836,7 +855,7 @@ msgstr "Odśwież wiadomości"
 msgid "Open Paperboy"
 msgstr "Otwórz Paperboy"
 
-#: src/managers/ui/trayManager.vala:150 src/ui/appWindow.vala:339
+#: src/managers/ui/trayManager.vala:150 src/ui/appWindow.vala:338
 msgid "Quit"
 msgstr "Zakończ"
 
@@ -946,32 +965,32 @@ msgid "Error loading feed"
 msgstr "Błąd wczytywania kanału"
 
 #. Main menu, on the sidebar's trailing (right) side
-#: src/ui/appWindow.vala:335 src/ui/dialogs/app/prefsDialog.vala:39
+#: src/ui/appWindow.vala:334 src/ui/dialogs/app/prefsDialog.vala:39
 msgid "Preferences"
 msgstr "Preferencje"
 
-#: src/ui/appWindow.vala:336 src/ui/sidebarView.vala:272
+#: src/ui/appWindow.vala:335 src/ui/sidebarView.vala:272
 msgid "Manage Locations"
 msgstr "Zarządzaj lokalizacjami"
 
-#: src/ui/appWindow.vala:337
+#: src/ui/appWindow.vala:336
 msgid "Show Welcome Tour"
 msgstr "Pokaż przewodnik powitalny"
 
-#: src/ui/appWindow.vala:338 src/ui/dialogs/app/aboutDialog.vala:100
+#: src/ui/appWindow.vala:337 src/ui/dialogs/app/aboutDialog.vala:100
 #: src/ui/dialogs/app/aboutDialog.vala:257
 msgid "About Paperboy"
 msgstr "O Paperboy"
 
-#: src/ui/appWindow.vala:344
+#: src/ui/appWindow.vala:343
 msgid "Main Menu"
 msgstr "Menu główne"
 
-#: src/ui/appWindow.vala:358
+#: src/ui/appWindow.vala:357
 msgid "Toggle Sidebar"
 msgstr "Pokaż lub ukryj panel boczny"
 
-#: src/ui/appWindow.vala:365 src/ui/appWindow.vala:558
+#: src/ui/appWindow.vala:364 src/ui/appWindow.vala:557
 msgid "Search news for keywords…"
 msgstr "Szukaj wiadomości według słów kluczowych…"
 
@@ -993,22 +1012,22 @@ msgstr "Szukaj wiadomości według słów kluczowych…"
 #. Calling fetch_news() here instead would leave the loading
 #. spinner stuck forever, since nothing in that pipeline
 #. recognizes "podcasts" or ever calls fetch_finished().
-#: src/ui/appWindow.vala:530 src/ui/appWindow.vala:1066
+#: src/ui/appWindow.vala:529 src/ui/appWindow.vala:1063
 msgid "Search podcasts…"
 msgstr "Szukaj podcastów…"
 
 #. Same containers and same reasoning as Find Podcasts above.
-#: src/ui/appWindow.vala:541 src/ui/appWindow.vala:1069
+#: src/ui/appWindow.vala:540 src/ui/appWindow.vala:1066
 msgid "Search your library…"
 msgstr "Przeszukaj bibliotekę…"
 
 #. Same reasoning as the podcasts branch above - Magazines
 #. isn't a FetchNewsController category either.
-#: src/ui/appWindow.vala:558 src/ui/appWindow.vala:1074
+#: src/ui/appWindow.vala:557 src/ui/appWindow.vala:1071
 msgid "Search magazines…"
 msgstr "Szukaj czasopism…"
 
-#: src/ui/appWindow.vala:1179
+#: src/ui/appWindow.vala:1176
 msgid ""
 "Couldn't build a feed for this site right now. Paperboy will try again later."
 msgstr ""
@@ -1016,7 +1035,7 @@ msgstr ""
 "później."
 
 #. Also show a user-visible toast for immediate feedback
-#: src/ui/appWindow.vala:1348
+#: src/ui/appWindow.vala:1345
 msgid "Failed to load articles. Please try again."
 msgstr "Nie udało się wczytać artykułów. Spróbuj ponownie."
 
@@ -1031,21 +1050,21 @@ msgstr "Wczytywanie fragmentu…"
 #: src/ui/components/articles/articlePane.vala:253
 #: src/ui/components/articles/articleSheet.vala:151
 #: src/ui/components/magazines/magazineReaderSheet.vala:418
-#: src/ui/dialogs/content/imageViewerDialog.vala:306
+#: src/ui/dialogs/content/imageViewerDialog.vala:302
 #: src/ui/dialogs/media/podcastDetailDialog.vala:208
 #: src/ui/dialogs/media/videoPlayerDialog.vala:126
 msgid "Close"
 msgstr "Zamknij"
 
 #: src/ui/components/articles/articlePane.vala:302
-#: src/ui/components/articles/articleSheet.vala:547
-#: src/managers/content/articleManager.vala:1328
+#: src/ui/components/articles/articleSheet.vala:544
+#: src/managers/content/articleManager.vala:1330
 msgid "Removed article from saved"
 msgstr "Usunięto artykuł z zapisanych"
 
 #: src/ui/components/articles/articlePane.vala:309
-#: src/ui/components/articles/articleSheet.vala:552
-#: src/managers/content/articleManager.vala:1322
+#: src/ui/components/articles/articleSheet.vala:549
+#: src/managers/content/articleManager.vala:1324
 msgid "Added article to saved"
 msgstr "Dodano artykuł do zapisanych"
 
@@ -1066,7 +1085,7 @@ msgid "No preview available. Open the article to read more."
 msgstr "Podgląd jest niedostępny. Otwórz artykuł, aby przeczytać więcej."
 
 #: src/ui/components/articles/articleSheet.vala:108
-#: src/ui/dialogs/app/onboardingDialog.vala:72
+#: src/ui/dialogs/app/onboardingDialog.vala:77
 msgid "Back"
 msgstr "Wstecz"
 
@@ -1087,9 +1106,9 @@ msgid "Close article"
 msgstr "Zamknij artykuł"
 
 #: src/ui/components/articles/articleSheet.vala:165
-#: src/ui/components/articles/articleSheet.vala:352
+#: src/ui/components/articles/articleSheet.vala:349
 #: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1412
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:399
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:381
 msgid "Notes"
 msgstr "Notatki"
 
@@ -1105,28 +1124,28 @@ msgstr "Komentarze"
 msgid "Close comments"
 msgstr "Zamknij komentarze"
 
-#: src/ui/components/articles/articleSheet.vala:357
+#: src/ui/components/articles/articleSheet.vala:354
 #: src/ui/dialogs/notes/noteEditorDialog.vala:48
 msgid "New note"
 msgstr "Nowa notatka"
 
-#: src/ui/components/articles/articleSheet.vala:365
+#: src/ui/components/articles/articleSheet.vala:362
 msgid "Close notes"
 msgstr "Zamknij notatki"
 
-#: src/ui/components/articles/articleSheet.vala:386
+#: src/ui/components/articles/articleSheet.vala:383
 msgid "No notes yet."
 msgstr "Brak notatek."
 
-#: src/ui/components/articles/articleSheet.vala:731
+#: src/ui/components/articles/articleSheet.vala:726
 msgid "9+"
 msgstr "9+"
 
-#: src/ui/components/articles/articleSheet.vala:834
+#: src/ui/components/articles/articleSheet.vala:829
 msgid "No comments yet."
 msgstr "Brak komentarzy."
 
-#: src/ui/components/articles/articleSheet.vala:834
+#: src/ui/components/articles/articleSheet.vala:829
 msgid "Couldn't load comments."
 msgstr "Nie udało się wczytać komentarzy."
 
@@ -1278,20 +1297,20 @@ msgstr "Dopasuj do widoku"
 msgid "Zoom in"
 msgstr "Powiększ"
 
-#: src/ui/components/magazines/magazineReaderSheet.vala:635
+#: src/ui/components/magazines/magazineReaderSheet.vala:632
 msgid "Previous page"
 msgstr "Poprzednia strona"
 
-#: src/ui/components/magazines/magazineReaderSheet.vala:643
+#: src/ui/components/magazines/magazineReaderSheet.vala:640
 msgid "Next page"
 msgstr "Następna strona"
 
-#: src/ui/components/magazines/magazineReaderSheet.vala:1147
+#: src/ui/components/magazines/magazineReaderSheet.vala:1142
 #, c-format
 msgid "Pages %d–%d of %d"
 msgstr "Strony %d–%d z %d"
 
-#: src/ui/components/magazines/magazineReaderSheet.vala:1149
+#: src/ui/components/magazines/magazineReaderSheet.vala:1144
 #, c-format
 msgid "Page %d of %d"
 msgstr "Strona %d z %d"
@@ -1305,28 +1324,28 @@ msgstr "%d"
 #. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
 #: src/ui/components/podcasts/podcastCard.vala:96
 #: src/ui/components/podcasts/podcastPane.vala:169
-#: src/ui/components/podcasts/podcastPane.vala:517
+#: src/ui/components/podcasts/podcastPane.vala:513
 #: src/ui/components/sports/highlightCard.vala:124
 #: src/ui/components/sports/scoreCard.vala:125
 #: src/ui/components/sports/scoreCard.vala:135
 #: src/ui/components/sports/scoreCard.vala:177
 #: src/ui/components/sports/scoreCard.vala:179
-#: src/ui/dialogs/media/podcastDetailDialog.vala:372
+#: src/ui/dialogs/media/podcastDetailDialog.vala:368
 #: src/ui/dialogs/media/podcastPickerDialog.vala:60
 #, c-format
 msgid "%s · %s"
 msgstr "%s · %s"
 
 #: src/ui/components/podcasts/podcastCard.vala:104
-#: src/ui/components/podcasts/podcastPane.vala:591
-#: src/ui/dialogs/media/podcastDetailDialog.vala:443
+#: src/ui/components/podcasts/podcastPane.vala:587
+#: src/ui/dialogs/media/podcastDetailDialog.vala:439
 #, c-format
 msgid "%lldh %lldm"
 msgstr "%lld godz. %lld min"
 
 #: src/ui/components/podcasts/podcastCard.vala:105
-#: src/ui/components/podcasts/podcastPane.vala:592
-#: src/ui/dialogs/media/podcastDetailDialog.vala:444
+#: src/ui/components/podcasts/podcastPane.vala:588
+#: src/ui/dialogs/media/podcastDetailDialog.vala:440
 #, c-format
 msgid "%lldm"
 msgstr "%lld min"
@@ -1335,19 +1354,8 @@ msgstr "%lld min"
 msgid "Click for details"
 msgstr "Kliknij, aby zobaczyć szczegóły"
 
-#. "New" pill in the cover's top-right corner - My Library's show
-#. cards only (it has new episodes).
-#. Returns the badge, to show or hide later.
-#. Shown when new_episodes_changed arrives.
-#: src/ui/components/podcasts/podcastCard.vala:226
-#: src/ui/components/podcasts/podcastHeroCard.vala:196
-#: src/ui/components/podcasts/podcastPane.vala:501
-#: src/ui/dialogs/media/podcastDetailDialog.vala:363
-msgid "New"
-msgstr "Nowy"
-
 #: src/ui/components/podcasts/podcastCard.vala:252
-#: src/ui/components/podcasts/podcastPane.vala:456
+#: src/ui/components/podcasts/podcastPane.vala:452
 #: src/ui/dialogs/media/podcastDetailDialog.vala:167
 #: src/ui/menus/podcastMenu.vala:59
 msgid "Subscribe"
@@ -1355,13 +1363,13 @@ msgstr "Subskrybuj"
 
 #. TRANSLATORS: %s is the time remaining in an episode, e.g. "12:34 left"
 #: src/ui/components/podcasts/podcastPane.vala:168
-#: src/ui/components/podcasts/podcastPane.vala:514
+#: src/ui/components/podcasts/podcastPane.vala:510
 #, c-format
 msgid "%s left"
 msgstr "Pozostało %s"
 
-#: src/ui/components/podcasts/podcastPane.vala:445
-#: src/ui/dialogs/media/podcastDetailDialog.vala:235
+#: src/ui/components/podcasts/podcastPane.vala:441
+#: src/ui/dialogs/media/podcastDetailDialog.vala:232
 msgid "No episodes found for this show."
 msgstr "Nie znaleziono odcinków tej audycji."
 
@@ -1390,11 +1398,11 @@ msgstr "Prędkość odtwarzania"
 msgid "Watch on site"
 msgstr "Obejrzyj w witrynie"
 
-#: src/ui/components/reader/readerView.vala:116
+#: src/ui/components/reader/readerView.vala:115
 msgid "Loading reader view…"
 msgstr "Wczytywanie widoku czytania…"
 
-#: src/ui/components/reader/readerView.vala:124
+#: src/ui/components/reader/readerView.vala:123
 msgid ""
 "Couldn't extract a reader view for this article.\n"
 "Turn off reader view above to read it on the live webpage instead."
@@ -1402,122 +1410,122 @@ msgstr ""
 "Nie udało się utworzyć widoku czytania dla tego artykułu.\n"
 "Wyłącz widok czytania powyżej, aby przeczytać go na oryginalnej stronie."
 
-#: src/ui/components/reader/readerView.vala:483
+#: src/ui/components/reader/readerView.vala:482
 msgid "Open note"
 msgstr "Otwórz notatkę"
 
-#: src/ui/components/reader/readerView.vala:512
+#: src/ui/components/reader/readerView.vala:511
 msgid "Reader view settings"
 msgstr "Ustawienia widoku czytania"
 
 #. ---- Text size ----
-#: src/ui/components/reader/readerView.vala:525
+#: src/ui/components/reader/readerView.vala:524
 msgid "Text size"
 msgstr "Rozmiar tekstu"
 
-#: src/ui/components/reader/readerView.vala:532
+#: src/ui/components/reader/readerView.vala:531
 msgid "Decrease text size"
 msgstr "Zmniejsz tekst"
 
-#: src/ui/components/reader/readerView.vala:537
+#: src/ui/components/reader/readerView.vala:536
 msgid "Increase text size"
 msgstr "Powiększ tekst"
 
 #. ---- Font family ----
-#: src/ui/components/reader/readerView.vala:556
+#: src/ui/components/reader/readerView.vala:555
 msgid "Font"
 msgstr "Czcionka"
 
-#: src/ui/components/reader/readerView.vala:563
+#: src/ui/components/reader/readerView.vala:562
 msgid "Sans"
 msgstr "Bezszeryfowa"
 
-#: src/ui/components/reader/readerView.vala:564
+#: src/ui/components/reader/readerView.vala:563
 msgid "Serif"
 msgstr "Szeryfowa"
 
-#: src/ui/components/reader/readerView.vala:565
+#: src/ui/components/reader/readerView.vala:564
 msgid "Mono"
 msgstr "Stałej szerokości"
 
 #. ---- Color scheme ----
-#: src/ui/components/reader/readerView.vala:585
+#: src/ui/components/reader/readerView.vala:584
 msgid "Color"
 msgstr "Kolor"
 
-#: src/ui/components/reader/readerView.vala:629
-#: src/ui/dialogs/app/onboardingDialog.vala:333
+#: src/ui/components/reader/readerView.vala:628
+#: src/ui/dialogs/app/onboardingDialog.vala:339
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Light"
 msgstr "Jasny"
 
-#: src/ui/components/reader/readerView.vala:630
+#: src/ui/components/reader/readerView.vala:629
 msgid "Sepia"
 msgstr "Sepia"
 
-#: src/ui/components/reader/readerView.vala:631
+#: src/ui/components/reader/readerView.vala:630
 msgid "Gray"
 msgstr "Szary"
 
-#: src/ui/components/reader/readerView.vala:632
-#: src/ui/dialogs/app/onboardingDialog.vala:334
+#: src/ui/components/reader/readerView.vala:631
+#: src/ui/dialogs/app/onboardingDialog.vala:340
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Dark"
 msgstr "Ciemny"
 
-#: src/ui/components/reader/readerView.vala:633
+#: src/ui/components/reader/readerView.vala:632
 msgid "Night"
 msgstr "Nocny"
 
-#: src/ui/components/reader/readerView.vala:634
+#: src/ui/components/reader/readerView.vala:633
 msgid "Auto (match app theme)"
 msgstr "Automatyczny (zgodny z motywem aplikacji)"
 
-#: src/ui/components/reader/readerView.vala:650
+#: src/ui/components/reader/readerView.vala:649
 #, c-format
 msgid "%d%%"
 msgstr "%d%%"
 
-#: src/ui/components/reader/readerView.vala:849
+#: src/ui/components/reader/readerView.vala:844
 msgid "Untitled article"
 msgstr "Artykuł bez tytułu"
 
 #. TRANSLATORS: %s is the selected text, already shortened
-#: src/ui/components/reader/readerView.vala:1004
+#: src/ui/components/reader/readerView.vala:999
 #, c-format
 msgid "Search Google for “%s”"
 msgstr "Szukaj „%s” w Google"
 
 #. TRANSLATORS: %s is the selected word
-#: src/ui/components/reader/readerView.vala:1006
+#: src/ui/components/reader/readerView.vala:1001
 #, c-format
 msgid "Define “%s”"
 msgstr "Zdefiniuj „%s”"
 
-#: src/ui/components/reader/readerView.vala:1123
+#: src/ui/components/reader/readerView.vala:1117
 #, c-format
 msgid "Looking up “%s”…"
 msgstr "Wyszukiwanie definicji „%s”…"
 
-#: src/ui/components/reader/readerView.vala:1161
+#: src/ui/components/reader/readerView.vala:1155
 msgid "No definition found."
 msgstr "Nie znaleziono definicji."
 
-#: src/ui/components/reader/readerView.vala:1188
+#: src/ui/components/reader/readerView.vala:1182
 msgid "Search with Google"
 msgstr "Szukaj w Google"
 
-#: src/ui/components/reader/readerView.vala:1262
-#: src/ui/components/reader/readerView.vala:1271
+#: src/ui/components/reader/readerView.vala:1256
+#: src/ui/components/reader/readerView.vala:1265
 msgid "Add note"
 msgstr "Dodaj notatkę"
 
-#: src/ui/components/reader/readerView.vala:1345
+#: src/ui/components/reader/readerView.vala:1339
 msgid "View full size"
 msgstr "Pokaż w pełnym rozmiarze"
 
 #. TRANSLATORS: %s is the article's author
-#: src/ui/components/reader/readerView.vala:1364
+#: src/ui/components/reader/readerView.vala:1358
 #, c-format
 msgid "By %s"
 msgstr "Autor: %s"
@@ -1563,11 +1571,11 @@ msgstr "POPULARNE"
 msgid "MY TEAMS"
 msgstr "MOJE DRUŻYNY"
 
-#: src/ui/contentView.vala:713
+#: src/ui/contentView.vala:712
 msgid "To See Local News, Set Your Location in Preferences"
 msgstr "Aby zobaczyć wiadomości lokalne, ustaw lokalizację w Preferencjach"
 
-#: src/ui/contentView.vala:722
+#: src/ui/contentView.vala:721
 msgid ""
 "Open the main menu (☰) → choose 'Manage locations' to configure your city or "
 "postal code."
@@ -1575,23 +1583,23 @@ msgstr ""
 "Otwórz menu główne (☰) → wybierz „Zarządzaj lokalizacjami”, aby ustawić "
 "miasto lub kod pocztowy."
 
-#: src/ui/contentView.vala:730
+#: src/ui/contentView.vala:729
 msgid "Set Location"
 msgstr "Ustaw lokalizację"
 
-#: src/ui/contentView.vala:756
+#: src/ui/contentView.vala:755
 msgid "Something went wrong. Try refreshing..."
 msgstr "Coś poszło nie tak. Spróbuj odświeżyć..."
 
-#: src/ui/contentView.vala:764 src/ui/dialogs/app/prefsDialog.vala:83
+#: src/ui/contentView.vala:763 src/ui/dialogs/app/prefsDialog.vala:83
 msgid "Refresh"
 msgstr "Odśwież"
 
-#: src/ui/contentView.vala:853
+#: src/ui/contentView.vala:852
 msgid "Select all"
 msgstr "Zaznacz wszystko"
 
-#: src/ui/contentView.vala:949 src/ui/contentView.vala:1024
+#: src/ui/contentView.vala:948 src/ui/contentView.vala:1022
 msgid "Load more articles"
 msgstr "Wczytaj więcej artykułów"
 
@@ -1602,17 +1610,17 @@ msgstr "Wczytaj więcej artykułów"
 #. icon on the transition into search mode (not every debounced
 #. keystroke) - update_category_icon() rebuilds/rasterizes it, and
 #. it's already correct for every keystroke after the first.
-#: src/ui/contentView.vala:1171 src/ui/contentView.vala:1172
+#: src/ui/contentView.vala:1166 src/ui/contentView.vala:1167
 msgid "Search results"
 msgstr "Wyniki wyszukiwania"
 
-#: src/ui/contentView.vala:1209
+#: src/ui/contentView.vala:1204
 #, c-format
 msgid "No articles found matching \"%s\""
 msgstr "Nie znaleziono artykułów pasujących do „%s”"
 
 #. Special switch when only one matching article is found
-#: src/ui/contentView.vala:1212
+#: src/ui/contentView.vala:1207
 #, c-format
 msgid "Search results: found %d article matching \"%s\""
 msgid_plural "Search results: found %d articles matching \"%s\""
@@ -1702,15 +1710,15 @@ msgstr "Bieżąca lokalizacja: <b>%s</b>"
 msgid "Searching..."
 msgstr "Wyszukiwanie..."
 
-#: src/ui/dialogs/app/locationDialog.vala:155
+#: src/ui/dialogs/app/locationDialog.vala:154
 msgid "Search"
 msgstr "Szukaj"
 
-#: src/ui/dialogs/app/locationDialog.vala:157
+#: src/ui/dialogs/app/locationDialog.vala:156
 msgid "Use my location"
 msgstr "Użyj mojej lokalizacji"
 
-#: src/ui/dialogs/app/locationDialog.vala:214
+#: src/ui/dialogs/app/locationDialog.vala:213
 #, c-format
 msgid "You can save up to %d location."
 msgid_plural "You can save up to %d locations."
@@ -1718,7 +1726,7 @@ msgstr[0] "Możesz zapisać maksymalnie %d lokalizację."
 msgstr[1] "Możesz zapisać maksymalnie %d lokalizacje."
 msgstr[2] "Możesz zapisać maksymalnie %d lokalizacji."
 
-#: src/ui/dialogs/app/locationDialog.vala:248
+#: src/ui/dialogs/app/locationDialog.vala:246
 msgid ""
 "Couldn't resolve a location for that. Try a different city name or postal "
 "code."
@@ -1727,52 +1735,52 @@ msgstr ""
 "pocztowego."
 
 #. TRANSLATORS: the first %s is a city, the second the dialog's save button label
-#: src/ui/dialogs/app/locationDialog.vala:268
+#: src/ui/dialogs/app/locationDialog.vala:266
 #, c-format
 msgid "Detected: <b>%s</b> — click %s to use this location"
 msgstr "Wykryto: <b>%s</b> — kliknij „%s”, aby użyć tej lokalizacji"
 
-#: src/ui/dialogs/app/locationDialog.vala:273
+#: src/ui/dialogs/app/locationDialog.vala:271
 #, c-format
 msgid "Detected: <b>%s</b> — choose which news to add:"
 msgstr "Wykryto: <b>%s</b> — wybierz, jakie wiadomości dodać:"
 
-#: src/ui/dialogs/app/locationDialog.vala:274
+#: src/ui/dialogs/app/locationDialog.vala:272
 msgid "Smaller towns may have limited coverage."
 msgstr "Mniejsze miejscowości mogą mieć ograniczony zasięg."
 
-#: src/ui/dialogs/app/locationDialog.vala:275
+#: src/ui/dialogs/app/locationDialog.vala:273
 msgid "Nearby metro area"
 msgstr "Pobliski obszar metropolitalny"
 
-#: src/ui/dialogs/app/locationDialog.vala:283
+#: src/ui/dialogs/app/locationDialog.vala:281
 msgid "1 location slot left — pick one, or remove a location to add both."
 msgstr ""
 "Zostało 1 wolne miejsce — wybierz jedną lokalizację albo usuń inną, aby "
 "dodać obie."
 
-#: src/ui/dialogs/app/locationDialog.vala:315
+#: src/ui/dialogs/app/locationDialog.vala:312
 msgid "Enter a city name or postal code and press Search."
 msgstr "Wpisz nazwę miasta lub kod pocztowy i naciśnij Szukaj."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:64
+#: src/ui/dialogs/app/onboardingDialog.vala:69
 msgid "Skip"
 msgstr "Pomiń"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:76
-#: src/ui/dialogs/app/onboardingDialog.vala:109
+#: src/ui/dialogs/app/onboardingDialog.vala:81
+#: src/ui/dialogs/app/onboardingDialog.vala:115
 msgid "Next"
 msgstr "Dalej"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:109
+#: src/ui/dialogs/app/onboardingDialog.vala:115
 msgid "Get Started"
 msgstr "Zaczynamy"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:158
+#: src/ui/dialogs/app/onboardingDialog.vala:164
 msgid "Welcome to Paperboy"
 msgstr "Witaj w Paperboy"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:165
+#: src/ui/dialogs/app/onboardingDialog.vala:171
 msgid ""
 "Paperboy brings together news from the sources you trust, into one clean, "
 "distraction-free reader.\n"
@@ -1784,11 +1792,11 @@ msgstr ""
 "\n"
 "Zanim zaczniesz, skonfigurujmy kilka rzeczy."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:201
+#: src/ui/dialogs/app/onboardingDialog.vala:207
 msgid "Where Are You Reading From?"
 msgstr "Skąd czytasz?"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:207
+#: src/ui/dialogs/app/onboardingDialog.vala:213
 msgid ""
 "Your national news and Front Page come from this country. We've picked it "
 "from your system settings - change it if it's not right. You can change this "
@@ -1798,24 +1806,24 @@ msgstr ""
 "podstawie ustawień systemu - zmień go, jeśli się nie zgadza. Możesz to "
 "zmienić w dowolnej chwili w Preferencjach."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:238
+#: src/ui/dialogs/app/onboardingDialog.vala:244
 msgid "Pick a Theme"
 msgstr "Wybierz motyw"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:244
+#: src/ui/dialogs/app/onboardingDialog.vala:250
 msgid "You can change this anytime from Preferences."
 msgstr "Możesz to zmienić w dowolnej chwili w Preferencjach."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:332
+#: src/ui/dialogs/app/onboardingDialog.vala:338
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Follow System"
 msgstr "Zgodny z systemem"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:465
+#: src/ui/dialogs/app/onboardingDialog.vala:471
 msgid "What Do You Want to Read?"
 msgstr "Co chcesz czytać?"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:470
+#: src/ui/dialogs/app/onboardingDialog.vala:476
 msgid ""
 "Pick the topics you care about. They show up in the sidebar and make up My "
 "Feed - you can change them anytime from Preferences."
@@ -1823,11 +1831,11 @@ msgstr ""
 "Wybierz interesujące cię tematy. Pojawią się w panelu bocznym i utworzą Mój "
 "kanał - możesz je zmienić w dowolnej chwili w Preferencjach."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:531
+#: src/ui/dialogs/app/onboardingDialog.vala:537
 msgid "Choose Your Sources"
 msgstr "Wybierz źródła"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:536
+#: src/ui/dialogs/app/onboardingDialog.vala:542
 msgid ""
 "Paperboy pulls articles from across the web, including these outlets. Tap "
 "any you'd rather not see to hide their articles everywhere - you can change "
@@ -1837,11 +1845,11 @@ msgstr ""
 "których nie chcesz widzieć, aby wszędzie ukryć ich artykuły - możesz to "
 "zmienić w dowolnej chwili w Preferencjach."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:594
+#: src/ui/dialogs/app/onboardingDialog.vala:600
 msgid "Live Sports Scores"
 msgstr "Wyniki sportowe na żywo"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:599
+#: src/ui/dialogs/app/onboardingDialog.vala:605
 msgid ""
 "See live scores from your favorite leagues right in the Sports category. "
 "Choose which leagues to follow - you can change this, and the order their "
@@ -1851,15 +1859,152 @@ msgstr ""
 "ligi do obserwowania – możesz to zmienić, podobnie jak kolejność ich sekcji, "
 "w dowolnej chwili w Preferencjach."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:607
+#: src/ui/dialogs/app/onboardingDialog.vala:613
 msgid "Show Score Cards"
 msgstr "Pokazuj karty wyników"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:654
+#: src/ui/dialogs/app/onboardingDialog.vala:702
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:57
+msgid "Enable Daily Brief"
+msgstr "Włącz przegląd dnia"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:702
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:58
+msgid "A page with the day's top stories, put together once a day"
+msgstr ""
+"Strona z najważniejszymi wiadomościami dnia, przygotowywana raz dziennie"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:706
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:64
+msgid "Time"
+msgstr "Godzina"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:707
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:65
+msgid "When a new brief is put together each day"
+msgstr "Kiedy każdego dnia powstaje nowy przegląd"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:711
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:70
+msgid "Weather"
+msgstr "Pogoda"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:711
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:71
+msgid "For your Local News location, at the top of the page"
+msgstr "Dla Twojej lokalizacji z Wiadomości lokalnych, u góry strony"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:713
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:78
+msgid "How the main US stock indexes are doing"
+msgstr "Jak radzą sobie główne indeksy giełdowe w USA"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:715
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:85
+msgid "The latest results from the major leagues"
+msgstr "Najnowsze wyniki z najważniejszych lig"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:717
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:92
+msgid "New episodes of your shows"
+msgstr "Nowe odcinki Twoich audycji"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:726
+msgid "Your Daily Brief"
+msgstr "Twój przegląd dnia"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:727
+msgid ""
+"Once a day, Paperboy puts together a page with the top stories, along with "
+"the weather, markets, sports results and new podcast episodes. Choose when "
+"it's ready and what it shows - you can change this anytime from Preferences."
+msgstr ""
+"Raz dziennie Paperboy przygotowuje stronę z najważniejszymi wiadomościami, a "
+"do tego pogodą, rynkami, wynikami sportowymi i nowymi odcinkami podcastów. "
+"Wybierz, kiedy ma być gotowa i co ma pokazywać – możesz to zmienić w "
+"dowolnej chwili w Preferencjach."
+
+#: src/ui/dialogs/app/onboardingDialog.vala:741
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:191
+msgid "Show notifications"
+msgstr "Pokazuj powiadomienia"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:741
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:188
+msgid "Shown while Paperboy is running but you're using another window."
+msgstr "Wyświetlane, gdy Paperboy działa, a Ty używasz innego okna."
+
+#: src/ui/dialogs/app/onboardingDialog.vala:745
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:197
+msgid "Breaking news"
+msgstr "Z ostatniej chwili"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:745
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:198
+msgid "When several major outlets report the same story, up to 3 times a day"
+msgstr ""
+"Gdy kilka dużych mediów informuje o tym samym wydarzeniu, maksymalnie 3 razy "
+"dziennie"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:749
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:205
+msgid "When each day's brief is ready, or once quiet hours end"
+msgstr "Gdy przegląd na dany dzień jest gotowy lub po zakończeniu godzin ciszy"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:759
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:218
+msgid ""
+"New episodes of your shows. Right-click a show in the sidebar to mute it."
+msgstr ""
+"Nowe odcinki Twoich audycji. Kliknij audycję w panelu bocznym prawym "
+"przyciskiem myszy, aby ją wyciszyć."
+
+#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
+#: src/ui/dialogs/app/onboardingDialog.vala:763
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:250
+msgid "Quiet hours"
+msgstr "Godziny ciszy"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:763
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:251
+msgid "Anything new during these hours only shows in the sidebar"
+msgstr "Nowości w tych godzinach pojawiają się tylko w panelu bocznym"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:767
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:256
+msgid "From"
+msgstr "Od"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:771
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:260
+msgid "To"
+msgstr "Do"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:787
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:176
+msgid "Your system didn't allow Paperboy to run in the background"
+msgstr "System nie zezwolił aplikacji Paperboy na działanie w tle"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:792
+msgid "Get Notified"
+msgstr "Otrzymuj powiadomienia"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:793
+msgid ""
+"Paperboy can tell you about breaking news, your Daily Brief and new podcast "
+"episodes. Feeds and categories can notify you too - right-click one in the "
+"sidebar. You can change this anytime from Preferences."
+msgstr ""
+"Paperboy może informować o wiadomościach z ostatniej chwili, Twoim "
+"przeglądzie dnia i nowych odcinkach podcastów. Kanały i kategorie również "
+"mogą wysyłać powiadomienia – kliknij jeden z nich w panelu bocznym prawym "
+"przyciskiem myszy. Możesz to zmienić w dowolnej chwili w Preferencjach."
+
+#: src/ui/dialogs/app/onboardingDialog.vala:811
 msgid "Local News, Too"
 msgstr "Także wiadomości lokalne"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:661
+#: src/ui/dialogs/app/onboardingDialog.vala:818
 msgid ""
 "Set your location to get a Local News feed for your area. You can do this "
 "now or anytime later from the main menu."
@@ -1867,7 +2012,7 @@ msgstr ""
 "Ustaw lokalizację, aby otrzymywać wiadomości lokalne ze swojej okolicy. "
 "Możesz to zrobić teraz albo później z menu głównego."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:668
+#: src/ui/dialogs/app/onboardingDialog.vala:825
 msgid "Set My Location"
 msgstr "Ustaw moją lokalizację"
 
@@ -1899,11 +2044,11 @@ msgstr "Pozostaw puste, aby użyć nazwy domyślnej."
 msgid "Rename"
 msgstr "Zmień nazwę"
 
-#: src/ui/dialogs/content/imageViewerDialog.vala:312
+#: src/ui/dialogs/content/imageViewerDialog.vala:308
 msgid "Zoom Out"
 msgstr "Pomniejsz"
 
-#: src/ui/dialogs/content/imageViewerDialog.vala:317
+#: src/ui/dialogs/content/imageViewerDialog.vala:313
 msgid "Zoom In"
 msgstr "Powiększ"
 
@@ -2055,7 +2200,7 @@ msgstr[1] "%d czasopisma"
 msgstr[2] "%d czasopism"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:284
-#: src/ui/dialogs/app/prefs/prefsRows.vala:256
+#: src/ui/dialogs/app/prefs/prefsRows.vala:284
 msgid "Drag to reorder"
 msgstr "Przeciągnij, aby zmienić kolejność"
 
@@ -2536,66 +2681,16 @@ msgstr "4 godziny"
 msgid "Background"
 msgstr "Tło"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:176
-msgid "Keep running in the background"
-msgstr "Działaj dalej w tle"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:177
-msgid ""
-"Closing the window leaves Paperboy checking for news, with an icon in the "
-"system tray where available. To quit, use the tray icon or the main menu."
-msgstr ""
-"Po zamknięciu okna Paperboy nadal sprawdza wiadomości i wyświetla ikonę w "
-"zasobniku systemowym, jeśli jest dostępny. Aby zakończyć, użyj tej ikony lub "
-"menu głównego."
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:185
-msgid "Check for news and podcast episodes"
-msgstr "Sprawdzanie wiadomości i odcinków podcastów"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:192
-msgid "Your system didn't allow Paperboy to run in the background"
-msgstr "System nie zezwolił aplikacji Paperboy na działanie w tle"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:205
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:187
 msgid "Notifications"
 msgstr "Powiadomienia"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:206
-msgid "Shown while Paperboy is running but you're using another window."
-msgstr "Wyświetlane, gdy Paperboy działa, a Ty używasz innego okna."
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:209
-msgid "Show notifications"
-msgstr "Pokazuj powiadomienia"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:215
-msgid "Breaking news"
-msgstr "Z ostatniej chwili"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:216
-msgid "When several major outlets report the same story, up to 3 times a day"
-msgstr ""
-"Gdy kilka dużych mediów informuje o tym samym wydarzeniu, maksymalnie 3 razy "
-"dziennie"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:223
-msgid "When each day's brief is ready, or once quiet hours end"
-msgstr "Gdy przegląd na dany dzień jest gotowy lub po zakończeniu godzin ciszy"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:236
-msgid ""
-"New episodes of your shows. Right-click a show in the sidebar to mute it."
-msgstr ""
-"Nowe odcinki Twoich audycji. Kliknij audycję w panelu bocznym prawym "
-"przyciskiem myszy, aby ją wyciszyć."
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:242
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:224
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:102
 msgid "RSS feeds"
 msgstr "Kanały RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:243
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:225
 msgid ""
 "New articles in feeds you choose. Right-click a feed in the sidebar to turn "
 "it on."
@@ -2603,7 +2698,7 @@ msgstr ""
 "Nowe artykuły w wybranych kanałach. Kliknij kanał w panelu bocznym prawym "
 "przyciskiem myszy, aby go włączyć."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:250
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:232
 msgid ""
 "New articles in categories you choose. Right-click a category in the sidebar "
 "to turn it on."
@@ -2612,53 +2707,36 @@ msgstr ""
 "prawym przyciskiem myszy, aby ją włączyć."
 
 #. Built anew each time it's opened, since feeds can be renamed or removed in the Sources tab.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:257
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:239
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:56
 msgid "Feeds, categories, and podcasts"
 msgstr "Kanały, kategorie i podcasty"
 
-#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:268
-msgid "Quiet hours"
-msgstr "Godziny ciszy"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:269
-msgid "Anything new during these hours only shows in the sidebar"
-msgstr "Nowości w tych godzinach pojawiają się tylko w panelu bocznym"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:274
-msgid "From"
-msgstr "Od"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:278
-msgid "To"
-msgstr "Do"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:297
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:279
 msgid "Data"
 msgstr "Dane"
 
 #. Article content cache (MetaCache)
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:301
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:283
 msgid "Article content cache"
 msgstr "Pamięć podręczna treści artykułów"
 
 #. Sized off the main thread: it stats every cached file, which
 #. held up the dialog opening.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:304
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:286
 msgid "Calculating…"
 msgstr "Obliczanie…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:348
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:297
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:330
 msgid "Clear"
 msgstr "Wyczyść"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:301
 msgid "Clear article content cache?"
 msgstr "Wyczyścić pamięć podręczną treści artykułów?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:320
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:302
 msgid ""
 "This will delete cached article content and images. Previously read articles "
 "will need to be re-downloaded."
@@ -2666,28 +2744,28 @@ msgstr ""
 "Zapisane w pamięci podręcznej treści i obrazy artykułów zostaną usunięte. "
 "Przeczytane wcześniej artykuły trzeba będzie pobrać ponownie."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:321
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:354
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:303
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
 msgid "Clear Cache"
 msgstr "Wyczyść pamięć podręczną"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:325
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:307
 msgid "0 bytes"
 msgstr "0 bajtów"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:326
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:308
 msgid "Cache cleared successfully"
 msgstr "Wyczyszczono pamięć podręczną"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:318
 msgid "RSS feed cache"
 msgstr "Pamięć podręczna kanałów RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:352
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:334
 msgid "Clear RSS Feed Cache?"
 msgstr "Wyczyścić pamięć podręczną kanałów RSS?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:353
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:335
 msgid ""
 "This will delete all cached RSS feed listings. Feeds will load from the "
 "network next time."
@@ -2695,19 +2773,19 @@ msgstr ""
 "Wszystkie zapisane listy kanałów RSS zostaną usunięte. Przy następnym razie "
 "kanały zostaną wczytane z sieci."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:356
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:338
 msgid "0 bytes (0 articles)"
 msgstr "0 bajtów (0 artykułów)"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:357
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:339
 msgid "RSS feed cache cleared"
 msgstr "Wyczyszczono pamięć podręczną kanałów RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:370
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:352
 msgid "Backup &amp; Restore"
 msgstr "Kopia zapasowa i przywracanie"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:355
 msgid ""
 "Export or import your custom RSS feeds and podcast subscriptions as an OPML "
 "file."
@@ -2715,28 +2793,28 @@ msgstr ""
 "Wyeksportuj lub zaimportuj własne kanały RSS i subskrypcje podcastów jako "
 "plik OPML."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:375
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:357
 msgid "Export Feeds & Podcasts"
 msgstr "Eksportuj kanały i podcasty"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:383
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:358
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
 msgid "OPML files"
 msgstr "Pliki OPML"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:378
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:360
 msgid "Exported feeds and podcasts"
 msgstr "Wyeksportowano kanały i podcasty"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:364
 msgid "Import Feeds & Podcasts"
 msgstr "Importuj kanały i podcasty"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:384
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
 msgid "Importing feeds and podcasts…"
 msgstr "Importowanie kanałów i podcastów…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:390
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:372
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:79
 #, c-format
 msgid "%d feed"
@@ -2745,7 +2823,7 @@ msgstr[0] "%d kanał"
 msgstr[1] "%d kanały"
 msgstr[2] "%d kanałów"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:391
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:80
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:274
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
@@ -2757,33 +2835,33 @@ msgstr[1] "%d podcasty"
 msgstr[2] "%d podcastów"
 
 #. TRANSLATORS: e.g. "Imported 3 feeds and 1 podcast"
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:375
 #, c-format
 msgid "Imported %s and %s"
 msgstr "Zaimportowano: %s i %s"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:400
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
 msgid "Export or import your article notes as a JSON file."
 msgstr "Wyeksportuj lub zaimportuj notatki do artykułów jako plik JSON."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:402
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:384
 msgid "Export Notes"
 msgstr "Eksportuj notatki"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:403
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:410
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:392
 msgid "JSON files"
 msgstr "Pliki JSON"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:405
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:387
 msgid "Exported notes"
 msgstr "Wyeksportowano notatki"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:409
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:391
 msgid "Import Notes"
 msgstr "Importuj notatki"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:412
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:394
 #, c-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
@@ -2791,15 +2869,15 @@ msgstr[0] "Zaimportowano %d notatkę"
 msgstr[1] "Zaimportowano %d notatki"
 msgstr[2] "Zaimportowano %d notatek"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:422
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:404
 msgid "Danger Zone"
 msgstr "Strefa zagrożenia"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:425
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:407
 msgid "Reset app to factory settings"
 msgstr "Przywróć ustawienia fabryczne aplikacji"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:426
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:408
 msgid ""
 "Erases all sources, saved articles, notes, settings, and cached data, then "
 "restarts Paperboy as if freshly installed."
@@ -2808,15 +2886,15 @@ msgstr ""
 "pamięci podręcznej, a następnie uruchamia Paperboy ponownie jak po świeżej "
 "instalacji."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:428
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:410
 msgid "Reset"
 msgstr "Przywróć"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:432
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:414
 msgid "Reset to factory settings?"
 msgstr "Przywrócić ustawienia fabryczne?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:433
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:415
 msgid ""
 "This permanently deletes all sources, saved articles, notes, and settings, "
 "and cannot be undone. Paperboy will restart as if freshly installed."
@@ -2825,19 +2903,19 @@ msgstr ""
 "usunięte i nie będzie można tego cofnąć. Paperboy uruchomi się ponownie jak "
 "po świeżej instalacji."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:434
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
 msgid "Reset App"
 msgstr "Przywróć aplikację"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:450
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:432
 msgid "Experimental"
 msgstr "Eksperymentalne"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:453
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:435
 msgid "Show article comments"
 msgstr "Pokazuj komentarze do artykułów"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:454
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:436
 msgid ""
 "Show a comments button on the reader page for articles with a discoverable "
 "comment source (native feed, Disqus, or Hacker News discussion). Coverage is "
@@ -2873,43 +2951,6 @@ msgstr "Personalizacja"
 msgid "When your brief is ready, and what it shows along with the top stories"
 msgstr ""
 "Kiedy przegląd jest gotowy i co pokazuje oprócz najważniejszych wiadomości"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:57
-msgid "Enable Daily Brief"
-msgstr "Włącz przegląd dnia"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:58
-msgid "A page with the day's top stories, put together once a day"
-msgstr ""
-"Strona z najważniejszymi wiadomościami dnia, przygotowywana raz dziennie"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:64
-msgid "Time"
-msgstr "Godzina"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:65
-msgid "When a new brief is put together each day"
-msgstr "Kiedy każdego dnia powstaje nowy przegląd"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:70
-msgid "Weather"
-msgstr "Pogoda"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:71
-msgid "For your Local News location, at the top of the page"
-msgstr "Dla Twojej lokalizacji z Wiadomości lokalnych, u góry strony"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:78
-msgid "How the main US stock indexes are doing"
-msgstr "Jak radzą sobie główne indeksy giełdowe w USA"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:85
-msgid "The latest results from the major leagues"
-msgstr "Najnowsze wyniki z najważniejszych lig"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:92
-msgid "New episodes of your shows"
-msgstr "Nowe odcinki Twoich audycji"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:110
 msgid "Region"
@@ -3136,11 +3177,28 @@ msgstr "Automatycznie (%s)"
 msgid "Country"
 msgstr "Kraj"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:283
+#: src/ui/dialogs/app/prefs/prefsRows.vala:98
+msgid "Keep running in the background"
+msgstr "Działaj dalej w tle"
+
+#: src/ui/dialogs/app/prefs/prefsRows.vala:99
+msgid ""
+"Closing the window leaves Paperboy checking for news, with an icon in the "
+"system tray where available. To quit, use the tray icon or the main menu."
+msgstr ""
+"Po zamknięciu okna Paperboy nadal sprawdza wiadomości i wyświetla ikonę w "
+"zasobniku systemowym, jeśli jest dostępny. Aby zakończyć, użyj tej ikony lub "
+"menu głównego."
+
+#: src/ui/dialogs/app/prefs/prefsRows.vala:107
+msgid "Check for news and podcast episodes"
+msgstr "Sprawdzanie wiadomości i odcinków podcastów"
+
+#: src/ui/dialogs/app/prefs/prefsRows.vala:311
 msgid "Export"
 msgstr "Eksportuj"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:287
+#: src/ui/dialogs/app/prefs/prefsRows.vala:315
 msgid "Import"
 msgstr "Importuj"
 
@@ -3947,13 +4005,13 @@ msgstr "Paperboy: błąd wczytywania pierwszej dziesiątki"
 msgid "Couldn't reach that page"
 msgstr "Nie udało się połączyć z tą stroną"
 
-#: src/ui/controllers/fetchNewsController.vala:280
+#: src/ui/controllers/fetchNewsController.vala:294
 msgid "No network connection detected. Check your connection and try again."
 msgstr ""
 "Nie wykryto połączenia z siecią. Sprawdź połączenie i spróbuj ponownie."
 
-#: src/ui/controllers/fetchNewsController.vala:297
-#: src/ui/controllers/fetchNewsController.vala:661
+#: src/ui/controllers/fetchNewsController.vala:311
+#: src/ui/controllers/fetchNewsController.vala:675
 msgid "Offline - showing cached articles"
 msgstr "Brak połączenia - wyświetlane są artykuły z pamięci podręcznej"
 
@@ -3993,7 +4051,7 @@ msgstr "%s · %s %s"
 
 #. "5 min read", or "" if unknown.
 #. TRANSLATORS: estimated reading time on article cards, e.g. "5 min read"
-#: src/services/cache/articleReadingTimeCache.vala:85
+#: src/services/cache/articleReadingTimeCache.vala:86
 #, c-format
 msgid "%d min read"
 msgid_plural "%d min read"
@@ -4170,12 +4228,12 @@ msgstr "Rynki dzisiaj"
 
 #. If either piece of data failed, return Unknown
 #: src/services/cache/metaCache.vala:314 src/services/cache/metaCache.vala:373
-#: src/services/cache/rssArticleCache.vala:541
+#: src/services/cache/rssArticleCache.vala:551
 msgid "Unknown"
 msgstr "Nieznany"
 
 #. TRANSLATORS: RSS feed cache size and article count, e.g. "2.5 MB (134 articles)"
-#: src/services/cache/rssArticleCache.vala:545
+#: src/services/cache/rssArticleCache.vala:555
 #, c-format
 msgid "%s (%d article)"
 msgid_plural "%s (%d articles)"

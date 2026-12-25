@@ -919,23 +919,40 @@ dialog.video-player floating-sheet > sheet {
    CardBuilder.build_save_ribbon) - color is baked into the PNG asset and
    layout is set entirely in code, so no rules are needed here. */
 
-/* "Flying ghost" (icon + truncated title) that travels from a saved card
-   to the Saved sidebar entry (see AnimationManager.spawn_save_ghost). */
+/* Mini card (article image + title) that flies from a saved card to the
+   Saved sidebar entry (see AnimationManager.spawn_save_ghost). */
 .save-ghost {
     background-color: @card_bg_color;
-    border: 1px solid @accent_color;
-    border-radius: 9px;
-    padding: 6px 10px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35),
+                0 0 0 1px alpha(@accent_color, 0.55);
 }
 
-.save-ghost image {
+.save-ghost-title {
+    font-size: 0.75em;
+    font-weight: 700;
+}
+
+/* Bookmark badge in the mini card's top-right corner. */
+.save-ghost-badge {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+    border-radius: 50%;
+    padding: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* Stands in for the image when the card has none. */
+.save-ghost-placeholder {
+    background-color: alpha(@accent_bg_color, 0.18);
     color: @accent_color;
 }
 
-.save-ghost label {
-    font-size: 0.8em;
-    font-weight: 600;
+/* Ring that spreads from the Saved icon when the mini card lands
+   (see AnimationManager.spawn_landing_ripple). */
+.save-landing-ripple {
+    border: 2px solid @accent_color;
+    border-radius: 50%;
 }
 
 /* Soft pulse on the Saved sidebar row itself once a ghost lands there
@@ -1307,6 +1324,11 @@ button.pill {
 .league-nav.league-nav-active {
     opacity: 1;
     background-color: alpha(black, 0.72);
+}
+
+/* Every spinner from SpinnerUtils - a little brighter than .dim-label text. */
+.spinner-dim {
+    opacity: 0.7;
 }
 
 /* Swapped in for the arrow inside .section-nav - same white so it matches. */

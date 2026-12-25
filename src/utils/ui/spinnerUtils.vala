@@ -27,6 +27,8 @@ public class SpinnerUtils : GLib.Object {
         spinner.set_size_request(size, size);
         spinner.set_halign(Gtk.Align.CENTER);
         spinner.set_valign(Gtk.Align.CENTER);
+        // Dimmed, but a little brighter than the dim-label text beside it (see style.css)
+        spinner.add_css_class("spinner-dim");
         return spinner;
     }
 }
