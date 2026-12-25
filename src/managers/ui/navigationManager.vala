@@ -136,6 +136,11 @@ namespace Managers {
             return entry != null && is_usable(entry);
         }
 
+        // The one the whole page scrolls in, as opposed to a row on it.
+        public bool is_page_scroller(Gtk.ScrolledWindow scroller) {
+            return window != null && scroller == window.main_scrolled;
+        }
+
         public Gdk.Paintable? image_for(int step) {
             var entry = history.peek(step);
             return entry != null ? entry.image : null;

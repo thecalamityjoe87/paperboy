@@ -177,6 +177,18 @@ public class ArticleCard : GLib.Object {
         root.set_data("article-viewed-badge-slot", viewed_badge_slot);
     }
 
+    // For the article grid, which already gives every card an equal share of the
+    // page's width: drops the fixed width a sideways row needs. The cell padding and
+    // card borders on top of it would make the page wider than the window, so it
+    // would scroll sideways and take the Back and Forward swipes.
+    public void fit_to_grid() {
+        root.set_size_request(-1, -1);
+        int width, height;
+        image.get_size_request(out width, out height);
+        image.set_size_request(-1, height);
+        title_label.set_size_request(-1, -1);
+    }
+
     // Lets the "show hover quick-actions" preference take effect immediately
     // on every currently-rendered card, without rebuilding/re-fetching the
     // view - each card's hover_actions box always exists (see the

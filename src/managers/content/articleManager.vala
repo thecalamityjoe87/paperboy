@@ -1484,6 +1484,7 @@ namespace Managers {
         ) {
             string? category_label_text = has_text(hero_category_id) ? window.category_chip_text(hero_category_id) : null;
             var article_card = new ArticleCard(hero_title, hero_url, col_w, img_h, category_label_text, state_store, window);
+            article_card.fit_to_grid();
             if (hero_paintable != null) article_card.image.set_paintable(hero_paintable);
 
             article_card.source_name = hero_source_name;

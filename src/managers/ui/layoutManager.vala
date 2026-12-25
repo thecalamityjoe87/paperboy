@@ -992,6 +992,7 @@ namespace Managers {
                     add_card_to_category_section(section_category_id, article_card.root);
                 }
             } else if (columns_row != null) {
+                article_card.fit_to_grid();
                 columns_row.append(article_card.root);
             }
 

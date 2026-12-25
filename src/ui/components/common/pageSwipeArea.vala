@@ -193,6 +193,8 @@ public class PageSwipeArea : Gtk.Widget, Adw.Swipeable {
         for (; widget != null && widget != this; widget = widget.get_parent()) {
             var scroller = widget as Gtk.ScrolledWindow;
             if (scroller == null) continue;
+            // The page's own scroller isn't a row, even if the page is a little too wide for it.
+            if (navigation != null && navigation.is_page_scroller(scroller)) continue;
             var h = scroller.get_hadjustment();
             if (h != null && h.get_upper() - h.get_lower() > h.get_page_size() + 0.5) return true;
         }
