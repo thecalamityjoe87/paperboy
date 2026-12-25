@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperboy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 22:32-0600\n"
+"POT-Creation-Date: 2026-12-21 21:50-0600\n"
 "PO-Revision-Date: 2026-10-05 19:57-0500\n"
 "Last-Translator: \n"
 "Language-Team: Hebrew\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:402
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:372
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:354
 msgid "Feeds"
 msgstr "פידים"
 
@@ -27,7 +27,7 @@ msgstr "פידים"
 #: src/managers/ui/sidebarManager.vala:369
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:423
 #: src/services/feeds/unreadFetchService.vala:226
-#: src/ui/controllers/fetchNewsController.vala:1069
+#: src/ui/controllers/fetchNewsController.vala:1083
 #: src/services/articles/articleSnippetService.vala:239
 msgid "Local News"
 msgstr "חדשות מקומיות"
@@ -45,8 +45,8 @@ msgstr "חדשות"
 
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
-#: src/ui/components/articles/articleSheet.vala:540
-#: src/managers/content/articleManager.vala:1309
+#: src/ui/components/articles/articleSheet.vala:537
+#: src/managers/content/articleManager.vala:1311
 msgid "Searching for feed..."
 msgstr "מתבצע חיפוש פיד..."
 
@@ -101,7 +101,21 @@ msgstr "%s במעקב"
 msgid "Follow %s"
 msgstr "מעקב אחר %s"
 
-#: src/builders/cardBuilder.vala:664
+#. Eye icon represents that the article has been read/viewed.
+#. "New" in a card's badge slot, where "Read" goes once it's read (see ViewStateManager).
+#. "New" pill in the cover's top-right corner - My Library's show
+#. cards only (it has new episodes).
+#. Returns the badge, to show or hide later.
+#. Shown when new_episodes_changed arrives.
+#: src/builders/cardBuilder.vala:655
+#: src/ui/components/podcasts/podcastCard.vala:226
+#: src/ui/components/podcasts/podcastHeroCard.vala:196
+#: src/ui/components/podcasts/podcastPane.vala:497
+#: src/ui/dialogs/media/podcastDetailDialog.vala:359
+msgid "New"
+msgstr "חדש"
+
+#: src/builders/cardBuilder.vala:672
 msgid "Read"
 msgstr "נקרא"
 
@@ -137,8 +151,9 @@ msgid "Science"
 msgstr "מדע"
 
 #: src/managers/content/categoryManager.vala:195
-#: src/managers/content/dailyBriefPage.vala:289
+#: src/managers/content/dailyBriefPage.vala:297
 #: src/managers/ui/headerManager.vala:474
+#: src/ui/dialogs/app/onboardingDialog.vala:715
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:84
 #: src/services/fetchers/bbcFetcher.vala:75
 #: src/services/fetchers/fetcherUtils.vala:33
@@ -176,8 +191,9 @@ msgid "Lifestyle"
 msgstr "לייף סטייל"
 
 #: src/managers/content/categoryManager.vala:200
-#: src/managers/content/dailyBriefPage.vala:256
+#: src/managers/content/dailyBriefPage.vala:264
 #: src/managers/ui/headerManager.vala:480
+#: src/ui/dialogs/app/onboardingDialog.vala:713
 #: src/ui/controllers/myFeedExtrasController.vala:302
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:77
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:412
@@ -199,10 +215,10 @@ msgstr "כלכלה"
 
 #. If this removed source was selected, fall back to Front Page
 #: src/managers/content/categoryManager.vala:203
-#: src/managers/content/dailyBriefPage.vala:369
+#: src/managers/content/dailyBriefPage.vala:377
 #: src/managers/ui/headerManager.vala:464
 #: src/managers/ui/sidebarManager.vala:357
-#: src/managers/ui/sidebarManager.vala:884 src/managers/ui/trayManager.vala:168
+#: src/managers/ui/sidebarManager.vala:889 src/managers/ui/trayManager.vala:168
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:443
 #: src/services/fetchers/paperboyFetcher.vala:140
 msgid "Front Page"
@@ -218,7 +234,7 @@ msgstr "פופולרי"
 #: src/managers/ui/headerManager.vala:483
 #: src/managers/ui/sidebarManager.vala:358 src/managers/ui/trayManager.vala:168
 #: src/services/fetchers/fetcherUtils.vala:24
-#: src/ui/controllers/fetchNewsController.vala:570
+#: src/ui/controllers/fetchNewsController.vala:584
 msgid "My Feed"
 msgstr "הפיד שלי"
 
@@ -234,11 +250,11 @@ msgstr "שמורים"
 msgid "History"
 msgstr "היסטוריה"
 
-#: src/managers/content/dailyBriefPage.vala:226
+#: src/managers/content/dailyBriefPage.vala:234
 msgid "Top Stories"
 msgstr "הכותרות המובילות"
 
-#: src/managers/content/dailyBriefPage.vala:228
+#: src/managers/content/dailyBriefPage.vala:236
 #, c-format
 msgid "Top story from the last 24 hours"
 msgid_plural "Top %d stories from the last 24 hours"
@@ -246,66 +262,66 @@ msgstr[0] "הכותרת המובילה מ־24 השעות האחרונות"
 msgstr[1] "%d הכותרות המובילות מ־24 השעות האחרונות"
 
 #. TRANSLATORS: when stock prices are from, e.g. "As of Fri 4:00 PM"
-#: src/managers/content/dailyBriefPage.vala:255
+#: src/managers/content/dailyBriefPage.vala:263
 #, c-format
 msgid "As of %s"
 msgstr "נכון ל־%s"
 
-#: src/managers/content/dailyBriefPage.vala:311
+#: src/managers/content/dailyBriefPage.vala:319
 msgid "New Episodes"
 msgstr "פרקים חדשים"
 
-#: src/managers/content/dailyBriefPage.vala:351
+#: src/managers/content/dailyBriefPage.vala:359
 msgid "You're all caught up"
 msgstr "התעדכנת בהכול"
 
-#: src/managers/content/dailyBriefPage.vala:365
+#: src/managers/content/dailyBriefPage.vala:373
 msgid "Go to Front Page"
 msgstr "מעבר לעמוד הראשי"
 
-#: src/managers/content/dailyBriefPage.vala:373
+#: src/managers/content/dailyBriefPage.vala:381
 msgid "Customize"
 msgstr "התאמה אישית"
 
-#: src/managers/content/dailyBriefPage.vala:382
+#: src/managers/content/dailyBriefPage.vala:390
 msgid "A new brief is on its way."
 msgstr "תקציר חדש בדרך."
 
-#: src/managers/content/dailyBriefPage.vala:383
+#: src/managers/content/dailyBriefPage.vala:391
 msgid "Couldn't get a newer brief. Paperboy will try again."
 msgstr "לא ניתן היה לקבל תקציר עדכני יותר. Paperboy ינסה שוב."
 
 #. TRANSLATORS: %s is a time of day, e.g. "7:00 AM"
-#: src/managers/content/dailyBriefPage.vala:389
+#: src/managers/content/dailyBriefPage.vala:397
 #, c-format
 msgid "Open this page after %s for your next brief."
 msgstr "יש לפתוח את הדף הזה אחרי %s כדי לראות את התקציר הבא."
 
 #. TRANSLATORS: %s is a time of day, e.g. "7:00 AM"
-#: src/managers/content/dailyBriefPage.vala:391
+#: src/managers/content/dailyBriefPage.vala:399
 #, c-format
 msgid "Your next brief will be ready today at %s."
 msgstr "התקציר הבא יהיה מוכן היום בשעה %s."
 
 #. TRANSLATORS: %s is a time of day, e.g. "7:00 AM"
-#: src/managers/content/dailyBriefPage.vala:393
+#: src/managers/content/dailyBriefPage.vala:401
 #, c-format
 msgid "Your next brief will be ready tomorrow at %s."
 msgstr "התקציר הבא יהיה מוכן מחר בשעה %s."
 
-#: src/managers/content/dailyBriefPage.vala:400
+#: src/managers/content/dailyBriefPage.vala:408
 msgid "Putting your brief together..."
 msgstr "התקציר שלך בהכנה..."
 
-#: src/managers/content/dailyBriefPage.vala:411
+#: src/managers/content/dailyBriefPage.vala:418
 msgid "Couldn't Load Your Brief"
 msgstr "לא ניתן לטעון את התקציר שלך"
 
-#: src/managers/content/dailyBriefPage.vala:412
+#: src/managers/content/dailyBriefPage.vala:419
 msgid "Check your internet connection and try again."
 msgstr "יש לבדוק את החיבור לאינטרנט ולנסות שוב."
 
-#: src/managers/content/dailyBriefPage.vala:414
+#: src/managers/content/dailyBriefPage.vala:421
 msgid "Try Again"
 msgstr "ניסיון נוסף"
 
@@ -349,7 +365,7 @@ msgstr "מחיקה (%d)"
 
 #: src/managers/media/magazineLibraryManager.vala:650
 #: src/managers/media/magazineLibraryManager.vala:670
-#: src/ui/contentView.vala:859
+#: src/ui/contentView.vala:858
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:364
 msgid "Delete"
 msgstr "מחיקה"
@@ -388,7 +404,7 @@ msgstr "למשל טכנולוגיה, היסטוריה, קומיקס"
 #: src/managers/media/magazineLibraryManager.vala:725
 #: src/managers/media/magazineLibraryManager.vala:781
 #: src/managers/media/magazineLibraryManager.vala:917
-#: src/ui/contentView.vala:856 src/ui/dialogs/app/locationDialog.vala:125
+#: src/ui/contentView.vala:855 src/ui/dialogs/app/locationDialog.vala:125
 #: src/ui/dialogs/content/feedRenameDialog.vala:42
 #: src/ui/dialogs/content/shareDialog.vala:222
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:331
@@ -501,17 +517,17 @@ msgstr "מגזינים בהוספה…"
 msgid "Loading podcasts..."
 msgstr "הפודקאסטים בטעינה..."
 
-#: src/managers/media/podcastManager.vala:201
+#: src/managers/media/podcastManager.vala:199
 #, c-format
 msgid "Searching for \"%s\"..."
 msgstr "מתבצע חיפוש „%s”..."
 
-#: src/managers/media/podcastManager.vala:263
+#: src/managers/media/podcastManager.vala:261
 #, c-format
 msgid "No podcasts found matching \"%s\""
 msgstr "לא נמצאו פודקאסטים שתואמים ל־„%s”"
 
-#: src/managers/media/podcastManager.vala:264
+#: src/managers/media/podcastManager.vala:262
 #, c-format
 msgid "Search results: found %d podcast matching \"%s\""
 msgid_plural "Search results: found %d podcasts matching \"%s\""
@@ -521,16 +537,16 @@ msgstr[1] "תוצאות חיפוש: נמצאו %d פודקאסטים שתואמ�
 #. Same as MagazineLibraryManager - Podcasts skips begin_fetch(),
 #. so clear any empty-state/error overlay from the previous view.
 #. Shared with My Library, which titles this row "Up Next".
-#: src/managers/media/podcastManager.vala:293 src/ui/contentView.vala:344
+#: src/managers/media/podcastManager.vala:291 src/ui/contentView.vala:344
 msgid "<span size='26000'><b>START LISTENING</b></span>"
 msgstr "<span size='26000'><b>להתחיל להאזין</b></span>"
 
-#: src/managers/media/podcastManager.vala:469 src/ui/contentView.vala:954
+#: src/managers/media/podcastManager.vala:467 src/ui/contentView.vala:953
 msgid "Loading..."
 msgstr "בטעינה..."
 
-#: src/managers/media/podcastManager.vala:476
-#: src/managers/media/podcastManager.vala:507
+#: src/managers/media/podcastManager.vala:473
+#: src/managers/media/podcastManager.vala:503
 msgid "Show More Categories"
 msgstr "הצגת קטגוריות נוספות"
 
@@ -584,7 +600,7 @@ msgstr "עיון בפודקאסטים"
 #. to whichever label is widest so toggling never reflows the row.
 #: src/managers/ui/headerManager.vala:201
 #: src/ui/components/podcasts/podcastCard.vala:252
-#: src/ui/components/podcasts/podcastPane.vala:456
+#: src/ui/components/podcasts/podcastPane.vala:452
 #: src/ui/dialogs/media/podcastDetailDialog.vala:167
 #: src/ui/dialogs/media/podcastDetailDialog.vala:183
 msgid "Subscribed"
@@ -628,7 +644,8 @@ msgstr "פיד RSS"
 
 #: src/managers/ui/headerManager.vala:463
 #: src/managers/ui/sidebarManager.vala:354
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:222
+#: src/ui/dialogs/app/onboardingDialog.vala:749
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:204
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:53
 msgid "Daily Brief"
 msgstr "התקציר היומי"
@@ -661,14 +678,14 @@ msgid "Magazine Rack"
 msgstr "מדף המגזינים"
 
 #: src/managers/ui/loadingStateManager.vala:185
-#: src/managers/ui/loadingStateManager.vala:666
-#: src/managers/ui/loadingStateManager.vala:672 src/ui/appWindow.vala:1432
-#: src/ui/contentView.vala:1041 src/managers/ui/layoutManager.vala:498
+#: src/managers/ui/loadingStateManager.vala:662
+#: src/managers/ui/loadingStateManager.vala:668 src/ui/appWindow.vala:1429
+#: src/ui/contentView.vala:1036 src/managers/ui/layoutManager.vala:498
 msgid "<b>No more articles</b>"
 msgstr "<b>אין עוד כתבות</b>"
 
 #: src/managers/ui/loadingStateManager.vala:185
-#: src/managers/ui/loadingStateManager.vala:666 src/ui/contentView.vala:1041
+#: src/managers/ui/loadingStateManager.vala:662 src/ui/contentView.vala:1036
 #: src/managers/ui/layoutManager.vala:498
 msgid "No more articles"
 msgstr "אין עוד כתבות"
@@ -681,7 +698,7 @@ msgstr "החדשות המקומיות בטעינה..."
 msgid "Loading content..."
 msgstr "התוכן בטעינה..."
 
-#: src/managers/ui/loadingStateManager.vala:253
+#: src/managers/ui/loadingStateManager.vala:251
 msgid ""
 "No articles could be loaded. Try refreshing or check your source settings."
 msgstr "לא ניתן לטעון כתבות. כדאי לרענן או לבדוק את הגדרות המקורות."
@@ -693,15 +710,15 @@ msgstr "לא ניתן לטעון כתבות. כדאי לרענן או לבדוק
 #. its Refresh button. Also ends the initial phase and cancels the reveal
 #. timeouts - left armed, INITIAL_MAX_WAIT_MS later fires
 #. show_error_message() over this since no items were ever populated.
-#: src/managers/ui/loadingStateManager.vala:267
+#: src/managers/ui/loadingStateManager.vala:265
 msgid "Nothing here yet"
 msgstr "אין כאן עדיין כלום"
 
-#: src/managers/ui/loadingStateManager.vala:399
+#: src/managers/ui/loadingStateManager.vala:395
 msgid "Personalized feed is disabled."
 msgstr "הפיד המותאם אישית כבוי."
 
-#: src/managers/ui/loadingStateManager.vala:401
+#: src/managers/ui/loadingStateManager.vala:397
 msgid ""
 "Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
 "'Enable personalized feed' toggle to see content from your feeds."
@@ -709,11 +726,11 @@ msgstr ""
 "יש לפתוח את התפריט הראשי (☰) ← העדפות ← לשונית „התאמה אישית” ← להפעיל את "
 "„הפעלת פיד מותאם אישית” כדי לראות תוכן מהפידים שלך."
 
-#: src/managers/ui/loadingStateManager.vala:407
+#: src/managers/ui/loadingStateManager.vala:403
 msgid "No custom RSS feeds followed."
 msgstr "אין פידי RSS מותאמים במעקב."
 
-#: src/managers/ui/loadingStateManager.vala:409
+#: src/managers/ui/loadingStateManager.vala:405
 msgid ""
 "You've enabled 'Custom sources only' mode. Follow and enable RSS feeds by "
 "clicking the button below or open the main menu (☰) → Preferences → "
@@ -722,11 +739,11 @@ msgstr ""
 "הפעלת את מצב „מקורות מותאמים בלבד”. ניתן לעקוב אחר פידי RSS ולהפעיל אותם "
 "בכפתור שלהלן, או לפתוח את התפריט הראשי (☰) ← העדפות ← לשונית „התאמה אישית”."
 
-#: src/managers/ui/loadingStateManager.vala:415
+#: src/managers/ui/loadingStateManager.vala:411
 msgid "Personalized Feed is enabled but no categories are selected."
 msgstr "הפיד המותאם אישית פעיל אבל לא נבחרו קטגוריות."
 
-#: src/managers/ui/loadingStateManager.vala:417
+#: src/managers/ui/loadingStateManager.vala:413
 msgid ""
 "Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
 "'Enable personalized feed' toggle and click its settings icon to select "
@@ -736,15 +753,15 @@ msgstr ""
 "„הפעלת פיד מותאם אישית” וללחוץ על סמל ההגדרות שלו כדי לבחור קטגוריות, או "
 "לעקוב אחר פידי RSS מותאמים."
 
-#: src/managers/ui/loadingStateManager.vala:425 src/ui/contentView.vala:691
+#: src/managers/ui/loadingStateManager.vala:421 src/ui/contentView.vala:690
 msgid "Personalize My Feed"
 msgstr "התאמה אישית של הפיד שלי"
 
-#: src/managers/ui/loadingStateManager.vala:427
+#: src/managers/ui/loadingStateManager.vala:423
 msgid "Daily Brief is turned off."
 msgstr "התקציר היומי כבוי."
 
-#: src/managers/ui/loadingStateManager.vala:429
+#: src/managers/ui/loadingStateManager.vala:425
 msgid ""
 "Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
 "'Enable Daily Brief' toggle to get a new brief each day."
@@ -752,12 +769,12 @@ msgstr ""
 "יש לפתוח את התפריט הראשי (☰) ← העדפות ← לשונית „התאמה אישית” ← להפעיל את "
 "„הפעלת התקציר היומי” כדי לקבל תקציר חדש בכל יום."
 
-#: src/managers/ui/loadingStateManager.vala:433
+#: src/managers/ui/loadingStateManager.vala:429
 msgid "Set Up Daily Brief"
 msgstr "הגדרת התקציר היומי"
 
 #. TRANSLATORS: notification title; %s is a news category, e.g. "12 new in Technology"
-#: src/managers/ui/notificationManager.vala:260
+#: src/managers/ui/notificationManager.vala:265
 #, c-format
 msgid "%d new in %s"
 msgid_plural "%d new in %s"
@@ -765,19 +782,21 @@ msgstr[0] "פריט חדש (%d) בקטגוריה %s"
 msgstr[1] "%d פריטים חדשים בקטגוריה %s"
 
 #. TRANSLATORS: shown under the headline; %s is the news outlet, e.g. "Breaking news from NPR"
-#: src/managers/ui/notificationManager.vala:310
+#: src/managers/ui/notificationManager.vala:315
 #, c-format
 msgid "Breaking news from %s"
 msgstr "מבזק חדשות מאת %s"
 
-#: src/managers/ui/notificationManager.vala:351
+#: src/managers/ui/notificationManager.vala:356
 msgid "Your Daily Brief is ready"
 msgstr "התקציר היומי שלך מוכן"
 
-#: src/managers/ui/notificationManager.vala:380
+#: src/managers/ui/notificationManager.vala:385
 #: src/managers/ui/sidebarManager.vala:422
+#: src/ui/dialogs/app/onboardingDialog.vala:717
+#: src/ui/dialogs/app/onboardingDialog.vala:759
 #: src/ui/controllers/myFeedExtrasController.vala:317
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:235
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:217
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:128
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:91
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:413
@@ -787,7 +806,7 @@ msgid "Podcasts"
 msgstr "פודקאסטים"
 
 #. TRANSLATORS: notification title, e.g. "5 new from Ars Technica"
-#: src/managers/ui/notificationManager.vala:411
+#: src/managers/ui/notificationManager.vala:416
 #, c-format
 msgid "%d new from %s"
 msgid_plural "%d new from %s"
@@ -795,7 +814,7 @@ msgstr[0] "פריט חדש (%d) מאת %s"
 msgstr[1] "%d פריטים חדשים מאת %s"
 
 #: src/managers/ui/sidebarManager.vala:389
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:249
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:231
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:115
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:144
 msgid "Categories"
@@ -813,7 +832,7 @@ msgstr "המשך הפודקאסט"
 msgid "Today's brief"
 msgstr "התקציר של היום"
 
-#: src/managers/ui/trayManager.vala:146 src/ui/appWindow.vala:321
+#: src/managers/ui/trayManager.vala:146 src/ui/appWindow.vala:320
 msgid "Refresh news"
 msgstr "רענון החדשות"
 
@@ -821,7 +840,7 @@ msgstr "רענון החדשות"
 msgid "Open Paperboy"
 msgstr "פתיחת Paperboy"
 
-#: src/managers/ui/trayManager.vala:150 src/ui/appWindow.vala:339
+#: src/managers/ui/trayManager.vala:150 src/ui/appWindow.vala:338
 msgid "Quit"
 msgstr "יציאה"
 
@@ -931,32 +950,32 @@ msgid "Error loading feed"
 msgstr "שגיאה בטעינת הפיד"
 
 #. Main menu, on the sidebar's trailing (right) side
-#: src/ui/appWindow.vala:335 src/ui/dialogs/app/prefsDialog.vala:39
+#: src/ui/appWindow.vala:334 src/ui/dialogs/app/prefsDialog.vala:39
 msgid "Preferences"
 msgstr "העדפות"
 
-#: src/ui/appWindow.vala:336 src/ui/sidebarView.vala:272
+#: src/ui/appWindow.vala:335 src/ui/sidebarView.vala:272
 msgid "Manage Locations"
 msgstr "ניהול מיקומים"
 
-#: src/ui/appWindow.vala:337
+#: src/ui/appWindow.vala:336
 msgid "Show Welcome Tour"
 msgstr "הצגת סיור הפתיחה"
 
-#: src/ui/appWindow.vala:338 src/ui/dialogs/app/aboutDialog.vala:100
+#: src/ui/appWindow.vala:337 src/ui/dialogs/app/aboutDialog.vala:100
 #: src/ui/dialogs/app/aboutDialog.vala:257
 msgid "About Paperboy"
 msgstr "על אודות Paperboy"
 
-#: src/ui/appWindow.vala:344
+#: src/ui/appWindow.vala:343
 msgid "Main Menu"
 msgstr "תפריט ראשי"
 
-#: src/ui/appWindow.vala:358
+#: src/ui/appWindow.vala:357
 msgid "Toggle Sidebar"
 msgstr "הצגה או הסתרה של הסרגל הצדי"
 
-#: src/ui/appWindow.vala:365 src/ui/appWindow.vala:558
+#: src/ui/appWindow.vala:364 src/ui/appWindow.vala:557
 msgid "Search news for keywords…"
 msgstr "חיפוש חדשות לפי מילות מפתח…"
 
@@ -978,28 +997,28 @@ msgstr "חיפוש חדשות לפי מילות מפתח…"
 #. Calling fetch_news() here instead would leave the loading
 #. spinner stuck forever, since nothing in that pipeline
 #. recognizes "podcasts" or ever calls fetch_finished().
-#: src/ui/appWindow.vala:530 src/ui/appWindow.vala:1066
+#: src/ui/appWindow.vala:529 src/ui/appWindow.vala:1063
 msgid "Search podcasts…"
 msgstr "חיפוש פודקאסטים…"
 
 #. Same containers and same reasoning as Find Podcasts above.
-#: src/ui/appWindow.vala:541 src/ui/appWindow.vala:1069
+#: src/ui/appWindow.vala:540 src/ui/appWindow.vala:1066
 msgid "Search your library…"
 msgstr "חיפוש בספרייה שלך…"
 
 #. Same reasoning as the podcasts branch above - Magazines
 #. isn't a FetchNewsController category either.
-#: src/ui/appWindow.vala:558 src/ui/appWindow.vala:1074
+#: src/ui/appWindow.vala:557 src/ui/appWindow.vala:1071
 msgid "Search magazines…"
 msgstr "חיפוש מגזינים…"
 
-#: src/ui/appWindow.vala:1179
+#: src/ui/appWindow.vala:1176
 msgid ""
 "Couldn't build a feed for this site right now. Paperboy will try again later."
 msgstr "לא ניתן ליצור כרגע פיד לאתר הזה. Paperboy ינסה שוב מאוחר יותר."
 
 #. Also show a user-visible toast for immediate feedback
-#: src/ui/appWindow.vala:1348
+#: src/ui/appWindow.vala:1345
 msgid "Failed to load articles. Please try again."
 msgstr "טעינת הכתבות נכשלה. נא לנסות שוב."
 
@@ -1014,21 +1033,21 @@ msgstr "התקציר בטעינה…"
 #: src/ui/components/articles/articlePane.vala:253
 #: src/ui/components/articles/articleSheet.vala:151
 #: src/ui/components/magazines/magazineReaderSheet.vala:418
-#: src/ui/dialogs/content/imageViewerDialog.vala:306
+#: src/ui/dialogs/content/imageViewerDialog.vala:302
 #: src/ui/dialogs/media/podcastDetailDialog.vala:208
 #: src/ui/dialogs/media/videoPlayerDialog.vala:126
 msgid "Close"
 msgstr "סגירה"
 
 #: src/ui/components/articles/articlePane.vala:302
-#: src/ui/components/articles/articleSheet.vala:547
-#: src/managers/content/articleManager.vala:1328
+#: src/ui/components/articles/articleSheet.vala:544
+#: src/managers/content/articleManager.vala:1330
 msgid "Removed article from saved"
 msgstr "הכתבה הוסרה מהשמורים"
 
 #: src/ui/components/articles/articlePane.vala:309
-#: src/ui/components/articles/articleSheet.vala:552
-#: src/managers/content/articleManager.vala:1322
+#: src/ui/components/articles/articleSheet.vala:549
+#: src/managers/content/articleManager.vala:1324
 msgid "Added article to saved"
 msgstr "הכתבה נוספה לשמורים"
 
@@ -1049,7 +1068,7 @@ msgid "No preview available. Open the article to read more."
 msgstr "אין תצוגה מקדימה. יש לפתוח את הכתבה כדי לקרוא עוד."
 
 #: src/ui/components/articles/articleSheet.vala:108
-#: src/ui/dialogs/app/onboardingDialog.vala:72
+#: src/ui/dialogs/app/onboardingDialog.vala:77
 msgid "Back"
 msgstr "אחורה"
 
@@ -1070,9 +1089,9 @@ msgid "Close article"
 msgstr "סגירת הכתבה"
 
 #: src/ui/components/articles/articleSheet.vala:165
-#: src/ui/components/articles/articleSheet.vala:352
+#: src/ui/components/articles/articleSheet.vala:349
 #: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1412
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:399
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:381
 msgid "Notes"
 msgstr "הערות"
 
@@ -1088,28 +1107,28 @@ msgstr "תגובות"
 msgid "Close comments"
 msgstr "סגירת התגובות"
 
-#: src/ui/components/articles/articleSheet.vala:357
+#: src/ui/components/articles/articleSheet.vala:354
 #: src/ui/dialogs/notes/noteEditorDialog.vala:48
 msgid "New note"
 msgstr "הערה חדשה"
 
-#: src/ui/components/articles/articleSheet.vala:365
+#: src/ui/components/articles/articleSheet.vala:362
 msgid "Close notes"
 msgstr "סגירת ההערות"
 
-#: src/ui/components/articles/articleSheet.vala:386
+#: src/ui/components/articles/articleSheet.vala:383
 msgid "No notes yet."
 msgstr "אין הערות עדיין."
 
-#: src/ui/components/articles/articleSheet.vala:731
+#: src/ui/components/articles/articleSheet.vala:726
 msgid "9+"
 msgstr "9+"
 
-#: src/ui/components/articles/articleSheet.vala:834
+#: src/ui/components/articles/articleSheet.vala:829
 msgid "No comments yet."
 msgstr "אין תגובות עדיין."
 
-#: src/ui/components/articles/articleSheet.vala:834
+#: src/ui/components/articles/articleSheet.vala:829
 msgid "Couldn't load comments."
 msgstr "לא ניתן לטעון את התגובות."
 
@@ -1259,20 +1278,20 @@ msgstr "התאמה לתצוגה"
 msgid "Zoom in"
 msgstr "התקרבות"
 
-#: src/ui/components/magazines/magazineReaderSheet.vala:635
+#: src/ui/components/magazines/magazineReaderSheet.vala:632
 msgid "Previous page"
 msgstr "העמוד הקודם"
 
-#: src/ui/components/magazines/magazineReaderSheet.vala:643
+#: src/ui/components/magazines/magazineReaderSheet.vala:640
 msgid "Next page"
 msgstr "העמוד הבא"
 
-#: src/ui/components/magazines/magazineReaderSheet.vala:1147
+#: src/ui/components/magazines/magazineReaderSheet.vala:1142
 #, c-format
 msgid "Pages %d–%d of %d"
 msgstr "עמודים %d–%d מתוך %d"
 
-#: src/ui/components/magazines/magazineReaderSheet.vala:1149
+#: src/ui/components/magazines/magazineReaderSheet.vala:1144
 #, c-format
 msgid "Page %d of %d"
 msgstr "עמוד %d מתוך %d"
@@ -1286,28 +1305,28 @@ msgstr "%d"
 #. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
 #: src/ui/components/podcasts/podcastCard.vala:96
 #: src/ui/components/podcasts/podcastPane.vala:169
-#: src/ui/components/podcasts/podcastPane.vala:517
+#: src/ui/components/podcasts/podcastPane.vala:513
 #: src/ui/components/sports/highlightCard.vala:124
 #: src/ui/components/sports/scoreCard.vala:125
 #: src/ui/components/sports/scoreCard.vala:135
 #: src/ui/components/sports/scoreCard.vala:177
 #: src/ui/components/sports/scoreCard.vala:179
-#: src/ui/dialogs/media/podcastDetailDialog.vala:372
+#: src/ui/dialogs/media/podcastDetailDialog.vala:368
 #: src/ui/dialogs/media/podcastPickerDialog.vala:60
 #, c-format
 msgid "%s · %s"
 msgstr "%s · %s"
 
 #: src/ui/components/podcasts/podcastCard.vala:104
-#: src/ui/components/podcasts/podcastPane.vala:591
-#: src/ui/dialogs/media/podcastDetailDialog.vala:443
+#: src/ui/components/podcasts/podcastPane.vala:587
+#: src/ui/dialogs/media/podcastDetailDialog.vala:439
 #, c-format
 msgid "%lldh %lldm"
 msgstr "%lld שע׳ %lld דק׳"
 
 #: src/ui/components/podcasts/podcastCard.vala:105
-#: src/ui/components/podcasts/podcastPane.vala:592
-#: src/ui/dialogs/media/podcastDetailDialog.vala:444
+#: src/ui/components/podcasts/podcastPane.vala:588
+#: src/ui/dialogs/media/podcastDetailDialog.vala:440
 #, c-format
 msgid "%lldm"
 msgstr "%lld דק׳"
@@ -1316,19 +1335,8 @@ msgstr "%lld דק׳"
 msgid "Click for details"
 msgstr "לחיצה לפרטים"
 
-#. "New" pill in the cover's top-right corner - My Library's show
-#. cards only (it has new episodes).
-#. Returns the badge, to show or hide later.
-#. Shown when new_episodes_changed arrives.
-#: src/ui/components/podcasts/podcastCard.vala:226
-#: src/ui/components/podcasts/podcastHeroCard.vala:196
-#: src/ui/components/podcasts/podcastPane.vala:501
-#: src/ui/dialogs/media/podcastDetailDialog.vala:363
-msgid "New"
-msgstr "חדש"
-
 #: src/ui/components/podcasts/podcastCard.vala:252
-#: src/ui/components/podcasts/podcastPane.vala:456
+#: src/ui/components/podcasts/podcastPane.vala:452
 #: src/ui/dialogs/media/podcastDetailDialog.vala:167
 #: src/ui/menus/podcastMenu.vala:59
 msgid "Subscribe"
@@ -1336,13 +1344,13 @@ msgstr "הרשמה"
 
 #. TRANSLATORS: %s is the time remaining in an episode, e.g. "12:34 left"
 #: src/ui/components/podcasts/podcastPane.vala:168
-#: src/ui/components/podcasts/podcastPane.vala:514
+#: src/ui/components/podcasts/podcastPane.vala:510
 #, c-format
 msgid "%s left"
 msgstr "נותרו %s"
 
-#: src/ui/components/podcasts/podcastPane.vala:445
-#: src/ui/dialogs/media/podcastDetailDialog.vala:235
+#: src/ui/components/podcasts/podcastPane.vala:441
+#: src/ui/dialogs/media/podcastDetailDialog.vala:232
 msgid "No episodes found for this show."
 msgstr "לא נמצאו פרקים לתוכנית הזו."
 
@@ -1371,11 +1379,11 @@ msgstr "מהירות ניגון"
 msgid "Watch on site"
 msgstr "צפייה באתר"
 
-#: src/ui/components/reader/readerView.vala:116
+#: src/ui/components/reader/readerView.vala:115
 msgid "Loading reader view…"
 msgstr "תצוגת הקריאה בטעינה…"
 
-#: src/ui/components/reader/readerView.vala:124
+#: src/ui/components/reader/readerView.vala:123
 msgid ""
 "Couldn't extract a reader view for this article.\n"
 "Turn off reader view above to read it on the live webpage instead."
@@ -1383,122 +1391,122 @@ msgstr ""
 "לא ניתן ליצור תצוגת קריאה לכתבה הזו.\n"
 "יש לכבות את תצוגת הקריאה למעלה כדי לקרוא אותה בדף האינטרנט המקורי."
 
-#: src/ui/components/reader/readerView.vala:483
+#: src/ui/components/reader/readerView.vala:482
 msgid "Open note"
 msgstr "פתיחת הערה"
 
-#: src/ui/components/reader/readerView.vala:512
+#: src/ui/components/reader/readerView.vala:511
 msgid "Reader view settings"
 msgstr "הגדרות תצוגת קריאה"
 
 #. ---- Text size ----
-#: src/ui/components/reader/readerView.vala:525
+#: src/ui/components/reader/readerView.vala:524
 msgid "Text size"
 msgstr "גודל טקסט"
 
-#: src/ui/components/reader/readerView.vala:532
+#: src/ui/components/reader/readerView.vala:531
 msgid "Decrease text size"
 msgstr "הקטנת הטקסט"
 
-#: src/ui/components/reader/readerView.vala:537
+#: src/ui/components/reader/readerView.vala:536
 msgid "Increase text size"
 msgstr "הגדלת הטקסט"
 
 #. ---- Font family ----
-#: src/ui/components/reader/readerView.vala:556
+#: src/ui/components/reader/readerView.vala:555
 msgid "Font"
 msgstr "גופן"
 
-#: src/ui/components/reader/readerView.vala:563
+#: src/ui/components/reader/readerView.vala:562
 msgid "Sans"
 msgstr "ללא תגים"
 
-#: src/ui/components/reader/readerView.vala:564
+#: src/ui/components/reader/readerView.vala:563
 msgid "Serif"
 msgstr "עם תגים"
 
-#: src/ui/components/reader/readerView.vala:565
+#: src/ui/components/reader/readerView.vala:564
 msgid "Mono"
 msgstr "ברוחב קבוע"
 
 #. ---- Color scheme ----
-#: src/ui/components/reader/readerView.vala:585
+#: src/ui/components/reader/readerView.vala:584
 msgid "Color"
 msgstr "צבע"
 
-#: src/ui/components/reader/readerView.vala:629
-#: src/ui/dialogs/app/onboardingDialog.vala:333
+#: src/ui/components/reader/readerView.vala:628
+#: src/ui/dialogs/app/onboardingDialog.vala:339
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Light"
 msgstr "בהיר"
 
-#: src/ui/components/reader/readerView.vala:630
+#: src/ui/components/reader/readerView.vala:629
 msgid "Sepia"
 msgstr "ספיה"
 
-#: src/ui/components/reader/readerView.vala:631
+#: src/ui/components/reader/readerView.vala:630
 msgid "Gray"
 msgstr "אפור"
 
-#: src/ui/components/reader/readerView.vala:632
-#: src/ui/dialogs/app/onboardingDialog.vala:334
+#: src/ui/components/reader/readerView.vala:631
+#: src/ui/dialogs/app/onboardingDialog.vala:340
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Dark"
 msgstr "כהה"
 
-#: src/ui/components/reader/readerView.vala:633
+#: src/ui/components/reader/readerView.vala:632
 msgid "Night"
 msgstr "לילה"
 
-#: src/ui/components/reader/readerView.vala:634
+#: src/ui/components/reader/readerView.vala:633
 msgid "Auto (match app theme)"
 msgstr "אוטומטי (לפי ערכת הנושא של היישום)"
 
-#: src/ui/components/reader/readerView.vala:650
+#: src/ui/components/reader/readerView.vala:649
 #, c-format
 msgid "%d%%"
 msgstr "%d%%"
 
-#: src/ui/components/reader/readerView.vala:849
+#: src/ui/components/reader/readerView.vala:844
 msgid "Untitled article"
 msgstr "כתבה ללא כותרת"
 
 #. TRANSLATORS: %s is the selected text, already shortened
-#: src/ui/components/reader/readerView.vala:1004
+#: src/ui/components/reader/readerView.vala:999
 #, c-format
 msgid "Search Google for “%s”"
 msgstr "חיפוש „%s” ב־Google"
 
 #. TRANSLATORS: %s is the selected word
-#: src/ui/components/reader/readerView.vala:1006
+#: src/ui/components/reader/readerView.vala:1001
 #, c-format
 msgid "Define “%s”"
 msgstr "הגדרת „%s”"
 
-#: src/ui/components/reader/readerView.vala:1123
+#: src/ui/components/reader/readerView.vala:1117
 #, c-format
 msgid "Looking up “%s”…"
 msgstr "חיפוש ההגדרה של „%s”…"
 
-#: src/ui/components/reader/readerView.vala:1161
+#: src/ui/components/reader/readerView.vala:1155
 msgid "No definition found."
 msgstr "לא נמצאה הגדרה."
 
-#: src/ui/components/reader/readerView.vala:1188
+#: src/ui/components/reader/readerView.vala:1182
 msgid "Search with Google"
 msgstr "חיפוש ב־Google"
 
-#: src/ui/components/reader/readerView.vala:1262
-#: src/ui/components/reader/readerView.vala:1271
+#: src/ui/components/reader/readerView.vala:1256
+#: src/ui/components/reader/readerView.vala:1265
 msgid "Add note"
 msgstr "הוספת הערה"
 
-#: src/ui/components/reader/readerView.vala:1345
+#: src/ui/components/reader/readerView.vala:1339
 msgid "View full size"
 msgstr "הצגה בגודל מלא"
 
 #. TRANSLATORS: %s is the article's author
-#: src/ui/components/reader/readerView.vala:1364
+#: src/ui/components/reader/readerView.vala:1358
 #, c-format
 msgid "By %s"
 msgstr "מאת %s"
@@ -1544,34 +1552,34 @@ msgstr "פופולרי"
 msgid "MY TEAMS"
 msgstr "הקבוצות שלי"
 
-#: src/ui/contentView.vala:713
+#: src/ui/contentView.vala:712
 msgid "To See Local News, Set Your Location in Preferences"
 msgstr "כדי לראות חדשות מקומיות, יש להגדיר מיקום בהעדפות"
 
-#: src/ui/contentView.vala:722
+#: src/ui/contentView.vala:721
 msgid ""
 "Open the main menu (☰) → choose 'Manage locations' to configure your city or "
 "postal code."
 msgstr ""
 "יש לפתוח את התפריט הראשי (☰) ← לבחור „ניהול מיקומים” כדי להגדיר עיר או מיקוד."
 
-#: src/ui/contentView.vala:730
+#: src/ui/contentView.vala:729
 msgid "Set Location"
 msgstr "הגדרת מיקום"
 
-#: src/ui/contentView.vala:756
+#: src/ui/contentView.vala:755
 msgid "Something went wrong. Try refreshing..."
 msgstr "משהו השתבש. כדאי לנסות לרענן..."
 
-#: src/ui/contentView.vala:764 src/ui/dialogs/app/prefsDialog.vala:83
+#: src/ui/contentView.vala:763 src/ui/dialogs/app/prefsDialog.vala:83
 msgid "Refresh"
 msgstr "רענון"
 
-#: src/ui/contentView.vala:853
+#: src/ui/contentView.vala:852
 msgid "Select all"
 msgstr "בחירת הכול"
 
-#: src/ui/contentView.vala:949 src/ui/contentView.vala:1024
+#: src/ui/contentView.vala:948 src/ui/contentView.vala:1022
 msgid "Load more articles"
 msgstr "טעינת כתבות נוספות"
 
@@ -1582,17 +1590,17 @@ msgstr "טעינת כתבות נוספות"
 #. icon on the transition into search mode (not every debounced
 #. keystroke) - update_category_icon() rebuilds/rasterizes it, and
 #. it's already correct for every keystroke after the first.
-#: src/ui/contentView.vala:1171 src/ui/contentView.vala:1172
+#: src/ui/contentView.vala:1166 src/ui/contentView.vala:1167
 msgid "Search results"
 msgstr "תוצאות חיפוש"
 
-#: src/ui/contentView.vala:1209
+#: src/ui/contentView.vala:1204
 #, c-format
 msgid "No articles found matching \"%s\""
 msgstr "לא נמצאו כתבות שתואמות ל־„%s”"
 
 #. Special switch when only one matching article is found
-#: src/ui/contentView.vala:1212
+#: src/ui/contentView.vala:1207
 #, c-format
 msgid "Search results: found %d article matching \"%s\""
 msgid_plural "Search results: found %d articles matching \"%s\""
@@ -1679,73 +1687,73 @@ msgstr "המיקום הנוכחי: <b>%s</b>"
 msgid "Searching..."
 msgstr "מתבצע חיפוש..."
 
-#: src/ui/dialogs/app/locationDialog.vala:155
+#: src/ui/dialogs/app/locationDialog.vala:154
 msgid "Search"
 msgstr "חיפוש"
 
-#: src/ui/dialogs/app/locationDialog.vala:157
+#: src/ui/dialogs/app/locationDialog.vala:156
 msgid "Use my location"
 msgstr "שימוש במיקום שלי"
 
-#: src/ui/dialogs/app/locationDialog.vala:214
+#: src/ui/dialogs/app/locationDialog.vala:213
 #, c-format
 msgid "You can save up to %d location."
 msgid_plural "You can save up to %d locations."
 msgstr[0] "אפשר לשמור עד %d מיקום."
 msgstr[1] "אפשר לשמור עד %d מיקומים."
 
-#: src/ui/dialogs/app/locationDialog.vala:248
+#: src/ui/dialogs/app/locationDialog.vala:246
 msgid ""
 "Couldn't resolve a location for that. Try a different city name or postal "
 "code."
 msgstr "לא ניתן לאתר מיקום עבור זה. כדאי לנסות שם עיר או מיקוד אחר."
 
 #. TRANSLATORS: the first %s is a city, the second the dialog's save button label
-#: src/ui/dialogs/app/locationDialog.vala:268
+#: src/ui/dialogs/app/locationDialog.vala:266
 #, c-format
 msgid "Detected: <b>%s</b> — click %s to use this location"
 msgstr "זוהה: <b>%s</b> — יש ללחוץ על „%s” כדי להשתמש במיקום הזה"
 
-#: src/ui/dialogs/app/locationDialog.vala:273
+#: src/ui/dialogs/app/locationDialog.vala:271
 #, c-format
 msgid "Detected: <b>%s</b> — choose which news to add:"
 msgstr "זוהה: <b>%s</b> — בחירת החדשות להוספה:"
 
-#: src/ui/dialogs/app/locationDialog.vala:274
+#: src/ui/dialogs/app/locationDialog.vala:272
 msgid "Smaller towns may have limited coverage."
 msgstr "ביישובים קטנים הכיסוי עשוי להיות מוגבל."
 
-#: src/ui/dialogs/app/locationDialog.vala:275
+#: src/ui/dialogs/app/locationDialog.vala:273
 msgid "Nearby metro area"
 msgstr "אזור מטרופוליני סמוך"
 
-#: src/ui/dialogs/app/locationDialog.vala:283
+#: src/ui/dialogs/app/locationDialog.vala:281
 msgid "1 location slot left — pick one, or remove a location to add both."
 msgstr ""
 "נותר מקום למיקום אחד — יש לבחור אחד, או להסיר מיקום כדי להוסיף את שניהם."
 
-#: src/ui/dialogs/app/locationDialog.vala:315
+#: src/ui/dialogs/app/locationDialog.vala:312
 msgid "Enter a city name or postal code and press Search."
 msgstr "יש להזין שם עיר או מיקוד וללחוץ על „חיפוש”."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:64
+#: src/ui/dialogs/app/onboardingDialog.vala:69
 msgid "Skip"
 msgstr "דילוג"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:76
-#: src/ui/dialogs/app/onboardingDialog.vala:109
+#: src/ui/dialogs/app/onboardingDialog.vala:81
+#: src/ui/dialogs/app/onboardingDialog.vala:115
 msgid "Next"
 msgstr "הבא"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:109
+#: src/ui/dialogs/app/onboardingDialog.vala:115
 msgid "Get Started"
 msgstr "מתחילים"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:158
+#: src/ui/dialogs/app/onboardingDialog.vala:164
 msgid "Welcome to Paperboy"
 msgstr "ברוך בואך ל־Paperboy"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:165
+#: src/ui/dialogs/app/onboardingDialog.vala:171
 msgid ""
 "Paperboy brings together news from the sources you trust, into one clean, "
 "distraction-free reader.\n"
@@ -1756,11 +1764,11 @@ msgstr ""
 "\n"
 "נגדיר כמה דברים לפני שמתחילים."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:201
+#: src/ui/dialogs/app/onboardingDialog.vala:207
 msgid "Where Are You Reading From?"
 msgstr "מאיפה הקריאה?"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:207
+#: src/ui/dialogs/app/onboardingDialog.vala:213
 msgid ""
 "Your national news and Front Page come from this country. We've picked it "
 "from your system settings - change it if it's not right. You can change this "
@@ -1769,24 +1777,24 @@ msgstr ""
 "החדשות הארציות והעמוד הראשי מגיעים מהמדינה הזו. בחרנו אותה לפי הגדרות המערכת "
 "- אפשר לשנות אם היא שגויה. אפשר לשנות זאת בכל עת בהעדפות."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:238
+#: src/ui/dialogs/app/onboardingDialog.vala:244
 msgid "Pick a Theme"
 msgstr "בחירת ערכת נושא"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:244
+#: src/ui/dialogs/app/onboardingDialog.vala:250
 msgid "You can change this anytime from Preferences."
 msgstr "אפשר לשנות זאת בכל עת בהעדפות."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:332
+#: src/ui/dialogs/app/onboardingDialog.vala:338
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Follow System"
 msgstr "לפי המערכת"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:465
+#: src/ui/dialogs/app/onboardingDialog.vala:471
 msgid "What Do You Want to Read?"
 msgstr "מה מעניין אותך לקרוא?"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:470
+#: src/ui/dialogs/app/onboardingDialog.vala:476
 msgid ""
 "Pick the topics you care about. They show up in the sidebar and make up My "
 "Feed - you can change them anytime from Preferences."
@@ -1794,11 +1802,11 @@ msgstr ""
 "יש לבחור את הנושאים שמעניינים אותך. הם יופיעו בסרגל הצדי ויהוו את „הפיד שלי” "
 "- אפשר לשנות אותם בכל עת בהעדפות."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:531
+#: src/ui/dialogs/app/onboardingDialog.vala:537
 msgid "Choose Your Sources"
 msgstr "בחירת מקורות"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:536
+#: src/ui/dialogs/app/onboardingDialog.vala:542
 msgid ""
 "Paperboy pulls articles from across the web, including these outlets. Tap "
 "any you'd rather not see to hide their articles everywhere - you can change "
@@ -1808,11 +1816,11 @@ msgstr ""
 "שלא מעניין אותך לראות כדי להסתיר את הכתבות שלהם בכל מקום - אפשר לשנות זאת "
 "בכל עת בהעדפות."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:594
+#: src/ui/dialogs/app/onboardingDialog.vala:600
 msgid "Live Sports Scores"
 msgstr "תוצאות ספורט בשידור חי"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:599
+#: src/ui/dialogs/app/onboardingDialog.vala:605
 msgid ""
 "See live scores from your favorite leagues right in the Sports category. "
 "Choose which leagues to follow - you can change this, and the order their "
@@ -1821,15 +1829,146 @@ msgstr ""
 "תוצאות חיות מהליגות האהובות עליך, ישירות בקטגוריית הספורט. יש לבחור ליגות "
 "למעקב – אפשר לשנות זאת, ואת סדר המקטעים שלהן, בכל עת בהעדפות."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:607
+#: src/ui/dialogs/app/onboardingDialog.vala:613
 msgid "Show Score Cards"
 msgstr "הצגת כרטיסי תוצאות"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:654
+#: src/ui/dialogs/app/onboardingDialog.vala:702
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:57
+msgid "Enable Daily Brief"
+msgstr "הפעלת התקציר היומי"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:702
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:58
+msgid "A page with the day's top stories, put together once a day"
+msgstr "דף עם הכותרות המובילות של היום, שמוכן פעם ביום"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:706
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:64
+msgid "Time"
+msgstr "שעה"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:707
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:65
+msgid "When a new brief is put together each day"
+msgstr "מתי מכינים תקציר חדש בכל יום"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:711
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:70
+msgid "Weather"
+msgstr "מזג אוויר"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:711
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:71
+msgid "For your Local News location, at the top of the page"
+msgstr "עבור המיקום שלך בחדשות המקומיות, בראש הדף"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:713
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:78
+msgid "How the main US stock indexes are doing"
+msgstr "מצב מדדי המניות המרכזיים בארה״ב"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:715
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:85
+msgid "The latest results from the major leagues"
+msgstr "התוצאות האחרונות מהליגות הגדולות"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:717
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:92
+msgid "New episodes of your shows"
+msgstr "פרקים חדשים של התוכניות שלך"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:726
+msgid "Your Daily Brief"
+msgstr "התקציר היומי שלך"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:727
+msgid ""
+"Once a day, Paperboy puts together a page with the top stories, along with "
+"the weather, markets, sports results and new podcast episodes. Choose when "
+"it's ready and what it shows - you can change this anytime from Preferences."
+msgstr ""
+"פעם ביום Paperboy מרכיב דף עם הכתבות המובילות, לצד מזג האוויר, השווקים, "
+"תוצאות הספורט ופרקים חדשים של פודקאסטים. יש לבחור מתי הוא יהיה מוכן ומה יוצג "
+"בו – אפשר לשנות זאת בכל עת בהעדפות."
+
+#: src/ui/dialogs/app/onboardingDialog.vala:741
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:191
+msgid "Show notifications"
+msgstr "הצגת התראות"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:741
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:188
+msgid "Shown while Paperboy is running but you're using another window."
+msgstr "מוצגות כאשר Paperboy פועל ונעשה שימוש בחלון אחר."
+
+#: src/ui/dialogs/app/onboardingDialog.vala:745
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:197
+msgid "Breaking news"
+msgstr "מבזקי חדשות"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:745
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:198
+msgid "When several major outlets report the same story, up to 3 times a day"
+msgstr "כשכמה כלי תקשורת גדולים מדווחים על אותו סיפור, עד 3 פעמים ביום"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:749
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:205
+msgid "When each day's brief is ready, or once quiet hours end"
+msgstr "כשהתקציר של היום מוכן, או כשהשעות השקטות מסתיימות"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:759
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:218
+msgid ""
+"New episodes of your shows. Right-click a show in the sidebar to mute it."
+msgstr ""
+"פרקים חדשים של התוכניות שלך. לחיצה ימנית על תוכנית בסרגל הצדי תשתיק אותה."
+
+#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
+#: src/ui/dialogs/app/onboardingDialog.vala:763
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:250
+msgid "Quiet hours"
+msgstr "שעות שקטות"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:763
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:251
+msgid "Anything new during these hours only shows in the sidebar"
+msgstr "כל מה שחדש בשעות האלה יופיע רק בסרגל הצדי"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:767
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:256
+msgid "From"
+msgstr "משעה"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:771
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:260
+msgid "To"
+msgstr "עד שעה"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:787
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:176
+msgid "Your system didn't allow Paperboy to run in the background"
+msgstr "המערכת שלך לא אפשרה ל־Paperboy לפעול ברקע"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:792
+msgid "Get Notified"
+msgstr "קבלת התראות"
+
+#: src/ui/dialogs/app/onboardingDialog.vala:793
+msgid ""
+"Paperboy can tell you about breaking news, your Daily Brief and new podcast "
+"episodes. Feeds and categories can notify you too - right-click one in the "
+"sidebar. You can change this anytime from Preferences."
+msgstr ""
+"Paperboy יכול לעדכן אותך על מבזקי חדשות, על התקציר היומי שלך ועל פרקים חדשים "
+"של פודקאסטים. גם פידים וקטגוריות יכולים לשלוח התראות – לחיצה ימנית על אחד "
+"מהם בסרגל הצדי. אפשר לשנות זאת בכל עת בהעדפות."
+
+#: src/ui/dialogs/app/onboardingDialog.vala:811
 msgid "Local News, Too"
 msgstr "גם חדשות מקומיות"
 
-#: src/ui/dialogs/app/onboardingDialog.vala:661
+#: src/ui/dialogs/app/onboardingDialog.vala:818
 msgid ""
 "Set your location to get a Local News feed for your area. You can do this "
 "now or anytime later from the main menu."
@@ -1837,7 +1976,7 @@ msgstr ""
 "הגדרת מיקום תאפשר לקבל פיד חדשות מקומיות לאזור שלך. אפשר לעשות זאת עכשיו או "
 "מאוחר יותר מהתפריט הראשי."
 
-#: src/ui/dialogs/app/onboardingDialog.vala:668
+#: src/ui/dialogs/app/onboardingDialog.vala:825
 msgid "Set My Location"
 msgstr "הגדרת המיקום שלי"
 
@@ -1869,11 +2008,11 @@ msgstr "להשאיר ריק כדי להשתמש בשם ברירת המחדל."
 msgid "Rename"
 msgstr "שינוי שם"
 
-#: src/ui/dialogs/content/imageViewerDialog.vala:312
+#: src/ui/dialogs/content/imageViewerDialog.vala:308
 msgid "Zoom Out"
 msgstr "התרחקות"
 
-#: src/ui/dialogs/content/imageViewerDialog.vala:317
+#: src/ui/dialogs/content/imageViewerDialog.vala:313
 msgid "Zoom In"
 msgstr "התקרבות"
 
@@ -2023,7 +2162,7 @@ msgstr[0] "%d מגזין"
 msgstr[1] "%d מגזינים"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:284
-#: src/ui/dialogs/app/prefs/prefsRows.vala:256
+#: src/ui/dialogs/app/prefs/prefsRows.vala:284
 msgid "Drag to reorder"
 msgstr "גרירה לשינוי הסדר"
 
@@ -2497,68 +2636,22 @@ msgstr "4 שעות"
 msgid "Background"
 msgstr "רקע"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:176
-msgid "Keep running in the background"
-msgstr "המשך פעולה ברקע"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:177
-msgid ""
-"Closing the window leaves Paperboy checking for news, with an icon in the "
-"system tray where available. To quit, use the tray icon or the main menu."
-msgstr ""
-"לאחר סגירת החלון Paperboy ימשיך לחפש חדשות, עם סמל במגש המערכת אם הוא זמין. "
-"ליציאה יש להשתמש בסמל שבמגש או בתפריט הראשי."
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:185
-msgid "Check for news and podcast episodes"
-msgstr "חיפוש חדשות ופרקי פודקאסטים"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:192
-msgid "Your system didn't allow Paperboy to run in the background"
-msgstr "המערכת שלך לא אפשרה ל־Paperboy לפעול ברקע"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:205
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:187
 msgid "Notifications"
 msgstr "התראות"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:206
-msgid "Shown while Paperboy is running but you're using another window."
-msgstr "מוצגות כאשר Paperboy פועל ונעשה שימוש בחלון אחר."
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:209
-msgid "Show notifications"
-msgstr "הצגת התראות"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:215
-msgid "Breaking news"
-msgstr "מבזקי חדשות"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:216
-msgid "When several major outlets report the same story, up to 3 times a day"
-msgstr "כשכמה כלי תקשורת גדולים מדווחים על אותו סיפור, עד 3 פעמים ביום"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:223
-msgid "When each day's brief is ready, or once quiet hours end"
-msgstr "כשהתקציר של היום מוכן, או כשהשעות השקטות מסתיימות"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:236
-msgid ""
-"New episodes of your shows. Right-click a show in the sidebar to mute it."
-msgstr ""
-"פרקים חדשים של התוכניות שלך. לחיצה ימנית על תוכנית בסרגל הצדי תשתיק אותה."
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:242
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:224
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:102
 msgid "RSS feeds"
 msgstr "פידי RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:243
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:225
 msgid ""
 "New articles in feeds you choose. Right-click a feed in the sidebar to turn "
 "it on."
 msgstr "כתבות חדשות בפידים לבחירתך. לחיצה ימנית על פיד בסרגל הצדי תפעיל אותו."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:250
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:232
 msgid ""
 "New articles in categories you choose. Right-click a category in the sidebar "
 "to turn it on."
@@ -2566,53 +2659,36 @@ msgstr ""
 "כתבות חדשות בקטגוריות לבחירתך. לחיצה ימנית על קטגוריה בסרגל הצדי תפעיל אותה."
 
 #. Built anew each time it's opened, since feeds can be renamed or removed in the Sources tab.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:257
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:239
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:56
 msgid "Feeds, categories, and podcasts"
 msgstr "פידים, קטגוריות ופודקאסטים"
 
-#. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:268
-msgid "Quiet hours"
-msgstr "שעות שקטות"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:269
-msgid "Anything new during these hours only shows in the sidebar"
-msgstr "כל מה שחדש בשעות האלה יופיע רק בסרגל הצדי"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:274
-msgid "From"
-msgstr "משעה"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:278
-msgid "To"
-msgstr "עד שעה"
-
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:297
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:279
 msgid "Data"
 msgstr "נתונים"
 
 #. Article content cache (MetaCache)
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:301
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:283
 msgid "Article content cache"
 msgstr "מטמון תוכן הכתבות"
 
 #. Sized off the main thread: it stats every cached file, which
 #. held up the dialog opening.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:304
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:286
 msgid "Calculating…"
 msgstr "בחישוב…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:348
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:297
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:330
 msgid "Clear"
 msgstr "ניקוי"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:319
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:301
 msgid "Clear article content cache?"
 msgstr "לנקות את מטמון תוכן הכתבות?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:320
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:302
 msgid ""
 "This will delete cached article content and images. Previously read articles "
 "will need to be re-downloaded."
@@ -2620,74 +2696,74 @@ msgstr ""
 "פעולה זו תמחק את תוכן הכתבות והתמונות שבמטמון. יהיה צורך להוריד מחדש כתבות "
 "שנקראו בעבר."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:321
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:354
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:303
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
 msgid "Clear Cache"
 msgstr "ניקוי המטמון"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:325
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:307
 msgid "0 bytes"
 msgstr "0 בתים"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:326
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:308
 msgid "Cache cleared successfully"
 msgstr "המטמון נוקה בהצלחה"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:318
 msgid "RSS feed cache"
 msgstr "מטמון פידי RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:352
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:334
 msgid "Clear RSS Feed Cache?"
 msgstr "לנקות את מטמון פידי ה־RSS?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:353
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:335
 msgid ""
 "This will delete all cached RSS feed listings. Feeds will load from the "
 "network next time."
 msgstr ""
 "פעולה זו תמחק את כל רשימות פידי ה־RSS שבמטמון. בפעם הבאה הפידים ייטענו מהרשת."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:356
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:338
 msgid "0 bytes (0 articles)"
 msgstr "0 בתים (0 כתבות)"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:357
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:339
 msgid "RSS feed cache cleared"
 msgstr "מטמון פידי ה־RSS נוקה"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:370
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:352
 msgid "Backup &amp; Restore"
 msgstr "גיבוי ושחזור"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:355
 msgid ""
 "Export or import your custom RSS feeds and podcast subscriptions as an OPML "
 "file."
 msgstr "ייצוא או ייבוא של פידי ה־RSS המותאמים והמינויים לפודקאסטים כקובץ OPML."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:375
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:357
 msgid "Export Feeds & Podcasts"
 msgstr "ייצוא פידים ופודקאסטים"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:376
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:383
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:358
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
 msgid "OPML files"
 msgstr "קובצי OPML"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:378
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:360
 msgid "Exported feeds and podcasts"
 msgstr "הפידים והפודקאסטים יוצאו"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:364
 msgid "Import Feeds & Podcasts"
 msgstr "ייבוא פידים ופודקאסטים"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:384
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
 msgid "Importing feeds and podcasts…"
 msgstr "פידים ופודקאסטים בייבוא…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:390
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:372
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:79
 #, c-format
 msgid "%d feed"
@@ -2695,7 +2771,7 @@ msgid_plural "%d feeds"
 msgstr[0] "%d פיד"
 msgstr[1] "%d פידים"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:391
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:80
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:274
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
@@ -2706,48 +2782,48 @@ msgstr[0] "%d פודקאסט"
 msgstr[1] "%d פודקאסטים"
 
 #. TRANSLATORS: e.g. "Imported 3 feeds and 1 podcast"
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:393
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:375
 #, c-format
 msgid "Imported %s and %s"
 msgstr "יובאו %s ו־%s"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:400
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
 msgid "Export or import your article notes as a JSON file."
 msgstr "ייצוא או ייבוא של הערות הכתבות שלך כקובץ JSON."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:402
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:384
 msgid "Export Notes"
 msgstr "ייצוא הערות"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:403
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:410
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:392
 msgid "JSON files"
 msgstr "קובצי JSON"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:405
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:387
 msgid "Exported notes"
 msgstr "ההערות יוצאו"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:409
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:391
 msgid "Import Notes"
 msgstr "ייבוא הערות"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:412
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:394
 #, c-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
 msgstr[0] "יובאה %d הערה"
 msgstr[1] "יובאו %d הערות"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:422
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:404
 msgid "Danger Zone"
 msgstr "אזור מסוכן"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:425
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:407
 msgid "Reset app to factory settings"
 msgstr "איפוס היישום להגדרות היצרן"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:426
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:408
 msgid ""
 "Erases all sources, saved articles, notes, settings, and cached data, then "
 "restarts Paperboy as if freshly installed."
@@ -2755,15 +2831,15 @@ msgstr ""
 "מוחק את כל המקורות, הכתבות השמורות, ההערות, ההגדרות והנתונים שבמטמון, ואז "
 "מפעיל מחדש את Paperboy כאילו הותקן זה עתה."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:428
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:410
 msgid "Reset"
 msgstr "איפוס"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:432
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:414
 msgid "Reset to factory settings?"
 msgstr "לאפס להגדרות היצרן?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:433
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:415
 msgid ""
 "This permanently deletes all sources, saved articles, notes, and settings, "
 "and cannot be undone. Paperboy will restart as if freshly installed."
@@ -2771,19 +2847,19 @@ msgstr ""
 "פעולה זו מוחקת לצמיתות את כל המקורות, הכתבות השמורות, ההערות וההגדרות, ואי "
 "אפשר לבטל אותה. Paperboy יופעל מחדש כאילו הותקן זה עתה."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:434
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
 msgid "Reset App"
 msgstr "איפוס היישום"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:450
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:432
 msgid "Experimental"
 msgstr "ניסיוני"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:453
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:435
 msgid "Show article comments"
 msgstr "הצגת תגובות לכתבות"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:454
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:436
 msgid ""
 "Show a comments button on the reader page for articles with a discoverable "
 "comment source (native feed, Disqus, or Hacker News discussion). Coverage is "
@@ -2816,42 +2892,6 @@ msgstr "התאמה אישית"
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:54
 msgid "When your brief is ready, and what it shows along with the top stories"
 msgstr "מתי התקציר מוכן, ומה מוצג בו לצד הכותרות המובילות"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:57
-msgid "Enable Daily Brief"
-msgstr "הפעלת התקציר היומי"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:58
-msgid "A page with the day's top stories, put together once a day"
-msgstr "דף עם הכותרות המובילות של היום, שמוכן פעם ביום"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:64
-msgid "Time"
-msgstr "שעה"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:65
-msgid "When a new brief is put together each day"
-msgstr "מתי מכינים תקציר חדש בכל יום"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:70
-msgid "Weather"
-msgstr "מזג אוויר"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:71
-msgid "For your Local News location, at the top of the page"
-msgstr "עבור המיקום שלך בחדשות המקומיות, בראש הדף"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:78
-msgid "How the main US stock indexes are doing"
-msgstr "מצב מדדי המניות המרכזיים בארה״ב"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:85
-msgid "The latest results from the major leagues"
-msgstr "התוצאות האחרונות מהליגות הגדולות"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:92
-msgid "New episodes of your shows"
-msgstr "פרקים חדשים של התוכניות שלך"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:110
 msgid "Region"
@@ -3068,11 +3108,27 @@ msgstr "אוטומטי (%s)"
 msgid "Country"
 msgstr "מדינה"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:283
+#: src/ui/dialogs/app/prefs/prefsRows.vala:98
+msgid "Keep running in the background"
+msgstr "המשך פעולה ברקע"
+
+#: src/ui/dialogs/app/prefs/prefsRows.vala:99
+msgid ""
+"Closing the window leaves Paperboy checking for news, with an icon in the "
+"system tray where available. To quit, use the tray icon or the main menu."
+msgstr ""
+"לאחר סגירת החלון Paperboy ימשיך לחפש חדשות, עם סמל במגש המערכת אם הוא זמין. "
+"ליציאה יש להשתמש בסמל שבמגש או בתפריט הראשי."
+
+#: src/ui/dialogs/app/prefs/prefsRows.vala:107
+msgid "Check for news and podcast episodes"
+msgstr "חיפוש חדשות ופרקי פודקאסטים"
+
+#: src/ui/dialogs/app/prefs/prefsRows.vala:311
 msgid "Export"
 msgstr "ייצוא"
 
-#: src/ui/dialogs/app/prefs/prefsRows.vala:287
+#: src/ui/dialogs/app/prefs/prefsRows.vala:315
 msgid "Import"
 msgstr "ייבוא"
 
@@ -3857,12 +3913,12 @@ msgstr "Paperboy: שגיאה בטעינת עשר המובילות"
 msgid "Couldn't reach that page"
 msgstr "לא ניתן להגיע לדף הזה"
 
-#: src/ui/controllers/fetchNewsController.vala:280
+#: src/ui/controllers/fetchNewsController.vala:294
 msgid "No network connection detected. Check your connection and try again."
 msgstr "לא זוהה חיבור לרשת. יש לבדוק את החיבור ולנסות שוב."
 
-#: src/ui/controllers/fetchNewsController.vala:297
-#: src/ui/controllers/fetchNewsController.vala:661
+#: src/ui/controllers/fetchNewsController.vala:311
+#: src/ui/controllers/fetchNewsController.vala:675
 msgid "Offline - showing cached articles"
 msgstr "אין חיבור - מוצגות כתבות מהמטמון"
 
@@ -3902,7 +3958,7 @@ msgstr "%s · %s %s"
 
 #. "5 min read", or "" if unknown.
 #. TRANSLATORS: estimated reading time on article cards, e.g. "5 min read"
-#: src/services/cache/articleReadingTimeCache.vala:85
+#: src/services/cache/articleReadingTimeCache.vala:86
 #, c-format
 msgid "%d min read"
 msgid_plural "%d min read"
@@ -4076,12 +4132,12 @@ msgstr "השווקים היום"
 
 #. If either piece of data failed, return Unknown
 #: src/services/cache/metaCache.vala:314 src/services/cache/metaCache.vala:373
-#: src/services/cache/rssArticleCache.vala:541
+#: src/services/cache/rssArticleCache.vala:551
 msgid "Unknown"
 msgstr "לא ידוע"
 
 #. TRANSLATORS: RSS feed cache size and article count, e.g. "2.5 MB (134 articles)"
-#: src/services/cache/rssArticleCache.vala:545
+#: src/services/cache/rssArticleCache.vala:555
 #, c-format
 msgid "%s (%d article)"
 msgid_plural "%s (%d articles)"

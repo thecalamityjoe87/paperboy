@@ -20,8 +20,8 @@ using Adw;
 
 /*
  * First-run welcome flow. A short multi-page carousel that introduces the
- * app, lets the user pick a few built-in sources, and points them at
- * local news. Shown automatically the first time the app runs, and can be
+ * app, lets the user pick a few built-in sources, set up the Daily Brief
+ * and notifications, and points them at local news. Shown automatically the first time the app runs, and can be
  * re-opened later from the main menu ("Welcome to Paperboy").
  */
 public class OnboardingDialog : GLib.Object {
@@ -45,6 +45,11 @@ public class OnboardingDialog : GLib.Object {
         carousel.append(build_categories_page(prefs, parent as NewsWindow));
         carousel.append(build_sources_page(prefs));
         carousel.append(build_sports_page(prefs));
+        // Toasts need an overlay, which Adw.Dialog doesn't have built in.
+        var toasts = new Adw.ToastOverlay();
+        Adw.SwitchRow brief_enabled_row;
+        carousel.append(build_brief_page(prefs, out brief_enabled_row));
+        carousel.append(build_notifications_page(prefs, parent, brief_enabled_row, toasts));
         carousel.append(build_finish_page(parent));
         root.append(carousel);
 
@@ -78,7 +83,8 @@ public class OnboardingDialog : GLib.Object {
         nav_box.append(next_btn);
 
         root.append(nav_box);
-        dialog.set_child(root);
+        toasts.set_child(root);
+        dialog.set_child(toasts);
 
         void finish() {
             prefs.onboarding_completed = true;
@@ -635,6 +641,157 @@ public class OnboardingDialog : GLib.Object {
         box.append(scroller);
 
         return box;
+    }
+
+    private delegate void SwitchSetFunc(bool on);
+
+    private static Adw.SwitchRow switch_row(string title, string subtitle, bool active, owned SwitchSetFunc set) {
+        var row = new Adw.SwitchRow();
+        row.set_title(title);
+        row.set_subtitle(subtitle);
+        row.set_active(active);
+        row.notify["active"].connect(() => set(row.get_active()));
+        return row;
+    }
+
+    private static Gtk.ListBox boxed_list() {
+        var list = new Gtk.ListBox();
+        list.set_selection_mode(Gtk.SelectionMode.NONE);
+        list.add_css_class("boxed-list");
+        return list;
+    }
+
+    // Title and subtitle on top, like the other list pages, and `content`
+    // scrolling below them.
+    private static Gtk.Widget list_page(string title_text, string subtitle_text, Gtk.Widget content) {
+        var box = new Gtk.Box(Gtk.Orientation.VERTICAL, 12);
+        box.set_margin_start(36);
+        box.set_margin_end(36);
+        box.set_margin_top(36);
+        box.set_margin_bottom(18);
+
+        var title = new Gtk.Label(title_text);
+        title.add_css_class("title-2");
+        title.set_halign(Gtk.Align.CENTER);
+        box.append(title);
+
+        var subtitle = new Gtk.Label(subtitle_text);
+        subtitle.set_wrap(true);
+        subtitle.set_justify(Gtk.Justification.CENTER);
+        subtitle.set_halign(Gtk.Align.CENTER);
+        subtitle.add_css_class("dim-label");
+        box.append(subtitle);
+
+        var scroller = new Gtk.ScrolledWindow();
+        scroller.set_vexpand(true);
+        scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC);
+        scroller.set_margin_top(16);
+        scroller.set_child(content);
+        box.append(scroller);
+
+        return box;
+    }
+
+    // The same switches as Preferences > Personalization > Daily Brief, in
+    // the same words so they're already translated. `enabled_row` is handed
+    // back for the Notifications page, whose Daily Brief switch only
+    // applies while the brief is on.
+    private static Gtk.Widget build_brief_page(NewsPreferences prefs, out Adw.SwitchRow enabled_row) {
+        var list = boxed_list();
+
+        var enabled = switch_row(_("Enable Daily Brief"), _("A page with the day's top stories, put together once a day"),
+            prefs.daily_brief_enabled, (on) => { prefs.daily_brief_enabled = on; });
+        list.append(enabled);
+
+        var time_row = PrefsRows.hour_row(_("Time"), prefs.daily_brief_hour);
+        time_row.set_subtitle(_("When a new brief is put together each day"));
+        time_row.notify["selected"].connect(() => { prefs.daily_brief_hour = (int) time_row.get_selected(); });
+        list.append(time_row);
+
+        var weather_row = switch_row(_("Weather"), _("For your Local News location, at the top of the page"),
+            prefs.daily_brief_weather, (on) => { prefs.daily_brief_weather = on; });
+        var markets_row = switch_row(_("Markets"), _("How the main US stock indexes are doing"),
+            prefs.daily_brief_markets, (on) => { prefs.daily_brief_markets = on; });
+        var sports_row = switch_row(_("Sports"), _("The latest results from the major leagues"),
+            prefs.daily_brief_sports, (on) => { prefs.daily_brief_sports = on; });
+        var podcasts_row = switch_row(_("Podcasts"), _("New episodes of your shows"),
+            prefs.daily_brief_podcasts, (on) => { prefs.daily_brief_podcasts = on; });
+
+        foreach (var row in new Gtk.Widget[] { weather_row, markets_row, sports_row, podcasts_row }) list.append(row);
+        foreach (var row in new Gtk.Widget[] { time_row, weather_row, markets_row, sports_row, podcasts_row }) {
+            enabled.bind_property("active", row, "sensitive", GLib.BindingFlags.SYNC_CREATE);
+        }
+
+        enabled_row = enabled;
+        return list_page(_("Your Daily Brief"),
+            _("Once a day, Paperboy puts together a page with the top stories, along with the weather, markets, sports results and new podcast episodes. Choose when it's ready and what it shows - you can change this anytime from Preferences."),
+            list);
+    }
+
+    // The main switches from Preferences > App > Notifications, in the same
+    // words. Per-feed and per-category notifications are left out: nothing
+    // is followed yet, and they're turned on one at a time from the sidebar.
+    // Background mode is offered here too, since notifications only come
+    // while Paperboy is running.
+    private static Gtk.Widget build_notifications_page(NewsPreferences prefs, Gtk.Window parent, Adw.SwitchRow brief_enabled_row, Adw.ToastOverlay toasts) {
+        var content = new Gtk.Box(Gtk.Orientation.VERTICAL, 18);
+
+        var list = boxed_list();
+
+        var enabled_row = switch_row(_("Show notifications"), _("Shown while Paperboy is running but you're using another window."),
+            prefs.notifications_enabled, (on) => { prefs.notifications_enabled = on; });
+        list.append(enabled_row);
+
+        var breaking_row = switch_row(_("Breaking news"), _("When several major outlets report the same story, up to 3 times a day"),
+            prefs.notifications_breaking, (on) => { prefs.notifications_breaking = on; });
+        list.append(breaking_row);
+
+        var brief_row = switch_row(_("Daily Brief"), _("When each day's brief is ready, or once quiet hours end"),
+            prefs.notifications_daily_brief, (on) => { prefs.notifications_daily_brief = on; });
+        list.append(brief_row);
+        void update_brief_row() {
+            brief_row.set_sensitive(enabled_row.get_active() && brief_enabled_row.get_active());
+        }
+        enabled_row.notify["active"].connect(() => update_brief_row());
+        brief_enabled_row.notify["active"].connect(() => update_brief_row());
+        update_brief_row();
+
+        var podcasts_row = switch_row(_("Podcasts"), _("New episodes of your shows. Right-click a show in the sidebar to mute it."),
+            prefs.notifications_podcasts, (on) => { prefs.notifications_podcasts = on; });
+        list.append(podcasts_row);
+
+        var quiet_row = switch_row(_("Quiet hours"), _("Anything new during these hours only shows in the sidebar"),
+            prefs.notifications_quiet_hours, (on) => { prefs.notifications_quiet_hours = on; });
+        list.append(quiet_row);
+
+        var start_row = PrefsRows.hour_row(_("From"), prefs.notifications_quiet_start);
+        start_row.notify["selected"].connect(() => { prefs.notifications_quiet_start = (int) start_row.get_selected(); });
+        list.append(start_row);
+
+        var end_row = PrefsRows.hour_row(_("To"), prefs.notifications_quiet_end);
+        end_row.notify["selected"].connect(() => { prefs.notifications_quiet_end = (int) end_row.get_selected(); });
+        list.append(end_row);
+
+        foreach (var row in new Gtk.Widget[] { start_row, end_row }) {
+            quiet_row.bind_property("active", row, "visible", GLib.BindingFlags.SYNC_CREATE);
+        }
+        foreach (var row in new Gtk.Widget[] { breaking_row, podcasts_row, quiet_row, start_row, end_row }) {
+            enabled_row.bind_property("active", row, "sensitive", GLib.BindingFlags.SYNC_CREATE);
+        }
+        content.append(list);
+
+        var app = parent.get_application();
+        if (app != null) {
+            var background_list = boxed_list();
+            background_list.append(PrefsRows.background_row(prefs, app, () => {
+                toasts.add_toast(new Adw.Toast(_("Your system didn't allow Paperboy to run in the background")));
+            }));
+            content.append(background_list);
+        }
+
+        return list_page(_("Get Notified"),
+            _("Paperboy can tell you about breaking news, your Daily Brief and new podcast episodes. Feeds and categories can notify you too - right-click one in the sidebar. You can change this anytime from Preferences."),
+            content);
     }
 
     private static Gtk.Widget build_finish_page(Gtk.Window parent) {

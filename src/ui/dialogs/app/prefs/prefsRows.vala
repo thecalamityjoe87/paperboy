@@ -90,6 +90,34 @@ public class PrefsRows : GLib.Object {
         return row;
     }
 
+    // The "Keep running in the background" switch (Preferences and
+    // onboarding). Switching it on asks the background portal first; if the
+    // system says no, the switch goes back off and `on_denied` runs.
+    public static Adw.SwitchRow background_row(NewsPreferences prefs, GLib.Application app, owned ClickedFunc on_denied) {
+        var row = new Adw.SwitchRow();
+        row.set_title(_("Keep running in the background"));
+        row.set_subtitle(_("Closing the window leaves Paperboy checking for news, with an icon in the system tray where available. To quit, use the tray icon or the main menu."));
+        row.set_active(prefs.run_in_background);
+        row.notify["active"].connect(() => {
+            if (!row.get_active()) {
+                prefs.run_in_background = false;
+                return;
+            }
+            if (prefs.run_in_background) return;
+            Paperboy.BackgroundPortal.request(app.get_dbus_connection(), _("Check for news and podcast episodes"), (allowed) => {
+                // Switched back off while the question was open.
+                if (!row.get_active()) return;
+                if (allowed) {
+                    prefs.run_in_background = true;
+                } else {
+                    row.set_active(false);
+                    on_denied();
+                }
+            });
+        });
+        return row;
+    }
+
     // A row choosing an hour of the day; the selected index is the hour.
     public static Adw.ComboRow hour_row(string title, int hour) {
         var labels = new Gtk.StringList(null);

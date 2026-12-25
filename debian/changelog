@@ -1,3 +1,12 @@
+paperboy (0.16.1b-1) unstable; urgency=low
+
+  * Onboarding: add a Daily Brief page with the same switches as Preferences (on/off, time, weather, markets, sports, podcasts)
+  * Onboarding: add a notifications page with the main switches (notifications, breaking news, Daily Brief, podcasts, quiet hours) and background mode
+  * Share the background mode switch and its portal request between Preferences and onboarding through PrefsRows.background_row()
+  * Translate the new onboarding strings into all 20 languages
+
+ -- Isaac Joseph <calamityjoe87@gmail.com>  Mon, 21 Dec 2026 00:00:00 +0000
+
 paperboy (0.16.0b-1) unstable; urgency=low
 
   * Move from alpha to beta: versions now end in "b"

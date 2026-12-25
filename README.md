@@ -233,6 +233,6 @@ Put [`appimagetool`](https://github.com/AppImage/appimagetool) somewhere on your
 ./packaging/appimage/build-appimage.sh -M
 ```
 
-`-M` names the output after the version in `meson.build` (for example `paperboy-0.16.0b-x86_64.AppImage`); leave it off to get a plain `paperboy.AppImage`.
+`-M` names the output after the version in `meson.build` (for example `paperboy-0.16.1b-x86_64.AppImage`); leave it off to get a plain `paperboy.AppImage`.
 
 The script compiles Paperboy itself: an optimized release build in `build-release/` by default. Add `--debug` to package the debug build from `build/` instead, which gets `-debug` in its name.
