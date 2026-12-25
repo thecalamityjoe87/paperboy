@@ -127,11 +127,91 @@ void test_mark_show_played() {
     PodcastSubscriptionStore.get_instance().unsubscribe(other_id);
 }
 
+Json.Node? wait_for_answer(PodcastRequestQueue queue, string url, int64 max_age, bool saved_only, out bool fresh) {
+    var loop = new GLib.MainLoop();
+    Json.Node? got = null;
+    bool was_fresh = false;
+    queue.ask(url, max_age, saved_only, (root, is_fresh) => {
+        got = root;
+        was_fresh = is_fresh;
+        loop.quit();
+    });
+    loop.run();
+    fresh = was_fresh;
+    return got;
+}
+
+// Against a server of its own, not the real backend.
+void test_request_queue() {
+    HttpClientUtils.ensure_initialized();
+    // Failed requests are logged as warnings, which end a test otherwise.
+    var fatal = GLib.Log.set_always_fatal(GLib.LogLevelFlags.LEVEL_CRITICAL | GLib.LogLevelFlags.LEVEL_ERROR);
+    int requests = 0;
+    uint status = 200;
+    var server = new Soup.Server("server-header", null);
+    server.add_handler(null, (s, msg, path, query) => {
+        requests++;
+        msg.set_status(status, null);
+        msg.set_response("application/json", Soup.MemoryUse.COPY, "{\"items\": [1]}".data);
+    });
+    try {
+        server.listen_local(0, Soup.ServerListenOptions.IPV4_ONLY);
+    } catch (GLib.Error e) {
+        error("%s", e.message);
+    }
+    // Saved answers outlive a run, so the addresses are new each time.
+    string address = server.get_uris().data.to_string() + make_id().to_string();
+    var queue = new PodcastRequestQueue();
+    bool fresh;
+
+    // Nothing saved, then asked once and saved.
+    assert_null(wait_for_answer(queue, address + "a", 60, true, out fresh));
+    assert_false(fresh);
+    assert_cmpint(requests, GLib.CompareOperator.EQ, 0);
+    assert_nonnull(wait_for_answer(queue, address + "a", 60, false, out fresh));
+    assert_true(fresh);
+    assert_nonnull(wait_for_answer(queue, address + "a", 60, false, out fresh));
+    assert_true(fresh);
+    assert_cmpint(requests, GLib.CompareOperator.EQ, 1);
+
+    // An answer that has gone old does if a new one can't be had.
+    new AnswerCache("podcasts").store(address + "old", "{}");
+    try {
+        GLib.File.new_for_path(new AnswerCache("podcasts").path_for(address + "old")).set_attribute_uint64(
+            GLib.FileAttribute.TIME_MODIFIED, GLib.get_real_time() / 1000000 - 3600, GLib.FileQueryInfoFlags.NONE);
+    } catch (GLib.Error e) {
+        error("%s", e.message);
+    }
+    status = 500;
+    assert_nonnull(wait_for_answer(queue, address + "old", 60, false, out fresh));
+    assert_false(fresh);
+    assert_cmpint(requests, GLib.CompareOperator.EQ, 2);
+    assert_false(queue.is_busy());
+
+    // A burst is held back, and dropped once the server has had enough.
+    status = 429;
+    var loop = new GLib.MainLoop();
+    int answers = 0;
+    for (int i = 0; i < 20; i++) {
+        queue.ask(address + "burst%d".printf(i), 60, false, (root, is_fresh) => {
+            assert_null(root);
+            assert_false(is_fresh);
+            if (++answers == 20) loop.quit();
+        });
+    }
+    loop.run();
+    assert_true(queue.is_busy());
+    assert_cmpint(requests, GLib.CompareOperator.LE, 5);
+    assert_nonnull(wait_for_answer(queue, address + "a", 60, false, out fresh));
+    GLib.Log.set_always_fatal(fatal);
+}
+
 int main(string[] args) {
     GLib.Test.init(ref args);
     GLib.Test.add_func("/podcast/unplayed", test_unplayed);
     GLib.Test.add_func("/podcast/new/last-day", test_new);
     GLib.Test.add_func("/podcast/new/latest", test_new_latest);
     GLib.Test.add_func("/podcast/mark-show-played", test_mark_show_played);
+    GLib.Test.add_func("/podcast/request-queue", test_request_queue);
     return GLib.Test.run();
 }

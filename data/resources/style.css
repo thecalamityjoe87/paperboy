@@ -294,6 +294,11 @@ dialog.video-player floating-sheet > sheet {
     color: alpha(currentColor, 0.60);
 }
 
+/* Room for two lines even when one is enough, so the Follow buttons line up. */
+.feed-card-description {
+    min-height: 2.8em;
+}
+
 /* Hero cards lay text/picture side by side, so only the right edge rounds. */
 .hero-card picture {
     border-radius: 0 12px 12px 0;
@@ -1811,6 +1816,38 @@ navigation-split-view>widget.sidebar-pane headerbar:backdrop {
     padding: 0;
     background: none;
 }
+
+/* The topics floating at the top of Discover Feeds: small versions of the
+   podcast hero cards. */
+.floating-topic {
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+    transition: box-shadow 200ms ease;
+}
+
+.floating-topic:hover {
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.floating-topic-label {
+    padding: 22px 9px 6px;
+    color: white;
+    font-size: 0.93em;
+    font-weight: 800;
+}
+
+.topic-color-0 { background: linear-gradient(to bottom right, #c2410c, #9a3412); }
+.topic-color-1 { background: linear-gradient(to bottom right, #7c3aed, #5b21b6); }
+.topic-color-2 { background: linear-gradient(to bottom right, #0f766e, #115e59); }
+.topic-color-3 { background: linear-gradient(to bottom right, #be185d, #9d174d); }
+.topic-color-4 { background: linear-gradient(to bottom right, #2563eb, #1e40af); }
+.topic-color-5 { background: linear-gradient(to bottom right, #15803d, #166534); }
+.topic-color-6 { background: linear-gradient(to bottom right, #b91c1c, #991b1b); }
+.topic-color-7 { background: linear-gradient(to bottom right, #0369a1, #075985); }
+.topic-color-8 { background: linear-gradient(to bottom right, #a21caf, #86198f); }
+.topic-color-9 { background: linear-gradient(to bottom right, #a16207, #854d0e); }
 
 /* FlowBox cells are wider than the 96px tile they contain, so suppress
    GTK's default flowboxchild:hover (which paints the full cell) in favor

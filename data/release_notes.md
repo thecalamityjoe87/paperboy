@@ -1,12 +1,18 @@
 # v0.17.0b - Discover Feeds, a Compact Sidebar, and a Better Reader
 
-- Discover Feeds, at the top of Feeds in the sidebar, helps you find new sites to follow. Browse by subject, or search for a site or topic, in the language you choose. Each feed shows how many people follow it and how often it publishes, and you can look at its latest headlines before you follow it
+- Discover Feeds, at the top of Feeds in the sidebar, helps you find new sites to follow. Browse feeds picked for Paperboy by subject, see news sites from around the world and in your own language, or search for a site or topic in the language you choose. Each feed shows how often it publishes, and you can look at its latest headlines before you follow it
+- Not sure what to look for? Picture cards for topics like gaming, travel, space, and photography float around at the top of Discover Feeds. Point at one and it holds still while the others move out of its way, then click it to see feeds about that topic
+- Find Podcasts is now called Discover Podcasts, to match Discover Feeds
 - The sidebar can now shrink to a narrow strip of icons, leaving more room for your news. Use the sidebar button or F9 to switch, or choose Full or Compact under Sidebar in Preferences > App. Dots still show what's new, and each list has its own icon and name
 - You can still hide the sidebar completely: right-click the sidebar button, choose "Hide Sidebar" from the main menu, or press Shift+F9
 - Reader view now shows the full text of articles from more sites, and joins articles that are split over several pages
 - Feeds that only call themselves "News" or "Politics" are now added with the site's name, such as "HuffPost – Politics". Feeds you already follow keep their names, and a name you type yourself is never changed
 - Feeds you add by address or import from another app now get the site's own logo more often, instead of a generic icon
 - Fixed the second of two feeds from the same site sometimes missing its logo when you added them close together
+- Fixed Discover Podcasts and your podcast library sometimes staying empty after the podcast server was too busy to answer
+- Podcast lists and episodes are now saved, so they still show when you're offline or the server is busy, and your library's saved episodes show right away
+- If podcasts can't load and nothing is saved yet, Paperboy now tells you why and gives you a "Try Again" button
+- Paperboy now checks your shows for new episodes a little at a time when it starts, instead of all at once, so the podcast server is less likely to turn it away
 - Everything new is translated into all twenty languages Paperboy supports, along with your podcast library, podcast categories, and other text that was still in English
 
 # v0.16.2b - In-App Navigation: Back and Forward, and One Article After Another

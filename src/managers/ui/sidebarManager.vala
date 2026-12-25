@@ -99,6 +99,10 @@ public class SidebarManager : GLib.Object {
     // Periodic new-episode re-check, one show at a time; non-null while a sweep is running.
     private const uint PODCAST_RECHECK_SECONDS = 2 * 60 * 60;
     private Gee.ArrayList<Paperboy.PodcastSubscription>? podcast_recheck_queue = null;
+    private const uint PODCAST_RECHECK_GAP_SECONDS = 2;
+    // When some shows couldn't be checked, how long until they're tried again.
+    private const uint PODCAST_RETRY_SECONDS = 5 * 60;
+    private bool podcast_recheck_failed = false;
     private bool new_dots_update_queued = false;
     
     // Track which categories have been visited by the user
@@ -215,13 +219,10 @@ public class SidebarManager : GLib.Object {
             });
         });
 
-        // Kick off an initial fetch for every subscribed show so badges
-        // populate shortly after startup, same "fetch in the background,
-        // update the badge when it lands" idea as ArticleStateStore's
-        // initial metadata fetch.
-        foreach (var sub in podcast_store.get_all_subscriptions()) {
-            refresh_podcast_new_count(sub);
-        }
+        // Badges start from the episodes saved last time, then each show is
+        // checked in turn, so many shows don't mean a burst of requests.
+        foreach (var sub in podcast_store.get_all_subscriptions()) show_saved_new_count(sub);
+        start_podcast_recheck();
         GLib.Timeout.add_seconds(PODCAST_RECHECK_SECONDS, () => {
             if (window == null) return false;
             start_podcast_recheck();
@@ -414,7 +415,7 @@ public class SidebarManager : GLib.Object {
         sections.add(followed_section);
 
         // Section 4: Podcasts - "My Library" (subscribed shows' page, badged
-        // with the total of unplayed episodes), "Find Podcasts" (the discovery
+        // with the total of unplayed episodes), "Discover Podcasts" (the discovery
         // page), then one row per subscribed show - SidebarView nests
         // those "podcastshow:" rows in their own collapsible "Shows" list.
         var podcasts_section = SidebarSectionData();
@@ -427,7 +428,7 @@ public class SidebarManager : GLib.Object {
         library_item.unread_count = total_podcast_unplayed_count();
         podcasts_section.items.add(library_item);
         // id stays "podcasts" (the routing key) - only title/icon change.
-        var discover_item = create_item_data(_("Find Podcasts"), "podcasts", SidebarItemType.SPECIAL);
+        var discover_item = create_item_data(_("Discover Podcasts"), "podcasts", SidebarItemType.SPECIAL);
         discover_item.icon_key = "podcasts_discover";
         podcasts_section.items.add(discover_item);
 
@@ -579,14 +580,14 @@ public class SidebarManager : GLib.Object {
 
         if (feed_id > 0) {
             var service = Paperboy.PodcastIndexService.get_instance();
-            service.episodes_for_feed(feed_id, Paperboy.PodcastIndexService.ALL_EPISODES, (episodes) => {
-                apply_new_count(feed_id, episodes);
+            service.episodes_for_feed(feed_id, Paperboy.PodcastIndexService.ALL_EPISODES, (episodes, fresh) => {
+                apply_new_count(feed_id, episodes, fresh);
                 if (done != null) done();
             });
         } else if (window != null && window.session != null) {
             var resolver = Paperboy.PodcastFeedResolver.get_instance();
-            resolver.fetch_episodes(sub.feed_url, sub.title, sub.image_url, window.session, (episodes) => {
-                apply_new_count(feed_id, episodes);
+            resolver.fetch_episodes(sub.feed_url, sub.title, sub.image_url, window.session, (episodes, fresh) => {
+                apply_new_count(feed_id, episodes, fresh);
                 if (done != null) done();
             });
         } else if (done != null) {
@@ -594,8 +595,27 @@ public class SidebarManager : GLib.Object {
         }
     }
 
+    private void show_saved_new_count(Paperboy.PodcastSubscription sub) {
+        int64 feed_id = sub.feed_id;
+        if (feed_id > 0) {
+            Paperboy.PodcastIndexService.get_instance().saved_episodes_for_feed(feed_id, (episodes) => {
+                show_saved_episodes(feed_id, episodes);
+            });
+        } else {
+            Paperboy.PodcastFeedResolver.get_instance().saved_episodes(sub.feed_url, sub.title, sub.image_url, (episodes) => {
+                show_saved_episodes(feed_id, episodes);
+            });
+        }
+    }
+
+    // Unless the show has been checked by now.
+    private void show_saved_episodes(int64 feed_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes) {
+        if (window != null && !podcast_unplayed_episodes.has_key(feed_id)) update_podcast_episodes(feed_id, episodes);
+    }
+
     private void start_podcast_recheck() {
         if (podcast_recheck_queue != null) return;
+        podcast_recheck_failed = false;
         podcast_recheck_queue = new Gee.ArrayList<Paperboy.PodcastSubscription>();
         podcast_recheck_queue.add_all(Paperboy.PodcastSubscriptionStore.get_instance().get_all_subscriptions());
         recheck_next_podcast();
@@ -604,14 +624,33 @@ public class SidebarManager : GLib.Object {
     private void recheck_next_podcast() {
         if (window == null || podcast_recheck_queue == null || podcast_recheck_queue.size == 0) {
             podcast_recheck_queue = null;
+            // Shows that were checked don't ask the backend again this soon.
+            if (window != null && podcast_recheck_failed) {
+                GLib.Timeout.add_seconds(PODCAST_RETRY_SECONDS, () => {
+                    if (window != null) start_podcast_recheck();
+                    return false;
+                });
+            }
             return;
         }
-        refresh_podcast_new_count(podcast_recheck_queue.remove_at(0), () => { recheck_next_podcast(); });
+        var sub = podcast_recheck_queue.remove_at(0);
+        bool asks_backend = sub.feed_id > 0 && !Paperboy.PodcastIndexService.get_instance().has_recent_episodes(sub.feed_id);
+        refresh_podcast_new_count(sub, () => {
+            if (!asks_backend) {
+                recheck_next_podcast();
+                return;
+            }
+            GLib.Timeout.add_seconds(PODCAST_RECHECK_GAP_SECONDS, () => {
+                recheck_next_podcast();
+                return false;
+            });
+        });
     }
 
-    private void apply_new_count(int64 feed_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes) {
+    private void apply_new_count(int64 feed_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes, bool fresh) {
+        if (!fresh && feed_id > 0) podcast_recheck_failed = true;
         if (window != null && window.podcast_playback != null) window.podcast_playback.refresh_episode_queue(episodes);
-        podcast_episodes_checked(feed_id, episodes);
+        if (fresh) podcast_episodes_checked(feed_id, episodes);
         update_podcast_episodes(feed_id, episodes);
     }
 

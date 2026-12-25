@@ -19,7 +19,8 @@ using Gtk;
 
 /**
  * A feed to follow, in the Discover Feeds dialog: its logo, name and how busy it
- * is. Clicking it shows its latest headlines.
+ * is, with its follower count or else what it's about. Clicking it shows its
+ * latest headlines.
  */
 public class FeedCard : Gtk.Box {
     public const int WIDTH = 190;
@@ -70,6 +71,8 @@ public class FeedCard : Gtk.Box {
         content.append(title);
         content.append(build_line(feed.website, "article-card-time"));
         content.append(build_line(stats(), "article-card-time"));
+        // Only Feedly's feeds come with a follower count.
+        if (feed.followers < 1 && feed.description.length > 0) content.append(build_description());
 
         var summary = new Gtk.MenuButton();
         summary.set_child(content);
@@ -90,6 +93,18 @@ public class FeedCard : Gtk.Box {
         // The card's width decides, not the text's.
         label.set_max_width_chars(1);
         label.set_hexpand(true);
+        return label;
+    }
+
+    private Gtk.Label build_description() {
+        var label = build_line(feed.description, "article-card-time");
+        label.add_css_class("feed-card-description");
+        label.set_wrap(true);
+        label.set_wrap_mode(Pango.WrapMode.WORD_CHAR);
+        label.set_lines(2);
+        label.set_justify(Gtk.Justification.CENTER);
+        label.set_yalign(0);
+        label.set_margin_top(4);
         return label;
     }
 

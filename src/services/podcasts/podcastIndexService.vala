@@ -68,7 +68,14 @@ namespace Paperboy {
         private const string PATH_BY_ITUNES_ID = "/podcasts/byitunesid";
         private const int DEFAULT_EPISODES_MAX = 20;
 
+        // How long an answer is used again before asking for a new one. The backend
+        // keeps episodes this long itself.
+        private const int64 EPISODES_MAX_AGE = 30 * 60;
+        private const int64 TRENDING_MAX_AGE = 6 * 60 * 60;
+        private const int64 CATEGORIES_MAX_AGE = 24 * 60 * 60;
+
         private static PodcastIndexService? instance = null;
+        private PodcastRequestQueue requests = new PodcastRequestQueue();
 
         public static PodcastIndexService get_instance() {
             if (instance == null) {
@@ -77,14 +84,23 @@ namespace Paperboy {
             return instance;
         }
 
-        public delegate void ShowListCallback(Gee.ArrayList<Paperboy.PodcastShow> shows);
-        public delegate void CategoryListCallback(Gee.ArrayList<string> categories);
-        public delegate void EpisodeListCallback(Gee.ArrayList<Paperboy.PodcastEpisode> episodes);
+        // `fresh` is false when the request failed. The list is then the last one
+        // saved, or empty if there's none.
+        public delegate void ShowListCallback(Gee.ArrayList<Paperboy.PodcastShow> shows, bool fresh);
+        public delegate void CategoryListCallback(Gee.ArrayList<string> categories, bool fresh);
+        public delegate void EpisodeListCallback(Gee.ArrayList<Paperboy.PodcastEpisode> episodes, bool fresh);
         public delegate void ShowCallback(Paperboy.PodcastShow? show);
+
+        // What to tell the user when a request failed and nothing was saved.
+        public string failure_message() {
+            return requests.is_busy()
+                ? _("The podcast server is getting too many requests right now. Try again in a few minutes.")
+                : _("Couldn't load podcasts. Check your connection and try again.");
+        }
 
         public void search_podcasts(string term, owned ShowListCallback callback) {
             string url = "%s%s?q=%s".printf(BASE_URL, PATH_SEARCH, GLib.Uri.escape_string(term));
-            fetch_show_list(url, (owned) callback);
+            fetch_show_list(url, 0, (owned) callback);
         }
 
         // Searches PodcastIndex by a followed site's own name (e.g.
@@ -111,10 +127,9 @@ namespace Paperboy {
         // (see HeaderManager) needs the full list to let the user choose.
         public void find_podcasts_by_site(string site_name, string site_domain, string exclude_url, owned ShowListCallback callback) {
             string url = "%s%s?q=%s".printf(BASE_URL, PATH_SEARCH, GLib.Uri.escape_string(site_name));
-            var client = Paperboy.HttpClientUtils.get_default();
-            client.fetch_json(url, (response, parser, root) => {
+            requests.ask(url, 0, false, (root, fresh) => {
                 var matches = new Gee.ArrayList<Paperboy.PodcastShow>();
-                if (response.is_success() && root != null) {
+                if (root != null) {
                     try {
                         Json.Array? items = extract_array(root, "feeds", "podcasts");
                         if (items != null) {
@@ -136,11 +151,9 @@ namespace Paperboy {
                     } catch (GLib.Error e) {
                         GLib.warning("PodcastIndexService: failed to parse site search results: %s", e.message);
                     }
-                } else {
-                    log_http_error(url, response.status_code);
                 }
 
-                Idle.add(() => { callback(matches); return false; });
+                callback(matches, fresh);
             });
         }
 
@@ -151,7 +164,7 @@ namespace Paperboy {
             if (category != null && category.length > 0) {
                 url += "&cat=%s".printf(GLib.Uri.escape_string(category));
             }
-            fetch_show_list(url, (owned) callback);
+            fetch_show_list(url, TRENDING_MAX_AGE, (owned) callback);
         }
 
         // Resolves an Apple Podcasts numeric id to the podcast's real feed
@@ -161,11 +174,9 @@ namespace Paperboy {
         // a plain <link rel="alternate"> tag.
         public void podcast_by_itunes_id(int64 itunes_id, owned ShowCallback callback) {
             string url = "%s%s?id=%lld".printf(BASE_URL, PATH_BY_ITUNES_ID, itunes_id);
-            var client = Paperboy.HttpClientUtils.get_default();
-            client.fetch_json(url, (response, parser, root) => {
-                if (!response.is_success() || root == null) {
-                    log_http_error(url, response.status_code);
-                    Idle.add(() => { callback(null); return false; });
+            requests.ask(url, 0, false, (root, fresh) => {
+                if (root == null) {
+                    callback(null);
                     return;
                 }
 
@@ -190,18 +201,16 @@ namespace Paperboy {
                     GLib.warning("PodcastIndexService: failed to parse byitunesid response: %s", e.message);
                 }
 
-                Idle.add(() => { callback(show); return false; });
+                callback(show);
             });
         }
 
         public void get_categories(owned CategoryListCallback callback) {
             string url = BASE_URL + PATH_CATEGORIES;
-            var client = Paperboy.HttpClientUtils.get_default();
-            client.fetch_json(url, (response, parser, root) => {
+            requests.ask(url, CATEGORIES_MAX_AGE, false, (root, fresh) => {
                 var categories = new Gee.ArrayList<string>();
-                if (!response.is_success() || root == null) {
-                    log_http_error("categories", response.status_code);
-                    Idle.add(() => { callback(categories); return false; });
+                if (root == null) {
+                    callback(categories, false);
                     return;
                 }
 
@@ -228,18 +237,34 @@ namespace Paperboy {
                     GLib.warning("PodcastIndexService: failed to parse categories: %s", e.message);
                 }
 
-                Idle.add(() => { callback(categories); return false; });
+                callback(categories, fresh);
             });
         }
 
+        private static string episodes_url(int64 feed_id, int max) {
+            return "%s/podcasts/%lld/episodes?max=%d".printf(BASE_URL, feed_id, max > 0 ? max : DEFAULT_EPISODES_MAX);
+        }
+
+        // Whether episodes_for_feed() would answer without asking the backend.
+        public bool has_recent_episodes(int64 feed_id) {
+            return requests.has_fresh(episodes_url(feed_id, ALL_EPISODES), EPISODES_MAX_AGE);
+        }
+
         public void episodes_for_feed(int64 feed_id, int max, owned EpisodeListCallback callback) {
-            string url = "%s/podcasts/%lld/episodes?max=%d".printf(BASE_URL, feed_id, max > 0 ? max : DEFAULT_EPISODES_MAX);
-            var client = Paperboy.HttpClientUtils.get_default();
-            client.fetch_json(url, (response, parser, root) => {
+            load_episodes(feed_id, max, false, (owned) callback);
+        }
+
+        // The last list that was saved, however old, without asking the backend.
+        public void saved_episodes_for_feed(int64 feed_id, owned EpisodeListCallback callback) {
+            load_episodes(feed_id, ALL_EPISODES, true, (owned) callback);
+        }
+
+        private void load_episodes(int64 feed_id, int max, bool saved_only, owned EpisodeListCallback callback) {
+            string url = episodes_url(feed_id, max);
+            requests.ask(url, EPISODES_MAX_AGE, saved_only, (root, fresh) => {
                 var episodes = new Gee.ArrayList<Paperboy.PodcastEpisode>();
-                if (!response.is_success() || root == null) {
-                    log_http_error(url, response.status_code);
-                    Idle.add(() => { callback(episodes); return false; });
+                if (root == null) {
+                    callback(episodes, false);
                     return;
                 }
 
@@ -256,17 +281,15 @@ namespace Paperboy {
                     GLib.warning("PodcastIndexService: failed to parse episode list: %s", e.message);
                 }
 
-                Idle.add(() => { callback(episodes); return false; });
+                callback(episodes, fresh);
             });
         }
 
-        private void fetch_show_list(string url, owned ShowListCallback callback) {
-            var client = Paperboy.HttpClientUtils.get_default();
-            client.fetch_json(url, (response, parser, root) => {
+        private void fetch_show_list(string url, int64 max_age, owned ShowListCallback callback) {
+            requests.ask(url, max_age, false, (root, fresh) => {
                 var shows = new Gee.ArrayList<Paperboy.PodcastShow>();
-                if (!response.is_success() || root == null) {
-                    log_http_error(url, response.status_code);
-                    Idle.add(() => { callback(shows); return false; });
+                if (root == null) {
+                    callback(shows, false);
                     return;
                 }
 
@@ -283,22 +306,8 @@ namespace Paperboy {
                     GLib.warning("PodcastIndexService: failed to parse show list: %s", e.message);
                 }
 
-                Idle.add(() => { callback(shows); return false; });
+                callback(shows, fresh);
             });
-        }
-
-        private void log_http_error(string what, uint status_code) {
-            switch (status_code) {
-                case 503:
-                    GLib.warning("PodcastIndexService: podcast search isn't configured on the backend yet (%s)", what);
-                    break;
-                case 502:
-                    GLib.warning("PodcastIndexService: PodcastIndex is unreachable (%s)", what);
-                    break;
-                default:
-                    GLib.warning("PodcastIndexService: HTTP error %u for %s", status_code, what);
-                    break;
-            }
         }
 
         // Accepts either a bare top-level JSON array or an object with one

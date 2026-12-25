@@ -76,6 +76,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/ui/components/magazines/magazineReaderSheet.vala',
     'src/ui/components/magazines/magazineTocPane.vala',
     'src/ui/components/feeds/feedCard.vala',
+    'src/ui/components/feeds/floatingTopics.vala',
     'src/ui/components/podcasts/podcastCard.vala',
     'src/ui/components/podcasts/podcastHeroCard.vala',
     'src/ui/components/podcasts/podcastPane.vala',
@@ -174,6 +175,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/services/weather/weatherService.vala',
     'src/services/cache/discoveredThumbnailCache.vala',
     'src/services/cache/feedHttpCache.vala',
+    'src/services/cache/answerCache.vala',
     'src/services/cache/imageCache.vala',
     'src/services/cache/lruCache.vala',
     'src/services/cache/metaCache.vala',
@@ -196,6 +198,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/services/brief/dailyBriefBuilder.vala',
     'src/services/brief/dailyBriefStore.vala',
     'src/services/feeds/feedDiscoveryService.vala',
+    'src/services/feeds/feedCatalog.vala',
     'src/services/feeds/feedTitles.vala',
     'src/services/feeds/fetchContext.vala',
     'src/services/feeds/viewSession.vala',
@@ -216,6 +219,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/services/notifications/notificationStore.vala',
     'src/services/podcasts/podcastFeedResolver.vala',
     'src/services/podcasts/podcastIndexService.vala',
+    'src/services/podcasts/podcastRequestQueue.vala',
     'src/services/podcasts/podcastMprisService.vala',
     'src/services/podcasts/podcastPlaybackStateStore.vala',
     'src/services/podcasts/podcastSubscriptionStore.vala',
@@ -376,6 +380,7 @@ install_data(
 # Install app data (styles, icons) to a namespaced datadir for runtime lookup
 install_data('data/resources/style.css', install_dir: join_paths(get_option('datadir'), 'paperboy'))
 install_data('data/release_notes.md', install_dir: join_paths(get_option('datadir'), 'paperboy'))
+install_data('data/feeds/catalog.json', install_dir: join_paths(get_option('datadir'), 'paperboy', 'feeds'))
 install_subdir('data/icons', install_dir: join_paths(get_option('datadir'), 'paperboy'))
 install_subdir('data/images', install_dir: join_paths(get_option('datadir'), 'paperboy'))
 

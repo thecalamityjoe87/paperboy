@@ -39,18 +39,37 @@ public class DiscoveredFeed : GLib.Object {
 }
 
 /**
- * Finds feeds to follow through Feedly's public search, which needs no account.
- * A query is free text, a site's address, or "#topic".
+ * Finds feeds to follow through Feedly's public search, which needs no account, or
+ * in Paperboy's own list (FeedCatalog) when that doesn't answer. A query is free
+ * text, a site's address, or "#topic".
  */
 public class FeedDiscoveryService : GLib.Object {
     private const string SEARCH_URL = "https://cloud.feedly.com/v3/search/feeds";
     private const int MAX_HEADLINES = 5;
+    private const uint TOO_MANY_REQUESTS = 429;
+    // How long to leave the search alone after it says it's getting too many requests.
+    private const int64 BUSY_PAUSE_SECONDS = 60;
 
     // Languages the search knows.
     public const string[] LANGUAGES = { "en", "de", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt", "ru", "zh" };
 
-    // `feeds` is null when the search failed. Both callbacks run on the main loop.
-    public delegate void SearchCallback(Gee.ArrayList<DiscoveredFeed>? feeds);
+    // Where a search's feeds are from. FALLBACK is Paperboy's list, because Feedly
+    // didn't answer.
+    public enum Origin { FEEDLY, FALLBACK }
+
+    private const int64 FRESH_SECONDS = 24 * 60 * 60;
+    private static int64 busy_until = 0;
+    private static Paperboy.AnswerCache? saved_answers = null;
+
+    public static Paperboy.AnswerCache answers() {
+        if (saved_answers == null) saved_answers = new Paperboy.AnswerCache("feed_searches");
+        return saved_answers;
+    }
+
+    // These callbacks run on the main loop. `feeds` and `answer` are null when the
+    // search failed, with `busy` set if that's from too many requests.
+    public delegate void SearchCallback(Gee.ArrayList<DiscoveredFeed>? feeds, bool busy, Origin origin);
+    public delegate void AnswerCallback(string? answer, bool busy);
     // `headlines` is null when the address isn't a working feed.
     public delegate void HeadlinesCallback(Gee.ArrayList<string>? headlines);
 
@@ -66,11 +85,61 @@ public class FeedDiscoveryService : GLib.Object {
         return "%s?query=%s&count=%d&locale=%s".printf(SEARCH_URL, GLib.Uri.escape_string(query, null, false), count, language);
     }
 
+    // Most feeds in Paperboy's list are English, but they beat an error in any language.
     public static void search(string query, string language, int count, GLib.Cancellable cancellable, owned SearchCallback callback) {
-        string url = search_url(query, language, count);
-        Paperboy.HttpClientUtils.get_default().fetch_json_with(url, cancellable, (response, parser, root) => {
-            if (!cancellable.is_cancelled()) callback(parse_results(root));
+        fetch_answer(search_url(query, language, count), cancellable, (answer, busy) => {
+            if (cancellable.is_cancelled()) return;
+            var feeds = parse_answer(answer);
+            if (feeds == null) {
+                var catalog = FeedCatalog.get_instance();
+                var matches = catalog.for_topic(query, count) ?? catalog.search(query, count);
+                if (matches.size > 0) {
+                    callback(matches, busy, Origin.FALLBACK);
+                    return;
+                }
+            }
+            callback(feeds, busy, Origin.FEEDLY);
         });
+    }
+
+    // The search's answer at `url`: a saved one from the last day, else a new one,
+    // else an older saved one.
+    public static void fetch_answer(string url, GLib.Cancellable? cancellable, owned AnswerCallback callback) {
+        string? saved = answers().load(url);
+        bool fresh = answers().is_fresh(url, FRESH_SECONDS);
+        bool busy = GLib.get_monotonic_time() < busy_until;
+        if (busy || (saved != null && fresh)) {
+            // One at a time, so a dialog full of saved feeds still opens smoothly.
+            GLib.Idle.add(() => {
+                callback(saved, saved == null);
+                return GLib.Source.REMOVE;
+            });
+            return;
+        }
+
+        var options = new Paperboy.HttpClientUtils.RequestOptions().with_json_headers().with_cancellable(cancellable);
+        Paperboy.HttpClientUtils.get_default().fetch_async(url, options, (response) => {
+            string? answer = response.is_success() ? response.get_body_string() : null;
+            var feeds = parse_answer(answer);
+            if (feeds != null) {
+                if (feeds.size > 0) answers().store(url, answer);
+                callback(answer, false);
+                return;
+            }
+            bool refused = response.status_code == TOO_MANY_REQUESTS;
+            if (refused) busy_until = GLib.get_monotonic_time() + BUSY_PAUSE_SECONDS * 1000000;
+            callback(saved, refused && saved == null);
+        });
+    }
+
+    private static Gee.ArrayList<DiscoveredFeed>? parse_answer(string? answer) {
+        if (answer == null) return null;
+        try {
+            return parse_results(Json.from_string(answer));
+        } catch (GLib.Error e) {
+            warning("FeedDiscoveryService: %s", e.message);
+            return null;
+        }
     }
 
     public static Gee.ArrayList<DiscoveredFeed>? parse_results(Json.Node? root) {
@@ -83,7 +152,9 @@ public class FeedDiscoveryService : GLib.Object {
         foreach (var node in results.get_array().get_elements()) {
             if (node.get_node_type() != Json.NodeType.OBJECT) continue;
             var feed = parse_feed(node.get_object());
-            if (feed != null && seen.add(feed_key(feed.url))) feeds.add(feed);
+            // Built-in sources are already there to switch on, so they're nothing new.
+            if (feed == null || BuiltinSources.from_url(feed.website) != NewsSource.UNKNOWN) continue;
+            if (seen.add(feed_key(feed.url))) feeds.add(feed);
         }
         return feeds;
     }

@@ -88,6 +88,7 @@ src/services/articles/articleShareService.vala
 src/services/feeds/builtinSources.vala
 src/services/magazines/magazinePdfImportService.vala
 src/services/podcasts/podcastFeedResolver.vala
+src/services/podcasts/podcastIndexService.vala
 src/ui/controllers/stocksTickerController.vala
 src/services/articles/articleSnippetService.vala
 src/services/cache/metaCache.vala

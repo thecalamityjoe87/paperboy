@@ -550,13 +550,21 @@ msgstr "Uw bibliotheek is leeg"
 msgid "Subscribe to shows and they'll appear here, with new episodes up top."
 msgstr "Abonneer u op programma's en ze verschijnen hier, met nieuwe afleveringen bovenaan."
 
+#: src/services/podcasts/podcastIndexService.vala
+msgid "The podcast server is getting too many requests right now. Try again in a few minutes."
+msgstr "De podcastserver krijgt op dit moment te veel verzoeken. Probeer het over een paar minuten opnieuw."
+
+#: src/services/podcasts/podcastIndexService.vala
+msgid "Couldn't load podcasts. Check your connection and try again."
+msgstr "Podcasts kunnen niet worden geladen. Controleer uw verbinding en probeer het opnieuw."
+
 #. id stays "podcasts" (the routing key) - only title/icon change.
 #: src/managers/media/podcastLibraryManager.vala:488
 #: src/managers/media/podcastLibraryManager.vala:495
 #: src/managers/ui/headerManager.vala:487
 #: src/managers/ui/sidebarManager.vala:430
-msgid "Find Podcasts"
-msgstr "Podcasts zoeken"
+msgid "Discover Podcasts"
+msgstr "Podcasts ontdekken"
 
 #: src/managers/media/podcastLibraryManager.vala:546
 #, c-format
@@ -1047,7 +1055,7 @@ msgstr "Nieuws zoeken op trefwoorden…"
 msgid "Search podcasts…"
 msgstr "Podcasts zoeken…"
 
-#. Same containers and same reasoning as Find Podcasts above.
+#. Same containers and same reasoning as Discover Podcasts above.
 #: src/ui/appWindow.vala:566 src/ui/appWindow.vala:1091
 msgid "Search your library…"
 msgstr "Uw bibliotheek doorzoeken…"
@@ -2038,13 +2046,25 @@ msgstr "Zoek een site of onderwerp…"
 msgid "Language of the feeds"
 msgstr "Taal van de feeds"
 
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Around the World"
+msgstr "Rond de wereld"
+
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:137
 msgid "Suggestions from Feedly"
 msgstr "Suggesties van Feedly"
 
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Feedly isn't answering. These are Paperboy's own suggestions."
+msgstr "Feedly reageert niet. Dit zijn suggesties van Paperboy zelf."
+
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:226
 msgid "Couldn't Load Feeds"
 msgstr "Feeds kunnen niet worden geladen"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Feedly is getting too many requests right now. Try again in a few minutes."
+msgstr "Feedly krijgt op dit moment te veel verzoeken. Probeer het over een paar minuten opnieuw."
 
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:226
 msgid "Check your connection and try again."

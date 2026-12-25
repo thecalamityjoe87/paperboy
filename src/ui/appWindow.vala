@@ -562,7 +562,7 @@ public class NewsWindow : Adw.ApplicationWindow {
             return;
         }
         if (category == Managers.PodcastLibraryManager.CATEGORY_ID) {
-            // Same containers and same reasoning as Find Podcasts above.
+            // Same containers and same reasoning as Discover Podcasts above.
             search_entry.set_placeholder_text(_("Search your library…"));
             search_entry.set_text("");
             if (search_manager != null) search_manager.reset_query_state();
@@ -712,7 +712,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     // to tear down podcast content when the user navigates to a news
     // category - see the category_selected handler above.
     podcast_manager = new Managers.PodcastManager(this, content_view, podcast_playback, podcast_pane);
-    // My Library - same containers/approach as Find Podcasts above.
+    // My Library - same containers/approach as Discover Podcasts above.
     podcast_library_manager = new Managers.PodcastLibraryManager(this, content_view, podcast_playback);
     magazine_manager = new Managers.MagazineLibraryManager(this, content_view);
     magazine_reader_sheet = new MagazineReaderSheet(this);

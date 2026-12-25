@@ -18,8 +18,9 @@
 using Gtk;
 
 /**
- * Finds new feeds to follow: a shelf of them for each of the user's categories,
- * laid out like Find Podcasts, or a grid of search results.
+ * Finds new feeds to follow: topics floating about to pick from, and shelves of
+ * Paperboy's own suggestions by category, laid out like Discover Podcasts.
+ * Picking a topic or searching shows a grid of results from Feedly instead.
  */
 public class DiscoverFeedsDialog : GLib.Object {
     private struct Shelf {
@@ -27,9 +28,12 @@ public class DiscoverFeedsDialog : GLib.Object {
         string query;
     }
 
-    // Paperboy's own categories, and the search topic that fits each.
+    private const string WORLD = "world";
+
+    // Paperboy's own categories (and one for other countries), and the topic that fits each in its list of feeds.
     private const Shelf[] SHELVES = {
         { "general", "#news" },
+        { WORLD, "#world" },
         { "technology", "#tech" },
         { "business", "#business" },
         { "markets", "#finance" },
@@ -40,6 +44,7 @@ public class DiscoverFeedsDialog : GLib.Object {
         { "politics", "#politics" },
         { "lifestyle", "#lifestyle" }
     };
+    private const int TOPICS_WIDTH = 782;
     private const int SHELF_FEEDS = 16;
     private const int SEARCH_FEEDS = 40;
 
@@ -48,17 +53,17 @@ public class DiscoverFeedsDialog : GLib.Object {
     private NewsWindow window;
     private Gtk.Widget? previously_focused;
     private Adw.Dialog dialog = new Adw.Dialog();
+    private Adw.ToolbarView toolbar = new Adw.ToolbarView();
     private Gtk.SearchEntry entry = new Gtk.SearchEntry();
     private Gtk.DropDown language;
+    private Gtk.Label credit = new Gtk.Label(null);
     private Gtk.Stack pages = new Gtk.Stack();
     private Gtk.Box shelves = new Gtk.Box(Gtk.Orientation.VERTICAL, 24);
     private Gtk.FlowBox results = new Gtk.FlowBox();
     private Gtk.ScrolledWindow results_scroller;
     private Adw.StatusPage status = new Adw.StatusPage();
-    private GLib.Cancellable shelves_cancellable = new GLib.Cancellable();
     private GLib.Cancellable search_cancellable = new GLib.Cancellable();
-    private int shelves_waiting = 0;
-    private bool shelves_filled = false;
+    private uint shelves_source = 0;
 
     public static void show(NewsWindow window) {
         if (current == null) current = new DiscoverFeedsDialog(window);
@@ -89,16 +94,29 @@ public class DiscoverFeedsDialog : GLib.Object {
         results.set_valign(Gtk.Align.START);
         results_scroller = build_page(results);
 
-        pages.add_named(build_page(shelves), "shelves");
+        var topics = new FloatingTopics();
+        topics.topic_chosen.connect(search_topic);
+        var browse = new Gtk.Box(Gtk.Orientation.VERTICAL, 24);
+        // Keeps the topics toward the center, but gives them all of a narrow window.
+        var centered = new Adw.Clamp();
+        centered.set_maximum_size(TOPICS_WIDTH);
+        centered.set_tightening_threshold(TOPICS_WIDTH);
+        centered.set_child(topics);
+        browse.append(centered);
+        browse.append(new Gtk.Separator(Gtk.Orientation.HORIZONTAL));
+        browse.append(shelves);
+
+        pages.add_named(build_page(browse), "shelves");
         pages.add_named(SpinnerUtils.create(32), "loading");
         pages.add_named(results_scroller, "results");
         pages.add_named(status, "status");
 
-        var toolbar = new Adw.ToolbarView();
         toolbar.add_css_class("discover-feeds");
         toolbar.add_top_bar(header);
         toolbar.set_content(pages);
         toolbar.add_bottom_bar(build_footer());
+        // The language is only for searches, so it shows up with them.
+        toolbar.set_reveal_bottom_bars(false);
         dialog.set_child(toolbar);
         dialog.closed.connect(on_closed);
 
@@ -129,12 +147,8 @@ public class DiscoverFeedsDialog : GLib.Object {
         language.add_css_class("flat");
         language.set_selected(selected);
         language.set_tooltip_text(_("Language of the feeds"));
-        language.notify["selected"].connect(() => {
-            load_shelves();
-            run_search();
-        });
+        language.notify["selected"].connect(run_search);
 
-        var credit = new Gtk.Label(_("Suggestions from Feedly"));
         credit.add_css_class("dim-label");
         credit.add_css_class("caption");
         credit.set_margin_start(12);
@@ -147,9 +161,12 @@ public class DiscoverFeedsDialog : GLib.Object {
 
     private static string language_name(string code) {
         switch (code) {
+            case "bn": return "বাংলা";
             case "de": return "Deutsch";
             case "es": return "Español";
+            case "fa": return "فارسی";
             case "fr": return "Français";
+            case "hi": return "हिन्दी";
             case "it": return "Italiano";
             case "ja": return "日本語";
             case "ko": return "한국어";
@@ -157,6 +174,8 @@ public class DiscoverFeedsDialog : GLib.Object {
             case "pl": return "Polski";
             case "pt": return "Português";
             case "ru": return "Русский";
+            case "uk": return "Українська";
+            case "ur": return "اردو";
             case "zh": return "中文";
             default: return "English";
         }
@@ -166,88 +185,92 @@ public class DiscoverFeedsDialog : GLib.Object {
         return FeedDiscoveryService.LANGUAGES[language.get_selected()];
     }
 
-    // The user's own categories come first, then the rest.
+    // The user's own categories and the world come first, then the rest.
     private Gee.ArrayList<Shelf?> ordered_shelves() {
         var own = window.category_manager.get_myfeed_categories();
         var first = new Gee.ArrayList<Shelf?>();
         var rest = new Gee.ArrayList<Shelf?>();
-        foreach (var shelf in SHELVES) (shelf.category in own ? first : rest).add(shelf);
+        foreach (var shelf in SHELVES) (shelf.category == WORLD || shelf.category in own ? first : rest).add(shelf);
         first.add_all(rest);
         return first;
     }
 
+    // One shelf at a time, so the dialog still opens smoothly.
     private void load_shelves() {
-        shelves_cancellable.cancel();
-        shelves_cancellable = new GLib.Cancellable();
-        for (var child = shelves.get_first_child(); child != null; child = shelves.get_first_child()) shelves.remove(child);
         var followed = FeedDiscoveryService.followed_keys();
-        var ordered = ordered_shelves();
-        shelves_filled = false;
-        shelves_waiting = ordered.size;
-        show_page("loading");
-
-        foreach (var shelf in ordered) {
-            string category = shelf.category;
-            var section = new CategorySection(window, window.header_manager.category_display_name_for(category), "feeds:" + category, true);
-            shelves.append(section.wrapper);
-            FeedDiscoveryService.search(shelf.query, language_code(), SHELF_FEEDS, shelves_cancellable, (feeds) => {
-                fill_shelf(section, feeds, followed);
-            });
-        }
+        var waiting = ordered_shelves();
+        string code;
+        var local = FeedCatalog.get_instance().for_language(GLib.Intl.get_language_names(), SHELF_FEEDS, out code);
+        if (local != null) add_shelf("language", language_name(code), local, followed);
+        shelves_source = GLib.Idle.add(() => {
+            var shelf = waiting.remove_at(0);
+            string title = shelf.category == WORLD ? _("Around the World") : window.header_manager.category_display_name_for(shelf.category);
+            add_shelf(shelf.category, title, FeedCatalog.get_instance().for_topic(shelf.query, SHELF_FEEDS), followed);
+            if (waiting.size > 0) return GLib.Source.CONTINUE;
+            shelves_source = 0;
+            return GLib.Source.REMOVE;
+        });
     }
 
-    private void fill_shelf(CategorySection section, Gee.List<DiscoveredFeed>? feeds, Gee.Set<string> followed) {
-        shelves_waiting--;
-        int64 now = GLib.get_real_time() / 1000000;
-        if (feeds != null) {
-            foreach (var feed in feeds) {
-                if (feed.is_inactive(now)) continue;
-                section.row.append(build_card(feed, followed));
-                section.wrapper.set_visible(true);
-                shelves_filled = true;
-            }
-        }
-        if (shelves_filled || shelves_waiting == 0) show_shelves();
+    private void add_shelf(string id, string title, Gee.List<DiscoveredFeed>? feeds, Gee.Set<string> followed) {
+        if (feeds == null) return;
+        var section = new CategorySection(window, title, "feeds:" + id, true);
+        foreach (var feed in feeds) section.row.append(build_card(feed, followed));
+        section.wrapper.set_visible(true);
+        shelves.append(section.wrapper);
     }
 
-    // Leaves a search in progress alone.
-    private void show_shelves() {
-        if (entry.get_text().strip().length > 0) return;
-        if (shelves_filled) show_page("shelves");
-        else if (shelves_waiting > 0) show_page("loading");
-        else show_offline();
+    private void show_credit(FeedDiscoveryService.Origin origin) {
+        credit.set_label(origin == FeedDiscoveryService.Origin.FEEDLY
+            ? _("Suggestions from Feedly")
+            : _("Feedly isn't answering. These are Paperboy's own suggestions."));
     }
 
     private void show_page(string name) {
         pages.set_visible_child_name(name);
     }
 
-    private void show_offline() {
+    private void show_failed(bool busy) {
+        if (busy) {
+            show_status("dialog-warning-symbolic", _("Couldn't Load Feeds"), _("Feedly is getting too many requests right now. Try again in a few minutes."));
+            return;
+        }
         show_status("network-offline-symbolic", _("Couldn't Load Feeds"), _("Check your connection and try again."));
     }
 
     private void show_status(string icon_name, string title, string description) {
+        credit.set_label("");
         status.set_icon_name(icon_name);
         status.set_title(title);
         status.set_description(description);
         show_page("status");
     }
 
+    // The entry runs the search itself, after its usual delay.
+    private void search_topic(string topic) {
+        entry.set_text("#" + topic);
+        entry.grab_focus();
+        entry.set_position(-1);
+        show_page("loading");
+    }
+
     private void run_search() {
         search_cancellable.cancel();
         search_cancellable = new GLib.Cancellable();
         string query = entry.get_text().strip();
+        toolbar.set_reveal_bottom_bars(query.length > 0);
         if (query.length == 0) {
-            show_shelves();
+            credit.set_label("");
+            show_page("shelves");
             return;
         }
         show_page("loading");
         FeedDiscoveryService.search(query, language_code(), SEARCH_FEEDS, search_cancellable, show_results);
     }
 
-    private void show_results(Gee.ArrayList<DiscoveredFeed>? feeds) {
+    private void show_results(Gee.ArrayList<DiscoveredFeed>? feeds, bool busy, FeedDiscoveryService.Origin origin) {
         if (feeds == null) {
-            show_offline();
+            show_failed(busy);
             return;
         }
         if (feeds.size == 0) {
@@ -261,6 +284,7 @@ public class DiscoverFeedsDialog : GLib.Object {
             results.get_last_child().set_focusable(false);
         }
         results_scroller.get_vadjustment().set_value(0);
+        show_credit(origin);
         show_page("results");
     }
 
@@ -293,7 +317,7 @@ public class DiscoverFeedsDialog : GLib.Object {
     private void on_closed() {
         var keep_until_done = current;
         current = null;
-        shelves_cancellable.cancel();
+        if (shelves_source != 0) GLib.Source.remove(shelves_source);
         search_cancellable.cancel();
         // The cards hold on to this object.
         results.remove_all();

@@ -237,30 +237,31 @@ public class PodcastPane : GLib.Object {
             // feed_id to query episodes_for_feed() with, so re-parse the
             // show's own feed directly (see PodcastFeedResolver).
             var resolver = Paperboy.PodcastFeedResolver.get_instance();
-            resolver.fetch_episodes(show.feed_url, show.title, show.image_url, window.session, (episodes) => {
-                render_episodes(this_request, episodes);
+            resolver.fetch_episodes(show.feed_url, show.title, show.image_url, window.session, (episodes, fresh) => {
+                render_episodes(this_request, episodes, fresh);
             });
         } else if (show.from_direct_feed) {
             // No window reference to get a Soup.Session from - shouldn't
             // normally happen, but resolve to "no episodes" rather than
             // leaving the spinner stuck.
-            render_episodes(this_request, new Gee.ArrayList<Paperboy.PodcastEpisode>());
+            render_episodes(this_request, new Gee.ArrayList<Paperboy.PodcastEpisode>(), true);
         } else {
             var service = Paperboy.PodcastIndexService.get_instance();
-            service.episodes_for_feed(show.feed_id, Paperboy.PodcastIndexService.ALL_EPISODES, (episodes) => {
-                render_episodes(this_request, episodes);
+            service.episodes_for_feed(show.feed_id, Paperboy.PodcastIndexService.ALL_EPISODES, (episodes, fresh) => {
+                render_episodes(this_request, episodes, fresh);
             });
         }
 
         revealer.set_reveal_child(true);
     }
 
-    private void render_episodes(int64 request_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes) {
+    private void render_episodes(int64 request_id, Gee.ArrayList<Paperboy.PodcastEpisode> episodes, bool fresh) {
         if (request_id != open_request_id) return; // superseded by a newer open
 
         episode_spinner.set_visible(false);
 
         if (episodes.size == 0) {
+            episode_empty_label.set_text(fresh ? _("No episodes found for this show.") : Paperboy.PodcastIndexService.get_instance().failure_message());
             episode_empty_label.set_visible(true);
             return;
         }

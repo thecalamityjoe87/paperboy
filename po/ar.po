@@ -574,13 +574,21 @@ msgstr "مكتبتك فارغة"
 msgid "Subscribe to shows and they'll appear here, with new episodes up top."
 msgstr "اشترك في البرامج وستظهر هنا، مع الحلقات الجديدة في الأعلى."
 
+#: src/services/podcasts/podcastIndexService.vala
+msgid "The podcast server is getting too many requests right now. Try again in a few minutes."
+msgstr "يتلقى خادم البودكاست طلبات كثيرة جدًا الآن. حاول مجددًا بعد بضع دقائق."
+
+#: src/services/podcasts/podcastIndexService.vala
+msgid "Couldn't load podcasts. Check your connection and try again."
+msgstr "تعذّر تحميل البودكاست. تحقّق من اتصالك وحاول مجددًا."
+
 #. id stays "podcasts" (the routing key) - only title/icon change.
 #: src/managers/media/podcastLibraryManager.vala:488
 #: src/managers/media/podcastLibraryManager.vala:495
 #: src/managers/ui/headerManager.vala:487
 #: src/managers/ui/sidebarManager.vala:430
-msgid "Find Podcasts"
-msgstr "البحث عن بودكاست"
+msgid "Discover Podcasts"
+msgstr "اكتشاف البودكاست"
 
 #: src/managers/media/podcastLibraryManager.vala:546
 #, c-format
@@ -1091,7 +1099,7 @@ msgstr "ابحث في الأخبار بالكلمات المفتاحية…"
 msgid "Search podcasts…"
 msgstr "ابحث في البودكاست…"
 
-#. Same containers and same reasoning as Find Podcasts above.
+#. Same containers and same reasoning as Discover Podcasts above.
 #: src/ui/appWindow.vala:566 src/ui/appWindow.vala:1091
 msgid "Search your library…"
 msgstr "ابحث في مكتبتك…"
@@ -2110,13 +2118,25 @@ msgstr "ابحث عن موقع أو موضوع…"
 msgid "Language of the feeds"
 msgstr "لغة الخلاصات"
 
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Around the World"
+msgstr "حول العالم"
+
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:137
 msgid "Suggestions from Feedly"
 msgstr "اقتراحات من Feedly"
 
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Feedly isn't answering. These are Paperboy's own suggestions."
+msgstr "لا يستجيب Feedly. هذه اقتراحات Paperboy الخاصة."
+
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:226
 msgid "Couldn't Load Feeds"
 msgstr "تعذّر تحميل الخلاصات"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Feedly is getting too many requests right now. Try again in a few minutes."
+msgstr "يتلقى Feedly طلبات كثيرة جدًا الآن. حاول مجددًا بعد بضع دقائق."
 
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:226
 msgid "Check your connection and try again."

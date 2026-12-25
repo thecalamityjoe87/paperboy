@@ -117,8 +117,8 @@ public class FeedTitles : GLib.Object {
             }
             // The site won't say, but what's written about its feeds might.
             string url = FeedDiscoveryService.search_url(host_word(host), "en", 10);
-            Paperboy.HttpClientUtils.get_default().fetch_async(url, null, (found) => {
-                finish(host, found.is_success() && found.body != null ? find_name(found.get_body_string(), host) : null);
+            FeedDiscoveryService.fetch_answer(url, null, (answer, busy) => {
+                finish(host, answer != null ? find_name(answer, host) : null);
             });
         });
     }

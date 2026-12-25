@@ -544,13 +544,21 @@ msgstr "라이브러리가 비어 있음"
 msgid "Subscribe to shows and they'll appear here, with new episodes up top."
 msgstr "프로그램을 구독하면 여기에 표시되며, 새 에피소드가 맨 위에 나옵니다."
 
+#: src/services/podcasts/podcastIndexService.vala
+msgid "The podcast server is getting too many requests right now. Try again in a few minutes."
+msgstr "현재 팟캐스트 서버에 요청이 너무 많습니다. 몇 분 후에 다시 시도하세요."
+
+#: src/services/podcasts/podcastIndexService.vala
+msgid "Couldn't load podcasts. Check your connection and try again."
+msgstr "팟캐스트를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요."
+
 #. id stays "podcasts" (the routing key) - only title/icon change.
 #: src/managers/media/podcastLibraryManager.vala:488
 #: src/managers/media/podcastLibraryManager.vala:495
 #: src/managers/ui/headerManager.vala:487
 #: src/managers/ui/sidebarManager.vala:430
-msgid "Find Podcasts"
-msgstr "팟캐스트 찾기"
+msgid "Discover Podcasts"
+msgstr "팟캐스트 찾아보기"
 
 #: src/managers/media/podcastLibraryManager.vala:546
 #, c-format
@@ -1036,7 +1044,7 @@ msgstr "키워드로 뉴스 검색…"
 msgid "Search podcasts…"
 msgstr "팟캐스트 검색…"
 
-#. Same containers and same reasoning as Find Podcasts above.
+#. Same containers and same reasoning as Discover Podcasts above.
 #: src/ui/appWindow.vala:566 src/ui/appWindow.vala:1091
 msgid "Search your library…"
 msgstr "라이브러리 검색…"
@@ -2020,13 +2028,25 @@ msgstr "사이트 또는 주제 검색…"
 msgid "Language of the feeds"
 msgstr "피드 언어"
 
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Around the World"
+msgstr "세계 소식"
+
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:137
 msgid "Suggestions from Feedly"
 msgstr "Feedly 추천"
 
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Feedly isn't answering. These are Paperboy's own suggestions."
+msgstr "Feedly가 응답하지 않습니다. Paperboy의 자체 추천입니다."
+
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:226
 msgid "Couldn't Load Feeds"
 msgstr "피드를 불러올 수 없음"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Feedly is getting too many requests right now. Try again in a few minutes."
+msgstr "현재 Feedly에 요청이 너무 많습니다. 몇 분 후에 다시 시도하세요."
 
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:226
 msgid "Check your connection and try again."

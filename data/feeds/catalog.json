@@ -1,0 +1,5629 @@
+{
+  "version": 1,
+  "topics": {
+    "ai": [
+      "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://the-decoder.com/feed/",
+      "https://simonwillison.net/atom/everything/",
+      "https://huggingface.co/blog/feed.xml",
+      "https://deepmind.google/blog/rss.xml",
+      "https://openai.com/news/rss.xml",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.oneusefulthing.org/feed",
+      "https://importai.substack.com/feed",
+      "https://magazine.sebastianraschka.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://www.interconnects.ai/feed",
+      "https://bair.berkeley.edu/blog/feed.xml",
+      "https://machinelearningmastery.com/feed/"
+    ],
+    "architecture": [
+      "https://www.archdaily.com/feed",
+      "https://www.dezeen.com/feed/",
+      "https://www.architecturaldigest.com/feed/rss",
+      "https://www.dwell.com/@dwell/rss",
+      "https://www.archpaper.com/feed/",
+      "https://www.designboom.com/architecture/feed/",
+      "https://www.architectural-review.com/feed",
+      "https://99percentinvisible.org/feed/",
+      "https://www.architectsjournal.co.uk/feed",
+      "https://newatlas.com/architecture/index.rss",
+      "https://mcmansionhell.com/rss",
+      "https://architizer.com/blog/feed/",
+      "https://thespaces.com/feed/"
+    ],
+    "books": [
+      "https://lithub.com/feed/",
+      "https://bookriot.com/feed/",
+      "https://www.themarginalian.org/feed/",
+      "https://www.theparisreview.org/blog/feed/",
+      "https://crimereads.com/feed/",
+      "https://reactormag.com/feed/",
+      "https://electricliterature.com/feed/",
+      "https://www.lrb.co.uk/feeds/rss",
+      "https://www.openculture.com/feed",
+      "https://bookmarks.reviews/feed/",
+      "https://themillions.com/feed",
+      "https://smartbitchestrashybooks.com/feed/",
+      "https://locusmag.com/feed/"
+    ],
+    "cars": [
+      "https://www.caranddriver.com/rss/all.xml/",
+      "https://jalopnik.com/rss",
+      "https://www.thedrive.com/feed",
+      "https://www.motor1.com/rss/news/all/",
+      "https://www.carscoops.com/feed/",
+      "https://insideevs.com/rss/news/all/",
+      "https://www.hagerty.com/media/feed/",
+      "https://www.theautopian.com/feed/",
+      "https://www.roadandtrack.com/rss/all.xml/",
+      "https://www.autocar.co.uk/rss",
+      "https://www.bikeexif.com/feed",
+      "https://www.motorsport.com/rss/f1/news/",
+      "https://bringatrailer.com/feed/",
+      "https://www.autoweek.com/rss/all.xml/"
+    ],
+    "climate": [
+      "https://grist.org/feed/",
+      "https://www.carbonbrief.org/feed/",
+      "https://yaleclimateconnections.org/feed/",
+      "https://e360.yale.edu/feed.xml",
+      "https://heatmap.news/feeds/feed.rss",
+      "https://www.canarymedia.com/rss.rss",
+      "https://news.mongabay.com/feed/",
+      "https://electrek.co/feed/",
+      "https://cleantechnica.com/feed/",
+      "https://www.desmog.com/feed/",
+      "https://skepticalscience.com/feed.xml",
+      "https://www.realclimate.org/index.php/feed/",
+      "https://phys.org/rss-feed/earth-news/environment/"
+    ],
+    "cooking": [
+      "https://smittenkitchen.com/feed/",
+      "https://www.recipetineats.com/feed/",
+      "https://www.budgetbytes.com/feed/",
+      "https://www.kingarthurbaking.com/blog/feed",
+      "https://cookieandkate.com/feed/",
+      "https://sallysbakingaddiction.com/feed/",
+      "https://thewoksoflife.com/feed/",
+      "https://www.justonecookbook.com/feed/",
+      "https://www.halfbakedharvest.com/feed/",
+      "https://www.themediterraneandish.com/feed/",
+      "https://pinchofyum.com/feed",
+      "https://minimalistbaker.com/feed/",
+      "https://www.skinnytaste.com/feed/",
+      "https://damndelicious.net/feed/",
+      "https://www.theperfectloaf.com/feed/",
+      "https://101cookbooks.com/feed",
+      "https://www.howsweeteats.com/feed/",
+      "https://rasamalaysia.com/feed/",
+      "https://www.davidlebovitz.com/feed/",
+      "https://www.bonappetit.com/feed/recipes-rss-feed/rss"
+    ],
+    "crypto": [
+      "https://www.theblock.co/rss.xml",
+      "https://decrypt.co/feed",
+      "https://cointelegraph.com/rss",
+      "https://bitcoinmagazine.com/feed",
+      "https://thedefiant.io/feed",
+      "https://protos.com/feed/",
+      "https://www.web3isgoinggreat.com/feed.xml",
+      "https://cryptoslate.com/feed/",
+      "https://www.dlnews.com/arc/outboundfeeds/rss/",
+      "https://beincrypto.com/feed/",
+      "https://blog.ethereum.org/feed.xml",
+      "https://techcrunch.com/tag/cryptocurrency/feed",
+      "https://www.financemagnates.com/cryptocurrency/feed/"
+    ],
+    "cybersecurity": [
+      "https://krebsonsecurity.com/feed/",
+      "https://www.bleepingcomputer.com/feed/",
+      "https://feeds.feedburner.com/TheHackersNews",
+      "https://www.schneier.com/feed/atom/",
+      "https://www.wired.com/feed/category/security/latest/rss",
+      "https://therecord.media/feed/",
+      "https://www.securityweek.com/feed/",
+      "https://www.darkreading.com/rss.xml",
+      "https://www.troyhunt.com/rss/",
+      "https://cyberscoop.com/feed/",
+      "https://www.malwarebytes.com/blog/feed/index.xml",
+      "https://www.eff.org/rss/updates.xml",
+      "https://api.theregister.com/api/v1/article?orderBy=published&site_id=2&remapper=rss&query=tag:security",
+      "https://grahamcluley.com/feed/",
+      "https://www.helpnetsecurity.com/feed/",
+      "https://googleprojectzero.blogspot.com/feeds/posts/default"
+    ],
+    "design": [
+      "https://www.thisiscolossal.com/feed/",
+      "https://design-milk.com/feed/",
+      "https://www.creativebloq.com/feeds/all",
+      "https://www.yankodesign.com/feed/",
+      "https://www.wallpaper.com/feeds/all",
+      "https://www.smashingmagazine.com/feed/",
+      "https://www.fastcompany.com/co-design/rss",
+      "https://feeds.feedburner.com/core77/blog",
+      "https://www.dezeen.com/design/feed/",
+      "https://www.printmag.com/feed/",
+      "https://abduzeedo.com/rss.xml",
+      "https://www.creativeboom.com/feed/",
+      "https://uxdesign.cc/feed",
+      "https://www.nngroup.com/feed/rss/",
+      "https://sidebar.io/feed.xml",
+      "https://swiss-miss.com/feed",
+      "https://www.booooooom.com/feed/"
+    ],
+    "diy": [
+      "https://hackaday.com/feed/",
+      "https://makezine.com/feed/",
+      "https://www.familyhandyman.com/feed/",
+      "https://www.bobvila.com/feed",
+      "https://www.apartmenttherapy.com/main.rss",
+      "https://blog.adafruit.com/feed/",
+      "https://www.raspberrypi.com/news/feed/",
+      "https://abeautifulmess.com/feed",
+      "https://www.ikeahackers.net/feed",
+      "https://www.popularmechanics.com/rss/home.xml/",
+      "https://toolguyd.com/feed/",
+      "https://www.popularwoodworking.com/feed/",
+      "https://www.finewoodworking.com/feed",
+      "https://sewcanshe.com/feed/",
+      "https://www.polkadotchair.com/feed/",
+      "https://jaysbrickblog.com/feed/"
+    ],
+    "fashion": [
+      "https://www.vogue.com/feed/rss",
+      "https://hypebeast.com/feed",
+      "https://www.businessoffashion.com/arc/outboundfeeds/rss/",
+      "https://wwd.com/feed/",
+      "https://www.elle.com/rss/fashion.xml/",
+      "https://www.highsnobiety.com/feeds/rss",
+      "https://www.harpersbazaar.com/rss/fashion.xml/",
+      "https://www.dazeddigital.com/rss",
+      "https://fashionista.com/feed",
+      "https://www.permanentstyle.com/feed",
+      "https://sneakernews.com/feed/",
+      "https://dieworkwear.com/feed/",
+      "https://putthison.com/feed/",
+      "https://i-d.co/feed/",
+      "https://tomandlorenzo.com/feed/"
+    ],
+    "food": [
+      "https://www.eater.com/rss/index.xml",
+      "https://www.bonappetit.com/feed/rss",
+      "https://www.saveur.com/feed/",
+      "https://www.epicurious.com/feed/rss",
+      "https://tastecooking.com/feed/",
+      "https://civileats.com/feed/",
+      "https://www.tastingtable.com/feed/",
+      "https://punchdrink.com/feed/",
+      "https://vinepair.com/feed/",
+      "https://sprudge.com/feed",
+      "https://www.thetakeout.com/feed/",
+      "https://www.foodrepublic.com/feed/",
+      "https://www.thekitchn.com/main.rss"
+    ],
+    "gaming": [
+      "https://www.ign.com/rss/articles/feed",
+      "https://kotaku.com/rss",
+      "https://www.polygon.com/feed/",
+      "https://www.pcgamer.com/rss/",
+      "https://www.eurogamer.net/feed",
+      "https://www.rockpapershotgun.com/feed",
+      "https://www.nintendolife.com/feeds/latest",
+      "https://www.pushsquare.com/feeds/latest",
+      "https://www.purexbox.com/feeds/latest",
+      "https://www.theverge.com/rss/games/index.xml",
+      "https://www.gamesradar.com/rss/",
+      "https://aftermath.site/feed",
+      "https://indiegamesplus.com/feed",
+      "https://blog.playstation.com/feed/",
+      "https://news.xbox.com/en-us/feed/",
+      "https://www.gamedeveloper.com/rss.xml",
+      "https://www.gamesindustry.biz/feed",
+      "https://www.siliconera.com/feed/"
+    ],
+    "gardening": [
+      "https://www.finegardening.com/feed",
+      "https://www.gardenersworld.com/feed/",
+      "https://www.gardenista.com/feed/",
+      "https://savvygardening.com/feed/",
+      "https://www.gardeningknowhow.com/feed",
+      "https://www.theenglishgarden.co.uk/feed/",
+      "https://www.houseplantjournal.com/feed/",
+      "https://modernfarmer.com/feed/",
+      "https://gardenrant.com/feed",
+      "https://gardentherapy.ca/feed/",
+      "https://growagoodlife.com/feed/"
+    ],
+    "history": [
+      "https://www.historyextra.com/feed/",
+      "https://www.smithsonianmag.com/rss/history/",
+      "https://www.archaeology.org/feed/",
+      "https://www.medievalists.net/feed/",
+      "https://www.atlasobscura.com/feeds/latest",
+      "https://www.openculture.com/feed",
+      "https://publicdomainreview.org/rss.xml",
+      "https://daily.jstor.org/feed/",
+      "https://acoup.blog/feed/",
+      "https://www.messynessychic.com/feed/",
+      "https://www.historyisnowmagazine.com/blog?format=RSS",
+      "https://blogs.loc.gov/loc/feed/",
+      "https://www.historyhit.com/feed/"
+    ],
+    "linux": [
+      "https://www.phoronix.com/rss.php",
+      "https://www.omgubuntu.co.uk/feed",
+      "https://itsfoss.com/rss/",
+      "https://lwn.net/headlines/rss",
+      "https://9to5linux.com/feed",
+      "https://www.gamingonlinux.com/article_rss.php",
+      "https://linuxiac.com/feed/",
+      "https://thisweek.gnome.org/index.xml",
+      "https://fedoramagazine.org/feed/",
+      "https://planet.kde.org/global/atom.xml",
+      "https://planet.gnome.org/rss20.xml",
+      "https://distrowatch.com/news/dw.xml",
+      "https://www.tecmint.com/feed/",
+      "https://www.linuxjournal.com/node/feed",
+      "https://ubuntu.com/blog/feed",
+      "https://archlinux.org/feeds/news/",
+      "https://www.debian.org/News/news"
+    ],
+    "movies": [
+      "https://www.indiewire.com/feed",
+      "https://www.slashfilm.com/feed/",
+      "https://www.rogerebert.com/feed",
+      "https://www.hollywoodreporter.com/c/movies/feed/",
+      "https://variety.com/v/film/feed/",
+      "https://collider.com/feed/",
+      "https://mubi.com/notebook/posts.atom",
+      "https://www.firstshowing.net/feed/",
+      "https://thefilmstage.com/feed/",
+      "https://www.cartoonbrew.com/feed",
+      "https://screenrant.com/feed/movie-news/",
+      "https://www.joblo.com/feed/",
+      "https://www.comingsoon.net/feed"
+    ],
+    "music": [
+      "https://pitchfork.com/feed/feed-news/rss",
+      "https://www.rollingstone.com/music/feed/",
+      "https://www.stereogum.com/category/news/feed/",
+      "https://www.billboard.com/feed/",
+      "https://www.nme.com/news/music/feed",
+      "https://daily.bandcamp.com/feed",
+      "https://consequence.net/feed/",
+      "https://www.brooklynvegan.com/feed/",
+      "https://thequietus.com/feed/",
+      "https://www.loudersound.com/feeds/all",
+      "https://www.musicradar.com/feeds/all",
+      "https://guitar.com/feed/",
+      "https://cdm.link/feed/",
+      "https://www.gorillavsbear.net/feed/",
+      "https://www.musicbusinessworldwide.com/feed/"
+    ],
+    "parenting": [
+      "https://www.scarymommy.com/rss",
+      "https://parentdata.org/feed/",
+      "https://www.mother.ly/feed/",
+      "https://www.todaysparent.com/feed/",
+      "https://childmind.org/feed/",
+      "https://www.fatherly.com/rss",
+      "https://grownandflown.com/feed/",
+      "https://www.romper.com/rss",
+      "https://cupofjo.com/feed/",
+      "https://www.busytoddler.com/feed/",
+      "https://imaginationsoup.net/feed/",
+      "https://coolmompicks.com/feed/",
+      "https://www.madeformums.com/feed/"
+    ],
+    "pets": [
+      "https://www.lovemeow.com/feeds/feed.rss",
+      "https://www.dogster.com/feed",
+      "https://www.catster.com/feed",
+      "https://www.whole-dog-journal.com/feed/",
+      "https://moderncat.com/feed/",
+      "https://www.patriciamcconnell.com/feed",
+      "https://www.boredpanda.com/animals/feed/",
+      "https://dogtime.com/feed",
+      "https://cattime.com/feed",
+      "https://iheartdogs.com/feed/"
+    ],
+    "photography": [
+      "https://petapixel.com/feed/",
+      "https://www.dpreview.com/feeds/news.xml",
+      "https://fstoppers.com/rss.xml",
+      "https://feeds.feedburner.com/DigitalPhotographySchool",
+      "https://www.digitalcameraworld.com/feeds/all",
+      "https://photographylife.com/feed",
+      "https://www.thephoblographer.com/feed/",
+      "https://www.diyphotography.net/feed/",
+      "https://iso.500px.com/feed/",
+      "https://www.35mmc.com/feed/",
+      "https://aphotoeditor.com/feed/",
+      "https://www.lightstalking.com/feed/",
+      "https://www.canonrumors.com/feed/",
+      "https://nikonrumors.com/feed/",
+      "https://www.sonyalpharumors.com/feed/",
+      "https://www.fujirumors.com/feed/"
+    ],
+    "programming": [
+      "https://stackoverflow.blog/feed/",
+      "https://github.blog/feed/",
+      "https://dev.to/feed",
+      "https://www.freecodecamp.org/news/rss/",
+      "https://feed.infoq.com",
+      "https://martinfowler.com/feed.atom",
+      "https://jvns.ca/atom.xml",
+      "https://blog.pragmaticengineer.com/rss/",
+      "https://css-tricks.com/feed/",
+      "https://realpython.com/atom.xml",
+      "https://lobste.rs/rss",
+      "https://thenewstack.io/feed/",
+      "https://netflixtechblog.com/feed",
+      "https://engineering.fb.com/feed/",
+      "https://daniel.haxx.se/blog/feed/",
+      "https://blog.rust-lang.org/feed.xml",
+      "https://go.dev/blog/feed.atom"
+    ],
+    "space": [
+      "https://www.space.com/feeds/all",
+      "https://www.nasa.gov/feed/",
+      "https://www.universetoday.com/feed/",
+      "https://www.nasaspaceflight.com/feed/",
+      "https://www.astronomy.com/feed/",
+      "https://earthsky.org/feed/",
+      "https://spacenews.com/feed/",
+      "https://spaceflightnow.com/feed/",
+      "https://arstechnica.com/space/feed/",
+      "https://www.planetary.org/rss/articles",
+      "https://www.newscientist.com/subject/space/feed/",
+      "https://phys.org/rss-feed/space-news/",
+      "https://www.centauri-dreams.org/feed/",
+      "https://payloadspace.com/feed/",
+      "https://aasnova.org/feed/"
+    ],
+    "startups": [
+      "https://techcrunch.com/category/startups/feed/",
+      "https://hnrss.org/frontpage",
+      "https://news.crunchbase.com/feed/",
+      "https://www.producthunt.com/feed",
+      "https://www.lennysnewsletter.com/feed",
+      "https://review.firstround.com/articles/rss/",
+      "https://www.entrepreneur.com/latest.rss",
+      "https://www.ycombinator.com/blog/rss",
+      "https://sifted.eu/feed",
+      "https://www.geekwire.com/feed/",
+      "https://www.eu-startups.com/feed/",
+      "https://tech.eu/feed/",
+      "https://tomtunguz.com/index.xml",
+      "https://www.saastr.com/feed/",
+      "https://steveblank.com/feed/",
+      "https://yourstory.com/feed"
+    ],
+    "travel": [
+      "https://www.cntraveler.com/feed/rss",
+      "https://www.atlasobscura.com/feeds/latest",
+      "https://www.nomadicmatt.com/travel-blog/feed/",
+      "https://matadornetwork.com/feed/",
+      "https://www.afar.com/index.rss",
+      "https://thepointsguy.com/feed/",
+      "https://skift.com/feed/",
+      "https://onemileatatime.com/feed/",
+      "https://viewfromthewing.com/feed/",
+      "https://adventure.com/feed/",
+      "https://www.earthtrekkers.com/feed/",
+      "https://www.theblondeabroad.com/feed/",
+      "https://wildjunket.com/feed/"
+    ],
+    "news": [
+      "https://www.aljazeera.com/xml/rss/all.xml",
+      "https://feeds.nbcnews.com/nbcnews/public/news",
+      "https://www.propublica.org/feeds/propublica/main",
+      "https://rss.dw.com/rdf/rss-en-all",
+      "https://www.france24.com/en/rss",
+      "https://www.cbsnews.com/latest/rss/main",
+      "https://feeds.washingtonpost.com/rss/world",
+      "https://time.com/feed/",
+      "https://feeds.skynews.com/feeds/rss/home.xml",
+      "https://www.cbc.ca/webfeed/rss/rss-topstories",
+      "https://www.independent.co.uk/rss",
+      "https://www.abc.net.au/news/feed/51120/rss.xml",
+      "https://globalvoices.org/feed/",
+      "https://www.vox.com/rss/index.xml",
+      "https://www.theatlantic.com/feed/all/"
+    ],
+    "tech": [
+      "https://www.theverge.com/rss/index.xml",
+      "https://feeds.arstechnica.com/arstechnica/index",
+      "https://www.wired.com/feed/rss",
+      "https://techcrunch.com/feed/",
+      "https://www.engadget.com/rss.xml",
+      "https://www.technologyreview.com/feed/",
+      "https://gizmodo.com/rss",
+      "https://www.macrumors.com/macrumors.xml",
+      "https://9to5google.com/feed/",
+      "https://www.404media.co/rss/",
+      "https://www.tomshardware.com/feeds/all",
+      "https://9to5mac.com/feed/",
+      "https://www.androidauthority.com/feed/",
+      "https://www.theregister.com/headlines.rss",
+      "https://rss.slashdot.org/Slashdot/slashdotMain",
+      "https://spectrum.ieee.org/feeds/feed.rss",
+      "https://daringfireball.net/feeds/main",
+      "https://restofworld.org/feed/latest/",
+      "https://stratechery.com/feed/",
+      "https://www.techdirt.com/feed/",
+      "https://pluralistic.net/feed/"
+    ],
+    "business": [
+      "https://fortune.com/feed",
+      "https://www.economist.com/business/rss.xml",
+      "https://www.ft.com/companies?format=rss",
+      "https://www.forbes.com/business/feed/",
+      "https://www.businessinsider.com/rss",
+      "https://www.fastcompany.com/latest/rss",
+      "https://www.cnbc.com/id/10001147/device/rss/rss.html",
+      "https://www.inc.com/rss",
+      "https://economictimes.indiatimes.com/rssfeedsdefault.cms",
+      "https://www.retaildive.com/feeds/news/",
+      "https://www.cbc.ca/webfeed/rss/rss-business"
+    ],
+    "finance": [
+      "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "https://www.ft.com/markets?format=rss",
+      "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+      "https://www.economist.com/finance-and-economics/rss.xml",
+      "https://www.kiplinger.com/feed/all",
+      "https://www.nerdwallet.com/blog/feed/",
+      "https://ritholtz.com/feed/",
+      "https://awealthofcommonsense.com/feed/",
+      "https://ofdollarsanddata.com/feed/",
+      "https://seekingalpha.com/feed.xml",
+      "https://marginalrevolution.com/feed",
+      "https://www.mrmoneymustache.com/feed/",
+      "https://wolfstreet.com/feed/",
+      "https://www.nakedcapitalism.com/feed",
+      "https://libertystreeteconomics.newyorkfed.org/feed/",
+      "https://www.financialsamurai.com/feed/"
+    ],
+    "science": [
+      "https://www.quantamagazine.org/feed/",
+      "https://www.scientificamerican.com/platform/syndication/rss/",
+      "https://www.newscientist.com/feed/home/",
+      "https://www.sciencenews.org/feed",
+      "https://www.smithsonianmag.com/rss/science-nature/",
+      "https://www.livescience.com/feeds/all",
+      "https://www.sciencealert.com/feed",
+      "https://www.popsci.com/feed/",
+      "https://arstechnica.com/science/feed/",
+      "https://www.sciencedaily.com/rss/all.xml",
+      "https://www.wired.com/feed/category/science/latest/rss",
+      "https://nautil.us/feed/",
+      "https://www.discovermagazine.com/rss/all",
+      "https://phys.org/rss-feed/",
+      "https://undark.org/feed/",
+      "https://knowablemagazine.org/rss",
+      "https://bigthink.com/feed/",
+      "https://www.futurity.org/feed/"
+    ],
+    "health": [
+      "https://www.statnews.com/feed/",
+      "https://kffhealthnews.org/feed/",
+      "https://newsnetwork.mayoclinic.org/feed/",
+      "https://www.womenshealthmag.com/rss/all.xml/",
+      "https://www.menshealth.com/rss/all.xml/",
+      "https://medicalxpress.com/rss-feed/",
+      "https://www.runnersworld.com/rss/all.xml/",
+      "https://www.sciencedaily.com/rss/top/health.xml",
+      "https://theconversation.com/us/health/articles.atom",
+      "https://www.psypost.org/feed/",
+      "https://nutritionfacts.org/feed/",
+      "https://www.nerdfitness.com/blog/feed/"
+    ],
+    "sports": [
+      "https://www.espn.com/espn/rss/news",
+      "https://www.skysports.com/rss/12040",
+      "https://www.sbnation.com/rss/index.xml",
+      "https://www.si.com/feed",
+      "https://defector.com/feed",
+      "https://www.nbcsports.com/index.atom",
+      "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",
+      "https://www.fourfourtwo.com/feeds.xml",
+      "https://www.autosport.com/rss/feed/all",
+      "https://www.cyclingnews.com/feeds.xml",
+      "https://blogs.fangraphs.com/feed/",
+      "https://www.mlb.com/feeds/news/rss.xml",
+      "https://www.cbc.ca/webfeed/rss/rss-sports",
+      "https://www.velonews.com/feed/"
+    ],
+    "entertainment": [
+      "https://variety.com/feed/",
+      "https://www.hollywoodreporter.com/feed/",
+      "https://deadline.com/feed/",
+      "https://www.rollingstone.com/feed/",
+      "https://www.denofgeek.com/feed/",
+      "https://tvline.com/feed/",
+      "https://www.thewrap.com/feed/",
+      "https://www.vanityfair.com/feed/rss",
+      "https://www.animenewsnetwork.com/news/rss.xml",
+      "https://www.broadwayworld.com/rss.cfm",
+      "https://www.eonline.com/syndication/feeds/rssfeeds/topstories.xml",
+      "https://www.tvfanatic.com/rss.xml",
+      "https://www.usmagazine.com/feed/"
+    ],
+    "politics": [
+      "https://rss.politico.com/politics-news.xml",
+      "https://thehill.com/feed/",
+      "https://www.nationalreview.com/feed/",
+      "https://www.motherjones.com/feed/",
+      "https://reason.com/feed/",
+      "https://thedispatch.com/feed/",
+      "https://foreignpolicy.com/feed/",
+      "https://www.foreignaffairs.com/rss.xml",
+      "https://www.rollcall.com/feed/",
+      "https://www.scotusblog.com/feed/",
+      "https://stateline.org/feed/",
+      "https://www.thenation.com/feed/?post_type=article",
+      "https://www.theamericanconservative.com/feed/"
+    ],
+    "lifestyle": [
+      "https://lifehacker.com/feed/rss",
+      "https://www.apartmenttherapy.com/main.rss",
+      "https://www.artofmanliness.com/feed/",
+      "https://cupofjo.com/feed/",
+      "https://www.thekitchn.com/main.rss",
+      "https://www.goodhousekeeping.com/rss/all.xml/",
+      "https://tinybuddha.com/feed/",
+      "https://www.outsideonline.com/feed/",
+      "https://www.esquire.com/rss/all.xml/",
+      "https://www.elledecor.com/rss/all.xml/",
+      "https://www.refinery29.com/en-us/feed.xml",
+      "https://www.countryliving.com/rss/all.xml/",
+      "https://www.oprahdaily.com/rss/all.xml/",
+      "https://www.bustle.com/rss",
+      "https://www.townandcountrymag.com/rss/all.xml/",
+      "https://www.theminimalists.com/feed/",
+      "https://witanddelight.com/feed/"
+    ],
+    "world": [
+      "https://www.smh.com.au/rss/feed.xml",
+      "https://www.thehindu.com/feeder/default.rss",
+      "https://www.japantimes.co.jp/feed/",
+      "https://www.dailymaverick.co.za/dmrss/",
+      "https://www.thejournal.ie/feed/",
+      "https://www.premiumtimesng.com/feed",
+      "https://mexiconewsdaily.com/feed/",
+      "https://www.hongkongfp.com/feed/",
+      "https://globalnews.ca/feed/",
+      "https://tribune.com.pk/feed/home",
+      "https://www.philstar.com/rss/headlines",
+      "https://riotimesonline.com/feed/",
+      "https://www.themoscowtimes.com/rss/news",
+      "https://feeds.thelocal.com/rss/es",
+      "https://feeds.thelocal.com/rss/it",
+      "https://feeds.feedburner.com/ndtvnews-top-stories",
+      "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+      "https://www.indiatoday.in/rss/home",
+      "https://www.business-standard.com/rss/home_page_top_stories.rss",
+      "https://www.thehindubusinessline.com/feeder/default.rss",
+      "https://www.theage.com.au/rss/feed.xml",
+      "https://feeds.feedburner.com/com/rCTl",
+      "https://www.brisbanetimes.com.au/rss/feed.xml",
+      "https://www.canberratimes.com.au/rss.xml",
+      "https://www.perthnow.com.au/news/feed",
+      "http://feeds.feedburner.com/IndependentAustralia",
+      "https://nationalpost.com/feed/",
+      "https://business.financialpost.com/feed/",
+      "https://theprovince.com/feed/",
+      "https://feeds.feedburner.com/ietopstories",
+      "https://www.the42.ie/feed/",
+      "https://feeds.feedburner.com/IrishCentral",
+      "https://citizen.co.za/feed/",
+      "http://rss.iol.io/iol/news",
+      "https://www.thesouthafrican.com/feed/",
+      "https://www.moneyweb.co.za/feed/",
+      "https://techcentral.co.za/feed",
+      "https://dailypost.ng/feed",
+      "https://www.legit.ng/rss/all.rss",
+      "http://tribuneonlineng.com/feed/",
+      "https://data.gmanews.tv/gno/rss/news/feed.xml",
+      "https://www.bworldonline.com/feed/",
+      "https://www.interaksyon.com/feed/",
+      "https://www.topgear.com.ph/feed/rss1",
+      "http://feeds.feedburner.com/Techpinas",
+      "https://nation.com.pk/rss/top-stories",
+      "https://www.euroweeklynews.com/feed/"
+    ]
+  },
+  "languages": {
+    "es": [
+      "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+      "https://www.eldiario.es/rss/",
+      "https://rss.elconfidencial.com/espana/",
+      "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml",
+      "https://www.reforma.com/rss/portada.xml",
+      "https://www.huffingtonpost.es/feeds/index.xml",
+      "https://www.informador.mx/rss/ultimas-noticias.xml",
+      "https://www.elnorte.com/rss/portada.xml",
+      "https://www.elsiglodetorreon.com.mx/index.xml",
+      "https://www.24-horas.mx/feed/",
+      "https://8columnas.com.mx/feed/"
+    ],
+    "fr": [
+      "https://www.lemonde.fr/rss/une.xml",
+      "https://www.francetvinfo.fr/titres.rss",
+      "https://www.mediapart.fr/articles/feed",
+      "https://www.nouvelobs.com/a-la-une/rss.xml",
+      "https://www.lapresse.ca/actualites/rss",
+      "https://www.ouest-france.fr/rss-en-continu.xml",
+      "https://www.huffingtonpost.fr/feeds/index.xml",
+      "https://www.ladepeche.fr/rss.xml"
+    ],
+    "de": [
+      "http://www.tagesschau.de/xml/rss2",
+      "http://newsfeed.zeit.de/index",
+      "https://www.faz.net/rss/aktuell/"
+    ],
+    "it": [
+      "https://www.ansa.it/sito/ansait_rss.xml",
+      "https://www.repubblica.it/rss/homepage/rss2.0.xml",
+      "https://www.internazionale.it/sitemaps/rss.xml",
+      "http://rss.adnkronos.com/RSS_PrimaPagina.xml",
+      "https://www.ilmattino.it/?sez=XML&args&p=search&args[box]=Home&limit=20&layout=rss",
+      "https://www.panorama.it/feeds/feed.rss",
+      "https://www.milannews.it/rss/"
+    ],
+    "pl": [
+      "https://www.rp.pl/rss/1019",
+      "https://www.rmf24.pl/feed",
+      "https://www.newsweek.pl/rss.xml",
+      "http://rss.dziennik.pl/Dziennik-PL/",
+      "http://rss.gazetaprawna.pl/GazetaPrawna",
+      "https://www.wirtualnemedia.pl/rss/wirtualnemedia_rss.xml"
+    ],
+    "pt": [
+      "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
+      "http://rss.home.uol.com.br/index.xml",
+      "https://jornaldebrasilia.com.br/feed/"
+    ],
+    "ru": [
+      "https://meduza.io/rss/all",
+      "https://www.kommersant.ru/RSS/main.xml",
+      "https://www.gazeta.ru/export/rss/first.xml",
+      "https://lenta.ru/rss"
+    ],
+    "uk": [
+      "https://www.pravda.com.ua/rss/",
+      "https://tsn.ua/rss/full.rss",
+      "https://espreso.tv/rss",
+      "https://gazeta.ua/rss"
+    ],
+    "ja": [
+      "http://rss.asahi.com/rss/asahi/newsheadlines.rdf",
+      "http://feeds.feedburner.com/SdJapan"
+    ],
+    "hi": [
+      "https://www.amarujala.com/rss/breaking-news.xml",
+      "https://www.bhaskar.com/rss-feed/1061/"
+    ],
+    "bn": [
+      "https://www.prothomalo.com/feed/",
+      "https://www.jagonews24.com/rss/rss.xml"
+    ],
+    "ur": [
+      "https://jang.com.pk/rss/1/1",
+      "https://www.express.pk/feed/"
+    ],
+    "fa": [
+      "https://www.khabaronline.ir/rss",
+      "https://www.asriran.com/fa/rss/allnews"
+    ]
+  },
+  "feeds": [
+    {
+      "title": "MIT Technology Review – AI",
+      "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "site": "https://www.technologyreview.com",
+      "description": "In-depth reporting on artificial intelligence",
+      "language": "en",
+      "articles_per_week": 13.4
+    },
+    {
+      "title": "TechCrunch – AI",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "site": "https://techcrunch.com/category/artificial-intelligence/",
+      "description": "AI companies, products and funding",
+      "language": "en",
+      "articles_per_week": 31.2
+    },
+    {
+      "title": "The Decoder",
+      "feed": "https://the-decoder.com/feed/",
+      "site": "https://the-decoder.com/",
+      "description": "Daily AI news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Simon Willison",
+      "feed": "https://simonwillison.net/atom/everything/",
+      "site": "https://simonwillison.net/",
+      "description": "Hands-on notes about AI and programming",
+      "language": "en",
+      "articles_per_week": 18.6
+    },
+    {
+      "title": "Hugging Face",
+      "feed": "https://huggingface.co/blog/feed.xml",
+      "site": "https://huggingface.co/blog",
+      "description": "Open models, tools and tutorials",
+      "language": "en",
+      "articles_per_week": 7.6
+    },
+    {
+      "title": "Google DeepMind",
+      "feed": "https://deepmind.google/blog/rss.xml",
+      "site": "https://deepmind.google/blog/",
+      "description": "Research news from Google's AI lab",
+      "language": "en",
+      "articles_per_week": 3.0
+    },
+    {
+      "title": "OpenAI News",
+      "feed": "https://openai.com/news/rss.xml",
+      "site": "https://openai.com/news",
+      "description": "Announcements and research from OpenAI",
+      "language": "en",
+      "articles_per_week": 13.1
+    },
+    {
+      "title": "Ars Technica – AI",
+      "feed": "https://arstechnica.com/ai/feed/",
+      "site": "https://arstechnica.com",
+      "description": "AI news with technical depth",
+      "language": "en",
+      "articles_per_week": 13.9
+    },
+    {
+      "title": "One Useful Thing",
+      "feed": "https://www.oneusefulthing.org/feed",
+      "site": "https://www.oneusefulthing.org",
+      "description": "How AI is changing work and education",
+      "language": "en",
+      "articles_per_week": 0.4
+    },
+    {
+      "title": "Import AI",
+      "feed": "https://importai.substack.com/feed",
+      "site": "https://importai.substack.com",
+      "description": "Weekly newsletter on AI research and policy",
+      "language": "en",
+      "articles_per_week": 1.1
+    },
+    {
+      "title": "Ahead of AI",
+      "feed": "https://magazine.sebastianraschka.com/feed",
+      "site": "https://magazine.sebastianraschka.com",
+      "description": "Machine learning research explained in depth",
+      "language": "en",
+      "articles_per_week": 3
+    },
+    {
+      "title": "MIT News – AI",
+      "feed": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "site": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "description": "AI research from MIT",
+      "language": "en",
+      "articles_per_week": 5.6
+    },
+    {
+      "title": "Interconnects",
+      "feed": "https://www.interconnects.ai/feed",
+      "site": "https://www.interconnects.ai",
+      "description": "Open models and AI research, analyzed",
+      "language": "en",
+      "articles_per_week": 1.4
+    },
+    {
+      "title": "Berkeley AI Research",
+      "feed": "https://bair.berkeley.edu/blog/feed.xml",
+      "site": "https://bair.berkeley.edu/blog/",
+      "description": "Researchers explain their own work",
+      "language": "en",
+      "articles_per_week": 4.1
+    },
+    {
+      "title": "Machine Learning Mastery",
+      "feed": "https://machinelearningmastery.com/feed/",
+      "site": "https://machinelearningmastery.com/",
+      "description": "Practical machine learning tutorials",
+      "language": "en",
+      "articles_per_week": 17.5
+    },
+    {
+      "title": "ArchDaily",
+      "feed": "https://www.archdaily.com/feed",
+      "site": "https://www.archdaily.com/",
+      "description": "Buildings and projects from around the world",
+      "language": "en",
+      "articles_per_week": 84.0
+    },
+    {
+      "title": "Dezeen",
+      "feed": "https://www.dezeen.com/feed/",
+      "site": "https://www.dezeen.com/",
+      "description": "Architecture, interiors and design news",
+      "language": "en",
+      "articles_per_week": 43.3
+    },
+    {
+      "title": "Architectural Digest",
+      "feed": "https://www.architecturaldigest.com/feed/rss",
+      "site": "https://www.architecturaldigest.com",
+      "description": "Beautiful homes, interiors and design",
+      "language": "en",
+      "articles_per_week": 36.9
+    },
+    {
+      "title": "Dwell",
+      "feed": "https://www.dwell.com/@dwell/rss",
+      "site": "https://www.dwell.com",
+      "description": "Modern homes and the people who live in them",
+      "language": "en",
+      "articles_per_week": 27.6
+    },
+    {
+      "title": "The Architect's Newspaper",
+      "feed": "https://www.archpaper.com/feed/",
+      "site": "https://www.archpaper.com/",
+      "description": "Architecture and design news from the US",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "designboom – Architecture",
+      "feed": "https://www.designboom.com/architecture/feed/",
+      "site": "https://www.designboom.com/architecture/",
+      "description": "Architecture projects from around the world",
+      "language": "en",
+      "articles_per_week": 9.7
+    },
+    {
+      "title": "The Architectural Review",
+      "feed": "https://www.architectural-review.com/feed",
+      "site": "https://www.architectural-review.com/",
+      "description": "Architecture criticism and essays",
+      "language": "en",
+      "articles_per_week": 8.8
+    },
+    {
+      "title": "99% Invisible",
+      "feed": "https://99percentinvisible.org/feed/",
+      "site": "https://99percentinvisible.org/",
+      "description": "The hidden design behind everyday things",
+      "language": "en",
+      "articles_per_week": 2.5
+    },
+    {
+      "title": "The Architects' Journal",
+      "feed": "https://www.architectsjournal.co.uk/feed",
+      "site": "https://www.architectsjournal.co.uk/",
+      "description": "British architecture news",
+      "language": "en",
+      "articles_per_week": 24.3
+    },
+    {
+      "title": "New Atlas – Architecture",
+      "feed": "https://newatlas.com/architecture/index.rss",
+      "site": "https://newatlas.com/architecture/",
+      "description": "Inventive buildings and tiny houses",
+      "language": "en",
+      "articles_per_week": 1.3
+    },
+    {
+      "title": "McMansion Hell",
+      "feed": "https://mcmansionhell.com/rss",
+      "site": "https://mcmansionhell.com/",
+      "description": "A funny look at terrible big houses",
+      "language": "en",
+      "articles_per_week": 0.1
+    },
+    {
+      "title": "Architizer Journal",
+      "feed": "https://architizer.com/blog/feed/",
+      "site": "https://architizer.com/blog/",
+      "description": "Projects, ideas and trends in architecture",
+      "language": "en",
+      "articles_per_week": 5.8
+    },
+    {
+      "title": "The Spaces",
+      "feed": "https://thespaces.com/feed/",
+      "site": "https://thespaces.com/",
+      "description": "Remarkable homes and places",
+      "language": "en",
+      "articles_per_week": 7.0
+    },
+    {
+      "title": "Literary Hub",
+      "feed": "https://lithub.com/feed/",
+      "site": "https://lithub.com",
+      "description": "Essays, interviews and book news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Book Riot",
+      "feed": "https://bookriot.com/feed/",
+      "site": "https://bookriot.com/",
+      "description": "Book news and recommendations for every reader",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "The Marginalian",
+      "feed": "https://www.themarginalian.org/feed/",
+      "site": "https://www.themarginalian.org",
+      "description": "Essays on literature, art and meaning",
+      "language": "en",
+      "articles_per_week": 14.8
+    },
+    {
+      "title": "The Paris Review",
+      "feed": "https://www.theparisreview.org/blog/feed/",
+      "site": "https://www.theparisreview.org/blog/",
+      "description": "Writing, interviews and literary culture",
+      "language": "en",
+      "articles_per_week": 4.9
+    },
+    {
+      "title": "CrimeReads",
+      "feed": "https://crimereads.com/feed/",
+      "site": "https://crimereads.com",
+      "description": "Crime, mystery and thriller books",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Reactor",
+      "feed": "https://reactormag.com/feed/",
+      "site": "https://reactormag.com/",
+      "description": "Science fiction and fantasy",
+      "language": "en",
+      "articles_per_week": 24.7
+    },
+    {
+      "title": "Electric Literature",
+      "feed": "https://electricliterature.com/feed/",
+      "site": "https://electricliterature.com/",
+      "description": "Fiction, essays and reading lists",
+      "language": "en",
+      "articles_per_week": 7.0
+    },
+    {
+      "title": "London Review of Books",
+      "feed": "https://www.lrb.co.uk/feeds/rss",
+      "site": "https://www.lrb.co.uk/",
+      "description": "Long essays on books, politics and culture",
+      "language": "en",
+      "articles_per_week": 91.0
+    },
+    {
+      "title": "Open Culture",
+      "feed": "https://www.openculture.com/feed",
+      "site": "https://www.openculture.com/",
+      "description": "Free culture and history from around the web",
+      "language": "en",
+      "articles_per_week": 7.0
+    },
+    {
+      "title": "Book Marks",
+      "feed": "https://bookmarks.reviews/feed/",
+      "site": "https://bookmarks.reviews",
+      "description": "The best-reviewed new books",
+      "language": "en",
+      "articles_per_week": 5.0
+    },
+    {
+      "title": "The Millions",
+      "feed": "https://themillions.com/feed",
+      "site": "https://themillions.com/",
+      "description": "Essays and reviews about books",
+      "language": "en",
+      "articles_per_week": 0.1
+    },
+    {
+      "title": "Smart Bitches, Trashy Books",
+      "feed": "https://smartbitchestrashybooks.com/feed/",
+      "site": "https://smartbitchestrashybooks.com",
+      "description": "Romance reviews with a sense of humor",
+      "language": "en",
+      "articles_per_week": 16.6
+    },
+    {
+      "title": "Locus",
+      "feed": "https://locusmag.com/feed/",
+      "site": "https://locusmag.com",
+      "description": "Science fiction and fantasy publishing news",
+      "language": "en",
+      "articles_per_week": 12.5
+    },
+    {
+      "title": "Car and Driver",
+      "feed": "https://www.caranddriver.com/rss/all.xml/",
+      "site": "https://www.caranddriver.com/",
+      "description": "Car reviews, tests and news",
+      "language": "en",
+      "articles_per_week": 57.5
+    },
+    {
+      "title": "Jalopnik",
+      "feed": "https://jalopnik.com/rss",
+      "site": "https://www.jalopnik.com/",
+      "description": "Car news and culture with attitude",
+      "language": "en",
+      "articles_per_week": 32.4
+    },
+    {
+      "title": "The Drive",
+      "feed": "https://www.thedrive.com/feed",
+      "site": "https://www.thedrive.com",
+      "description": "Car news, reviews and culture",
+      "language": "en",
+      "articles_per_week": 28.0
+    },
+    {
+      "title": "Motor1",
+      "feed": "https://www.motor1.com/rss/news/all/",
+      "site": "https://www.motor1.com/news/",
+      "description": "Car news and reviews",
+      "language": "en",
+      "articles_per_week": 49.2
+    },
+    {
+      "title": "Carscoops",
+      "feed": "https://www.carscoops.com/feed/",
+      "site": "https://www.carscoops.com/",
+      "description": "New cars, spy shots and car news",
+      "language": "en",
+      "articles_per_week": 36.5
+    },
+    {
+      "title": "InsideEVs",
+      "feed": "https://insideevs.com/rss/news/all/",
+      "site": "https://insideevs.com/news/",
+      "description": "Electric car news and reviews",
+      "language": "en",
+      "articles_per_week": 40.5
+    },
+    {
+      "title": "Hagerty Media",
+      "feed": "https://www.hagerty.com/media/feed/",
+      "site": "https://www.hagerty.com/media/",
+      "description": "Classic cars and stories for enthusiasts",
+      "language": "en",
+      "articles_per_week": 39.1
+    },
+    {
+      "title": "The Autopian",
+      "feed": "https://www.theautopian.com/feed/",
+      "site": "https://www.theautopian.com/",
+      "description": "Fun, nerdy stories by car lovers",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Road & Track",
+      "feed": "https://www.roadandtrack.com/rss/all.xml/",
+      "site": "https://www.roadandtrack.com/",
+      "description": "Sports cars, racing and car culture",
+      "language": "en",
+      "articles_per_week": 59.4
+    },
+    {
+      "title": "Autocar",
+      "feed": "https://www.autocar.co.uk/rss",
+      "site": "https://www.autocar.co.uk/",
+      "description": "British car news and reviews",
+      "language": "en",
+      "articles_per_week": 25
+    },
+    {
+      "title": "Bike EXIF",
+      "feed": "https://www.bikeexif.com/feed",
+      "site": "https://www.bikeexif.com",
+      "description": "Custom and classic motorcycles",
+      "language": "en",
+      "articles_per_week": 3.7
+    },
+    {
+      "title": "Motorsport.com – Formula 1",
+      "feed": "https://www.motorsport.com/rss/f1/news/",
+      "site": "https://www.motorsport.com/f1/news/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=www",
+      "description": "Formula 1 news",
+      "language": "en",
+      "articles_per_week": 82.4
+    },
+    {
+      "title": "Bring a Trailer",
+      "feed": "https://bringatrailer.com/feed/",
+      "site": "https://bringatrailer.com",
+      "description": "Vintage and classic cars at auction",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "Autoweek",
+      "feed": "https://www.autoweek.com/rss/all.xml/",
+      "site": "https://www.autoweek.com/",
+      "description": "Car and racing news",
+      "language": "en",
+      "articles_per_week": 22.2
+    },
+    {
+      "title": "Grist",
+      "feed": "https://grist.org/feed/",
+      "site": "https://grist.org/",
+      "description": "Climate stories focused on solutions",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Carbon Brief",
+      "feed": "https://www.carbonbrief.org/feed/",
+      "site": "https://www.carbonbrief.org/",
+      "description": "Climate science and policy, explained",
+      "language": "en",
+      "articles_per_week": 9.4
+    },
+    {
+      "title": "Yale Climate Connections",
+      "feed": "https://yaleclimateconnections.org/feed/",
+      "site": "https://yaleclimateconnections.org/",
+      "description": "Climate change in everyday life",
+      "language": "en",
+      "articles_per_week": 11.7
+    },
+    {
+      "title": "Yale Environment 360",
+      "feed": "https://e360.yale.edu/feed.xml",
+      "site": "https://e360.yale.edu/",
+      "description": "Environmental reporting and analysis",
+      "language": "en",
+      "articles_per_week": 4.9
+    },
+    {
+      "title": "Heatmap",
+      "feed": "https://heatmap.news/feeds/feed.rss",
+      "site": "https://heatmap.news/",
+      "description": "Climate, energy and politics",
+      "language": "en",
+      "articles_per_week": 21.4
+    },
+    {
+      "title": "Canary Media",
+      "feed": "https://www.canarymedia.com/rss.rss",
+      "site": "https://www.canarymedia.com/",
+      "description": "The shift to clean energy",
+      "language": "en",
+      "articles_per_week": 16.0
+    },
+    {
+      "title": "Mongabay",
+      "feed": "https://news.mongabay.com/feed/",
+      "site": "https://news.mongabay.com/",
+      "description": "Conservation and nature news",
+      "language": "en",
+      "articles_per_week": 109.2
+    },
+    {
+      "title": "Electrek",
+      "feed": "https://electrek.co/feed/",
+      "site": "https://electrek.co/",
+      "description": "Electric vehicles and green energy",
+      "language": "en",
+      "articles_per_week": 67.2
+    },
+    {
+      "title": "CleanTechnica",
+      "feed": "https://cleantechnica.com/feed/",
+      "site": "https://cleantechnica.com/",
+      "description": "Clean energy and electric vehicles",
+      "language": "en",
+      "articles_per_week": 63.9
+    },
+    {
+      "title": "DeSmog",
+      "feed": "https://www.desmog.com/feed/",
+      "site": "https://www.desmog.com/",
+      "description": "Investigations into climate misinformation",
+      "language": "en",
+      "articles_per_week": 6.6
+    },
+    {
+      "title": "Skeptical Science",
+      "feed": "https://skepticalscience.com/feed.xml",
+      "site": "https://skepticalscience.com/",
+      "description": "Climate myths checked against the science",
+      "language": "en",
+      "articles_per_week": 5.8
+    },
+    {
+      "title": "RealClimate",
+      "feed": "https://www.realclimate.org/index.php/feed/",
+      "site": "https://www.realclimate.org",
+      "description": "Climate science by climate scientists",
+      "language": "en",
+      "articles_per_week": 0.5
+    },
+    {
+      "title": "Phys.org – Earth",
+      "feed": "https://phys.org/rss-feed/earth-news/environment/",
+      "site": "https://phys.org/earth-news/",
+      "description": "New research on Earth and the environment",
+      "language": "en",
+      "articles_per_week": 56.4
+    },
+    {
+      "title": "Smitten Kitchen",
+      "feed": "https://smittenkitchen.com/feed/",
+      "site": "https://smittenkitchen.com",
+      "description": "Home cooking from a tiny kitchen",
+      "language": "en",
+      "articles_per_week": 0.4
+    },
+    {
+      "title": "RecipeTin Eats",
+      "feed": "https://www.recipetineats.com/feed/",
+      "site": "https://www.recipetineats.com/",
+      "description": "Reliable recipes from around the world",
+      "language": "en",
+      "articles_per_week": 2.8
+    },
+    {
+      "title": "Budget Bytes",
+      "feed": "https://www.budgetbytes.com/feed/",
+      "site": "https://www.budgetbytes.com/",
+      "description": "Tasty recipes that cost little",
+      "language": "en",
+      "articles_per_week": 5.0
+    },
+    {
+      "title": "King Arthur Baking",
+      "feed": "https://www.kingarthurbaking.com/blog/feed",
+      "site": "https://www.kingarthurbaking.com/",
+      "description": "Baking tips, recipes and know-how",
+      "language": "en",
+      "articles_per_week": 2.4
+    },
+    {
+      "title": "Cookie and Kate",
+      "feed": "https://cookieandkate.com/feed/",
+      "site": "https://cookieandkate.com/",
+      "description": "Vegetarian recipes with whole foods",
+      "language": "en",
+      "articles_per_week": 1.1
+    },
+    {
+      "title": "Sally's Baking",
+      "feed": "https://sallysbakingaddiction.com/feed/",
+      "site": "https://sallysbakingaddiction.com/",
+      "description": "Baking recipes with clear instructions",
+      "language": "en",
+      "articles_per_week": 2.8
+    },
+    {
+      "title": "The Woks of Life",
+      "feed": "https://thewoksoflife.com/feed/",
+      "site": "https://thewoksoflife.com/",
+      "description": "Chinese home cooking from one family",
+      "language": "en",
+      "articles_per_week": 3.1
+    },
+    {
+      "title": "Just One Cookbook",
+      "feed": "https://www.justonecookbook.com/feed/",
+      "site": "https://www.justonecookbook.com/",
+      "description": "Japanese home cooking",
+      "language": "en",
+      "articles_per_week": 1.4
+    },
+    {
+      "title": "Half Baked Harvest",
+      "feed": "https://www.halfbakedharvest.com/feed/",
+      "site": "https://www.halfbakedharvest.com/",
+      "description": "Cozy, seasonal recipes",
+      "language": "en",
+      "articles_per_week": 14.0
+    },
+    {
+      "title": "The Mediterranean Dish",
+      "feed": "https://www.themediterraneandish.com/feed/",
+      "site": "https://www.themediterraneandish.com/",
+      "description": "Mediterranean recipes for every day",
+      "language": "en",
+      "articles_per_week": 4.7
+    },
+    {
+      "title": "Pinch of Yum",
+      "feed": "https://pinchofyum.com/feed",
+      "site": "https://pinchofyum.com/",
+      "description": "Easy and cheerful everyday recipes",
+      "language": "en",
+      "articles_per_week": 1.0
+    },
+    {
+      "title": "Minimalist Baker",
+      "feed": "https://minimalistbaker.com/feed/",
+      "site": "https://minimalistbaker.com/",
+      "description": "Simple, mostly plant-based recipes",
+      "language": "en",
+      "articles_per_week": 0.4
+    },
+    {
+      "title": "Skinnytaste",
+      "feed": "https://www.skinnytaste.com/feed/",
+      "site": "https://www.skinnytaste.com/",
+      "description": "Lighter versions of favorite dishes",
+      "language": "en",
+      "articles_per_week": 3.9
+    },
+    {
+      "title": "Damn Delicious",
+      "feed": "https://damndelicious.net/feed/",
+      "site": "https://damndelicious.net/",
+      "description": "Quick and easy weeknight meals",
+      "language": "en",
+      "articles_per_week": 0.7
+    },
+    {
+      "title": "The Perfect Loaf",
+      "feed": "https://www.theperfectloaf.com/feed/",
+      "site": "https://www.theperfectloaf.com",
+      "description": "Sourdough and naturally leavened bread",
+      "language": "en",
+      "articles_per_week": 0.2
+    },
+    {
+      "title": "101 Cookbooks",
+      "feed": "https://101cookbooks.com/feed",
+      "site": "https://www.101cookbooks.com/",
+      "description": "Natural, vegetarian recipes",
+      "language": "en",
+      "articles_per_week": 0.8
+    },
+    {
+      "title": "How Sweet Eats",
+      "feed": "https://www.howsweeteats.com/feed/",
+      "site": "https://www.howsweeteats.com/",
+      "description": "Fun, flavorful recipes",
+      "language": "en",
+      "articles_per_week": 11.6
+    },
+    {
+      "title": "Rasa Malaysia",
+      "feed": "https://rasamalaysia.com/feed/",
+      "site": "https://rasamalaysia.com/",
+      "description": "Easy Asian recipes",
+      "language": "en",
+      "articles_per_week": 2.2
+    },
+    {
+      "title": "David Lebovitz",
+      "feed": "https://www.davidlebovitz.com/feed/",
+      "site": "https://www.davidlebovitz.com/",
+      "description": "Recipes and stories from Paris",
+      "language": "en",
+      "articles_per_week": 2
+    },
+    {
+      "title": "Bon Appétit – Recipes",
+      "feed": "https://www.bonappetit.com/feed/recipes-rss-feed/rss",
+      "site": "https://www.bonappetit.com",
+      "description": "New recipes from the test kitchen",
+      "language": "en",
+      "articles_per_week": 9.0
+    },
+    {
+      "title": "The Block",
+      "feed": "https://www.theblock.co/rss.xml",
+      "site": "https://www.theblock.co",
+      "description": "Crypto news and research",
+      "language": "en",
+      "articles_per_week": 36.7
+    },
+    {
+      "title": "Decrypt",
+      "feed": "https://decrypt.co/feed",
+      "site": "https://decrypt.co/feed",
+      "description": "Crypto and Web3 news, clearly explained",
+      "language": "en",
+      "articles_per_week": 39.3
+    },
+    {
+      "title": "Cointelegraph",
+      "feed": "https://cointelegraph.com/rss",
+      "site": "https://cointelegraph.com",
+      "description": "Bitcoin, Ethereum and blockchain news",
+      "language": "en",
+      "articles_per_week": 64.4
+    },
+    {
+      "title": "Bitcoin Magazine",
+      "feed": "https://bitcoinmagazine.com/feed",
+      "site": "https://bitcoinmagazine.com",
+      "description": "Bitcoin news and opinion",
+      "language": "en",
+      "articles_per_week": 21.1
+    },
+    {
+      "title": "The Defiant",
+      "feed": "https://thedefiant.io/feed",
+      "site": "https://thedefiant.io",
+      "description": "News on decentralized finance",
+      "language": "en",
+      "articles_per_week": 214.8
+    },
+    {
+      "title": "Protos",
+      "feed": "https://protos.com/feed/",
+      "site": "https://protos.com/",
+      "description": "Critical reporting on crypto",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Web3 Is Going Just Great",
+      "feed": "https://www.web3isgoinggreat.com/feed.xml",
+      "site": "https://web3isgoinggreat.com",
+      "description": "A running record of crypto disasters",
+      "language": "en",
+      "articles_per_week": 4.8
+    },
+    {
+      "title": "CryptoSlate",
+      "feed": "https://cryptoslate.com/feed/",
+      "site": "https://cryptoslate.com/",
+      "description": "Crypto news and data",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "DL News",
+      "feed": "https://www.dlnews.com/arc/outboundfeeds/rss/",
+      "site": "https://www.dlnews.com",
+      "description": "Independent crypto reporting",
+      "language": "en",
+      "articles_per_week": 2
+    },
+    {
+      "title": "BeInCrypto",
+      "feed": "https://beincrypto.com/feed/",
+      "site": "https://beincrypto.com/",
+      "description": "Crypto news and analysis",
+      "language": "en",
+      "articles_per_week": 42.0
+    },
+    {
+      "title": "Ethereum Foundation Blog",
+      "feed": "https://blog.ethereum.org/feed.xml",
+      "site": "https://blog.ethereum.org",
+      "description": "Updates from the Ethereum project",
+      "language": "en",
+      "articles_per_week": 1.0
+    },
+    {
+      "title": "TechCrunch – Crypto",
+      "feed": "https://techcrunch.com/tag/cryptocurrency/feed",
+      "site": "https://techcrunch.com/tag/cryptocurrency/",
+      "description": "Crypto companies and policy",
+      "language": "en",
+      "articles_per_week": 0.2
+    },
+    {
+      "title": "Finance Magnates – Crypto",
+      "feed": "https://www.financemagnates.com/cryptocurrency/feed/",
+      "site": "https://www.financemagnates.com/",
+      "description": "Crypto from a finance angle",
+      "language": "en",
+      "articles_per_week": 16.6
+    },
+    {
+      "title": "Krebs on Security",
+      "feed": "https://krebsonsecurity.com/feed/",
+      "site": "https://krebsonsecurity.com",
+      "description": "Investigations into cybercrime",
+      "language": "en",
+      "articles_per_week": 1.8
+    },
+    {
+      "title": "BleepingComputer",
+      "feed": "https://www.bleepingcomputer.com/feed/",
+      "site": "https://www.bleepingcomputer.com/",
+      "description": "Security news, malware and data breaches",
+      "language": "en",
+      "articles_per_week": 31.2
+    },
+    {
+      "title": "The Hacker News",
+      "feed": "https://feeds.feedburner.com/TheHackersNews",
+      "site": "https://thehackernews.com",
+      "description": "Daily hacking and security news",
+      "language": "en",
+      "articles_per_week": 76.7
+    },
+    {
+      "title": "Schneier on Security",
+      "feed": "https://www.schneier.com/feed/atom/",
+      "site": "https://www.schneier.com/",
+      "description": "Security, privacy and cryptography",
+      "language": "en",
+      "articles_per_week": 5.8
+    },
+    {
+      "title": "WIRED – Security",
+      "feed": "https://www.wired.com/feed/category/security/latest/rss",
+      "site": "https://www.wired.com",
+      "description": "Hacking, privacy and national security",
+      "language": "en",
+      "articles_per_week": 9.1
+    },
+    {
+      "title": "The Record",
+      "feed": "https://therecord.media/feed/",
+      "site": "https://therecord.media/feed",
+      "description": "Cybercrime and government security news",
+      "language": "en",
+      "articles_per_week": 21.0
+    },
+    {
+      "title": "SecurityWeek",
+      "feed": "https://www.securityweek.com/feed/",
+      "site": "https://www.securityweek.com/",
+      "description": "Security news and analysis",
+      "language": "en",
+      "articles_per_week": 30.5
+    },
+    {
+      "title": "Dark Reading",
+      "feed": "https://www.darkreading.com/rss.xml",
+      "site": "https://www.darkreading.com",
+      "description": "News for security professionals",
+      "language": "en",
+      "articles_per_week": 22.0
+    },
+    {
+      "title": "Troy Hunt",
+      "feed": "https://www.troyhunt.com/rss/",
+      "site": "https://www.troyhunt.com/",
+      "description": "Data breaches, by the creator of Have I Been Pwned",
+      "language": "en",
+      "articles_per_week": 1.6
+    },
+    {
+      "title": "CyberScoop",
+      "feed": "https://cyberscoop.com/feed/",
+      "site": "https://cyberscoop.com/",
+      "description": "Security policy and industry news",
+      "language": "en",
+      "articles_per_week": 32.3
+    },
+    {
+      "title": "Malwarebytes",
+      "feed": "https://www.malwarebytes.com/blog/feed/index.xml",
+      "site": "https://www.malwarebytes.com/",
+      "description": "Staying safe from scams and malware",
+      "language": "en",
+      "articles_per_week": 12.1
+    },
+    {
+      "title": "EFF Deeplinks",
+      "feed": "https://www.eff.org/rss/updates.xml",
+      "site": "https://www.eff.org/rss/updates.xml",
+      "description": "Privacy and digital rights",
+      "language": "en",
+      "articles_per_week": 10.9
+    },
+    {
+      "title": "The Register – Security",
+      "feed": "https://api.theregister.com/api/v1/article?orderBy=published&site_id=2&remapper=rss&query=tag:security",
+      "site": "https://www.theregister.com",
+      "description": "Security news with a sharp tongue",
+      "language": "en",
+      "articles_per_week": 24.0
+    },
+    {
+      "title": "Graham Cluley",
+      "feed": "https://grahamcluley.com/feed/",
+      "site": "https://grahamcluley.com",
+      "description": "Security news in plain English",
+      "language": "en",
+      "articles_per_week": 4.5
+    },
+    {
+      "title": "Help Net Security",
+      "feed": "https://www.helpnetsecurity.com/feed/",
+      "site": "https://www.helpnetsecurity.com/",
+      "description": "Security news and product updates",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Google Project Zero",
+      "feed": "https://googleprojectzero.blogspot.com/feeds/posts/default",
+      "site": "https://projectzero.google/",
+      "description": "Deep dives into software flaws",
+      "language": "en",
+      "articles_per_week": 0.7
+    },
+    {
+      "title": "Colossal",
+      "feed": "https://www.thisiscolossal.com/feed/",
+      "site": "https://www.thisiscolossal.com/",
+      "description": "Art, craft and visual culture",
+      "language": "en",
+      "articles_per_week": 31.6
+    },
+    {
+      "title": "Design Milk",
+      "feed": "https://design-milk.com/feed/",
+      "site": "https://design-milk.com/",
+      "description": "Modern design for home and life",
+      "language": "en",
+      "articles_per_week": 15.8
+    },
+    {
+      "title": "Creative Bloq",
+      "feed": "https://www.creativebloq.com/feeds/all",
+      "site": "https://www.creativebloq.com/feeds.xml",
+      "description": "News and tips for designers and artists",
+      "language": "en",
+      "articles_per_week": 45.5
+    },
+    {
+      "title": "Yanko Design",
+      "feed": "https://www.yankodesign.com/feed/",
+      "site": "https://www.yankodesign.com",
+      "description": "Clever product design",
+      "language": "en",
+      "articles_per_week": 56.0
+    },
+    {
+      "title": "Wallpaper*",
+      "feed": "https://www.wallpaper.com/feeds/all",
+      "site": "https://www.wallpaper.com/feeds.xml",
+      "description": "Design, architecture and style",
+      "language": "en",
+      "articles_per_week": 59.2
+    },
+    {
+      "title": "Smashing Magazine",
+      "feed": "https://www.smashingmagazine.com/feed/",
+      "site": "https://www.smashingmagazine.com/",
+      "description": "Web design and development",
+      "language": "en",
+      "articles_per_week": 1.7
+    },
+    {
+      "title": "Fast Company – Co.Design",
+      "feed": "https://www.fastcompany.com/co-design/rss",
+      "site": "https://www.fastcompany.com",
+      "description": "Design and its effect on business",
+      "language": "en",
+      "articles_per_week": 21.7
+    },
+    {
+      "title": "Core77",
+      "feed": "https://feeds.feedburner.com/core77/blog",
+      "site": "https://www.core77.com",
+      "description": "Industrial design news",
+      "language": "en",
+      "articles_per_week": 11.1
+    },
+    {
+      "title": "Dezeen – Design",
+      "feed": "https://www.dezeen.com/design/feed/",
+      "site": "https://www.dezeen.com/design/",
+      "description": "Furniture, products and graphic design",
+      "language": "en",
+      "articles_per_week": 14.6
+    },
+    {
+      "title": "PRINT Magazine",
+      "feed": "https://www.printmag.com/feed/",
+      "site": "https://www.printmag.com/",
+      "description": "Graphic design and visual culture",
+      "language": "en",
+      "articles_per_week": 8.4
+    },
+    {
+      "title": "Abduzeedo",
+      "feed": "https://abduzeedo.com/rss.xml",
+      "site": "https://abduzeedo.com/",
+      "description": "Daily design inspiration",
+      "language": "en",
+      "articles_per_week": 43.5
+    },
+    {
+      "title": "Creative Boom",
+      "feed": "https://www.creativeboom.com/feed/",
+      "site": "https://www.creativeboom.com/",
+      "description": "Celebrating creative people and their work",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "UX Collective",
+      "feed": "https://uxdesign.cc/feed",
+      "site": "https://uxdesign.cc?source=rss----138adf9c44c---4",
+      "description": "Stories on user experience design",
+      "language": "en",
+      "articles_per_week": 25.2
+    },
+    {
+      "title": "Nielsen Norman Group",
+      "feed": "https://www.nngroup.com/feed/rss/",
+      "site": "https://www.nngroup.com/feed/rss/",
+      "description": "Research-based usability advice",
+      "language": "en",
+      "articles_per_week": 2.5
+    },
+    {
+      "title": "Sidebar",
+      "feed": "https://sidebar.io/feed.xml",
+      "site": "https://sidebar.io",
+      "description": "Five design links a day",
+      "language": "en",
+      "articles_per_week": 29.9
+    },
+    {
+      "title": "swissmiss",
+      "feed": "https://swiss-miss.com/feed",
+      "site": "https://www.swiss-miss.com",
+      "description": "A designer's daily finds",
+      "language": "en",
+      "articles_per_week": 3
+    },
+    {
+      "title": "Booooooom",
+      "feed": "https://www.booooooom.com/feed/",
+      "site": "https://www.booooooom.com",
+      "description": "New art and photography",
+      "language": "en",
+      "articles_per_week": 8.5
+    },
+    {
+      "title": "Hackaday",
+      "feed": "https://hackaday.com/feed/",
+      "site": "https://hackaday.com",
+      "description": "Clever hardware hacks every day",
+      "language": "en",
+      "articles_per_week": 28.0
+    },
+    {
+      "title": "Make:",
+      "feed": "https://makezine.com/feed/",
+      "site": "https://makezine.com/",
+      "description": "Projects and ideas for makers",
+      "language": "en",
+      "articles_per_week": 6.0
+    },
+    {
+      "title": "Family Handyman",
+      "feed": "https://www.familyhandyman.com/feed/",
+      "site": "https://www.familyhandyman.com/",
+      "description": "Home repair and improvement projects",
+      "language": "en",
+      "articles_per_week": 9.6
+    },
+    {
+      "title": "Bob Vila",
+      "feed": "https://www.bobvila.com/feed",
+      "site": "https://www.bobvila.com",
+      "description": "Home improvement advice",
+      "language": "en",
+      "articles_per_week": 41.6
+    },
+    {
+      "title": "Apartment Therapy",
+      "feed": "https://www.apartmenttherapy.com/main.rss",
+      "site": "https://www.apartmenttherapy.com",
+      "description": "Ideas for a happier home",
+      "language": "en",
+      "articles_per_week": 37.1
+    },
+    {
+      "title": "Adafruit",
+      "feed": "https://blog.adafruit.com/feed/",
+      "site": "https://blog.adafruit.com",
+      "description": "Electronics projects and maker news",
+      "language": "en",
+      "articles_per_week": 54.8
+    },
+    {
+      "title": "Raspberry Pi",
+      "feed": "https://www.raspberrypi.com/news/feed/",
+      "site": "https://www.raspberrypi.com/news/",
+      "description": "News and projects for the tiny computer",
+      "language": "en",
+      "articles_per_week": 2.6
+    },
+    {
+      "title": "A Beautiful Mess",
+      "feed": "https://abeautifulmess.com/feed",
+      "site": "https://abeautifulmess.com/",
+      "description": "Crafts, home projects and recipes",
+      "language": "en",
+      "articles_per_week": 1.9
+    },
+    {
+      "title": "IKEA Hackers",
+      "feed": "https://www.ikeahackers.net/feed",
+      "site": "https://ikeahackers.net/",
+      "description": "Creative ways to remake IKEA furniture",
+      "language": "en",
+      "articles_per_week": 0.7
+    },
+    {
+      "title": "Popular Mechanics",
+      "feed": "https://www.popularmechanics.com/rss/home.xml/",
+      "site": "https://www.popularmechanics.com/home/",
+      "description": "How things work and how to fix them",
+      "language": "en",
+      "articles_per_week": 19.7
+    },
+    {
+      "title": "ToolGuyd",
+      "feed": "https://toolguyd.com/feed/",
+      "site": "https://toolguyd.com",
+      "description": "Tool news and reviews",
+      "language": "en",
+      "articles_per_week": 8.7
+    },
+    {
+      "title": "Popular Woodworking",
+      "feed": "https://www.popularwoodworking.com/feed/",
+      "site": "https://www.popularwoodworking.com",
+      "description": "Woodworking projects and techniques",
+      "language": "en",
+      "articles_per_week": 11.4
+    },
+    {
+      "title": "Fine Woodworking",
+      "feed": "https://www.finewoodworking.com/feed",
+      "site": "https://www.finewoodworking.com/",
+      "description": "Expert woodworking tips",
+      "language": "en",
+      "articles_per_week": 10.0
+    },
+    {
+      "title": "SewCanShe",
+      "feed": "https://sewcanshe.com/feed/",
+      "site": "https://sewcanshe.com",
+      "description": "Free sewing patterns for beginners",
+      "language": "en",
+      "articles_per_week": 8.8
+    },
+    {
+      "title": "The Polka Dot Chair",
+      "feed": "https://www.polkadotchair.com/feed/",
+      "site": "https://www.polkadotchair.com/",
+      "description": "Sewing and quilting projects",
+      "language": "en",
+      "articles_per_week": 2.7
+    },
+    {
+      "title": "Jay's Brick Blog",
+      "feed": "https://jaysbrickblog.com/feed/",
+      "site": "https://jaysbrickblog.com/",
+      "description": "LEGO news and reviews",
+      "language": "en",
+      "articles_per_week": 5.6
+    },
+    {
+      "title": "Vogue",
+      "feed": "https://www.vogue.com/feed/rss",
+      "site": "https://www.vogue.com",
+      "description": "Fashion, beauty and culture",
+      "language": "en",
+      "articles_per_week": 105.0
+    },
+    {
+      "title": "Hypebeast",
+      "feed": "https://hypebeast.com/feed",
+      "site": "https://hypebeast.com/",
+      "description": "Streetwear, sneakers and culture",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "The Business of Fashion",
+      "feed": "https://www.businessoffashion.com/arc/outboundfeeds/rss/",
+      "site": "https://www.businessoffashion.com",
+      "description": "The fashion business, analyzed",
+      "language": "en",
+      "articles_per_week": 44.3
+    },
+    {
+      "title": "WWD",
+      "feed": "https://wwd.com/feed/",
+      "site": "https://wwd.com",
+      "description": "Fashion industry news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "ELLE – Fashion",
+      "feed": "https://www.elle.com/rss/fashion.xml/",
+      "site": "https://www.elle.com/fashion/",
+      "description": "Trends, designers and style advice",
+      "language": "en",
+      "articles_per_week": 44.2
+    },
+    {
+      "title": "Highsnobiety",
+      "feed": "https://www.highsnobiety.com/feeds/rss",
+      "site": "https://www.highsnobiety.com/",
+      "description": "Style, sneakers and youth culture",
+      "language": "en",
+      "articles_per_week": 14.0
+    },
+    {
+      "title": "Harper's Bazaar – Fashion",
+      "feed": "https://www.harpersbazaar.com/rss/fashion.xml/",
+      "site": "https://www.harpersbazaar.com/fashion/",
+      "description": "Trends, runway shows and shopping",
+      "language": "en",
+      "articles_per_week": 13.4
+    },
+    {
+      "title": "Dazed",
+      "feed": "https://www.dazeddigital.com/rss",
+      "site": "https://www.dazeddigital.com/rss",
+      "description": "Fashion, music and youth culture",
+      "language": "en",
+      "articles_per_week": 45.9
+    },
+    {
+      "title": "Fashionista",
+      "feed": "https://fashionista.com/feed",
+      "site": "https://fashionista.com",
+      "description": "Fashion news and careers",
+      "language": "en",
+      "articles_per_week": 28.1
+    },
+    {
+      "title": "Permanent Style",
+      "feed": "https://www.permanentstyle.com/feed",
+      "site": "https://www.permanentstyle.com",
+      "description": "Tailoring and well-made menswear",
+      "language": "en",
+      "articles_per_week": 3.9
+    },
+    {
+      "title": "Sneaker News",
+      "feed": "https://sneakernews.com/feed/",
+      "site": "https://sneakernews.com/",
+      "description": "Sneaker releases and news",
+      "language": "en",
+      "articles_per_week": 28.0
+    },
+    {
+      "title": "Die, Workwear!",
+      "feed": "https://dieworkwear.com/feed/",
+      "site": "https://dieworkwear.com",
+      "description": "Thoughtful essays on menswear",
+      "language": "en",
+      "articles_per_week": 0.1
+    },
+    {
+      "title": "Put This On",
+      "feed": "https://putthison.com/feed/",
+      "site": "https://www.putthison.com/",
+      "description": "Classic menswear and thrifting",
+      "language": "en",
+      "articles_per_week": 4.2
+    },
+    {
+      "title": "i-D",
+      "feed": "https://i-d.co/feed/",
+      "site": "https://i-d.co",
+      "description": "Fashion and youth culture",
+      "language": "en",
+      "articles_per_week": 7.0
+    },
+    {
+      "title": "Tom + Lorenzo",
+      "feed": "https://tomandlorenzo.com/feed/",
+      "site": "https://tomandlorenzo.com/",
+      "description": "Red carpet style and TV costumes",
+      "language": "en",
+      "articles_per_week": 34.1
+    },
+    {
+      "title": "Eater",
+      "feed": "https://www.eater.com/rss/index.xml",
+      "site": "https://www.eater.com",
+      "description": "Restaurants and food culture",
+      "language": "en",
+      "articles_per_week": 5.8
+    },
+    {
+      "title": "Bon Appétit",
+      "feed": "https://www.bonappetit.com/feed/rss",
+      "site": "https://www.bonappetit.com",
+      "description": "Recipes, restaurants and cooking tips",
+      "language": "en",
+      "articles_per_week": 18.1
+    },
+    {
+      "title": "Saveur",
+      "feed": "https://www.saveur.com/feed/",
+      "site": "https://www.saveur.com/",
+      "description": "Recipes and stories from world cuisines",
+      "language": "en",
+      "articles_per_week": 5
+    },
+    {
+      "title": "Epicurious",
+      "feed": "https://www.epicurious.com/feed/rss",
+      "site": "https://www.epicurious.com",
+      "description": "Recipes and kitchen advice",
+      "language": "en",
+      "articles_per_week": 11.7
+    },
+    {
+      "title": "TASTE",
+      "feed": "https://tastecooking.com/feed/",
+      "site": "https://tastecooking.com/",
+      "description": "Home cooking and food culture",
+      "language": "en",
+      "articles_per_week": 6.8
+    },
+    {
+      "title": "Civil Eats",
+      "feed": "https://civileats.com/feed/",
+      "site": "https://civileats.com/",
+      "description": "Reporting on the food system",
+      "language": "en",
+      "articles_per_week": 8.7
+    },
+    {
+      "title": "Tasting Table",
+      "feed": "https://www.tastingtable.com/feed/",
+      "site": "https://www.tastingtable.com/",
+      "description": "Food, drink and cooking tips",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "PUNCH",
+      "feed": "https://punchdrink.com/feed/",
+      "site": "https://punchdrink.com/",
+      "description": "Cocktails, wine and spirits",
+      "language": "en",
+      "articles_per_week": 5.0
+    },
+    {
+      "title": "VinePair",
+      "feed": "https://vinepair.com/feed/",
+      "site": "https://vinepair.com/",
+      "description": "Wine, beer and spirits",
+      "language": "en",
+      "articles_per_week": 19.5
+    },
+    {
+      "title": "Sprudge",
+      "feed": "https://sprudge.com/feed",
+      "site": "https://sprudge.com",
+      "description": "Coffee news and culture",
+      "language": "en",
+      "articles_per_week": 12.5
+    },
+    {
+      "title": "The Takeout",
+      "feed": "https://www.thetakeout.com/feed/",
+      "site": "https://www.thetakeout.com/",
+      "description": "Food news and fast food",
+      "language": "en",
+      "articles_per_week": 30.0
+    },
+    {
+      "title": "Food Republic",
+      "feed": "https://www.foodrepublic.com/feed/",
+      "site": "https://www.foodrepublic.com/",
+      "description": "Food news and cooking tips",
+      "language": "en",
+      "articles_per_week": 31.7
+    },
+    {
+      "title": "The Kitchn",
+      "feed": "https://www.thekitchn.com/main.rss",
+      "site": "https://www.thekitchn.com",
+      "description": "Home cooking and kitchen ideas",
+      "language": "en",
+      "articles_per_week": 33.4
+    },
+    {
+      "title": "IGN",
+      "feed": "https://www.ign.com/rss/articles/feed",
+      "site": "https://www.ign.com/articles",
+      "description": "Games, movies and TV",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "Kotaku",
+      "feed": "https://kotaku.com/rss",
+      "site": "https://kotaku.com/",
+      "description": "Gaming news and culture",
+      "language": "en",
+      "articles_per_week": 35.4
+    },
+    {
+      "title": "Polygon",
+      "feed": "https://www.polygon.com/feed/",
+      "site": "https://www.polygon.com",
+      "description": "Games and entertainment",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "PC Gamer",
+      "feed": "https://www.pcgamer.com/rss/",
+      "site": "https://www.pcgamer.com/rss/",
+      "description": "PC game news and reviews",
+      "language": "en",
+      "articles_per_week": 83.5
+    },
+    {
+      "title": "Eurogamer",
+      "feed": "https://www.eurogamer.net/feed",
+      "site": "https://www.eurogamer.net/feed",
+      "description": "Game news, reviews and features",
+      "language": "en",
+      "articles_per_week": 52.5
+    },
+    {
+      "title": "Rock Paper Shotgun",
+      "feed": "https://www.rockpapershotgun.com/feed",
+      "site": "https://www.rockpapershotgun.com/feed",
+      "description": "PC games with personality",
+      "language": "en",
+      "articles_per_week": 42.3
+    },
+    {
+      "title": "Nintendo Life",
+      "feed": "https://www.nintendolife.com/feeds/latest",
+      "site": "https://www.nintendolife.com/feeds/latest",
+      "description": "Nintendo news and reviews",
+      "language": "en",
+      "articles_per_week": 58.9
+    },
+    {
+      "title": "Push Square",
+      "feed": "https://www.pushsquare.com/feeds/latest",
+      "site": "https://www.pushsquare.com/feeds/latest",
+      "description": "PlayStation news and reviews",
+      "language": "en",
+      "articles_per_week": 49.6
+    },
+    {
+      "title": "Pure Xbox",
+      "feed": "https://www.purexbox.com/feeds/latest",
+      "site": "https://www.purexbox.com/feeds/latest",
+      "description": "Xbox news and reviews",
+      "language": "en",
+      "articles_per_week": 42.8
+    },
+    {
+      "title": "The Verge – Games",
+      "feed": "https://www.theverge.com/rss/games/index.xml",
+      "site": "https://www.theverge.com/games",
+      "description": "Gaming news from The Verge",
+      "language": "en",
+      "articles_per_week": 30.2
+    },
+    {
+      "title": "GamesRadar+",
+      "feed": "https://www.gamesradar.com/rss/",
+      "site": "https://www.gamesradar.com/feeds.xml",
+      "description": "Games, movies and TV",
+      "language": "en",
+      "articles_per_week": 127.6
+    },
+    {
+      "title": "Aftermath",
+      "feed": "https://aftermath.site/feed",
+      "site": "https://aftermath.site/",
+      "description": "Independent, writer-owned games site",
+      "language": "en",
+      "articles_per_week": 26.5
+    },
+    {
+      "title": "Indie Games Plus",
+      "feed": "https://indiegamesplus.com/feed",
+      "site": "https://indiegamesplus.com/",
+      "description": "Small and unusual games",
+      "language": "en",
+      "articles_per_week": 3.9
+    },
+    {
+      "title": "PlayStation Blog",
+      "feed": "https://blog.playstation.com/feed/",
+      "site": "https://blog.playstation.com",
+      "description": "Official PlayStation news",
+      "language": "en",
+      "articles_per_week": 24.0
+    },
+    {
+      "title": "Xbox Wire",
+      "feed": "https://news.xbox.com/en-us/feed/",
+      "site": "https://news.xbox.com/en-us/",
+      "description": "Official Xbox news",
+      "language": "en",
+      "articles_per_week": 10.6
+    },
+    {
+      "title": "Game Developer",
+      "feed": "https://www.gamedeveloper.com/rss.xml",
+      "site": "https://www.gamedeveloper.com",
+      "description": "How games are made",
+      "language": "en",
+      "articles_per_week": 13.5
+    },
+    {
+      "title": "GamesIndustry.biz",
+      "feed": "https://www.gamesindustry.biz/feed",
+      "site": "https://www.gamesindustry.biz/feed",
+      "description": "The business of games",
+      "language": "en",
+      "articles_per_week": 26.7
+    },
+    {
+      "title": "Siliconera",
+      "feed": "https://www.siliconera.com/feed/",
+      "site": "https://www.siliconera.com/",
+      "description": "Japanese games and anime",
+      "language": "en",
+      "articles_per_week": 44.8
+    },
+    {
+      "title": "Fine Gardening",
+      "feed": "https://www.finegardening.com/feed",
+      "site": "https://www.finegardening.com/",
+      "description": "Inspiring gardens and plant advice",
+      "language": "en",
+      "articles_per_week": 17.5
+    },
+    {
+      "title": "BBC Gardeners' World Magazine",
+      "feed": "https://www.gardenersworld.com/feed/",
+      "site": "https://www.gardenersworld.com",
+      "description": "Growing advice for every season",
+      "language": "en",
+      "articles_per_week": 11.5
+    },
+    {
+      "title": "Gardenista",
+      "feed": "https://www.gardenista.com/feed/",
+      "site": "https://www.gardenista.com",
+      "description": "Outdoor spaces and garden design",
+      "language": "en",
+      "articles_per_week": 8.2
+    },
+    {
+      "title": "Savvy Gardening",
+      "feed": "https://savvygardening.com/feed/",
+      "site": "https://savvygardening.com/",
+      "description": "Advice from expert gardeners",
+      "language": "en",
+      "articles_per_week": 1.8
+    },
+    {
+      "title": "Gardening Know How",
+      "feed": "https://www.gardeningknowhow.com/feed",
+      "site": "https://www.gardeningknowhow.com/feeds.xml",
+      "description": "Practical answers to garden questions",
+      "language": "en",
+      "articles_per_week": 16.2
+    },
+    {
+      "title": "The English Garden",
+      "feed": "https://www.theenglishgarden.co.uk/feed/",
+      "site": "https://www.theenglishgarden.co.uk",
+      "description": "Beautiful gardens across Britain",
+      "language": "en",
+      "articles_per_week": 6.5
+    },
+    {
+      "title": "House Plant Journal",
+      "feed": "https://www.houseplantjournal.com/feed/",
+      "site": "https://www.houseplantjournal.com",
+      "description": "Caring for houseplants",
+      "language": "en",
+      "articles_per_week": 0.1
+    },
+    {
+      "title": "Modern Farmer",
+      "feed": "https://modernfarmer.com/feed/",
+      "site": "https://modernfarmer.com/",
+      "description": "Small farms, food and growing",
+      "language": "en",
+      "articles_per_week": 4.9
+    },
+    {
+      "title": "GardenRant",
+      "feed": "https://gardenrant.com/feed",
+      "site": "https://gardenrant.com/",
+      "description": "Opinionated garden writing",
+      "language": "en",
+      "articles_per_week": 4
+    },
+    {
+      "title": "Garden Therapy",
+      "feed": "https://gardentherapy.ca/feed/",
+      "site": "https://gardentherapy.ca/",
+      "description": "Garden crafts and natural projects",
+      "language": "en",
+      "articles_per_week": 1.3
+    },
+    {
+      "title": "Grow a Good Life",
+      "feed": "https://growagoodlife.com/feed/",
+      "site": "https://growagoodlife.com/",
+      "description": "Growing and preserving your own food",
+      "language": "en",
+      "articles_per_week": 0.3
+    },
+    {
+      "title": "HistoryExtra",
+      "feed": "https://www.historyextra.com/feed/",
+      "site": "https://www.historyextra.com",
+      "description": "From the makers of BBC History Magazine",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Smithsonian – History",
+      "feed": "https://www.smithsonianmag.com/rss/history/",
+      "site": "https://www.smithsonianmag.com/rss/history/",
+      "description": "History and archaeology stories",
+      "language": "en",
+      "articles_per_week": 3
+    },
+    {
+      "title": "Archaeology Magazine",
+      "feed": "https://www.archaeology.org/feed/",
+      "site": "https://archaeology.org/",
+      "description": "Discoveries from digs worldwide",
+      "language": "en",
+      "articles_per_week": 34.3
+    },
+    {
+      "title": "Medievalists.net",
+      "feed": "https://www.medievalists.net/feed/",
+      "site": "https://www.medievalists.net/",
+      "description": "All about the Middle Ages",
+      "language": "en",
+      "articles_per_week": 20.0
+    },
+    {
+      "title": "Atlas Obscura",
+      "feed": "https://www.atlasobscura.com/feeds/latest",
+      "site": "https://www.atlasobscura.com",
+      "description": "The world's hidden wonders",
+      "language": "en",
+      "articles_per_week": 16.4
+    },
+    {
+      "title": "The Public Domain Review",
+      "feed": "https://publicdomainreview.org/rss.xml",
+      "site": "https://publicdomainreview.org",
+      "description": "Curious old books, art and film",
+      "language": "en",
+      "articles_per_week": 1.7
+    },
+    {
+      "title": "JSTOR Daily",
+      "feed": "https://daily.jstor.org/feed/",
+      "site": "https://daily.jstor.org/",
+      "description": "The scholarship behind the news",
+      "language": "en",
+      "articles_per_week": 5.8
+    },
+    {
+      "title": "A Collection of Unmitigated Pedantry",
+      "feed": "https://acoup.blog/feed/",
+      "site": "https://acoup.blog",
+      "description": "A historian on war and pop culture",
+      "language": "en",
+      "articles_per_week": 1.2
+    },
+    {
+      "title": "Messy Nessy",
+      "feed": "https://www.messynessychic.com/feed/",
+      "site": "https://www.messynessychic.com/",
+      "description": "Forgotten and unusual history",
+      "language": "en",
+      "articles_per_week": 0.5
+    },
+    {
+      "title": "History Is Now Magazine",
+      "feed": "https://www.historyisnowmagazine.com/blog?format=RSS",
+      "site": "https://www.historyisnowmagazine.com/blog/",
+      "description": "Modern history articles",
+      "language": "en",
+      "articles_per_week": 5
+    },
+    {
+      "title": "Library of Congress",
+      "feed": "https://blogs.loc.gov/loc/feed/",
+      "site": "https://blogs.loc.gov/loc",
+      "description": "Stories from the library's collections",
+      "language": "en",
+      "articles_per_week": 2.9
+    },
+    {
+      "title": "History Hit",
+      "feed": "https://www.historyhit.com/feed/",
+      "site": "https://www.historyhit.com",
+      "description": "Stories from every era",
+      "language": "en",
+      "articles_per_week": 0.4
+    },
+    {
+      "title": "Phoronix",
+      "feed": "https://www.phoronix.com/rss.php",
+      "site": "https://www.phoronix.com/",
+      "description": "Linux hardware and performance news",
+      "language": "en",
+      "articles_per_week": 88.6
+    },
+    {
+      "title": "OMG! Ubuntu",
+      "feed": "https://www.omgubuntu.co.uk/feed",
+      "site": "https://www.omgubuntu.co.uk/",
+      "description": "Ubuntu news, apps and tips",
+      "language": "en",
+      "articles_per_week": 9.9
+    },
+    {
+      "title": "It's FOSS",
+      "feed": "https://itsfoss.com/rss/",
+      "site": "https://itsfoss.com/",
+      "description": "Linux news and beginner guides",
+      "language": "en",
+      "articles_per_week": 19.6
+    },
+    {
+      "title": "LWN.net",
+      "feed": "https://lwn.net/headlines/rss",
+      "site": "https://lwn.net",
+      "description": "In-depth Linux and free software news",
+      "language": "en",
+      "articles_per_week": 34.2
+    },
+    {
+      "title": "9to5Linux",
+      "feed": "https://9to5linux.com/feed",
+      "site": "https://9to5linux.com/",
+      "description": "Linux news and releases",
+      "language": "en",
+      "articles_per_week": 21.5
+    },
+    {
+      "title": "GamingOnLinux",
+      "feed": "https://www.gamingonlinux.com/article_rss.php",
+      "site": "https://www.gamingonlinux.com/",
+      "description": "Games on Linux and Steam Deck",
+      "language": "en",
+      "articles_per_week": 35.2
+    },
+    {
+      "title": "Linuxiac",
+      "feed": "https://linuxiac.com/feed/",
+      "site": "https://linuxiac.com",
+      "description": "Linux news and tutorials",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "This Week in GNOME",
+      "feed": "https://thisweek.gnome.org/index.xml",
+      "site": "https://thisweek.gnome.org/",
+      "description": "What's new in GNOME each week",
+      "language": "en",
+      "articles_per_week": 1.0
+    },
+    {
+      "title": "Fedora Magazine",
+      "feed": "https://fedoramagazine.org/feed/",
+      "site": "https://fedoramagazine.org/",
+      "description": "Tips and news for Fedora users",
+      "language": "en",
+      "articles_per_week": 2.9
+    },
+    {
+      "title": "Planet KDE",
+      "feed": "https://planet.kde.org/global/atom.xml",
+      "site": "https://planet.kde.org/",
+      "description": "Blogs by KDE contributors",
+      "language": "en",
+      "articles_per_week": 19
+    },
+    {
+      "title": "Planet GNOME",
+      "feed": "https://planet.gnome.org/rss20.xml",
+      "site": "https://planet.gnome.org/atom.xml",
+      "description": "Blogs by GNOME contributors",
+      "language": "en",
+      "articles_per_week": 11.2
+    },
+    {
+      "title": "DistroWatch",
+      "feed": "https://distrowatch.com/news/dw.xml",
+      "site": "https://distrowatch.com/",
+      "description": "New Linux distribution releases",
+      "language": "en",
+      "articles_per_week": 8.9
+    },
+    {
+      "title": "TecMint",
+      "feed": "https://www.tecmint.com/feed/",
+      "site": "https://www.tecmint.com/",
+      "description": "Linux how-tos and guides",
+      "language": "en",
+      "articles_per_week": 9.5
+    },
+    {
+      "title": "Linux Journal",
+      "feed": "https://www.linuxjournal.com/node/feed",
+      "site": "https://www.linuxjournal.com/",
+      "description": "Linux articles and tutorials",
+      "language": "en",
+      "articles_per_week": 2.9
+    },
+    {
+      "title": "Ubuntu Blog",
+      "feed": "https://ubuntu.com/blog/feed",
+      "site": "https://ubuntu.com//blog/feed",
+      "description": "News from the makers of Ubuntu",
+      "language": "en",
+      "articles_per_week": 4.2
+    },
+    {
+      "title": "Arch Linux News",
+      "feed": "https://archlinux.org/feeds/news/",
+      "site": "https://archlinux.org/news/",
+      "description": "Official Arch announcements",
+      "language": "en",
+      "articles_per_week": 0.4
+    },
+    {
+      "title": "Debian News",
+      "feed": "https://www.debian.org/News/news",
+      "site": "https://www.debian.org/News/",
+      "description": "Official Debian announcements",
+      "language": "en",
+      "articles_per_week": 0.3
+    },
+    {
+      "title": "IndieWire",
+      "feed": "https://www.indiewire.com/feed",
+      "site": "https://www.indiewire.com",
+      "description": "Independent film and TV",
+      "language": "en",
+      "articles_per_week": 42.0
+    },
+    {
+      "title": "/Film",
+      "feed": "https://www.slashfilm.com/feed/",
+      "site": "https://www.slashfilm.com/",
+      "description": "Movie and TV news and reviews",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "RogerEbert.com",
+      "feed": "https://www.rogerebert.com/feed",
+      "site": "https://www.rogerebert.com",
+      "description": "Movie reviews and essays",
+      "language": "en",
+      "articles_per_week": 17.5
+    },
+    {
+      "title": "The Hollywood Reporter – Movies",
+      "feed": "https://www.hollywoodreporter.com/c/movies/feed/",
+      "site": "https://www.hollywoodreporter.com",
+      "description": "Film industry news",
+      "language": "en",
+      "articles_per_week": 29.9
+    },
+    {
+      "title": "Variety – Film",
+      "feed": "https://variety.com/v/film/feed/",
+      "site": "https://variety.com",
+      "description": "Film industry news and reviews",
+      "language": "en",
+      "articles_per_week": 30.7
+    },
+    {
+      "title": "Collider",
+      "feed": "https://collider.com/feed/",
+      "site": "https://collider.com",
+      "description": "Movie and TV news and interviews",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "MUBI Notebook",
+      "feed": "https://mubi.com/notebook/posts.atom",
+      "site": "https://mubi.com/en/notebook",
+      "description": "World cinema and film culture",
+      "language": "en",
+      "articles_per_week": 4.9
+    },
+    {
+      "title": "FirstShowing.net",
+      "feed": "https://www.firstshowing.net/feed/",
+      "site": "https://www.firstshowing.net",
+      "description": "Movie news and trailers",
+      "language": "en",
+      "articles_per_week": 31.2
+    },
+    {
+      "title": "The Film Stage",
+      "feed": "https://thefilmstage.com/feed/",
+      "site": "https://thefilmstage.com",
+      "description": "Independent and international film",
+      "language": "en",
+      "articles_per_week": 41.6
+    },
+    {
+      "title": "Cartoon Brew",
+      "feed": "https://www.cartoonbrew.com/feed",
+      "site": "https://www.cartoonbrew.com",
+      "description": "Animation news",
+      "language": "en",
+      "articles_per_week": 32.5
+    },
+    {
+      "title": "ScreenRant – Movies",
+      "feed": "https://screenrant.com/feed/movie-news/",
+      "site": "https://screenrant.com",
+      "description": "Movie news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "JoBlo",
+      "feed": "https://www.joblo.com/feed/",
+      "site": "https://www.joblo.com/",
+      "description": "Movie news and trailers",
+      "language": "en",
+      "articles_per_week": 57.4
+    },
+    {
+      "title": "ComingSoon.net",
+      "feed": "https://www.comingsoon.net/feed",
+      "site": "https://www.comingsoon.net/",
+      "description": "Trailers and upcoming movies",
+      "language": "en",
+      "articles_per_week": 51.0
+    },
+    {
+      "title": "Pitchfork",
+      "feed": "https://pitchfork.com/feed/feed-news/rss",
+      "site": "https://pitchfork.com",
+      "description": "Music news",
+      "language": "en",
+      "articles_per_week": 17.3
+    },
+    {
+      "title": "Rolling Stone – Music",
+      "feed": "https://www.rollingstone.com/music/feed/",
+      "site": "https://www.rollingstone.com",
+      "description": "Music news and features",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Stereogum",
+      "feed": "https://www.stereogum.com/category/news/feed/",
+      "site": "https://stereogum.com/category/news/",
+      "description": "Indie and alternative music",
+      "language": "en",
+      "articles_per_week": 23.9
+    },
+    {
+      "title": "Billboard",
+      "feed": "https://www.billboard.com/feed/",
+      "site": "https://www.billboard.com",
+      "description": "Music charts and industry news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "NME",
+      "feed": "https://www.nme.com/news/music/feed",
+      "site": "https://www.nme.com/news/music",
+      "description": "Music news",
+      "language": "en",
+      "articles_per_week": 31.6
+    },
+    {
+      "title": "Bandcamp Daily",
+      "feed": "https://daily.bandcamp.com/feed",
+      "site": "https://daily.bandcamp.com",
+      "description": "New independent music",
+      "language": "en",
+      "articles_per_week": 10.0
+    },
+    {
+      "title": "Consequence",
+      "feed": "https://consequence.net/feed/",
+      "site": "https://consequence.net",
+      "description": "Music, film and TV news",
+      "language": "en",
+      "articles_per_week": 29.9
+    },
+    {
+      "title": "BrooklynVegan",
+      "feed": "https://www.brooklynvegan.com/feed/",
+      "site": "https://www.brooklynvegan.com",
+      "description": "Indie, punk and metal",
+      "language": "en",
+      "articles_per_week": 0.6
+    },
+    {
+      "title": "The Quietus",
+      "feed": "https://thequietus.com/feed/",
+      "site": "https://thequietus.com/",
+      "description": "Adventurous music and culture",
+      "language": "en",
+      "articles_per_week": 18.5
+    },
+    {
+      "title": "Louder",
+      "feed": "https://www.loudersound.com/feeds/all",
+      "site": "https://www.loudersound.com/feeds.xml",
+      "description": "Rock and metal news",
+      "language": "en",
+      "articles_per_week": 64.7
+    },
+    {
+      "title": "MusicRadar",
+      "feed": "https://www.musicradar.com/feeds/all",
+      "site": "https://www.musicradar.com/feeds.xml",
+      "description": "News and tips for musicians",
+      "language": "en",
+      "articles_per_week": 57.5
+    },
+    {
+      "title": "Guitar.com",
+      "feed": "https://guitar.com/feed/",
+      "site": "https://guitar.com/",
+      "description": "Guitar news, reviews and lessons",
+      "language": "en",
+      "articles_per_week": 19.5
+    },
+    {
+      "title": "CDM",
+      "feed": "https://cdm.link/feed/",
+      "site": "https://cdm.link/",
+      "description": "Electronic music and technology",
+      "language": "en",
+      "articles_per_week": 12.1
+    },
+    {
+      "title": "Gorilla vs. Bear",
+      "feed": "https://www.gorillavsbear.net/feed/",
+      "site": "https://www.gorillavsbear.net",
+      "description": "New and dreamy indie music",
+      "language": "en",
+      "articles_per_week": 1.1
+    },
+    {
+      "title": "Music Business Worldwide",
+      "feed": "https://www.musicbusinessworldwide.com/feed/",
+      "site": "https://www.musicbusinessworldwide.com",
+      "description": "News from the music industry",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Scary Mommy",
+      "feed": "https://www.scarymommy.com/rss",
+      "site": "https://www.scarymommy.com",
+      "description": "Honest stories about parenting",
+      "language": "en",
+      "articles_per_week": 34.2
+    },
+    {
+      "title": "ParentData",
+      "feed": "https://parentdata.org/feed/",
+      "site": "https://parentdata.org",
+      "description": "Emily Oster on pregnancy and parenting data",
+      "language": "en",
+      "articles_per_week": 2
+    },
+    {
+      "title": "Motherly",
+      "feed": "https://www.mother.ly/feed/",
+      "site": "https://mother.ly",
+      "description": "Support for modern mothers",
+      "language": "en",
+      "articles_per_week": 5.1
+    },
+    {
+      "title": "Today's Parent",
+      "feed": "https://www.todaysparent.com/feed/",
+      "site": "https://www.todaysparent.com",
+      "description": "Parenting advice from Canada",
+      "language": "en",
+      "articles_per_week": 4.9
+    },
+    {
+      "title": "Child Mind Institute",
+      "feed": "https://childmind.org/feed/",
+      "site": "https://childmind.org/",
+      "description": "Children's mental health",
+      "language": "en",
+      "articles_per_week": 2
+    },
+    {
+      "title": "Fatherly",
+      "feed": "https://www.fatherly.com/rss",
+      "site": "https://www.fatherly.com",
+      "description": "Advice and stories for dads",
+      "language": "en",
+      "articles_per_week": 0.4
+    },
+    {
+      "title": "Grown and Flown",
+      "feed": "https://grownandflown.com/feed/",
+      "site": "https://grownandflown.com/",
+      "description": "Parenting teens and young adults",
+      "language": "en",
+      "articles_per_week": 2.4
+    },
+    {
+      "title": "Romper",
+      "feed": "https://www.romper.com/rss",
+      "site": "https://www.romper.com",
+      "description": "Parenting stories and advice",
+      "language": "en",
+      "articles_per_week": 1.3
+    },
+    {
+      "title": "Cup of Jo",
+      "feed": "https://cupofjo.com/feed/",
+      "site": "https://cupofjo.com/",
+      "description": "Style, family and relationships",
+      "language": "en",
+      "articles_per_week": 17.8
+    },
+    {
+      "title": "Busy Toddler",
+      "feed": "https://www.busytoddler.com/feed/",
+      "site": "https://busytoddler.com/",
+      "description": "Easy activities for young kids",
+      "language": "en",
+      "articles_per_week": 0.1
+    },
+    {
+      "title": "Imagination Soup",
+      "feed": "https://imaginationsoup.net/feed/",
+      "site": "https://imaginationsoup.net",
+      "description": "Children's books and learning",
+      "language": "en",
+      "articles_per_week": 0.5
+    },
+    {
+      "title": "Cool Mom Picks",
+      "feed": "https://coolmompicks.com/feed/",
+      "site": "https://coolmompicks.com/",
+      "description": "Good finds for families",
+      "language": "en",
+      "articles_per_week": 20.0
+    },
+    {
+      "title": "MadeForMums",
+      "feed": "https://www.madeformums.com/feed/",
+      "site": "https://www.madeformums.com",
+      "description": "Pregnancy, baby and parenting advice",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Love Meow",
+      "feed": "https://www.lovemeow.com/feeds/feed.rss",
+      "site": "https://www.lovemeow.com/",
+      "description": "Rescue cat stories",
+      "language": "en",
+      "articles_per_week": 3.7
+    },
+    {
+      "title": "Dogster",
+      "feed": "https://www.dogster.com/feed",
+      "site": "https://www.dogster.com/",
+      "description": "Dog care advice",
+      "language": "en",
+      "articles_per_week": 5.0
+    },
+    {
+      "title": "Catster",
+      "feed": "https://www.catster.com/feed",
+      "site": "https://www.catster.com/",
+      "description": "Cat care advice",
+      "language": "en",
+      "articles_per_week": 4.8
+    },
+    {
+      "title": "Whole Dog Journal",
+      "feed": "https://www.whole-dog-journal.com/feed/",
+      "site": "https://www.whole-dog-journal.com/",
+      "description": "Dog care, training and food",
+      "language": "en",
+      "articles_per_week": 5.3
+    },
+    {
+      "title": "Modern Cat",
+      "feed": "https://moderncat.com/feed/",
+      "site": "https://moderncat.com/",
+      "description": "Cat care and cat-friendly living",
+      "language": "en",
+      "articles_per_week": 1.4
+    },
+    {
+      "title": "Patricia McConnell",
+      "feed": "https://www.patriciamcconnell.com/feed",
+      "site": "https://www.patriciamcconnell.com/",
+      "description": "An animal behaviorist on dogs",
+      "language": "en",
+      "articles_per_week": 0.4
+    },
+    {
+      "title": "Bored Panda – Animals",
+      "feed": "https://www.boredpanda.com/animals/feed/",
+      "site": "https://www.boredpanda.com",
+      "description": "Funny and heartwarming animals",
+      "language": "en",
+      "articles_per_week": 12.7
+    },
+    {
+      "title": "DogTime",
+      "feed": "https://dogtime.com/feed",
+      "site": "https://dogtime.com/",
+      "description": "Dog news and care tips",
+      "language": "en",
+      "articles_per_week": 15.1
+    },
+    {
+      "title": "CatTime",
+      "feed": "https://cattime.com/feed",
+      "site": "https://cattime.com/",
+      "description": "Cat news and care tips",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "iHeartDogs",
+      "feed": "https://iheartdogs.com/feed/",
+      "site": "https://iheartdogs.com/",
+      "description": "Dog stories and advice",
+      "language": "en",
+      "articles_per_week": 23.2
+    },
+    {
+      "title": "PetaPixel",
+      "feed": "https://petapixel.com/feed/",
+      "site": "https://petapixel.com/",
+      "description": "Photography news and reviews",
+      "language": "en",
+      "articles_per_week": 60.4
+    },
+    {
+      "title": "DPReview",
+      "feed": "https://www.dpreview.com/feeds/news.xml",
+      "site": "https://www.dpreview.com/",
+      "description": "Camera news and reviews",
+      "language": "en",
+      "articles_per_week": 18
+    },
+    {
+      "title": "Fstoppers",
+      "feed": "https://fstoppers.com/rss.xml",
+      "site": "https://fstoppers.com/",
+      "description": "Photography news and tutorials",
+      "language": "en",
+      "articles_per_week": 62.1
+    },
+    {
+      "title": "Digital Photography School",
+      "feed": "https://feeds.feedburner.com/DigitalPhotographySchool",
+      "site": "https://digital-photography-school.com/",
+      "description": "Photo tips for beginners",
+      "language": "en",
+      "articles_per_week": 1.3
+    },
+    {
+      "title": "Digital Camera World",
+      "feed": "https://www.digitalcameraworld.com/feeds/all",
+      "site": "https://www.digitalcameraworld.com/feeds.xml",
+      "description": "Camera news, reviews and tips",
+      "language": "en",
+      "articles_per_week": 84.4
+    },
+    {
+      "title": "Photography Life",
+      "feed": "https://photographylife.com/feed",
+      "site": "https://photographylife.com/",
+      "description": "Tutorials and lens reviews",
+      "language": "en",
+      "articles_per_week": 3.5
+    },
+    {
+      "title": "The Phoblographer",
+      "feed": "https://www.thephoblographer.com/feed/",
+      "site": "https://www.thephoblographer.com/",
+      "description": "Photography culture and gear",
+      "language": "en",
+      "articles_per_week": 25.8
+    },
+    {
+      "title": "DIY Photography",
+      "feed": "https://www.diyphotography.net/feed/",
+      "site": "https://www.diyphotography.net/",
+      "description": "Hands-on photo projects and tips",
+      "language": "en",
+      "articles_per_week": 19.9
+    },
+    {
+      "title": "500px",
+      "feed": "https://iso.500px.com/feed/",
+      "site": "https://iso.500px.com",
+      "description": "Photography tips and inspiration",
+      "language": "en",
+      "articles_per_week": 1.3
+    },
+    {
+      "title": "35mmc",
+      "feed": "https://www.35mmc.com/feed/",
+      "site": "https://www.35mmc.com/",
+      "description": "Film cameras and photography",
+      "language": "en",
+      "articles_per_week": 16.8
+    },
+    {
+      "title": "A Photo Editor",
+      "feed": "https://aphotoeditor.com/feed/",
+      "site": "https://www.aphotoeditor.com",
+      "description": "Inside professional photography",
+      "language": "en",
+      "articles_per_week": 0.7
+    },
+    {
+      "title": "Light Stalking",
+      "feed": "https://www.lightstalking.com/feed/",
+      "site": "https://www.lightstalking.com/",
+      "description": "Photography tips and community",
+      "language": "en",
+      "articles_per_week": 1.1
+    },
+    {
+      "title": "Canon Rumors",
+      "feed": "https://www.canonrumors.com/feed/",
+      "site": "https://www.canonrumors.com/",
+      "description": "Canon camera news and rumors",
+      "language": "en",
+      "articles_per_week": 7.0
+    },
+    {
+      "title": "Nikon Rumors",
+      "feed": "https://nikonrumors.com/feed/",
+      "site": "https://nikonrumors.com/",
+      "description": "Nikon camera news and rumors",
+      "language": "en",
+      "articles_per_week": 13.8
+    },
+    {
+      "title": "Sony Alpha Rumors",
+      "feed": "https://www.sonyalpharumors.com/feed/",
+      "site": "https://www.sonyalpharumors.com",
+      "description": "Sony camera news and rumors",
+      "language": "en",
+      "articles_per_week": 28.0
+    },
+    {
+      "title": "Fuji Rumors",
+      "feed": "https://www.fujirumors.com/feed/",
+      "site": "https://www.fujirumors.com",
+      "description": "Fujifilm camera news and rumors",
+      "language": "en",
+      "articles_per_week": 18.7
+    },
+    {
+      "title": "Stack Overflow Blog",
+      "feed": "https://stackoverflow.blog/feed/",
+      "site": "https://stackoverflow.blog/",
+      "description": "Essays and news for programmers",
+      "language": "en",
+      "articles_per_week": 9
+    },
+    {
+      "title": "GitHub Blog",
+      "feed": "https://github.blog/feed/",
+      "site": "https://blog.github.com/",
+      "description": "News and engineering from GitHub",
+      "language": "en",
+      "articles_per_week": 7.5
+    },
+    {
+      "title": "DEV Community",
+      "feed": "https://dev.to/feed",
+      "site": "https://dev.to",
+      "description": "Articles by developers, for developers",
+      "language": "en",
+      "articles_per_week": 42.0
+    },
+    {
+      "title": "freeCodeCamp",
+      "feed": "https://www.freecodecamp.org/news/rss/",
+      "site": "https://www.freecodecamp.org/news/",
+      "description": "Free programming tutorials",
+      "language": "en",
+      "articles_per_week": 31.1
+    },
+    {
+      "title": "InfoQ",
+      "feed": "https://feed.infoq.com",
+      "site": "https://www.infoq.com",
+      "description": "Software development news and talks",
+      "language": "en",
+      "articles_per_week": 53.3
+    },
+    {
+      "title": "Martin Fowler",
+      "feed": "https://martinfowler.com/feed.atom",
+      "site": "https://martinfowler.com",
+      "description": "Software design and architecture",
+      "language": "en",
+      "articles_per_week": 1.9
+    },
+    {
+      "title": "Julia Evans",
+      "feed": "https://jvns.ca/atom.xml",
+      "site": "https://jvns.ca",
+      "description": "Friendly explanations of how computers work",
+      "language": "en",
+      "articles_per_week": 0.3
+    },
+    {
+      "title": "The Pragmatic Engineer",
+      "feed": "https://blog.pragmaticengineer.com/rss/",
+      "site": "https://blog.pragmaticengineer.com/",
+      "description": "Inside software engineering",
+      "language": "en",
+      "articles_per_week": 0.9
+    },
+    {
+      "title": "CSS-Tricks",
+      "feed": "https://css-tricks.com/feed/",
+      "site": "https://css-tricks.com",
+      "description": "Web design and front-end tips",
+      "language": "en",
+      "articles_per_week": 4.0
+    },
+    {
+      "title": "Real Python",
+      "feed": "https://realpython.com/atom.xml",
+      "site": "https://realpython.com/",
+      "description": "Python tutorials",
+      "language": "en",
+      "articles_per_week": 21
+    },
+    {
+      "title": "Lobsters",
+      "feed": "https://lobste.rs/rss",
+      "site": "https://lobste.rs/",
+      "description": "Links about computing, picked by its community",
+      "language": "en",
+      "articles_per_week": 91.0
+    },
+    {
+      "title": "The New Stack",
+      "feed": "https://thenewstack.io/feed/",
+      "site": "https://thenewstack.io/",
+      "description": "Cloud and developer tools",
+      "language": "en",
+      "articles_per_week": 28.9
+    },
+    {
+      "title": "Netflix TechBlog",
+      "feed": "https://netflixtechblog.com/feed",
+      "site": "https://netflixtechblog.com?source=rss----2615bd06b42e---4",
+      "description": "How Netflix builds its systems",
+      "language": "en",
+      "articles_per_week": 3.5
+    },
+    {
+      "title": "Engineering at Meta",
+      "feed": "https://engineering.fb.com/feed/",
+      "site": "https://engineering.fb.com/",
+      "description": "How Meta builds its systems",
+      "language": "en",
+      "articles_per_week": 3.2
+    },
+    {
+      "title": "Daniel Stenberg",
+      "feed": "https://daniel.haxx.se/blog/feed/",
+      "site": "https://daniel.haxx.se/blog",
+      "description": "From the creator of curl",
+      "language": "en",
+      "articles_per_week": 1.1
+    },
+    {
+      "title": "Rust Blog",
+      "feed": "https://blog.rust-lang.org/feed.xml",
+      "site": "https://blog.rust-lang.org/",
+      "description": "Official news from the Rust project",
+      "language": "en",
+      "articles_per_week": 0.9
+    },
+    {
+      "title": "The Go Blog",
+      "feed": "https://go.dev/blog/feed.atom",
+      "site": "https://go.dev",
+      "description": "Official news from the Go project",
+      "language": "en",
+      "articles_per_week": 0.7
+    },
+    {
+      "title": "Space.com",
+      "feed": "https://www.space.com/feeds/all",
+      "site": "https://www.space.com/feeds.xml",
+      "description": "Space news and skywatching",
+      "language": "en",
+      "articles_per_week": 60.0
+    },
+    {
+      "title": "NASA",
+      "feed": "https://www.nasa.gov/feed/",
+      "site": "https://www.nasa.gov",
+      "description": "Official news from NASA",
+      "language": "en",
+      "articles_per_week": 23.3
+    },
+    {
+      "title": "Universe Today",
+      "feed": "https://www.universetoday.com/feed/",
+      "site": "https://www.universetoday.com",
+      "description": "Space and astronomy news",
+      "language": "en",
+      "articles_per_week": 34.3
+    },
+    {
+      "title": "NASASpaceflight",
+      "feed": "https://www.nasaspaceflight.com/feed/",
+      "site": "https://www.nasaspaceflight.com/",
+      "description": "Rockets and launches in detail",
+      "language": "en",
+      "articles_per_week": 7.5
+    },
+    {
+      "title": "Astronomy Magazine",
+      "feed": "https://www.astronomy.com/feed/",
+      "site": "https://www.astronomy.com/",
+      "description": "Astronomy news and stargazing",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "EarthSky",
+      "feed": "https://earthsky.org/feed/",
+      "site": "https://earthsky.org",
+      "description": "What to see in the night sky",
+      "language": "en",
+      "articles_per_week": 18.9
+    },
+    {
+      "title": "SpaceNews",
+      "feed": "https://spacenews.com/feed/",
+      "site": "https://spacenews.com/",
+      "description": "Space industry and policy",
+      "language": "en",
+      "articles_per_week": 7.1
+    },
+    {
+      "title": "Spaceflight Now",
+      "feed": "https://spaceflightnow.com/feed/",
+      "site": "https://spaceflightnow.com",
+      "description": "Launch coverage and schedules",
+      "language": "en",
+      "articles_per_week": 8.8
+    },
+    {
+      "title": "Ars Technica – Space",
+      "feed": "https://arstechnica.com/space/feed/",
+      "site": "https://arstechnica.com",
+      "description": "Space news with depth",
+      "language": "en",
+      "articles_per_week": 12.5
+    },
+    {
+      "title": "The Planetary Society",
+      "feed": "https://www.planetary.org/rss/articles",
+      "site": "https://www.planetary.org/",
+      "description": "Exploring worlds, defending Earth",
+      "language": "en",
+      "articles_per_week": 5
+    },
+    {
+      "title": "New Scientist – Space",
+      "feed": "https://www.newscientist.com/subject/space/feed/",
+      "site": "https://www.newscientist.com/subject/space/",
+      "description": "Space and astronomy news",
+      "language": "en",
+      "articles_per_week": 5.2
+    },
+    {
+      "title": "Phys.org – Space",
+      "feed": "https://phys.org/rss-feed/space-news/",
+      "site": "https://phys.org/space-news/",
+      "description": "New space research",
+      "language": "en",
+      "articles_per_week": 39.9
+    },
+    {
+      "title": "Centauri Dreams",
+      "feed": "https://www.centauri-dreams.org/feed/",
+      "site": "https://www.centauri-dreams.org",
+      "description": "The road to the stars",
+      "language": "en",
+      "articles_per_week": 1.3
+    },
+    {
+      "title": "Payload",
+      "feed": "https://payloadspace.com/feed/",
+      "site": "https://payloadspace.com/",
+      "description": "The business of space",
+      "language": "en",
+      "articles_per_week": 12.2
+    },
+    {
+      "title": "AAS Nova",
+      "feed": "https://aasnova.org/feed/",
+      "site": "https://aasnova.org/",
+      "description": "Highlights from astronomy journals",
+      "language": "en",
+      "articles_per_week": 8.5
+    },
+    {
+      "title": "TechCrunch – Startups",
+      "feed": "https://techcrunch.com/category/startups/feed/",
+      "site": "https://techcrunch.com/category/startups/",
+      "description": "Startup news and funding",
+      "language": "en",
+      "articles_per_week": 17.5
+    },
+    {
+      "title": "Hacker News Front Page",
+      "feed": "https://hnrss.org/frontpage",
+      "site": "https://news.ycombinator.com/",
+      "description": "What programmers and founders are reading",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "Crunchbase News",
+      "feed": "https://news.crunchbase.com/feed/",
+      "site": "https://news.crunchbase.com/",
+      "description": "Startup funding, backed by data",
+      "language": "en",
+      "articles_per_week": 7.0
+    },
+    {
+      "title": "Product Hunt",
+      "feed": "https://www.producthunt.com/feed",
+      "site": "https://www.producthunt.com",
+      "description": "New products every day",
+      "language": "en",
+      "articles_per_week": 78.6
+    },
+    {
+      "title": "Lenny's Newsletter",
+      "feed": "https://www.lennysnewsletter.com/feed",
+      "site": "https://www.lennysnewsletter.com",
+      "description": "Product, growth and careers",
+      "language": "en",
+      "articles_per_week": 6.5
+    },
+    {
+      "title": "First Round Review",
+      "feed": "https://review.firstround.com/articles/rss/",
+      "site": "https://review.firstround.com/",
+      "description": "Practical advice from founders",
+      "language": "en",
+      "articles_per_week": 0.5
+    },
+    {
+      "title": "Entrepreneur",
+      "feed": "https://www.entrepreneur.com/latest.rss",
+      "site": "https://www.entrepreneur.com",
+      "description": "Advice for business owners",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Y Combinator Blog",
+      "feed": "https://www.ycombinator.com/blog/rss",
+      "site": "https://www.ycombinator.com/blog/",
+      "description": "News and advice from the accelerator",
+      "language": "en",
+      "articles_per_week": 1.2
+    },
+    {
+      "title": "Sifted",
+      "feed": "https://sifted.eu/feed",
+      "site": "https://sifted.eu/",
+      "description": "Startups in Europe",
+      "language": "en",
+      "articles_per_week": 48.0
+    },
+    {
+      "title": "GeekWire",
+      "feed": "https://www.geekwire.com/feed/",
+      "site": "https://www.geekwire.com/",
+      "description": "Tech and startups from Seattle",
+      "language": "en",
+      "articles_per_week": 24.6
+    },
+    {
+      "title": "EU-Startups",
+      "feed": "https://www.eu-startups.com/feed/",
+      "site": "https://www.eu-startups.com/",
+      "description": "European startup news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Tech.eu",
+      "feed": "https://tech.eu/feed/",
+      "site": "https://tech.eu",
+      "description": "European tech and funding",
+      "language": "en",
+      "articles_per_week": 35.1
+    },
+    {
+      "title": "Tomasz Tunguz",
+      "feed": "https://tomtunguz.com/index.xml",
+      "site": "https://tomtunguz.com/",
+      "description": "A venture capitalist on data and startups",
+      "language": "en",
+      "articles_per_week": 14.0
+    },
+    {
+      "title": "SaaStr",
+      "feed": "https://www.saastr.com/feed/",
+      "site": "https://www.saastr.com",
+      "description": "Building and growing software companies",
+      "language": "en",
+      "articles_per_week": 18.3
+    },
+    {
+      "title": "Steve Blank",
+      "feed": "https://steveblank.com/feed/",
+      "site": "https://steveblank.com",
+      "description": "Lessons from a startup veteran",
+      "language": "en",
+      "articles_per_week": 0.4
+    },
+    {
+      "title": "YourStory",
+      "feed": "https://yourstory.com/feed",
+      "site": "https://yourstory.com/",
+      "description": "Startup stories from India",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "Condé Nast Traveler",
+      "feed": "https://www.cntraveler.com/feed/rss",
+      "site": "https://www.cntraveler.com",
+      "description": "Destinations, hotels and travel tips",
+      "language": "en",
+      "articles_per_week": 38.1
+    },
+    {
+      "title": "Nomadic Matt",
+      "feed": "https://www.nomadicmatt.com/travel-blog/feed/",
+      "site": "https://www.nomadicmatt.com/travel-blog/",
+      "description": "Traveling on a budget",
+      "language": "en",
+      "articles_per_week": 0.2
+    },
+    {
+      "title": "Matador Network",
+      "feed": "https://matadornetwork.com/feed/",
+      "site": "https://matadornetwork.com/",
+      "description": "Travel stories and guides",
+      "language": "en",
+      "articles_per_week": 16.6
+    },
+    {
+      "title": "AFAR",
+      "feed": "https://www.afar.com/index.rss",
+      "site": "https://www.afar.com/",
+      "description": "Thoughtful travel stories and guides",
+      "language": "en",
+      "articles_per_week": 21.8
+    },
+    {
+      "title": "The Points Guy",
+      "feed": "https://thepointsguy.com/feed/",
+      "site": "https://thepointsguy.com/feeds/the-points-guy",
+      "description": "Points, miles and travel deals",
+      "language": "en",
+      "articles_per_week": 56.0
+    },
+    {
+      "title": "Skift",
+      "feed": "https://skift.com/feed/",
+      "site": "https://skift.com",
+      "description": "The business of travel",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "One Mile at a Time",
+      "feed": "https://onemileatatime.com/feed/",
+      "site": "https://onemileatatime.com/",
+      "description": "Flights, hotels and airline news",
+      "language": "en",
+      "articles_per_week": 45.9
+    },
+    {
+      "title": "View from the Wing",
+      "feed": "https://viewfromthewing.com/feed/",
+      "site": "https://viewfromthewing.com/",
+      "description": "Airline and frequent flyer news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Adventure.com",
+      "feed": "https://adventure.com/feed/",
+      "site": "https://adventure.com/",
+      "description": "Responsible and unusual travel",
+      "language": "en",
+      "articles_per_week": 4.1
+    },
+    {
+      "title": "Earth Trekkers",
+      "feed": "https://www.earthtrekkers.com/feed/",
+      "site": "https://www.earthtrekkers.com/",
+      "description": "Detailed itineraries and hiking guides",
+      "language": "en",
+      "articles_per_week": 0.7
+    },
+    {
+      "title": "The Blonde Abroad",
+      "feed": "https://www.theblondeabroad.com/feed/",
+      "site": "https://www.theblondeabroad.com/",
+      "description": "Solo female travel advice",
+      "language": "en",
+      "articles_per_week": 1.1
+    },
+    {
+      "title": "Wild Junket",
+      "feed": "https://wildjunket.com/feed/",
+      "site": "https://www.wildjunket.com",
+      "description": "Travel guides and planning tips",
+      "language": "en",
+      "articles_per_week": 0.5
+    },
+    {
+      "title": "Al Jazeera",
+      "feed": "https://www.aljazeera.com/xml/rss/all.xml",
+      "site": "https://www.aljazeera.com",
+      "description": "World news from a global view",
+      "language": "en",
+      "articles_per_week": 91.0
+    },
+    {
+      "title": "NBC News",
+      "feed": "https://feeds.nbcnews.com/nbcnews/public/news",
+      "site": "https://www.nbcnews.com/",
+      "description": "Top stories in the US",
+      "language": "en",
+      "articles_per_week": 91.0
+    },
+    {
+      "title": "ProPublica",
+      "feed": "https://www.propublica.org/feeds/propublica/main",
+      "site": "https://www.propublica.org/",
+      "description": "Investigative journalism",
+      "language": "en",
+      "articles_per_week": 29.3
+    },
+    {
+      "title": "Deutsche Welle",
+      "feed": "https://rss.dw.com/rdf/rss-en-all",
+      "site": "https://www.dw.com/english/?maca=en-rss-en-all-1573-rdf",
+      "description": "World news from Germany",
+      "language": "en",
+      "articles_per_week": 43.4
+    },
+    {
+      "title": "France 24",
+      "feed": "https://www.france24.com/en/rss",
+      "site": "https://www.france24.com/en/",
+      "description": "World news from France",
+      "language": "en",
+      "articles_per_week": 84.0
+    },
+    {
+      "title": "CBS News",
+      "feed": "https://www.cbsnews.com/latest/rss/main",
+      "site": "https://www.cbsnews.com/",
+      "description": "US and world news",
+      "language": "en",
+      "articles_per_week": 105.0
+    },
+    {
+      "title": "The Washington Post – World",
+      "feed": "https://feeds.washingtonpost.com/rss/world",
+      "site": "https://www.washingtonpost.com",
+      "description": "International reporting",
+      "language": "en",
+      "articles_per_week": 46.4
+    },
+    {
+      "title": "TIME",
+      "feed": "https://time.com/feed/",
+      "site": "https://time.com/",
+      "description": "News and analysis",
+      "language": "en",
+      "articles_per_week": 44.4
+    },
+    {
+      "title": "Sky News",
+      "feed": "https://feeds.skynews.com/feeds/rss/home.xml",
+      "site": "https://news.sky.com/home",
+      "description": "UK and world news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "CBC News",
+      "feed": "https://www.cbc.ca/webfeed/rss/rss-topstories",
+      "site": "https://www.cbc.ca/news/?cmp=rss",
+      "description": "Top stories from Canada",
+      "language": "en",
+      "articles_per_week": 69.1
+    },
+    {
+      "title": "The Independent",
+      "feed": "https://www.independent.co.uk/rss",
+      "site": "https://www.independent.co.uk/rss",
+      "description": "UK and world news",
+      "language": "en",
+      "articles_per_week": 350.0
+    },
+    {
+      "title": "ABC News Australia",
+      "feed": "https://www.abc.net.au/news/feed/51120/rss.xml",
+      "site": "https://www.abc.net.au/news/justin/",
+      "description": "Latest news from Australia",
+      "language": "en",
+      "articles_per_week": 91.0
+    },
+    {
+      "title": "Global Voices",
+      "feed": "https://globalvoices.org/feed/",
+      "site": "https://globalvoices.org",
+      "description": "Stories from local writers worldwide",
+      "language": "en",
+      "articles_per_week": 10.9
+    },
+    {
+      "title": "Vox",
+      "feed": "https://www.vox.com/rss/index.xml",
+      "site": "https://www.vox.com",
+      "description": "The news, explained",
+      "language": "en",
+      "articles_per_week": 34.6
+    },
+    {
+      "title": "The Atlantic",
+      "feed": "https://www.theatlantic.com/feed/all/",
+      "site": "https://www.theatlantic.com/",
+      "description": "Politics, culture and ideas",
+      "language": "en",
+      "articles_per_week": 80.5
+    },
+    {
+      "title": "The Verge",
+      "feed": "https://www.theverge.com/rss/index.xml",
+      "site": "https://www.theverge.com",
+      "description": "Technology and how it shapes life",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Ars Technica",
+      "feed": "https://feeds.arstechnica.com/arstechnica/index",
+      "site": "https://arstechnica.com",
+      "description": "Technology news in depth",
+      "language": "en",
+      "articles_per_week": 40.8
+    },
+    {
+      "title": "WIRED",
+      "feed": "https://www.wired.com/feed/rss",
+      "site": "https://www.wired.com",
+      "description": "Technology, science and culture",
+      "language": "en",
+      "articles_per_week": 63.1
+    },
+    {
+      "title": "TechCrunch",
+      "feed": "https://techcrunch.com/feed/",
+      "site": "https://techcrunch.com/",
+      "description": "Startups and technology news",
+      "language": "en",
+      "articles_per_week": 59.3
+    },
+    {
+      "title": "Engadget",
+      "feed": "https://www.engadget.com/rss.xml",
+      "site": "https://www.engadget.com/",
+      "description": "Gadget news and reviews",
+      "language": "en",
+      "articles_per_week": 54.1
+    },
+    {
+      "title": "MIT Technology Review",
+      "feed": "https://www.technologyreview.com/feed/",
+      "site": "https://www.technologyreview.com",
+      "description": "Emerging technology and its impact",
+      "language": "en",
+      "articles_per_week": 20.5
+    },
+    {
+      "title": "Gizmodo",
+      "feed": "https://gizmodo.com/rss",
+      "site": "https://gizmodo.com/",
+      "description": "Tech, science and science fiction",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "MacRumors",
+      "feed": "https://www.macrumors.com/macrumors.xml",
+      "site": "https://www.macrumors.com",
+      "description": "Apple news and rumors",
+      "language": "en",
+      "articles_per_week": 59.5
+    },
+    {
+      "title": "9to5Google",
+      "feed": "https://9to5google.com/feed/",
+      "site": "https://9to5google.com/",
+      "description": "Google and Android news",
+      "language": "en",
+      "articles_per_week": 50.2
+    },
+    {
+      "title": "404 Media",
+      "feed": "https://www.404media.co/rss/",
+      "site": "https://www.404media.co/",
+      "description": "Independent tech investigations",
+      "language": "en",
+      "articles_per_week": 13.7
+    },
+    {
+      "title": "Tom's Hardware",
+      "feed": "https://www.tomshardware.com/feeds/all",
+      "site": "https://www.tomshardware.com/feeds.xml",
+      "description": "PC hardware news and reviews",
+      "language": "en",
+      "articles_per_week": 163.8
+    },
+    {
+      "title": "9to5Mac",
+      "feed": "https://9to5mac.com/feed/",
+      "site": "https://9to5mac.com/",
+      "description": "Apple news and rumors",
+      "language": "en",
+      "articles_per_week": 120.0
+    },
+    {
+      "title": "Android Authority",
+      "feed": "https://www.androidauthority.com/feed/",
+      "site": "https://www.androidauthority.com/",
+      "description": "Android phones, apps and tips",
+      "language": "en",
+      "articles_per_week": 142.6
+    },
+    {
+      "title": "The Register",
+      "feed": "https://www.theregister.com/headlines.rss",
+      "site": "https://www.theregister.com",
+      "description": "IT news with a sharp tongue",
+      "language": "en",
+      "articles_per_week": 65.1
+    },
+    {
+      "title": "Slashdot",
+      "feed": "https://rss.slashdot.org/Slashdot/slashdotMain",
+      "site": "https://slashdot.org/",
+      "description": "News for nerds, with discussion",
+      "language": "en",
+      "articles_per_week": 40.7
+    },
+    {
+      "title": "IEEE Spectrum",
+      "feed": "https://spectrum.ieee.org/feeds/feed.rss",
+      "site": "https://spectrum.ieee.org/",
+      "description": "Engineering and technology news",
+      "language": "en",
+      "articles_per_week": 9
+    },
+    {
+      "title": "Daring Fireball",
+      "feed": "https://daringfireball.net/feeds/main",
+      "site": "https://daringfireball.net/",
+      "description": "John Gruber on Apple and technology",
+      "language": "en",
+      "articles_per_week": 18.5
+    },
+    {
+      "title": "Rest of World",
+      "feed": "https://restofworld.org/feed/latest/",
+      "site": "https://restofworld.org",
+      "description": "Technology beyond the West",
+      "language": "en",
+      "articles_per_week": 2.6
+    },
+    {
+      "title": "Stratechery",
+      "feed": "https://stratechery.com/feed/",
+      "site": "https://stratechery.com",
+      "description": "Tech strategy and business analysis",
+      "language": "en",
+      "articles_per_week": 6.8
+    },
+    {
+      "title": "Techdirt",
+      "feed": "https://www.techdirt.com/feed/",
+      "site": "https://www.techdirt.com",
+      "description": "Tech policy and digital rights",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Pluralistic",
+      "feed": "https://pluralistic.net/feed/",
+      "site": "https://pluralistic.net",
+      "description": "Cory Doctorow's daily links and essays",
+      "language": "en",
+      "articles_per_week": 5.1
+    },
+    {
+      "title": "Fortune",
+      "feed": "https://fortune.com/feed",
+      "site": "https://fortune.com",
+      "description": "Big companies and the people who run them",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "The Economist – Business",
+      "feed": "https://www.economist.com/business/rss.xml",
+      "site": "https://www.economist.com/business",
+      "description": "Analysis of companies and management",
+      "language": "en",
+      "articles_per_week": 8.4
+    },
+    {
+      "title": "Financial Times – Companies",
+      "feed": "https://www.ft.com/companies?format=rss",
+      "site": "https://www.ft.com/stream/c47f4dfc-6879-4e95-accf-ca8cbe6a1f69",
+      "description": "Company news from around the world",
+      "language": "en",
+      "articles_per_week": 74.5
+    },
+    {
+      "title": "Forbes – Business",
+      "feed": "https://www.forbes.com/business/feed/",
+      "site": "https://www.forbes.com/business/",
+      "description": "Business news and profiles",
+      "language": "en",
+      "articles_per_week": 91.0
+    },
+    {
+      "title": "Business Insider",
+      "feed": "https://www.businessinsider.com/rss",
+      "site": "https://www.businessinsider.com",
+      "description": "Business, tech and career stories",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "Fast Company",
+      "feed": "https://www.fastcompany.com/latest/rss",
+      "site": "https://www.fastcompany.com",
+      "description": "Innovation, work and design",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "CNBC – Business",
+      "feed": "https://www.cnbc.com/id/10001147/device/rss/rss.html",
+      "site": "https://www.cnbc.com/business/",
+      "description": "Business news as it happens",
+      "language": "en",
+      "articles_per_week": 18.0
+    },
+    {
+      "title": "Inc.",
+      "feed": "https://www.inc.com/rss",
+      "site": "https://www.inc.com",
+      "description": "Advice and news for small businesses",
+      "language": "en",
+      "articles_per_week": 140.0
+    },
+    {
+      "title": "The Economic Times",
+      "feed": "https://economictimes.indiatimes.com/rssfeedsdefault.cms",
+      "site": "https://economictimes.indiatimes.com",
+      "description": "Business news from India",
+      "language": "en",
+      "articles_per_week": 6
+    },
+    {
+      "title": "Retail Dive",
+      "feed": "https://www.retaildive.com/feeds/news/",
+      "site": "https://www.retaildive.com/news/",
+      "description": "News from the retail industry",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "CBC News – Business",
+      "feed": "https://www.cbc.ca/webfeed/rss/rss-business",
+      "site": "https://www.cbc.ca/news/business/?cmp=rss",
+      "description": "Canadian business news",
+      "language": "en",
+      "articles_per_week": 20.5
+    },
+    {
+      "title": "MarketWatch",
+      "feed": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "site": "https://www.marketwatch.com/",
+      "description": "Stock market news and personal finance",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Financial Times – Markets",
+      "feed": "https://www.ft.com/markets?format=rss",
+      "site": "https://www.ft.com/stream/c91b1fad-1097-468b-be82-9a8ff717d54c",
+      "description": "Global market news",
+      "language": "en",
+      "articles_per_week": 66.2
+    },
+    {
+      "title": "CNBC – Economy",
+      "feed": "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+      "site": "https://www.cnbc.com/economy/",
+      "description": "Economic news",
+      "language": "en",
+      "articles_per_week": 10.8
+    },
+    {
+      "title": "The Economist – Finance",
+      "feed": "https://www.economist.com/finance-and-economics/rss.xml",
+      "site": "https://www.economist.com/finance-and-economics",
+      "description": "Finance and economics analysis",
+      "language": "en",
+      "articles_per_week": 6.9
+    },
+    {
+      "title": "Kiplinger",
+      "feed": "https://www.kiplinger.com/feed/all",
+      "site": "https://www.kiplinger.com/feed/all",
+      "description": "Personal finance and investing advice",
+      "language": "en",
+      "articles_per_week": 56.0
+    },
+    {
+      "title": "NerdWallet",
+      "feed": "https://www.nerdwallet.com/blog/feed/",
+      "site": "https://www.nerdwallet.com/blog",
+      "description": "Help with everyday money decisions",
+      "language": "en",
+      "articles_per_week": 31.6
+    },
+    {
+      "title": "The Big Picture",
+      "feed": "https://ritholtz.com/feed/",
+      "site": "https://ritholtz.com",
+      "description": "Investing and economics, by Barry Ritholtz",
+      "language": "en",
+      "articles_per_week": 8.5
+    },
+    {
+      "title": "A Wealth of Common Sense",
+      "feed": "https://awealthofcommonsense.com/feed/",
+      "site": "https://awealthofcommonsense.com",
+      "description": "Plain-spoken investing advice",
+      "language": "en",
+      "articles_per_week": 10.1
+    },
+    {
+      "title": "Of Dollars And Data",
+      "feed": "https://ofdollarsanddata.com/feed/",
+      "site": "https://ofdollarsanddata.com",
+      "description": "Money advice backed by data",
+      "language": "en",
+      "articles_per_week": 1.3
+    },
+    {
+      "title": "Seeking Alpha",
+      "feed": "https://seekingalpha.com/feed.xml",
+      "site": "https://seekingalpha.com",
+      "description": "Stock analysis from investors",
+      "language": "en",
+      "articles_per_week": 105.0
+    },
+    {
+      "title": "Marginal Revolution",
+      "feed": "https://marginalrevolution.com/feed",
+      "site": "https://marginalrevolution.com/",
+      "description": "Economists on almost everything",
+      "language": "en",
+      "articles_per_week": 36.6
+    },
+    {
+      "title": "Mr. Money Mustache",
+      "feed": "https://www.mrmoneymustache.com/feed/",
+      "site": "https://www.mrmoneymustache.com",
+      "description": "Spending less and retiring early",
+      "language": "en",
+      "articles_per_week": 0.1
+    },
+    {
+      "title": "Wolf Street",
+      "feed": "https://wolfstreet.com/feed/",
+      "site": "https://wolfstreet.com",
+      "description": "Business, finance and housing data",
+      "language": "en",
+      "articles_per_week": 11.0
+    },
+    {
+      "title": "Naked Capitalism",
+      "feed": "https://www.nakedcapitalism.com/feed",
+      "site": "https://www.nakedcapitalism.com",
+      "description": "Critical views on finance and power",
+      "language": "en",
+      "articles_per_week": 27.0
+    },
+    {
+      "title": "Liberty Street Economics",
+      "feed": "https://libertystreeteconomics.newyorkfed.org/feed/",
+      "site": "https://libertystreeteconomics.newyorkfed.org/",
+      "description": "Research from the New York Fed",
+      "language": "en",
+      "articles_per_week": 2.0
+    },
+    {
+      "title": "Financial Samurai",
+      "feed": "https://www.financialsamurai.com/feed/",
+      "site": "https://www.financialsamurai.com/",
+      "description": "Building wealth and financial freedom",
+      "language": "en",
+      "articles_per_week": 4.0
+    },
+    {
+      "title": "Quanta Magazine",
+      "feed": "https://www.quantamagazine.org/feed/",
+      "site": "https://www.quantamagazine.org",
+      "description": "Math, physics and biology in depth",
+      "language": "en",
+      "articles_per_week": 4.2
+    },
+    {
+      "title": "Scientific American",
+      "feed": "https://www.scientificamerican.com/platform/syndication/rss/",
+      "site": "https://www.scientificamerican.com",
+      "description": "Science news and analysis",
+      "language": "en",
+      "articles_per_week": 58.3
+    },
+    {
+      "title": "New Scientist",
+      "feed": "https://www.newscientist.com/feed/home/",
+      "site": "https://www.newscientist.com/",
+      "description": "Science and technology news",
+      "language": "en",
+      "articles_per_week": 32.3
+    },
+    {
+      "title": "Science News",
+      "feed": "https://www.sciencenews.org/feed",
+      "site": "https://www.sciencenews.org",
+      "description": "The latest from every field of science",
+      "language": "en",
+      "articles_per_week": 10.0
+    },
+    {
+      "title": "Smithsonian – Science",
+      "feed": "https://www.smithsonianmag.com/rss/science-nature/",
+      "site": "https://www.smithsonianmag.com/rss/science-nature/",
+      "description": "Science and nature stories",
+      "language": "en",
+      "articles_per_week": 2
+    },
+    {
+      "title": "Live Science",
+      "feed": "https://www.livescience.com/feeds/all",
+      "site": "https://www.livescience.com/feeds.xml",
+      "description": "Discoveries and answers to curious questions",
+      "language": "en",
+      "articles_per_week": 54.5
+    },
+    {
+      "title": "ScienceAlert",
+      "feed": "https://www.sciencealert.com/feed",
+      "site": "https://www.sciencealert.com/feed",
+      "description": "Daily science news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Popular Science",
+      "feed": "https://www.popsci.com/feed/",
+      "site": "https://www.popsci.com",
+      "description": "Science, tech and DIY",
+      "language": "en",
+      "articles_per_week": 52.8
+    },
+    {
+      "title": "Ars Technica – Science",
+      "feed": "https://arstechnica.com/science/feed/",
+      "site": "https://arstechnica.com",
+      "description": "Science news with depth",
+      "language": "en",
+      "articles_per_week": 11.5
+    },
+    {
+      "title": "ScienceDaily",
+      "feed": "https://www.sciencedaily.com/rss/all.xml",
+      "site": "https://www.sciencedaily.com/news/",
+      "description": "New research, summarized",
+      "language": "en",
+      "articles_per_week": 41.3
+    },
+    {
+      "title": "WIRED – Science",
+      "feed": "https://www.wired.com/feed/category/science/latest/rss",
+      "site": "https://www.wired.com",
+      "description": "Science news from WIRED",
+      "language": "en",
+      "articles_per_week": 10.0
+    },
+    {
+      "title": "Nautilus",
+      "feed": "https://nautil.us/feed/",
+      "site": "https://nautil.us/",
+      "description": "Science told through stories",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Discover Magazine",
+      "feed": "https://www.discovermagazine.com/rss/all",
+      "site": "https://www.discovermagazine.com/rss/all",
+      "description": "Science for everyone",
+      "language": "en",
+      "articles_per_week": 60.0
+    },
+    {
+      "title": "Phys.org",
+      "feed": "https://phys.org/rss-feed/",
+      "site": "https://phys.org/",
+      "description": "Physics, technology and science research",
+      "language": "en",
+      "articles_per_week": 92.9
+    },
+    {
+      "title": "Undark",
+      "feed": "https://undark.org/feed/",
+      "site": "https://undark.org/",
+      "description": "Science and society",
+      "language": "en",
+      "articles_per_week": 1.7
+    },
+    {
+      "title": "Knowable Magazine",
+      "feed": "https://knowablemagazine.org/rss",
+      "site": "https://knowablemagazine.org/",
+      "description": "Research explained in depth",
+      "language": "en",
+      "articles_per_week": 3.1
+    },
+    {
+      "title": "Big Think",
+      "feed": "https://bigthink.com/feed/",
+      "site": "https://bigthink.com//feed/all",
+      "description": "Big ideas from big thinkers",
+      "language": "en",
+      "articles_per_week": 21.8
+    },
+    {
+      "title": "Futurity",
+      "feed": "https://www.futurity.org/feed/",
+      "site": "https://www.futurity.org/",
+      "description": "Research news from universities",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "STAT",
+      "feed": "https://www.statnews.com/feed/",
+      "site": "https://www.statnews.com/",
+      "description": "Medicine, biotech and health policy",
+      "language": "en",
+      "articles_per_week": 58.9
+    },
+    {
+      "title": "KFF Health News",
+      "feed": "https://kffhealthnews.org/feed/",
+      "site": "https://kffhealthnews.org/",
+      "description": "US health care and policy",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Mayo Clinic News Network",
+      "feed": "https://newsnetwork.mayoclinic.org/feed/",
+      "site": "https://newsnetwork.mayoclinic.org/",
+      "description": "Health advice from Mayo Clinic",
+      "language": "en",
+      "articles_per_week": 18.5
+    },
+    {
+      "title": "Women's Health",
+      "feed": "https://www.womenshealthmag.com/rss/all.xml/",
+      "site": "https://www.womenshealthmag.com/",
+      "description": "Fitness, nutrition and wellness",
+      "language": "en",
+      "articles_per_week": 46.6
+    },
+    {
+      "title": "Men's Health",
+      "feed": "https://www.menshealth.com/rss/all.xml/",
+      "site": "https://www.menshealth.com/",
+      "description": "Fitness, nutrition and wellness",
+      "language": "en",
+      "articles_per_week": 44.0
+    },
+    {
+      "title": "Medical Xpress",
+      "feed": "https://medicalxpress.com/rss-feed/",
+      "site": "https://medicalxpress.com/",
+      "description": "Medical research news",
+      "language": "en",
+      "articles_per_week": 94.5
+    },
+    {
+      "title": "Runner's World",
+      "feed": "https://www.runnersworld.com/rss/all.xml/",
+      "site": "https://www.runnersworld.com/",
+      "description": "Running advice, training and gear",
+      "language": "en",
+      "articles_per_week": 21.9
+    },
+    {
+      "title": "ScienceDaily – Health",
+      "feed": "https://www.sciencedaily.com/rss/top/health.xml",
+      "site": "https://www.sciencedaily.com/news/top/health/",
+      "description": "New medical research",
+      "language": "en",
+      "articles_per_week": 28.0
+    },
+    {
+      "title": "The Conversation – Health",
+      "feed": "https://theconversation.com/us/health/articles.atom",
+      "site": "https://theconversation.com",
+      "description": "Health explained by researchers",
+      "language": "en",
+      "articles_per_week": 13.0
+    },
+    {
+      "title": "PsyPost",
+      "feed": "https://www.psypost.org/feed/",
+      "site": "https://www.psypost.org/",
+      "description": "New psychology research",
+      "language": "en",
+      "articles_per_week": 56.0
+    },
+    {
+      "title": "NutritionFacts.org",
+      "feed": "https://nutritionfacts.org/feed/",
+      "site": "https://nutritionfacts.org/",
+      "description": "What the research says about food",
+      "language": "en",
+      "articles_per_week": 2.4
+    },
+    {
+      "title": "Nerd Fitness",
+      "feed": "https://www.nerdfitness.com/blog/feed/",
+      "site": "https://www.nerdfitness.com",
+      "description": "Getting stronger, for beginners",
+      "language": "en",
+      "articles_per_week": 1.2
+    },
+    {
+      "title": "ESPN",
+      "feed": "https://www.espn.com/espn/rss/news",
+      "site": "https://www.espn.com",
+      "description": "Top sports headlines",
+      "language": "en",
+      "articles_per_week": 168.0
+    },
+    {
+      "title": "Sky Sports",
+      "feed": "https://www.skysports.com/rss/12040",
+      "site": "https://www.skysports.com",
+      "description": "UK and world sports news",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "SB Nation",
+      "feed": "https://www.sbnation.com/rss/index.xml",
+      "site": "https://www.sbnation.com",
+      "description": "Sports news by and for fans",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Sports Illustrated",
+      "feed": "https://www.si.com/feed",
+      "site": "https://www.si.com",
+      "description": "US sports news and analysis",
+      "language": "en",
+      "articles_per_week": 294.0
+    },
+    {
+      "title": "Defector",
+      "feed": "https://defector.com/feed",
+      "site": "https://defector.com/",
+      "description": "Independent, writer-owned sports site",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "NBC Sports",
+      "feed": "https://www.nbcsports.com/index.atom",
+      "site": "https://www.nbcsports.com/",
+      "description": "US sports news",
+      "language": "en",
+      "articles_per_week": 14.0
+    },
+    {
+      "title": "ESPNcricinfo",
+      "feed": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",
+      "site": "https://www.cricinfo.com/",
+      "description": "Cricket news",
+      "language": "en",
+      "articles_per_week": 86
+    },
+    {
+      "title": "FourFourTwo",
+      "feed": "https://www.fourfourtwo.com/feeds.xml",
+      "site": "https://www.fourfourtwo.com/feeds.xml",
+      "description": "Soccer news and features",
+      "language": "en",
+      "articles_per_week": 58.3
+    },
+    {
+      "title": "Autosport",
+      "feed": "https://www.autosport.com/rss/feed/all",
+      "site": "https://www.autosport.com/all/news/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-ALL&utm_term=News&utm_content=uk",
+      "description": "Motorsport news",
+      "language": "en",
+      "articles_per_week": 23.3
+    },
+    {
+      "title": "Cyclingnews",
+      "feed": "https://www.cyclingnews.com/feeds.xml",
+      "site": "https://www.cyclingnews.com/feeds.xml",
+      "description": "Road racing news and results",
+      "language": "en",
+      "articles_per_week": 44
+    },
+    {
+      "title": "FanGraphs",
+      "feed": "https://blogs.fangraphs.com/feed/",
+      "site": "https://blogs.fangraphs.com",
+      "description": "Baseball analysis and statistics",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "MLB News",
+      "feed": "https://www.mlb.com/feeds/news/rss.xml",
+      "site": "https://www.mlb.com",
+      "description": "Official baseball news",
+      "language": "en",
+      "articles_per_week": 57.4
+    },
+    {
+      "title": "CBC Sports",
+      "feed": "https://www.cbc.ca/webfeed/rss/rss-sports",
+      "site": "https://www.cbc.ca/sports/?cmp=rss",
+      "description": "Sports news from Canada",
+      "language": "en",
+      "articles_per_week": 59.4
+    },
+    {
+      "title": "Velo",
+      "feed": "https://www.velonews.com/feed/",
+      "site": "https://velo.outsideonline.com/",
+      "description": "Cycling news and gear",
+      "language": "en",
+      "articles_per_week": 28.2
+    },
+    {
+      "title": "Variety",
+      "feed": "https://variety.com/feed/",
+      "site": "https://variety.com",
+      "description": "Film, TV and music industry news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "The Hollywood Reporter",
+      "feed": "https://www.hollywoodreporter.com/feed/",
+      "site": "https://www.hollywoodreporter.com",
+      "description": "Film and television industry news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Deadline",
+      "feed": "https://deadline.com/feed/",
+      "site": "https://deadline.com",
+      "description": "Breaking Hollywood news",
+      "language": "en",
+      "articles_per_week": 42.0
+    },
+    {
+      "title": "Rolling Stone",
+      "feed": "https://www.rollingstone.com/feed/",
+      "site": "https://www.rollingstone.com",
+      "description": "Music, film, TV and politics",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Den of Geek",
+      "feed": "https://www.denofgeek.com/feed/",
+      "site": "https://www.denofgeek.com/",
+      "description": "TV, movies and games for fans",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "TVLine",
+      "feed": "https://tvline.com/feed/",
+      "site": "https://www.tvline.com/",
+      "description": "TV news, reviews and spoilers",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "TheWrap",
+      "feed": "https://www.thewrap.com/feed/",
+      "site": "https://www.thewrap.com/",
+      "description": "Hollywood business news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Vanity Fair",
+      "feed": "https://www.vanityfair.com/feed/rss",
+      "site": "https://www.vanityfair.com",
+      "description": "Culture, celebrity and politics",
+      "language": "en",
+      "articles_per_week": 20
+    },
+    {
+      "title": "Anime News Network",
+      "feed": "https://www.animenewsnetwork.com/news/rss.xml",
+      "site": "https://www.animenewsnetwork.com/news/",
+      "description": "Anime and manga news",
+      "language": "en",
+      "articles_per_week": 85.3
+    },
+    {
+      "title": "BroadwayWorld",
+      "feed": "https://www.broadwayworld.com/rss.cfm",
+      "site": "https://www.broadwayworld.com",
+      "description": "Theater news from Broadway and beyond",
+      "language": "en",
+      "articles_per_week": 91.0
+    },
+    {
+      "title": "E! News",
+      "feed": "https://www.eonline.com/syndication/feeds/rssfeeds/topstories.xml",
+      "site": "https://www.eonline.com/",
+      "description": "Celebrity news and pop culture",
+      "language": "en",
+      "articles_per_week": 105.0
+    },
+    {
+      "title": "TV Fanatic",
+      "feed": "https://www.tvfanatic.com/rss.xml",
+      "site": "https://www.tvfanatic.com/",
+      "description": "TV reviews and episode recaps",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Us Weekly",
+      "feed": "https://www.usmagazine.com/feed/",
+      "site": "https://www.usmagazine.com/",
+      "description": "Celebrity news",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "Politico",
+      "feed": "https://rss.politico.com/politics-news.xml",
+      "site": "https://rss.politico.com/politics-news.xml",
+      "description": "US politics and policy",
+      "language": "en",
+      "articles_per_week": 14.7
+    },
+    {
+      "title": "The Hill",
+      "feed": "https://thehill.com/feed/",
+      "site": "https://thehill.com",
+      "description": "News from the US Congress",
+      "language": "en",
+      "articles_per_week": 293.2
+    },
+    {
+      "title": "National Review",
+      "feed": "https://www.nationalreview.com/feed/",
+      "site": "https://www.nationalreview.com",
+      "description": "Conservative news and opinion",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Mother Jones",
+      "feed": "https://www.motherjones.com/feed/",
+      "site": "https://www.motherjones.com",
+      "description": "Progressive investigative reporting",
+      "language": "en",
+      "articles_per_week": 32.9
+    },
+    {
+      "title": "Reason",
+      "feed": "https://reason.com/feed/",
+      "site": "https://reason.com/",
+      "description": "Libertarian news and opinion",
+      "language": "en",
+      "articles_per_week": 102.1
+    },
+    {
+      "title": "The Dispatch",
+      "feed": "https://thedispatch.com/feed/",
+      "site": "https://thedispatch.com/",
+      "description": "Center-right reporting and analysis",
+      "language": "en",
+      "articles_per_week": 32.3
+    },
+    {
+      "title": "Foreign Policy",
+      "feed": "https://foreignpolicy.com/feed/",
+      "site": "https://foreignpolicy.com",
+      "description": "Global politics and diplomacy",
+      "language": "en",
+      "articles_per_week": 53.6
+    },
+    {
+      "title": "Foreign Affairs",
+      "feed": "https://www.foreignaffairs.com/rss.xml",
+      "site": "https://www.foreignaffairs.com/",
+      "description": "International relations essays",
+      "language": "en",
+      "articles_per_week": 10.0
+    },
+    {
+      "title": "Roll Call",
+      "feed": "https://www.rollcall.com/feed/",
+      "site": "https://rollcall.com",
+      "description": "News from Capitol Hill",
+      "language": "en",
+      "articles_per_week": 44.6
+    },
+    {
+      "title": "SCOTUSblog",
+      "feed": "https://www.scotusblog.com/feed/",
+      "site": "https://www.scotusblog.com/",
+      "description": "The US Supreme Court, explained",
+      "language": "en",
+      "articles_per_week": 30.1
+    },
+    {
+      "title": "Stateline",
+      "feed": "https://stateline.org/feed/",
+      "site": "https://stateline.org/",
+      "description": "State policy across the US",
+      "language": "en",
+      "articles_per_week": 22.0
+    },
+    {
+      "title": "The Nation",
+      "feed": "https://www.thenation.com/feed/?post_type=article",
+      "site": "https://www.thenation.com/article/",
+      "description": "Progressive news and opinion",
+      "language": "en",
+      "articles_per_week": 25.6
+    },
+    {
+      "title": "The American Conservative",
+      "feed": "https://www.theamericanconservative.com/feed/",
+      "site": "https://www.theamericanconservative.com/",
+      "description": "Conservative essays and opinion",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Lifehacker",
+      "feed": "https://lifehacker.com/feed/rss",
+      "site": "https://lifehacker.com/feed/rss",
+      "description": "Tips for doing everything better",
+      "language": "en",
+      "articles_per_week": 56.0
+    },
+    {
+      "title": "The Art of Manliness",
+      "feed": "https://www.artofmanliness.com/feed/",
+      "site": "https://www.artofmanliness.com/",
+      "description": "Skills, habits and self-improvement",
+      "language": "en",
+      "articles_per_week": 6.9
+    },
+    {
+      "title": "Good Housekeeping",
+      "feed": "https://www.goodhousekeeping.com/rss/all.xml/",
+      "site": "https://www.goodhousekeeping.com/",
+      "description": "Home, recipes and tested products",
+      "language": "en",
+      "articles_per_week": 135.8
+    },
+    {
+      "title": "Tiny Buddha",
+      "feed": "https://tinybuddha.com/feed/",
+      "site": "https://tinybuddha.com/",
+      "description": "Simple wisdom for everyday life",
+      "language": "en",
+      "articles_per_week": 4.4
+    },
+    {
+      "title": "Outside",
+      "feed": "https://www.outsideonline.com/feed/",
+      "site": "https://www.outsideonline.com/",
+      "description": "Adventure, fitness and gear",
+      "language": "en",
+      "articles_per_week": 33.3
+    },
+    {
+      "title": "Esquire",
+      "feed": "https://www.esquire.com/rss/all.xml/",
+      "site": "https://www.esquire.com/",
+      "description": "Style, culture and politics",
+      "language": "en",
+      "articles_per_week": 64.9
+    },
+    {
+      "title": "ELLE Decor",
+      "feed": "https://www.elledecor.com/rss/all.xml/",
+      "site": "https://www.elledecor.com/",
+      "description": "Interiors and design ideas",
+      "language": "en",
+      "articles_per_week": 16.2
+    },
+    {
+      "title": "Refinery29",
+      "feed": "https://www.refinery29.com/en-us/feed.xml",
+      "site": "https://www.refinery29.com",
+      "description": "Style, beauty and money",
+      "language": "en",
+      "articles_per_week": 9.2
+    },
+    {
+      "title": "Country Living",
+      "feed": "https://www.countryliving.com/rss/all.xml/",
+      "site": "https://www.countryliving.com/",
+      "description": "Country homes, recipes and crafts",
+      "language": "en",
+      "articles_per_week": 26.1
+    },
+    {
+      "title": "Oprah Daily",
+      "feed": "https://www.oprahdaily.com/rss/all.xml/",
+      "site": "https://www.oprahdaily.com/",
+      "description": "Living well, books and inspiration",
+      "language": "en",
+      "articles_per_week": 15.4
+    },
+    {
+      "title": "Bustle",
+      "feed": "https://www.bustle.com/rss",
+      "site": "https://www.bustle.com",
+      "description": "Culture, style and relationships",
+      "language": "en",
+      "articles_per_week": 50
+    },
+    {
+      "title": "Town & Country",
+      "feed": "https://www.townandcountrymag.com/rss/all.xml/",
+      "site": "https://www.townandcountrymag.com/",
+      "description": "Society, style and travel",
+      "language": "en",
+      "articles_per_week": 168.8
+    },
+    {
+      "title": "The Minimalists",
+      "feed": "https://www.theminimalists.com/feed/",
+      "site": "https://www.theminimalists.com/",
+      "description": "Living with less",
+      "language": "en",
+      "articles_per_week": 4.2
+    },
+    {
+      "title": "Wit & Delight",
+      "feed": "https://witanddelight.com/feed/",
+      "site": "https://witanddelight.com/",
+      "description": "Home, style and personal growth",
+      "language": "en",
+      "articles_per_week": 0.5
+    },
+    {
+      "title": "The Sydney Morning Herald",
+      "feed": "https://www.smh.com.au/rss/feed.xml",
+      "site": "https://www.smh.com.au/",
+      "description": "News from Sydney and around Australia",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "The Hindu",
+      "feed": "https://www.thehindu.com/feeder/default.rss",
+      "site": "https://www.thehindu.com/",
+      "description": "News and analysis from India",
+      "language": "en",
+      "articles_per_week": 210.0
+    },
+    {
+      "title": "The Japan Times",
+      "feed": "https://www.japantimes.co.jp/feed/",
+      "site": "https://www.japantimes.co.jp/",
+      "description": "News from Japan in English",
+      "language": "en",
+      "articles_per_week": 105.0
+    },
+    {
+      "title": "Daily Maverick",
+      "feed": "https://www.dailymaverick.co.za/dmrss/",
+      "site": "https://www.dailymaverick.co.za/",
+      "description": "South African news and investigations",
+      "language": "en",
+      "articles_per_week": 116.6
+    },
+    {
+      "title": "The Journal",
+      "feed": "https://www.thejournal.ie/feed/",
+      "site": "https://www.thejournal.ie/",
+      "description": "News from Ireland",
+      "language": "en",
+      "articles_per_week": 140.0
+    },
+    {
+      "title": "Premium Times",
+      "feed": "https://www.premiumtimesng.com/feed",
+      "site": "https://www.premiumtimesng.com/",
+      "description": "Nigerian news and investigations",
+      "language": "en",
+      "articles_per_week": 56.0
+    },
+    {
+      "title": "Mexico News Daily",
+      "feed": "https://mexiconewsdaily.com/feed/",
+      "site": "https://mexiconewsdaily.com/",
+      "description": "News from Mexico in English",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Hong Kong Free Press",
+      "feed": "https://www.hongkongfp.com/feed/",
+      "site": "https://hongkongfp.com/",
+      "description": "Independent news from Hong Kong",
+      "language": "en",
+      "articles_per_week": 46.6
+    },
+    {
+      "title": "Global News",
+      "feed": "https://globalnews.ca/feed/",
+      "site": "https://globalnews.ca/",
+      "description": "News from across Canada",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "The Express Tribune",
+      "feed": "https://tribune.com.pk/feed/home",
+      "site": "https://tribune.com.pk/",
+      "description": "News from Pakistan",
+      "language": "en",
+      "articles_per_week": 252.0
+    },
+    {
+      "title": "Philstar",
+      "feed": "https://www.philstar.com/rss/headlines",
+      "site": "https://www.philstar.com/",
+      "description": "Headlines from the Philippines",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "The Rio Times",
+      "feed": "https://riotimesonline.com/feed/",
+      "site": "https://riotimesonline.com/",
+      "description": "News from Brazil in English",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "The Moscow Times",
+      "feed": "https://www.themoscowtimes.com/rss/news",
+      "site": "https://www.themoscowtimes.com/",
+      "description": "Independent news about Russia",
+      "language": "en",
+      "articles_per_week": 54.2
+    },
+    {
+      "title": "The Local Spain",
+      "feed": "https://feeds.thelocal.com/rss/es",
+      "site": "https://www.thelocal.es/",
+      "description": "News from Spain in English",
+      "language": "en",
+      "articles_per_week": 23.3
+    },
+    {
+      "title": "The Local Italy",
+      "feed": "https://feeds.thelocal.com/rss/it",
+      "site": "https://www.thelocal.it/",
+      "description": "News from Italy in English",
+      "language": "en",
+      "articles_per_week": 9.0
+    },
+    {
+      "title": "NDTV",
+      "feed": "https://feeds.feedburner.com/ndtvnews-top-stories",
+      "site": "https://www.ndtv.com/",
+      "description": "Top stories from India",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "The Times of India",
+      "feed": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+      "site": "https://timesofindia.indiatimes.com/",
+      "description": "Breaking news from India",
+      "language": "en",
+      "articles_per_week": 168.0
+    },
+    {
+      "title": "India Today",
+      "feed": "https://www.indiatoday.in/rss/home",
+      "site": "https://www.indiatoday.in/",
+      "description": "News from India",
+      "language": "en",
+      "articles_per_week": 469.0
+    },
+    {
+      "title": "Business Standard",
+      "feed": "https://www.business-standard.com/rss/home_page_top_stories.rss",
+      "site": "https://www.business-standard.com/",
+      "description": "Business and markets in India",
+      "language": "en",
+      "articles_per_week": 14.0
+    },
+    {
+      "title": "BusinessLine",
+      "feed": "https://www.thehindubusinessline.com/feeder/default.rss",
+      "site": "https://www.thehindubusinessline.com/",
+      "description": "Indian business and economy",
+      "language": "en",
+      "articles_per_week": 210.0
+    },
+    {
+      "title": "The Age",
+      "feed": "https://www.theage.com.au/rss/feed.xml",
+      "site": "https://www.theage.com.au/",
+      "description": "News from Melbourne, Australia",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "Crikey",
+      "feed": "https://feeds.feedburner.com/com/rCTl",
+      "site": "https://www.crikey.com.au/",
+      "description": "Independent Australian politics and media",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Brisbane Times",
+      "feed": "https://www.brisbanetimes.com.au/rss/feed.xml",
+      "site": "https://www.brisbanetimes.com.au/",
+      "description": "News from Brisbane, Australia",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "The Canberra Times",
+      "feed": "https://www.canberratimes.com.au/rss.xml",
+      "site": "https://www.canberratimes.com.au/",
+      "description": "News from Australia's capital",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "PerthNow",
+      "feed": "https://www.perthnow.com.au/news/feed",
+      "site": "https://www.perthnow.com.au/",
+      "description": "News from Perth, Australia",
+      "language": "en",
+      "articles_per_week": 221.9
+    },
+    {
+      "title": "Independent Australia",
+      "feed": "http://feeds.feedburner.com/IndependentAustralia",
+      "site": "https://independentaustralia.net/",
+      "description": "Progressive views on Australian politics",
+      "language": "en",
+      "articles_per_week": 28.1
+    },
+    {
+      "title": "National Post",
+      "feed": "https://nationalpost.com/feed/",
+      "site": "https://nationalpost.com/",
+      "description": "Canadian news and opinion",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Financial Post",
+      "feed": "https://business.financialpost.com/feed/",
+      "site": "https://financialpost.com/",
+      "description": "Canadian business news",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "The Province",
+      "feed": "https://theprovince.com/feed/",
+      "site": "https://theprovince.com/",
+      "description": "News from Vancouver, Canada",
+      "language": "en",
+      "articles_per_week": 20.6
+    },
+    {
+      "title": "Irish Examiner",
+      "feed": "https://feeds.feedburner.com/ietopstories",
+      "site": "https://www.irishexaminer.com/",
+      "description": "Top stories from Ireland",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "The 42",
+      "feed": "https://www.the42.ie/feed/",
+      "site": "https://www.the42.ie/",
+      "description": "Irish sports news",
+      "language": "en",
+      "articles_per_week": 71.9
+    },
+    {
+      "title": "IrishCentral",
+      "feed": "https://feeds.feedburner.com/IrishCentral",
+      "site": "https://www.irishcentral.com/",
+      "description": "Ireland for the Irish abroad",
+      "language": "en",
+      "articles_per_week": 55.1
+    },
+    {
+      "title": "The Citizen",
+      "feed": "https://citizen.co.za/feed/",
+      "site": "https://www.citizen.co.za/",
+      "description": "News from South Africa",
+      "language": "en",
+      "articles_per_week": 266.0
+    },
+    {
+      "title": "IOL",
+      "feed": "http://rss.iol.io/iol/news",
+      "site": "https://www.iol.co.za/",
+      "description": "South African news",
+      "language": "en",
+      "articles_per_week": 105.0
+    },
+    {
+      "title": "The South African",
+      "feed": "https://www.thesouthafrican.com/feed/",
+      "site": "https://www.thesouthafrican.com/",
+      "description": "News for South Africans everywhere",
+      "language": "en",
+      "articles_per_week": 250.5
+    },
+    {
+      "title": "Moneyweb",
+      "feed": "https://www.moneyweb.co.za/feed/",
+      "site": "https://www.moneyweb.co.za/",
+      "description": "South African business and investing",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "TechCentral",
+      "feed": "https://techcentral.co.za/feed",
+      "site": "https://techcentral.co.za/",
+      "description": "South African technology news",
+      "language": "en",
+      "articles_per_week": 31.9
+    },
+    {
+      "title": "Daily Post",
+      "feed": "https://dailypost.ng/feed",
+      "site": "https://dailypost.ng/",
+      "description": "Breaking news from Nigeria",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "Legit.ng",
+      "feed": "https://www.legit.ng/rss/all.rss",
+      "site": "https://www.legit.ng/",
+      "description": "Nigerian news and entertainment",
+      "language": "en",
+      "articles_per_week": 105.0
+    },
+    {
+      "title": "Nigerian Tribune",
+      "feed": "http://tribuneonlineng.com/feed/",
+      "site": "https://tribuneonlineng.com/",
+      "description": "Nigeria's oldest private newspaper",
+      "language": "en",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "GMA News",
+      "feed": "https://data.gmanews.tv/gno/rss/news/feed.xml",
+      "site": "https://www.gmanetwork.com/news/",
+      "description": "News from the Philippines",
+      "language": "en",
+      "articles_per_week": 56.0
+    },
+    {
+      "title": "BusinessWorld",
+      "feed": "https://www.bworldonline.com/feed/",
+      "site": "https://www.bworldonline.com/",
+      "description": "Business in the Philippines",
+      "language": "en",
+      "articles_per_week": 57.1
+    },
+    {
+      "title": "Interaksyon",
+      "feed": "https://www.interaksyon.com/feed/",
+      "site": "https://interaksyon.philstar.com/",
+      "description": "Philippine news and social media",
+      "language": "en",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Top Gear Philippines",
+      "feed": "https://www.topgear.com.ph/feed/rss1",
+      "site": "https://www.topgear.com.ph/",
+      "description": "Cars and driving in the Philippines",
+      "language": "en",
+      "articles_per_week": 85.3
+    },
+    {
+      "title": "TechPinas",
+      "feed": "http://feeds.feedburner.com/Techpinas",
+      "site": "https://www.techpinas.com/",
+      "description": "Gadgets and tech in the Philippines",
+      "language": "en",
+      "articles_per_week": 3.0
+    },
+    {
+      "title": "The Nation Pakistan",
+      "feed": "https://nation.com.pk/rss/top-stories",
+      "site": "https://www.nation.com.pk/",
+      "description": "Top stories from Pakistan",
+      "language": "en",
+      "articles_per_week": 49.5
+    },
+    {
+      "title": "Euro Weekly News",
+      "feed": "https://www.euroweeklynews.com/feed/",
+      "site": "https://euroweeklynews.com/",
+      "description": "News for English speakers in Spain",
+      "language": "en",
+      "articles_per_week": 117.5
+    },
+    {
+      "title": "El País",
+      "feed": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+      "site": "https://elpais.com/",
+      "description": "Noticias de España y del mundo",
+      "language": "es",
+      "articles_per_week": 476.0
+    },
+    {
+      "title": "elDiario.es",
+      "feed": "https://www.eldiario.es/rss/",
+      "site": "https://www.eldiario.es/",
+      "description": "Periodismo independiente de España",
+      "language": "es",
+      "articles_per_week": 326.5
+    },
+    {
+      "title": "El Confidencial – España",
+      "feed": "https://rss.elconfidencial.com/espana/",
+      "site": "https://www.elconfidencial.com/",
+      "description": "Política y actualidad de España",
+      "language": "es",
+      "articles_per_week": 56.0
+    },
+    {
+      "title": "El Financiero",
+      "feed": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml",
+      "site": "https://www.elfinanciero.com.mx/",
+      "description": "Economía y negocios de México",
+      "language": "es",
+      "articles_per_week": 328.1
+    },
+    {
+      "title": "Reforma",
+      "feed": "https://www.reforma.com/rss/portada.xml",
+      "site": "https://www.reforma.com/",
+      "description": "Noticias de México",
+      "language": "es",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "El HuffPost",
+      "feed": "https://www.huffingtonpost.es/feeds/index.xml",
+      "site": "https://www.huffingtonpost.es/",
+      "description": "Actualidad, política y sociedad",
+      "language": "es",
+      "articles_per_week": 112.0
+    },
+    {
+      "title": "El Informador",
+      "feed": "https://www.informador.mx/rss/ultimas-noticias.xml",
+      "site": "https://www.informador.mx/",
+      "description": "Noticias de Guadalajara y Jalisco",
+      "language": "es",
+      "articles_per_week": 175.0
+    },
+    {
+      "title": "El Norte",
+      "feed": "https://www.elnorte.com/rss/portada.xml",
+      "site": "https://www.elnorte.com/",
+      "description": "Noticias de Monterrey y México",
+      "language": "es",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "El Siglo de Torreón",
+      "feed": "https://www.elsiglodetorreon.com.mx/index.xml",
+      "site": "https://www.elsiglodetorreon.com.mx/",
+      "description": "Noticias de Torreón y La Laguna",
+      "language": "es",
+      "articles_per_week": 49.0
+    },
+    {
+      "title": "24 Horas",
+      "feed": "https://www.24-horas.mx/feed/",
+      "site": "https://www.24-horas.mx/",
+      "description": "Noticias de México",
+      "language": "es",
+      "articles_per_week": 105.0
+    },
+    {
+      "title": "8 Columnas",
+      "feed": "https://8columnas.com.mx/feed/",
+      "site": "https://8columnas.com.mx/",
+      "description": "Noticias de México",
+      "language": "es",
+      "articles_per_week": 42.0
+    },
+    {
+      "title": "Le Monde",
+      "feed": "https://www.lemonde.fr/rss/une.xml",
+      "site": "https://www.lemonde.fr/",
+      "description": "L'actualité en France et dans le monde",
+      "language": "fr",
+      "articles_per_week": 56.0
+    },
+    {
+      "title": "Franceinfo",
+      "feed": "https://www.francetvinfo.fr/titres.rss",
+      "site": "https://www.franceinfo.fr/",
+      "description": "Les titres de l'actualité",
+      "language": "fr",
+      "articles_per_week": 98.0
+    },
+    {
+      "title": "Mediapart",
+      "feed": "https://www.mediapart.fr/articles/feed",
+      "site": "https://www.mediapart.fr/",
+      "description": "Enquêtes et journalisme indépendant",
+      "language": "fr",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Le Nouvel Obs",
+      "feed": "https://www.nouvelobs.com/a-la-une/rss.xml",
+      "site": "https://www.nouvelobs.com/",
+      "description": "Politique, société et culture",
+      "language": "fr",
+      "articles_per_week": 163.5
+    },
+    {
+      "title": "La Presse",
+      "feed": "https://www.lapresse.ca/actualites/rss",
+      "site": "https://www.lapresse.ca/",
+      "description": "L'actualité du Québec et du Canada",
+      "language": "fr",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Ouest-France",
+      "feed": "https://www.ouest-france.fr/rss-en-continu.xml",
+      "site": "https://www.ouest-france.fr/",
+      "description": "L'actualité en continu",
+      "language": "fr",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Le HuffPost",
+      "feed": "https://www.huffingtonpost.fr/feeds/index.xml",
+      "site": "https://www.huffingtonpost.fr/",
+      "description": "Actualité, politique et société",
+      "language": "fr",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "La Dépêche",
+      "feed": "https://www.ladepeche.fr/rss.xml",
+      "site": "https://www.ladepeche.fr/",
+      "description": "L'actualité de Toulouse et d'Occitanie",
+      "language": "fr",
+      "articles_per_week": 350.0
+    },
+    {
+      "title": "tagesschau",
+      "feed": "http://www.tagesschau.de/xml/rss2",
+      "site": "https://www.tagesschau.de/",
+      "description": "Die Nachrichten der ARD",
+      "language": "de",
+      "articles_per_week": 140.0
+    },
+    {
+      "title": "Die Zeit",
+      "feed": "http://newsfeed.zeit.de/index",
+      "site": "https://www.zeit.de/",
+      "description": "Nachrichten, Hintergründe und Debatten",
+      "language": "de",
+      "articles_per_week": 56.0
+    },
+    {
+      "title": "FAZ",
+      "feed": "https://www.faz.net/rss/aktuell/",
+      "site": "https://www.faz.net/",
+      "description": "Politik, Wirtschaft und Kultur",
+      "language": "de",
+      "articles_per_week": 357.8
+    },
+    {
+      "title": "ANSA",
+      "feed": "https://www.ansa.it/sito/ansait_rss.xml",
+      "site": "https://www.ansa.it/",
+      "description": "Le notizie dall'Italia e dal mondo",
+      "language": "it",
+      "articles_per_week": 111.6
+    },
+    {
+      "title": "la Repubblica",
+      "feed": "https://www.repubblica.it/rss/homepage/rss2.0.xml",
+      "site": "https://www.repubblica.it/",
+      "description": "Notizie, politica e cultura",
+      "language": "it",
+      "articles_per_week": 105.0
+    },
+    {
+      "title": "Internazionale",
+      "feed": "https://www.internazionale.it/sitemaps/rss.xml",
+      "site": "https://www.internazionale.it/",
+      "description": "Il meglio dei giornali di tutto il mondo",
+      "language": "it",
+      "articles_per_week": 28.0
+    },
+    {
+      "title": "Adnkronos",
+      "feed": "http://rss.adnkronos.com/RSS_PrimaPagina.xml",
+      "site": "https://www.adnkronos.com/",
+      "description": "Le notizie in prima pagina",
+      "language": "it",
+      "articles_per_week": 42.0
+    },
+    {
+      "title": "Il Mattino",
+      "feed": "https://www.ilmattino.it/?sez=XML&args&p=search&args[box]=Home&limit=20&layout=rss",
+      "site": "https://www.ilmattino.it/",
+      "description": "Notizie da Napoli e dalla Campania",
+      "language": "it",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "Panorama",
+      "feed": "https://www.panorama.it/feeds/feed.rss",
+      "site": "https://www.panorama.it/",
+      "description": "Attualità, politica ed economia",
+      "language": "it",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Milan News",
+      "feed": "https://www.milannews.it/rss/",
+      "site": "https://www.milannews.it/",
+      "description": "Tutte le notizie sul Milan",
+      "language": "it",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "Rzeczpospolita",
+      "feed": "https://www.rp.pl/rss/1019",
+      "site": "https://www.rp.pl/",
+      "description": "Wiadomości, prawo i ekonomia",
+      "language": "pl",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "RMF24",
+      "feed": "https://www.rmf24.pl/feed",
+      "site": "https://www.rmf24.pl/",
+      "description": "Najnowsze wiadomości z Polski i świata",
+      "language": "pl",
+      "articles_per_week": 175.0
+    },
+    {
+      "title": "Newsweek Polska",
+      "feed": "https://www.newsweek.pl/rss.xml",
+      "site": "https://www.newsweek.pl/",
+      "description": "Polityka, społeczeństwo i kultura",
+      "language": "pl",
+      "articles_per_week": 35.0
+    },
+    {
+      "title": "Dziennik.pl",
+      "feed": "http://rss.dziennik.pl/Dziennik-PL/",
+      "site": "https://www.dziennik.pl/",
+      "description": "Wiadomości z Polski i świata",
+      "language": "pl",
+      "articles_per_week": 175.0
+    },
+    {
+      "title": "Gazeta Prawna",
+      "feed": "http://rss.gazetaprawna.pl/GazetaPrawna",
+      "site": "https://www.gazetaprawna.pl/",
+      "description": "Biznes, podatki i prawo",
+      "language": "pl",
+      "articles_per_week": 76.5
+    },
+    {
+      "title": "Wirtualne Media",
+      "feed": "https://www.wirtualnemedia.pl/rss/wirtualnemedia_rss.xml",
+      "site": "https://www.wirtualnemedia.pl/",
+      "description": "Media, reklama i internet",
+      "language": "pl",
+      "articles_per_week": 56.0
+    },
+    {
+      "title": "Folha de S.Paulo",
+      "feed": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
+      "site": "https://www.folha.uol.com.br/",
+      "description": "Notícias do Brasil e do mundo",
+      "language": "pt",
+      "articles_per_week": 350.0
+    },
+    {
+      "title": "UOL",
+      "feed": "http://rss.home.uol.com.br/index.xml",
+      "site": "https://www.uol.com.br/",
+      "description": "Os destaques do dia",
+      "language": "pt",
+      "articles_per_week": 161.0
+    },
+    {
+      "title": "Jornal de Brasília",
+      "feed": "https://jornaldebrasilia.com.br/feed/",
+      "site": "https://jornaldebrasilia.com.br/",
+      "description": "Notícias de Brasília e do Brasil",
+      "language": "pt",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "Медуза",
+      "feed": "https://meduza.io/rss/all",
+      "site": "https://meduza.io/",
+      "description": "Независимые новости о России",
+      "language": "ru",
+      "articles_per_week": 105.0
+    },
+    {
+      "title": "Коммерсантъ",
+      "feed": "https://www.kommersant.ru/RSS/main.xml",
+      "site": "https://www.kommersant.ru/",
+      "description": "Деловые новости",
+      "language": "ru",
+      "articles_per_week": 49.0
+    },
+    {
+      "title": "Газета.Ru",
+      "feed": "https://www.gazeta.ru/export/rss/first.xml",
+      "site": "https://www.gazeta.ru/",
+      "description": "Главные новости дня",
+      "language": "ru",
+      "articles_per_week": 28.0
+    },
+    {
+      "title": "Lenta.ru",
+      "feed": "https://lenta.ru/rss",
+      "site": "https://lenta.ru/",
+      "description": "Новости России и мира",
+      "language": "ru",
+      "articles_per_week": 700.0
+    },
+    {
+      "title": "Українська правда",
+      "feed": "https://www.pravda.com.ua/rss/",
+      "site": "https://www.pravda.com.ua/",
+      "description": "Новини та аналітика з України",
+      "language": "uk",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "ТСН",
+      "feed": "https://tsn.ua/rss/full.rss",
+      "site": "https://tsn.ua/",
+      "description": "Новини України та світу",
+      "language": "uk",
+      "articles_per_week": 665.0
+    },
+    {
+      "title": "Еспресо",
+      "feed": "https://espreso.tv/rss",
+      "site": "https://espreso.tv/",
+      "description": "Український погляд на світ",
+      "language": "uk",
+      "articles_per_week": 140.0
+    },
+    {
+      "title": "Gazeta.ua",
+      "feed": "https://gazeta.ua/rss",
+      "site": "https://gazeta.ua/",
+      "description": "Новини з України і світу",
+      "language": "uk",
+      "articles_per_week": 613.4
+    },
+    {
+      "title": "朝日新聞デジタル",
+      "feed": "http://rss.asahi.com/rss/asahi/newsheadlines.rdf",
+      "site": "https://www.asahi.com/",
+      "description": "国内外の最新ニュース",
+      "language": "ja",
+      "articles_per_week": 140.0
+    },
+    {
+      "title": "BRIDGE",
+      "feed": "http://feeds.feedburner.com/SdJapan",
+      "site": "https://thebridge.jp/",
+      "description": "テクノロジーとスタートアップの話題",
+      "language": "ja",
+      "articles_per_week": 70.0
+    },
+    {
+      "title": "अमर उजाला",
+      "feed": "https://www.amarujala.com/rss/breaking-news.xml",
+      "site": "https://www.amarujala.com/",
+      "description": "ताज़ा और ब्रेकिंग न्यूज़",
+      "language": "hi",
+      "articles_per_week": 42.0
+    },
+    {
+      "title": "दैनिक भास्कर",
+      "feed": "https://www.bhaskar.com/rss-feed/1061/",
+      "site": "https://www.bhaskar.com/",
+      "description": "देश की ताज़ा खबरें",
+      "language": "hi",
+      "articles_per_week": 135.3
+    },
+    {
+      "title": "প্রথম আলো",
+      "feed": "https://www.prothomalo.com/feed/",
+      "site": "https://www.prothomalo.com/",
+      "description": "বাংলাদেশ ও বিশ্বের খবর",
+      "language": "bn",
+      "articles_per_week": 56.0
+    },
+    {
+      "title": "জাগো নিউজ",
+      "feed": "https://www.jagonews24.com/rss/rss.xml",
+      "site": "https://www.jagonews24.com/",
+      "description": "বাংলাদেশের সর্বশেষ খবর",
+      "language": "bn",
+      "articles_per_week": 350.0
+    },
+    {
+      "title": "روزنامہ جنگ",
+      "feed": "https://jang.com.pk/rss/1/1",
+      "site": "https://jang.com.pk/",
+      "description": "پاکستان کی قومی خبریں",
+      "language": "ur",
+      "articles_per_week": 175.0
+    },
+    {
+      "title": "ایکسپریس اردو",
+      "feed": "https://www.express.pk/feed/",
+      "site": "https://www.express.pk/",
+      "description": "پاکستان اور دنیا کی خبریں",
+      "language": "ur",
+      "articles_per_week": 175.0
+    },
+    {
+      "title": "خبرآنلاین",
+      "feed": "https://www.khabaronline.ir/rss",
+      "site": "https://www.khabaronline.ir/",
+      "description": "آخرین اخبار ایران و جهان",
+      "language": "fa",
+      "articles_per_week": 105.0
+    },
+    {
+      "title": "عصر ایران",
+      "feed": "https://www.asriran.com/fa/rss/allnews",
+      "site": "https://www.asriran.com/",
+      "description": "اخبار ایران و جهان",
+      "language": "fa",
+      "articles_per_week": 350.0
+    }
+  ]
+}

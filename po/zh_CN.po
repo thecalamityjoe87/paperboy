@@ -544,13 +544,21 @@ msgstr "你的媒体库是空的"
 msgid "Subscribe to shows and they'll appear here, with new episodes up top."
 msgstr "订阅节目后，它们会显示在这里，新剧集排在最上方。"
 
+#: src/services/podcasts/podcastIndexService.vala
+msgid "The podcast server is getting too many requests right now. Try again in a few minutes."
+msgstr "播客服务器目前收到的请求过多。请过几分钟再试。"
+
+#: src/services/podcasts/podcastIndexService.vala
+msgid "Couldn't load podcasts. Check your connection and try again."
+msgstr "无法加载播客。请检查网络连接，然后重试。"
+
 #. id stays "podcasts" (the routing key) - only title/icon change.
 #: src/managers/media/podcastLibraryManager.vala:488
 #: src/managers/media/podcastLibraryManager.vala:495
 #: src/managers/ui/headerManager.vala:487
 #: src/managers/ui/sidebarManager.vala:430
-msgid "Find Podcasts"
-msgstr "查找播客"
+msgid "Discover Podcasts"
+msgstr "发现播客"
 
 #: src/managers/media/podcastLibraryManager.vala:546
 #, c-format
@@ -1036,7 +1044,7 @@ msgstr "按关键词搜索新闻…"
 msgid "Search podcasts…"
 msgstr "搜索播客…"
 
-#. Same containers and same reasoning as Find Podcasts above.
+#. Same containers and same reasoning as Discover Podcasts above.
 #: src/ui/appWindow.vala:566 src/ui/appWindow.vala:1091
 msgid "Search your library…"
 msgstr "搜索你的媒体库…"
@@ -2020,13 +2028,25 @@ msgstr "搜索网站或主题…"
 msgid "Language of the feeds"
 msgstr "订阅源的语言"
 
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Around the World"
+msgstr "世界各地"
+
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:137
 msgid "Suggestions from Feedly"
 msgstr "来自 Feedly 的推荐"
 
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Feedly isn't answering. These are Paperboy's own suggestions."
+msgstr "Feedly 没有响应。以下是 Paperboy 自己的推荐。"
+
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:226
 msgid "Couldn't Load Feeds"
 msgstr "无法加载订阅源"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Feedly is getting too many requests right now. Try again in a few minutes."
+msgstr "Feedly 目前收到的请求过多。请过几分钟再试。"
 
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:226
 msgid "Check your connection and try again."

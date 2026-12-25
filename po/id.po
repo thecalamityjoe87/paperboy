@@ -544,13 +544,21 @@ msgstr "Pustaka Anda Kosong"
 msgid "Subscribe to shows and they'll appear here, with new episodes up top."
 msgstr "Berlanggananlah ke acara dan acara itu akan muncul di sini, dengan episode baru di bagian atas."
 
+#: src/services/podcasts/podcastIndexService.vala
+msgid "The podcast server is getting too many requests right now. Try again in a few minutes."
+msgstr "Server podcast sedang menerima terlalu banyak permintaan. Coba lagi dalam beberapa menit."
+
+#: src/services/podcasts/podcastIndexService.vala
+msgid "Couldn't load podcasts. Check your connection and try again."
+msgstr "Tidak dapat memuat podcast. Periksa koneksi Anda dan coba lagi."
+
 #. id stays "podcasts" (the routing key) - only title/icon change.
 #: src/managers/media/podcastLibraryManager.vala:488
 #: src/managers/media/podcastLibraryManager.vala:495
 #: src/managers/ui/headerManager.vala:487
 #: src/managers/ui/sidebarManager.vala:430
-msgid "Find Podcasts"
-msgstr "Cari Podcast"
+msgid "Discover Podcasts"
+msgstr "Jelajahi Podcast"
 
 #: src/managers/media/podcastLibraryManager.vala:546
 #, c-format
@@ -1036,7 +1044,7 @@ msgstr "Cari berita berdasarkan kata kunci…"
 msgid "Search podcasts…"
 msgstr "Cari podcast…"
 
-#. Same containers and same reasoning as Find Podcasts above.
+#. Same containers and same reasoning as Discover Podcasts above.
 #: src/ui/appWindow.vala:566 src/ui/appWindow.vala:1091
 msgid "Search your library…"
 msgstr "Cari di pustaka Anda…"
@@ -2020,13 +2028,25 @@ msgstr "Cari situs atau topik…"
 msgid "Language of the feeds"
 msgstr "Bahasa umpan"
 
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Around the World"
+msgstr "Dari Seluruh Dunia"
+
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:137
 msgid "Suggestions from Feedly"
 msgstr "Saran dari Feedly"
 
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Feedly isn't answering. These are Paperboy's own suggestions."
+msgstr "Feedly tidak merespons. Ini adalah saran dari Paperboy sendiri."
+
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:226
 msgid "Couldn't Load Feeds"
 msgstr "Tidak Dapat Memuat Umpan"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala
+msgid "Feedly is getting too many requests right now. Try again in a few minutes."
+msgstr "Feedly sedang menerima terlalu banyak permintaan. Coba lagi dalam beberapa menit."
 
 #: src/ui/dialogs/content/discoverFeedsDialog.vala:226
 msgid "Check your connection and try again."

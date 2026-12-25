@@ -65,6 +65,8 @@ namespace Managers {
         // Whether the current show() call's hero/discovery fetch is still outstanding.
         private bool pending_hero_load = false;
         private bool pending_rows_load = false;
+        // Something couldn't be loaded, so the next visit starts over.
+        private bool load_failed = false;
 
         public PodcastManager(NewsWindow? window, ContentView content_view, Managers.PodcastPlaybackManager playback, PodcastPane? podcast_pane) {
             this.window = window;
@@ -103,6 +105,14 @@ namespace Managers {
             podcast_ctx = FetchContext.begin_new(window);
             // The search entry is cleared on navigation, so every visit starts with no query.
             last_search_query = "";
+
+            if (load_failed) {
+                load_failed = false;
+                cached_hero_shows = null;
+                cached_rows = null;
+                cached_available_categories = null;
+                shown_category_names.clear();
+            }
 
             prepare_containers();
             if (window != null) window.update_content_header_now();
@@ -149,7 +159,32 @@ namespace Managers {
         }
 
         private void maybe_hide_podcast_spinner() {
-            if (!pending_hero_load && !pending_rows_load) hide_podcast_spinner();
+            if (pending_hero_load || pending_rows_load) return;
+            hide_podcast_spinner();
+            bool has_hero = cached_hero_shows != null && cached_hero_shows.size > 0;
+            bool has_rows = false;
+            if (cached_rows != null) foreach (var row in cached_rows) if (row.shows.size > 0) has_rows = true;
+            if (content_view != null && content_view.podcasts_hero_title != null) content_view.podcasts_hero_title.set_visible(has_hero);
+            // A search typed while this was loading owns the page now.
+            if (load_failed && !has_hero && !has_rows && last_search_query.length == 0) show_failed();
+        }
+
+        private void show_failed() {
+            if (content_view == null) return;
+            content_view.hero_container.set_visible(false);
+            content_view.hero_frontpage_separator.set_visible(false);
+
+            var status = new Adw.StatusPage();
+            status.set_icon_name("dialog-warning-symbolic");
+            status.set_description(Paperboy.PodcastIndexService.get_instance().failure_message());
+            status.set_vexpand(true);
+            var retry = new Gtk.Button.with_label(_("Try Again"));
+            retry.add_css_class("pill");
+            retry.add_css_class("suggested-action");
+            retry.set_halign(Gtk.Align.CENTER);
+            retry.clicked.connect(() => { show(); });
+            status.set_child(retry);
+            content_view.category_sections_container.append(status);
         }
 
         // Debounced live PodcastIndex search - replaces the discover view while active.
@@ -208,17 +243,17 @@ namespace Managers {
                 : null;
 
             if (matched_category != null) {
-                service.trending_podcasts(TRENDING_MAX, matched_category, (shows) => {
-                    render_search_results(ctx, this_request, query, shows);
+                service.trending_podcasts(TRENDING_MAX, matched_category, (shows, fresh) => {
+                    render_search_results(ctx, this_request, query, shows, fresh);
                 });
             } else {
-                service.search_podcasts(query, (shows) => {
-                    render_search_results(ctx, this_request, query, shows);
+                service.search_podcasts(query, (shows, fresh) => {
+                    render_search_results(ctx, this_request, query, shows, fresh);
                 });
             }
         }
 
-        private void render_search_results(FetchContext? ctx, int64 request_id, string query, Gee.ArrayList<Paperboy.PodcastShow> shows) {
+        private void render_search_results(FetchContext? ctx, int64 request_id, string query, Gee.ArrayList<Paperboy.PodcastShow> shows, bool fresh) {
             if (request_id != search_request_id) return; // superseded by a newer search or a clear
             if (ctx == null || !ctx.still_owns_view()) return; // user has since left Podcasts entirely
             if (content_view == null || content_view.podcast_search_flow == null) return;
@@ -257,7 +292,9 @@ namespace Managers {
             }
 
             if (content_view.category_subtitle != null) {
-                string label_text = shows.size == 0
+                string label_text = shows.size == 0 && !fresh
+                    ? Paperboy.PodcastIndexService.get_instance().failure_message()
+                    : shows.size == 0
                     ? _("No podcasts found matching \"%s\"").printf(query)
                     : ngettext("Search results: found %d podcast matching \"%s\"", "Search results: found %d podcasts matching \"%s\"", shows.size).printf(shows.size, query);
                 content_view.category_subtitle.set_label(label_text);
@@ -322,7 +359,8 @@ namespace Managers {
         private void load_hero_row() {
             var ctx = podcast_ctx;
             var service = Paperboy.PodcastIndexService.get_instance();
-            service.trending_podcasts(4, null, (shows) => {
+            service.trending_podcasts(4, null, (shows, fresh) => {
+                if (!fresh) load_failed = true;
                 cached_hero_shows = shows;
                 if (ctx == null || !ctx.still_owns_view()) return;
                 render_hero_cards(shows);
@@ -375,7 +413,8 @@ namespace Managers {
         private void load_discovery_rows() {
             var ctx = podcast_ctx;
             var service = Paperboy.PodcastIndexService.get_instance();
-            service.get_categories((available_categories) => {
+            service.get_categories((available_categories, fresh) => {
+                if (!fresh) load_failed = true;
                 cached_available_categories = available_categories;
 
                 var rows = new Gee.ArrayList<CategoryRowCache>();
@@ -388,9 +427,8 @@ namespace Managers {
                     rows.add(row);
                     shown_category_names.add(matched);
                 }
-                cached_rows = rows;
-
                 if (rows.size == 0) {
+                    cached_rows = rows;
                     if (ctx != null && ctx.still_owns_view()) render_show_more_button();
                     pending_rows_load = false;
                     maybe_hide_podcast_spinner();
@@ -399,11 +437,13 @@ namespace Managers {
 
                 int pending = rows.size;
                 foreach (var row in rows) {
-                    service.trending_podcasts(CATEGORY_ROW_MAX, row.name, (shows) => {
+                    service.trending_podcasts(CATEGORY_ROW_MAX, row.name, (shows, row_fresh) => {
+                        if (!row_fresh) load_failed = true;
                         row.shows = shows;
                         pending--;
                         if (pending > 0) return;
 
+                        cached_rows = rows;
                         if (ctx == null || !ctx.still_owns_view()) return;
                         foreach (var r in rows) build_category_row(r.name, r.shows);
                         render_show_more_button();
@@ -441,7 +481,8 @@ namespace Managers {
                 row.shows = new Gee.ArrayList<Paperboy.PodcastShow>();
                 pending_rows.add(row);
 
-                service.trending_podcasts(CATEGORY_ROW_MAX, name, (shows) => {
+                service.trending_podcasts(CATEGORY_ROW_MAX, name, (shows, fresh) => {
+                    if (!fresh) load_failed = true;
                     row.shows = shows;
                     pending--;
                     if (pending > 0) return;
@@ -519,7 +560,8 @@ namespace Managers {
         }
 
         private void build_category_row(string category_name, Gee.ArrayList<Paperboy.PodcastShow> cached_shows) {
-            if (content_view == null) return;
+            // Nothing in it means it couldn't be loaded.
+            if (content_view == null || cached_shows.size == 0) return;
 
             var section = new CategorySection(window, category_name, "podcast:" + category_name.down());
             // Faint divider between category sections, matching Front Page's own rows.

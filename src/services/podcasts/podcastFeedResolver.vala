@@ -35,7 +35,11 @@ using Xml;
 namespace Paperboy {
     public class PodcastFeedResolver : GLib.Object {
         public delegate void ResolveCallback(bool success, Paperboy.PodcastShow? show, string? error_message);
-        public delegate void EpisodesCallback(Gee.ArrayList<Paperboy.PodcastEpisode> episodes);
+        // `fresh` is false when the feed couldn't be reached. The episodes are then
+        // from the last time it could, if any.
+        public delegate void EpisodesCallback(Gee.ArrayList<Paperboy.PodcastEpisode> episodes, bool fresh);
+
+        private AnswerCache saved = new AnswerCache("podcast_feeds");
 
         private static PodcastFeedResolver? instance = null;
         public static PodcastFeedResolver get_instance() {
@@ -73,16 +77,42 @@ namespace Paperboy {
                 try {
                     string? body = fetch(feed_url, session);
                     if (body != null) parse_episodes(body, show_title, show_image_url, episodes);
+                    if (episodes.size > 0) saved.store(feed_url, body);
                 } catch (GLib.Error e) {
                     GLib.warning("PodcastFeedResolver: failed to fetch episodes for %s: %s", feed_url, e.message);
                 }
+                bool fresh = episodes.size > 0;
+                if (!fresh) read_saved(feed_url, show_title, show_image_url, episodes);
 
                 GLib.Idle.add(() => {
-                    callback(episodes);
+                    callback(episodes, fresh);
                     return false;
                 });
                 return null;
             });
+        }
+
+        // The episodes from the last time the feed could be reached.
+        public void saved_episodes(string feed_url, string show_title, string? show_image_url, owned EpisodesCallback callback) {
+            new GLib.Thread<void*>("podcast-episodes-saved", () => {
+                var episodes = new Gee.ArrayList<Paperboy.PodcastEpisode>();
+                read_saved(feed_url, show_title, show_image_url, episodes);
+                GLib.Idle.add(() => {
+                    callback(episodes, false);
+                    return false;
+                });
+                return null;
+            });
+        }
+
+        private void read_saved(string feed_url, string show_title, string? show_image_url, Gee.ArrayList<Paperboy.PodcastEpisode> episodes) {
+            string? body = saved.load(feed_url);
+            if (body == null) return;
+            try {
+                parse_episodes(body, show_title, show_image_url, episodes);
+            } catch (GLib.Error e) {
+                GLib.warning("PodcastFeedResolver: failed to read saved episodes for %s: %s", feed_url, e.message);
+            }
         }
 
         private string? fetch(string url, Soup.Session session) throws GLib.Error {
