@@ -131,7 +131,7 @@ public class PaperboyApp : Adw.Application {
             string url, title, source_name, published, category_id;
             parameter.get("(sssss)", out url, out title, out source_name, out published, out category_id);
             win.present();
-            win.article_manager.open_article_in_app_if_online(url, null, source_name.length > 0 ? source_name : null,
+            win.article_manager.open_article_in_app_if_online(url, source_name.length > 0 ? source_name : null,
                 title, null, published.length > 0 ? published : null, category_id.length > 0 ? category_id : null);
         });
         this.add_action(open_article_action);

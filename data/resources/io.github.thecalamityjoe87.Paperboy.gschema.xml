@@ -114,12 +114,6 @@
       <description>Whether the Front Page shows a "Recommended for you" section based on local reading history and votes</description>
     </key>
 
-    <key name="reader-view-enabled" type="b">
-      <default>true</default>
-      <summary>Reader view enabled</summary>
-      <description>Whether articles open in a distraction-free extracted reader view by default instead of the full webpage</description>
-    </key>
-
     <key name="comments-enabled" type="b">
       <default>true</default>
       <summary>Article comments enabled (experimental)</summary>

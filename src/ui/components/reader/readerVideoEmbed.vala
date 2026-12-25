@@ -87,6 +87,6 @@ public class ReaderVideoEmbed : Gtk.Box {
         }
 
         // Web view, not reader view: an in-house player won't survive the reader extractor.
-        ArticleSheet.show_standalone(parent_window).open(video_url, false);
+        ArticleSheet.show_standalone(parent_window).open(video_url, null, true);
     }
 }

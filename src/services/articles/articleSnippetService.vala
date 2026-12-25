@@ -196,12 +196,30 @@ public class ArticleSnippetService : GLib.Object {
     // place in the service allowed to touch a widget - it exists so callers
     // (ArticleManager, HeroCarousel) don't each need to re-implement the
     // resolve-then-fetch-then-set-snippet glue inline.
+    // Hero snippets already fetched, by article URL ("" for none found). A hero
+    // built again (Back or Forward, a revisit) gets its snippet as it's built,
+    // so it has its full height before the page shows instead of growing by a
+    // line a moment later and pushing everything below it down.
+    private const int SNIPPET_CACHE_SIZE = 500;
+    private static LruCache<string, string>? known_snippets = null;
+
+    private static LruCache<string, string> snippets() {
+        if (known_snippets == null) known_snippets = new LruCache<string, string>(SNIPPET_CACHE_SIZE);
+        return known_snippets;
+    }
+
     public static void attach_hero_snippet(HeroCard card, string url, string? source_name, Gee.ArrayList<ArticleItem>? article_buffer) {
+        string? known = snippets().get(url);
+        if (known != null && card.is_live()) {
+            card.set_snippet(known);
+            return;
+        }
         NewsSource article_src;
         bool source_mapped;
         string? published;
         ArticleSourceResolver.resolve(source_name, url, article_buffer ?? new Gee.ArrayList<ArticleItem>(), out article_src, out source_mapped, out published);
         fetch_snippet_async(url, (preview) => {
+            snippets().set(url, preview.snippet ?? "");
             if (card == null) return;
             card.set_snippet(preview.snippet);
         }, article_src, source_name, article_buffer);

@@ -1,3 +1,20 @@
+# v0.16.2b - In-App Navigation: Back and Forward, and One Article After Another
+
+- Back and Forward buttons beside the sidebar button take you to the pages you were on before, like in a web browser, and to the same spot you left on each one, showing the same articles without loading the page again. Alt+Left and Alt+Right, and your mouse's back and forward buttons, do the same. Going to a page from the sidebar still starts it at the top
+- Swipe with two fingers on a touchpad, or in from the edge of a touchscreen, to go Back and Forward: the page slides off to uncover the one before, or the next one slides in over it, following your fingers. Swiping over a row that scrolls sideways still scrolls the row
+- A page you go back or forward to comes back just as you left it: its cards don't fade in again, its pictures are there from the start, the loading spinner doesn't flash, and nothing moves once it's showing. You can scroll it the moment it appears. This works the same on every page, the Daily Brief, Podcasts, Your Library and Magazines included
+- Only the pages near the one you're on are kept ready to come back instantly, so going back and forth a lot doesn't keep using more memory
+- Switching pages from the sidebar no longer flashes the page you're leaving half changed
+- The bounce at the top and bottom of a page, in the reader, and at the ends of sideways rows now follows your fingers when you pull past the edge with a touchpad and springs back smoothly, and a fast scroll carries a little past the edge in proportion to its speed. Pages no longer bounce when you switch between them
+- "Previous Article" and "Next Article" buttons at the top of the reader take you through the articles on the page you opened it from, without going back to the page. Alt+Left and Alt+Right do the same, and so do your mouse's back and forward buttons, and the Left and Right arrow keys while you're reading
+- When you close the reader after moving through articles, the page is scrolled to the last one you read
+- The reader now always shows the article's text first. If it can't, it shows the article's webpage instead, so there's no reader view switch anymore, and "Open articles in reader view" is gone from Preferences
+- Links on an article's webpage now open in your web browser
+- Reader view now works for BBC News stories with a video, and for articles from Foreign Affairs, Fortune and Good e-Reader
+- Articles split up by pictures, as on WIRED, Engadget and GQ, now show in full in reader view instead of stopping at the first picture, and a story's "Published" line no longer shows up as its first paragraph
+- The podcast icon on a feed's Podcast button now matches the button's text once you're subscribed, instead of turning white and hard to see
+- The check mark at the bottom of the Daily Brief no longer sometimes shows up as a missing icon
+
 # v0.16.1b - Set Up the Daily Brief and Notifications When You First Start
 
 - The welcome screens now include the Daily Brief: turn it on or off, pick when it's ready each day, and choose whether it shows the weather, markets, sports, and podcasts

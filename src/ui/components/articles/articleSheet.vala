@@ -28,10 +28,16 @@ public class ArticleSheet : GLib.Object {
     private Gtk.Box content_box;
     private Gtk.Button? close_btn;
     private Gtk.Button? options_btn;
-    private Gtk.Button? back_btn;
-    private Gtk.Button? forward_btn;
+    private Gtk.Button? previous_btn;
+    private Gtk.Button? next_btn;
+    private Gtk.Box? article_pager;
     private Gtk.Button? refresh_btn;
-    private Gtk.ToggleButton? reader_toggle_btn;
+    // Popups and videos: one web page, no articles to step through.
+    private bool standalone = false;
+    // True while the live page is showing because reader view couldn't read the article.
+    private bool showing_web = false;
+    // Set once Previous or Next is used, so closing leaves the page at the last article read.
+    private bool stepped = false;
     private Gtk.Stack? view_stack;
     private ReaderView? reader_view;
     private string? reader_loaded_url = null;
@@ -103,40 +109,33 @@ public class ArticleSheet : GLib.Object {
         header.set_hexpand(true);
         header.add_css_class("sheet-header");
 
-        back_btn = new Gtk.Button.from_icon_name("go-previous-symbolic");
-        back_btn.add_css_class("flat");
-        back_btn.set_tooltip_text(_("Back"));
-        back_btn.set_can_focus(false);
-        back_btn.clicked.connect(() => { if (!is_destroyed && webview != null) webview.go_back(); });
+        // Labeled, not arrows, so they read as moving between articles and
+        // never as the window's own Back and Forward.
+        previous_btn = new Gtk.Button.with_label(_("Previous Article"));
+        previous_btn.set_can_focus(false);
+        previous_btn.set_sensitive(false);
+        previous_btn.clicked.connect(() => { step_article(-1); });
 
-        forward_btn = new Gtk.Button.from_icon_name("go-next-symbolic");
-        forward_btn.add_css_class("flat");
-        forward_btn.set_tooltip_text(_("Forward"));
-        forward_btn.set_can_focus(false);
-        forward_btn.clicked.connect(() => { if (!is_destroyed && webview != null) webview.go_forward(); });
+        next_btn = new Gtk.Button.with_label(_("Next Article"));
+        next_btn.set_can_focus(false);
+        next_btn.set_sensitive(false);
+        next_btn.clicked.connect(() => { step_article(1); });
+
+        article_pager = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
+        article_pager.add_css_class("linked");
+        article_pager.append(previous_btn);
+        article_pager.append(next_btn);
 
         refresh_btn = new Gtk.Button.from_icon_name("view-refresh-symbolic");
         refresh_btn.add_css_class("flat");
         refresh_btn.set_tooltip_text(_("Reload article"));
         refresh_btn.clicked.connect(() => {
-            if (!is_destroyed && webview != null) webview.reload();
-        });
-
-        reader_toggle_btn = new Gtk.ToggleButton();
-        // "view-reader-symbolic" doesn't exist in Adwaita (only in some
-        // third-party themes like elementary's), so it rendered as the
-        // missing-icon glyph - "view-paged-symbolic" is a real Adwaita icon
-        // and reads reasonably as a reading/document view toggle.
-        reader_toggle_btn.set_icon_name("view-paged-symbolic");
-        reader_toggle_btn.add_css_class("flat");
-        reader_toggle_btn.set_tooltip_text(_("Reader view"));
-        reader_toggle_btn.set_can_focus(false);
-        reader_toggle_btn.toggled.connect(() => {
             if (is_destroyed) return;
-            if (reader_toggle_btn.get_active()) {
-                show_reader_view();
+            if (showing_web) {
+                if (webview != null) webview.reload();
             } else {
-                show_web_view();
+                reader_loaded_url = null;
+                show_reader_view();
             }
         });
 
@@ -170,11 +169,9 @@ public class ArticleSheet : GLib.Object {
             if (notes_toggle_btn.get_active()) load_notes();
         });
 
-        header.append(back_btn);
-        header.append(forward_btn);
+        header.append(article_pager);
         header.append(refresh_btn);
         header.append(spacer);
-        header.append(reader_toggle_btn);
         header.append(reader_view.get_settings_button());
         header.append(notes_toggle_btn);
         header.append(options_btn);
@@ -471,6 +468,7 @@ public class ArticleSheet : GLib.Object {
             // the lifetime of this long-lived, reused ArticleSheet.
             setup_webview();
             if (reader_view != null) reader_view.reset();
+            reveal_last_read();
             closed();
         });
     }
@@ -486,6 +484,8 @@ public class ArticleSheet : GLib.Object {
     // destroy() - staying connected kept every closed sheet alive.
     public static ArticleSheet show_standalone(NewsWindow parent_window) {
         var sheet = new ArticleSheet(parent_window);
+        sheet.standalone = true;
+        sheet.article_pager.set_visible(false);
         parent_window.root_overlay.add_overlay(sheet.get_widget());
         ulong closed_handler = 0;
         closed_handler = sheet.closed.connect(() => {
@@ -496,9 +496,55 @@ public class ArticleSheet : GLib.Object {
         return sheet;
     }
 
+    // Previous and Next go through the cards on the page the article was opened
+    // from; both are off when it came from elsewhere (a notification, a note).
     private void update_nav_buttons() {
-        if (back_btn != null) back_btn.set_sensitive(webview != null ? webview.can_go_back() : false);
-        if (forward_btn != null) forward_btn.set_sensitive(webview != null ? webview.can_go_forward() : false);
+        if (previous_btn == null || next_btn == null) return;
+        var manager = parent_window != null ? parent_window.article_manager : null;
+        bool can_step = !standalone && current_url != null && manager != null;
+        previous_btn.set_sensitive(can_step && manager.has_adjacent_article(current_url, -1));
+        next_btn.set_sensitive(can_step && manager.has_adjacent_article(current_url, 1));
+    }
+
+    public void step_article(int direction) {
+        if (is_destroyed || standalone || current_url == null || parent_window == null || parent_window.article_manager == null) return;
+        if (parent_window.article_manager.open_adjacent_article(current_url, direction)) stepped = true;
+    }
+
+    // After stepping through articles, leaves the page showing the last one read.
+    private void reveal_last_read() {
+        if (!stepped || current_url == null || parent_window == null || parent_window.article_manager == null) return;
+        stepped = false;
+        parent_window.article_manager.reveal_card(current_url);
+    }
+
+    // The main sheet only: Previous and Next follow the page as cards come and
+    // go, and get keyboard shortcuts.
+    public void enable_article_navigation() {
+        if (parent_window == null || parent_window.article_manager == null) return;
+        parent_window.article_manager.page_articles_changed.connect(() => {
+            if (!is_destroyed && is_open()) update_nav_buttons();
+        });
+        var keys = new Gtk.EventControllerKey();
+        keys.set_propagation_phase(Gtk.PropagationPhase.CAPTURE);
+        keys.key_pressed.connect((keyval, keycode, state) => { return handle_navigation_key(keyval, state); });
+        ((Gtk.Widget) parent_window).add_controller(keys);
+    }
+
+    // Alt+Left/Right always; plain Left/Right only in reader view, since a web
+    // page or a text box may use the arrow keys itself.
+    private bool handle_navigation_key(uint keyval, Gdk.ModifierType state) {
+        if (is_destroyed || standalone || !is_open() || parent_window.get_visible_dialog() != null) return false;
+        int direction = keyval == Gdk.Key.Left ? -1 : (keyval == Gdk.Key.Right ? 1 : 0);
+        if (direction == 0) return false;
+        if ((state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK | Gdk.ModifierType.SUPER_MASK)) != 0) return false;
+        if ((state & Gdk.ModifierType.ALT_MASK) == 0) {
+            if (showing_web) return false;
+            var focus = parent_window.get_focus();
+            if (focus is Gtk.Editable || (focus is Gtk.TextView && ((Gtk.TextView) focus).get_editable())) return false;
+        }
+        step_article(direction);
+        return true;
     }
 
     // The comments FAB is a plain overlay child of view_overlay, drawn on
@@ -590,78 +636,89 @@ public class ArticleSheet : GLib.Object {
         webview.set_hexpand(true);
         webview.set_vexpand(true);
 
-        // Popup/new window handling
+        // The sheet is for reading, not browsing: popups and clicked links
+        // (in any frame, any button) open in the default browser.
         webview.create.connect((view, nav) => {
-            if (is_destroyed) return null;
-            var new_sheet = show_standalone(parent_window);
-            return new_sheet.webview;
+            string? uri = nav.get_request()?.get_uri();
+            if (!is_destroyed && UrlUtils.is_http_url(uri)) BrowserUtils.open_url_in_browser(uri);
+            return null;
         });
 
-        // Load state changes update navigation and refresh buttons
         webview.load_changed.connect((_) => {
             if (is_destroyed) return;
-                update_nav_buttons();
-                if (refresh_btn != null && webview != null) {
-                    refresh_btn.set_sensitive(!webview.is_loading);
-                }
+            if (refresh_btn != null && webview != null && showing_web) refresh_btn.set_sensitive(!webview.is_loading);
         });
 
-        // Link-click interception
         webview.decide_policy.connect((decision, decision_type) => {
             if (is_destroyed) return false;
-            if (decision_type != WebKit.PolicyDecisionType.NAVIGATION_ACTION) return false;
+            if (decision_type != WebKit.PolicyDecisionType.NAVIGATION_ACTION && decision_type != WebKit.PolicyDecisionType.NEW_WINDOW_ACTION) return false;
 
             var nav_decision = (WebKit.NavigationPolicyDecision)decision;
             var nav_action = nav_decision.get_navigation_action();
             if (nav_action == null || nav_action.get_navigation_type() != WebKit.NavigationType.LINK_CLICKED) return false;
 
-            bool wants_new_sheet = false;
-            uint btn = nav_action.get_mouse_button();
-            if (btn == 2) wants_new_sheet = true;
-            var mods = nav_action.get_modifiers();
-            if ((mods & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.META_MASK)) != 0) wants_new_sheet = true;
+            string? uri = nav_action.get_request()?.get_uri();
+            if (uri == null) return false;
+            // A jump within the page it's on (#section) stays.
+            string? page_uri = webview != null ? webview.get_uri() : null;
+            if (decision_type == WebKit.PolicyDecisionType.NAVIGATION_ACTION && page_uri != null && without_fragment(uri) == without_fragment(page_uri)) return false;
 
-            if (!wants_new_sheet) return false;
-
-            string? uri = null;
-            uri = nav_action.get_request()?.get_uri();
-
-            if (uri != null) {
-                show_standalone(parent_window).open(uri);
-                nav_decision.ignore();
-                return true;
-            }
-
-            return false;
+            if (UrlUtils.is_http_url(uri)) BrowserUtils.open_url_in_browser(uri);
+            nav_decision.ignore();
+            return true;
         });
 
         view_stack.add_named(webview, "web");
-        if (view_stack.get_visible_child_name() == null || !(reader_toggle_btn != null && reader_toggle_btn.get_active())) {
-            view_stack.set_visible_child_name("web");
-        }
+        if (showing_web) view_stack.set_visible_child_name("web");
     }
 
+    // Reader view first; the live page only if it can't read the article.
     private void show_reader_view() {
         if (view_stack == null || reader_view == null) return;
+        showing_web = false;
         view_stack.set_visible_child_name("reader");
         reader_view.get_settings_button().set_visible(true);
+        if (refresh_btn != null) refresh_btn.set_sensitive(true);
 
         if (current_url != null && reader_loaded_url != current_url) {
             reader_view.show_loading();
             string url_snapshot = current_url;
             ArticleExtractorService.extract_async(url_snapshot, true, (extracted) => {
                 if (is_destroyed || current_url != url_snapshot) return;
-                if (extracted.success) {
+                if (is_readable(extracted)) {
                     reader_loaded_url = url_snapshot;
                     reader_title = extracted.title;
                     reader_view.show_article(extracted, url_snapshot, current_source_name_encoded);
                     reader_view.highlight_notes(Paperboy.NotesStore.get_instance().get_notes_for_url(url_snapshot));
                     backfill_card_thumbnail(url_snapshot, extracted.hero_image_url);
                 } else {
-                    reader_view.show_error();
+                    show_web_view();
                 }
             });
         }
+    }
+
+    // Under this many words is a teaser, a paywall or the wrong part of the page,
+    // unless it's a video with a caption. Probing the outlets' feeds (tools/reader_probe.vala)
+    // found real articles well above it.
+    private const int READABLE_MIN_WORDS = 150;
+
+    private static bool is_readable(ExtractedArticle article) {
+        if (!article.success) return false;
+        int words = 0;
+        foreach (var block in article.blocks) {
+            if (block.kind == ArticleBlockKind.TEXT) {
+                if (block.text != null) words += ArticleReadingTimeCache.count_words(block.text);
+            } else if (block.kind != ArticleBlockKind.IMAGE) {
+                return true;
+            }
+        }
+        return words >= READABLE_MIN_WORDS;
+    }
+
+    private static string without_fragment(string uri) {
+        int hash = uri.index_of_char('#');
+        return hash >= 0 ? uri.substring(0, hash) : uri;
     }
 
     // If the card for this article never had a real thumbnail (only a
@@ -695,6 +752,7 @@ public class ArticleSheet : GLib.Object {
 
     private void show_web_view() {
         if (view_stack == null) return;
+        showing_web = true;
         view_stack.set_visible_child_name("web");
         if (reader_view != null) reader_view.get_settings_button().set_visible(false);
         // Loaded only on demand: the hidden page would otherwise autoplay its own videos behind reader view.
@@ -958,8 +1016,10 @@ public class ArticleSheet : GLib.Object {
         return nav_view.get_visible_page() == article_page;
     }
 
-    public void open(string url, bool? force_reader_view = null, string? source_name_encoded = null) {
+    // web_only skips reader view, for a video's page or a popup.
+    public void open(string url, string? source_name_encoded = null, bool web_only = false) {
         if (url == null) return;
+        if (!is_open()) stepped = false;
         current_url = url;
         reader_loaded_url = null;
         reader_title = null;
@@ -990,21 +1050,12 @@ public class ArticleSheet : GLib.Object {
         if (notes_toggle_btn != null) notes_toggle_btn.set_active(false);
         if (notes_split != null) notes_split.set_show_sidebar(false);
 
-        bool want_reader = force_reader_view ?? (parent_window != null && parent_window.prefs != null && parent_window.prefs.reader_view_enabled);
-        if (reader_toggle_btn != null) {
-            if (reader_toggle_btn.get_active() == want_reader) {
-                // Toggling to the same state won't fire the `toggled` signal,
-                // so drive the view directly to still (re-)extract this article.
-                if (want_reader) show_reader_view(); else show_web_view();
-            } else {
-                reader_toggle_btn.set_active(want_reader);
-            }
-        }
-
-        Idle.add(() => { update_nav_buttons(); return false; });
+        if (web_only) show_web_view(); else show_reader_view();
+        update_nav_buttons();
     }
 
     public void dismiss() {
+        reveal_last_read();
         if (is_open()) nav_view.pop();
     }
 
@@ -1034,7 +1085,10 @@ public class ArticleSheet : GLib.Object {
         content_box = null;
         close_btn = null;
         options_btn = null;
-        reader_toggle_btn = null;
+        previous_btn = null;
+        next_btn = null;
+        article_pager = null;
+        refresh_btn = null;
         view_stack = null;
         reader_view = null;
         current_url = null;

@@ -163,6 +163,8 @@ public class ArticleExtractorService : GLib.Object {
                 }
             }
 
+            if (best_path != null) best_path = widen_to_split_body(scores, best_path, best_score);
+            debug("ArticleExtractor: %s: body container %s (score %.0f)", url, best_path ?? "(none)", best_score);
             if (best_path != null) {
                 Xml.Node* container = find_node_by_path(root, best_path);
                 if (container != null && container->children != null) {
@@ -1062,7 +1064,7 @@ public class ArticleExtractorService : GLib.Object {
     private static bool has_boilerplate_hint(Xml.Node* n) {
         // Page-level layout classes (e.g. WordPress's "no-sidebar") live on body.
         string tag = n->name.down();
-        if (tag == "body" || tag == "html") return false;
+        if (tag == "body" || tag == "html" || is_main_landmark(n)) return false;
 
         string cls = (n->get_prop("class") ?? "").down();
         string id = (n->get_prop("id") ?? "").down();
@@ -1072,12 +1074,52 @@ public class ArticleExtractorService : GLib.Object {
             "related", "promo", "subscribe", "newsletter", "advert",
             "popup", "cookie", "breadcrumb", "tag-list", "byline-social"
         };
+        bool hinted = false;
         foreach (var b in bad) {
-            if (combined.index_of(b) >= 0) return true;
+            if (combined.index_of(b) >= 0) {
+                hinted = true;
+                break;
+            }
         }
         // Token prefix only, so e.g. "is-ad-target" (an ad-slot marker on the body wrapper) doesn't match.
-        foreach (var token in combined.split(" ")) {
-            if (token.has_prefix("ad-")) return true;
+        if (!hinted) {
+            foreach (var token in combined.split(" ")) {
+                if (token.has_prefix("ad-")) {
+                    hinted = true;
+                    break;
+                }
+            }
+        }
+        // A layout wrapper around the page's main content isn't boilerplate, whatever
+        // its class says: BBC's video stories sit in a "ContainerWithSidebarWrapper",
+        // and skipping it skipped the whole article.
+        return hinted && !contains_main_landmark(n);
+    }
+
+    // A short line around a <time>, like BBC's "Published 8 hours ago": the reader's
+    // header already shows the date.
+    private const int DATELINE_MAX_CHARS = 60;
+
+    private static bool is_dateline(Xml.Node* n, string text) {
+        return text.char_count() <= DATELINE_MAX_CHARS && contains_tag(n, "time");
+    }
+
+    private static bool contains_tag(Xml.Node* node, string tag) {
+        for (Xml.Node* c = node->children; c != null; c = c->next) {
+            if (c->type != Xml.ElementType.ELEMENT_NODE) continue;
+            if (c->name.down() == tag || contains_tag(c, tag)) return true;
+        }
+        return false;
+    }
+
+    private static bool is_main_landmark(Xml.Node* n) {
+        return n->name.down() == "main" || (n->get_prop("role") ?? "").down() == "main";
+    }
+
+    private static bool contains_main_landmark(Xml.Node* node) {
+        for (Xml.Node* c = node->children; c != null; c = c->next) {
+            if (c->type != Xml.ElementType.ELEMENT_NODE) continue;
+            if (is_main_landmark(c) || contains_main_landmark(c)) return true;
         }
         return false;
     }
@@ -1144,6 +1186,35 @@ public class ArticleExtractorService : GLib.Object {
 
             if (n->children != null) score_pass(n->children, scores);
         }
+    }
+
+    // Some sites split the body into sibling blocks with a picture or video between
+    // them (BBC: one rich-text block per stretch of text). Scoring favors the biggest
+    // block alone, so when another block nearly as strong sits close by, this takes
+    // the container they share - never more than a few levels up, and never body.
+    private const double SPLIT_BODY_MIN_SHARE = 0.3;
+    private const int SPLIT_BODY_MAX_LEVELS_UP = 5;
+
+    private static string widen_to_split_body(Gee.HashMap<string, double?> scores, string best_path, double best_score) {
+        string[] best = best_path.split("/");
+        string widest = best_path;
+        int widest_depth = best.length;
+        foreach (var entry in scores.entries) {
+            if (entry.value < best_score * SPLIT_BODY_MIN_SHARE) continue;
+            string other = entry.key;
+            // Its own ancestors and descendants are the same block.
+            if (other == best_path || best_path.has_prefix(other + "/") || other.has_prefix(best_path + "/")) continue;
+            string[] parts = other.split("/");
+            int shared = 0;
+            while (shared < best.length && shared < parts.length && best[shared] == parts[shared]) shared++;
+            // "", "html", "body": a shared container needs at least one level below body.
+            if (shared <= 3 || best.length - shared > SPLIT_BODY_MAX_LEVELS_UP) continue;
+            if (shared < widest_depth) {
+                widest_depth = shared;
+                widest = string.joinv("/", best[0:shared]);
+            }
+        }
+        return widest;
     }
 
     private static Xml.Node* find_node_by_path(Xml.Node* node, string path) {
@@ -1236,7 +1307,7 @@ public class ArticleExtractorService : GLib.Object {
 
             if (tag == "p" || tag == "h2" || tag == "h3" || tag == "h4" || tag == "blockquote" || tag == "li") {
                 string text = node_text(n);
-                if (text.length >= 20 && link_density(n) < 0.6) {
+                if (text.length >= 20 && link_density(n) < 0.6 && !is_dateline(n, text)) {
                     blocks.add(new ArticleBlock() { kind = ArticleBlockKind.TEXT, text = text });
                 }
 

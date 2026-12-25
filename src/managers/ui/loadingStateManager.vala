@@ -173,7 +173,10 @@ public class LoadingStateManager : GLib.Object {
     }
 
     public void show_loading_spinner() {
-        fetch_started();
+        // Back or Forward: the page is under its picture until it's built, so no
+        // spinner on the refresh button (the one on the page is hidden with it).
+        bool covered = window.navigation != null && window.navigation.is_covering;
+        if (!covered) fetch_started();
         if (loading_container != null && loading_spinner != null && loading_label != null) {
             // Remove "No more articles" message from the previous load, if any
             var children = window.content_box.observe_children();
@@ -500,9 +503,38 @@ public class LoadingStateManager : GLib.Object {
         if (!pvis && !lvis) {
             trigger_initial_reveals();
         }
+        schedule_after_reveal();
+    }
 
+    // Back or Forward rebuilds a page from articles it already had: no spinner and no
+    // waiting on pictures. The cards go straight into the page, which NavigationManager
+    // keeps out of sight until it's back at your spot.
+    public void begin_replay() {
+        initial_phase = false;
+        hero_image_loaded = false;
+        pending_images = 0;
+        initial_items_populated = false;
+        pending_backfills = 0;
+        backfill_grace_expired = false;
+        pending_reveal_action = null;
+        awaiting_frontpage_endpoints = false;
+        ViewSession.remove_source(ref backfill_grace_timeout_id);
+        ViewSession.remove_source(ref initial_reveal_timeout_id);
+        ViewSession.remove_source(ref absolute_reveal_timeout_id);
+        hide_error_message();
+        hide_loading_spinner();
+        if (window.main_content_container != null) window.main_content_container.set_visible(true);
+    }
+
+    // Once every replayed article is placed: the same follow-ups as a reveal.
+    public void finish_replay() {
+        // The cards have the images they showed before, already at the size they got.
+        schedule_after_reveal(false);
+    }
+
+    private void schedule_after_reveal(bool upgrade_images = true) {
         ViewSession.view_timeout(180, () => {
-            if (window.image_manager != null) window.image_manager.upgrade_images_after_initial();
+            if (upgrade_images && window.image_manager != null) window.image_manager.upgrade_images_after_initial();
             if (window.sidebar_manager != null) {
                 window.sidebar_manager.refresh_all_badge_counts();
             }
@@ -535,6 +567,13 @@ public class LoadingStateManager : GLib.Object {
                 cards.add(child);
                 child = child.get_next_sibling();
             }
+        }
+
+        // Back or Forward: the cards show as they were, at once.
+        if (window.animation_manager.skip_entrances) {
+            if (window.main_content_container != null) window.main_content_container.set_visible(true);
+            window.animation_manager.animate_cards_entrance_batch(cards);
+            return;
         }
 
         // Hide cards before the container becomes visible, or they'd flash

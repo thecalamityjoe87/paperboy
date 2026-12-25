@@ -209,6 +209,40 @@ public class FetchNewsController {
         }
     }
 
+    // Places recorded articles the way their fetch did: through dispatch_item(),
+    // already in final order, in small batches so a long page doesn't block.
+    private static void replay_page(FetchContext ctx, Gee.List<Managers.RecordedArticle> articles) {
+        var win = ctx.window;
+        bool frontpage = win.category_manager.is_frontpage_view();
+        if (frontpage) win.layout_manager.configure_trending_section();
+        int index = 0;
+        ctx.session.idle(() => {
+            if (!ctx.still_owns_view()) return false;
+            var w = ctx.window;
+            int64 batch_start = GLib.get_monotonic_time();
+            while (index < articles.size && (GLib.get_monotonic_time() - batch_start) < DISPATCH_BATCH_BUDGET_US) {
+                var recorded = articles[index++];
+                var it = recorded.item;
+                if (recorded.trending) {
+                    if (w.article_manager != null) w.article_manager.add_item(it.title, it.url, it.thumbnail_url, it.category_id, it.source_name, it.published, it.snippet, true);
+                } else {
+                    dispatch_item(ctx, it);
+                }
+            }
+            if (index < articles.size) return true;
+            // Both of the Front Page's fetches (the page and Trending) are done.
+            if (frontpage) {
+                if (w.article_manager != null) w.article_manager.finalize_recommendations();
+                mark_frontpage_endpoint_done(ctx);
+                mark_frontpage_endpoint_done(ctx);
+            }
+            if (w.loading_state != null) w.loading_state.finish_replay();
+            if (w.navigation != null) w.navigation.replay_finished();
+            if (w.layout_manager != null) w.layout_manager.decide_category_layout_now();
+            return false;
+        });
+    }
+
     public static void fetch_news(NewsWindow win) {
         if (win == null) return;
 
@@ -261,6 +295,22 @@ public class FetchNewsController {
             win.update_content_header();
             win.update_personalization_ui();
             win.hide_loading_spinner();
+            return;
+        }
+
+        // Back or Forward: the articles the page had when you left instead of a fresh
+        // fetch, so it's the same page and your spot on it still exists. No spinner:
+        // nothing is being fetched.
+        var replay = (win.navigation != null && win.get_current_search_query().length == 0)
+            ? win.navigation.take_replay(win.prefs.category ?? "") : null;
+        if (replay != null) {
+            if (win.loading_state != null) {
+                win.loading_state.begin_replay();
+                // Only a category page decides its layout after its articles land.
+                win.loading_state.awaiting_adaptive_layout = is_regular_category;
+            }
+            win.update_content_header_now();
+            replay_page(ctx, replay);
             return;
         }
 

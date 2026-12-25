@@ -254,6 +254,6 @@ public class BriefStoryCard : GLib.Object {
 
     private static void open(NewsWindow window, Paperboy.StoryArticle article) {
         if (window.article_manager == null) return;
-        window.article_manager.open_article_in_app_if_online(article.url, null, source_label(article), article.title, article.image_url, article.published);
+        window.article_manager.open_article_in_app_if_online(article.url, source_label(article), article.title, article.image_url, article.published);
     }
 }

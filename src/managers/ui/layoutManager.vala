@@ -156,6 +156,21 @@ namespace Managers {
             ViewSession.remove_source(ref adaptive_layout_timeout_id);
 
             adaptive_layout_timeout_id = ViewSession.view_timeout(400, () => {
+                adaptive_layout_timeout_id = 0;
+                decide_category_layout();
+                return false;
+            });
+        }
+
+        // A Back/Forward replay already has every article, so it decides now
+        // instead of waiting out the timer for more to arrive.
+        public void decide_category_layout_now() {
+            if (adaptive_layout_timeout_id == 0) return;
+            ViewSession.remove_source(ref adaptive_layout_timeout_id);
+            decide_category_layout();
+        }
+
+        private void decide_category_layout() {
                 int actual_count = 0;
                 if (window != null && window.article_state_store != null && window.prefs != null) {
                     actual_count = window.article_state_store.get_total_count_for_category(window.prefs.category);
@@ -184,10 +199,6 @@ namespace Managers {
                         }
                     }
                 }
-
-                adaptive_layout_timeout_id = 0;
-                return false;
-            });
         }
 
         // Ensure hero container is visible when needed

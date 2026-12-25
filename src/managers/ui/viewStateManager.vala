@@ -42,6 +42,10 @@ namespace Managers {
             return true;
         }
 
+        public bool is_visiting(string category) {
+            return category == this.category;
+        }
+
         public bool is_new(string category, string url) {
             return category == this.category && urls.contains(url);
         }
@@ -166,6 +170,11 @@ namespace Managers {
         // When a feed's page is opened, with the articles new since it was last opened.
         public void begin_feed_visit(string category, Gee.Collection<string> new_urls) {
             new_articles.begin(category, new_urls);
+        }
+
+        // Whether this feed's "New" labels are the ones being kept, e.g. when Back returns to it.
+        public bool is_visiting_feed(string category) {
+            return new_articles.is_visiting(category);
         }
 
         // Articles that came in while the feed's page is open.

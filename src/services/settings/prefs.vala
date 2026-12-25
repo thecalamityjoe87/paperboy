@@ -298,11 +298,6 @@ public class NewsPreferences : GLib.Object {
         active_local_area_key = area.key;
     }
 
-    public bool reader_view_enabled {
-        get { return settings.get_boolean("reader-view-enabled"); }
-        set { settings.set_boolean("reader-view-enabled", value); }
-    }
-
     public bool recommendations_enabled {
         get { return settings.get_boolean("recommendations-enabled"); }
         set { settings.set_boolean("recommendations-enabled", value); }

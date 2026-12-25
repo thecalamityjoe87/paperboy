@@ -815,6 +815,8 @@ public class SidebarManager : GLib.Object {
             return;
         }
 
+        if (window.navigation != null) window.navigation.leaving_page();
+
         // Switching cities: make it active, then open Local News for it.
         if (id.has_prefix(LocalArea.ID_PREFIX)) {
             window.prefs.active_local_area_key = id.substring(LocalArea.ID_PREFIX.length);
@@ -851,7 +853,9 @@ public class SidebarManager : GLib.Object {
             if (source != null) {
                 mark_source_visited(source.name);
                 // The page labels these "New" for this visit; the dot goes off as before.
-                if (window.view_state != null) {
+                // Back to the feed you just left keeps that visit's labels.
+                bool returning = window.navigation != null && window.navigation.is_restoring && window.view_state != null && window.view_state.is_visiting_feed(id);
+                if (window.view_state != null && !returning) {
                     string scope = Managers.NotificationManager.feed_scope(source);
                     window.view_state.begin_feed_visit(id, Paperboy.NotificationStore.get_instance().get_unopened(scope));
                 }
@@ -868,6 +872,7 @@ public class SidebarManager : GLib.Object {
         if (activate_cb != null) {
             activate_cb(id, title);
         }
+        if (window.navigation != null) window.navigation.arrived(id);
     }
 
     /**
