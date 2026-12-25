@@ -74,7 +74,8 @@ public class ArticleExtractorService : GLib.Object {
             }
 
             string? html = fetch_html_sync(target_url);
-            var result = html != null ? parse_html(html, target_url) : new ExtractedArticle();
+            // Only a reader-view load is worth fetching the article's other pages for.
+            var result = html != null ? parse_html(html, target_url, allow_rendered_fallback) : new ExtractedArticle();
             // An undecoded Google News page's og:image is just Google's logo.
             if (GoogleNewsUrlResolver.is_google_news_url(target_url)) result.hero_image_url = null;
 
@@ -129,52 +130,18 @@ public class ArticleExtractorService : GLib.Object {
         return html.length > 0 ? html : null;
     }
 
-    private static ExtractedArticle parse_html(string html, string url) {
+    public static ExtractedArticle parse_html(string html, string url, bool follow_pages = false) {
         var article = new ExtractedArticle();
 
         extract_meta(html, article);
         if (article.reported_minutes <= 0) article.reported_minutes = json_ld_time_required_minutes(html);
 
-        int opts = Html.ParserOption.RECOVER | Html.ParserOption.NOERROR | Html.ParserOption.NOWARNING | Html.ParserOption.NONET;
-        // Force UTF-8 explicitly rather than letting libxml2 auto-detect
-        // from the page's own (sometimes wrong, or absent) <meta charset>
-        // declaration - HttpClientUtils/our own string handling already
-        // treat the raw response as UTF-8, so if the parser second-guesses
-        // that based on a stale/incorrect in-page declaration it can
-        // mis-decode already-correct UTF-8 bytes (typical symptom: curly
-        // quotes/apostrophes turning into "â€œ"/"â€™"-style mojibake).
-        Html.Doc* doc = Html.Doc.read_memory(html.to_utf8(), (int) html.length, url, "UTF-8", opts);
-        if (doc == null) {
-            article.success = article.title.length > 0;
-            return article;
+        article.blocks = guess_body(html, url, article.hero_image_url, false);
+        if (count_words(article.blocks) < THIN_WORDS) {
+            var relaxed = guess_body(html, url, article.hero_image_url, true);
+            if (count_words(relaxed) > count_words(article.blocks) * CLEARLY_MORE) article.blocks = relaxed;
         }
-
-        Xml.Node* root = doc->get_root_element();
-        if (root != null) {
-            var scores = new Gee.HashMap<string, double?>();
-            score_pass(root, scores);
-
-            string? best_path = null;
-            double best_score = 0;
-            foreach (var entry in scores.entries) {
-                if (entry.value > best_score) {
-                    best_score = entry.value;
-                    best_path = entry.key;
-                }
-            }
-
-            if (best_path != null) best_path = widen_to_split_body(scores, best_path, best_score);
-            debug("ArticleExtractor: %s: body container %s (score %.0f)", url, best_path ?? "(none)", best_score);
-            if (best_path != null) {
-                Xml.Node* container = find_node_by_path(root, best_path);
-                if (container != null && container->children != null) {
-                    var seen_video_urls = new Gee.HashSet<string>();
-                    extract_content_nodes(container->children, article.blocks, url, article.hero_image_url, seen_video_urls);
-                }
-            }
-        }
-
-        delete doc;
+        apply_site_rules(html, url, article, follow_pages);
 
         int text_block_count = count_text_blocks(article);
 
@@ -205,6 +172,91 @@ public class ArticleExtractorService : GLib.Object {
             article.success = text_block_count > 0 || has_video;
         }
         return article;
+    }
+
+    // Fewer words than this is a teaser, or the wrong part of the page.
+    private const int THIN_WORDS = 150;
+    // How many times more text a fallback has to find to replace what's already there.
+    private const double CLEARLY_MORE = 1.5;
+
+    // The page's densest stretch of paragraphs. `relaxed` is the second try, for pages
+    // whose markup hides the article from the first.
+    private static Gee.ArrayList<ArticleBlock> guess_body(string html, string url, string? hero_image_url, bool relaxed) {
+        var blocks = new Gee.ArrayList<ArticleBlock>();
+        int opts = Html.ParserOption.RECOVER | Html.ParserOption.NOERROR | Html.ParserOption.NOWARNING | Html.ParserOption.NONET;
+        // Force UTF-8 explicitly rather than letting libxml2 auto-detect
+        // from the page's own (sometimes wrong, or absent) <meta charset>
+        // declaration - HttpClientUtils/our own string handling already
+        // treat the raw response as UTF-8, so if the parser second-guesses
+        // that based on a stale/incorrect in-page declaration it can
+        // mis-decode already-correct UTF-8 bytes (typical symptom: curly
+        // quotes/apostrophes turning into "â€œ"/"â€™"-style mojibake).
+        Html.Doc* doc = Html.Doc.read_memory(html.to_utf8(), (int) html.length, url, "UTF-8", opts);
+        if (doc == null) {
+            return blocks;
+        }
+
+        Xml.Node* root = doc->get_root_element();
+        if (root != null) {
+            if (relaxed) relax_page(root);
+            var scores = new Gee.HashMap<string, double?>();
+            score_pass(root, scores);
+
+            string? best_path = null;
+            double best_score = 0;
+            foreach (var entry in scores.entries) {
+                if (entry.value > best_score) {
+                    best_score = entry.value;
+                    best_path = entry.key;
+                }
+            }
+
+            if (best_path != null) best_path = widen_to_split_body(scores, best_path, best_score);
+            debug("ArticleExtractor: %s: body container %s (score %.0f)", url, best_path ?? "(none)", best_score);
+            if (best_path != null) {
+                Xml.Node* container = find_node_by_path(root, best_path);
+                if (container != null && container->children != null) {
+                    var seen_video_urls = new Gee.HashSet<string>();
+                    extract_content_nodes(container->children, blocks, url, hero_image_url, seen_video_urls);
+                }
+            }
+        }
+
+        delete doc;
+        return blocks;
+    }
+
+    // Class names like "article-with-sidebar" or "layout--sidebar" on the element around the
+    // whole article look like clutter to has_boilerplate_hint(). Whatever holds most of the
+    // page's paragraphs isn't clutter, so this takes its name away. A comment section keeps its.
+    private static void relax_page(Xml.Node* root) {
+        normalize_body(root, null);
+        int total = paragraph_text_length(root);
+        Xml.Node* wrapper = root;
+        while (wrapper != null) {
+            Xml.Node* inner = null;
+            for (Xml.Node* n = wrapper->children; n != null; n = n->next) {
+                if (n->type == Xml.ElementType.ELEMENT_NODE && paragraph_text_length(n) * 2 > total) {
+                    inner = n;
+                    break;
+                }
+            }
+            if (inner == null || inner->name.down() == "p") return;
+            string names = ((inner->get_prop("class") ?? "") + " " + (inner->get_prop("id") ?? "")).down();
+            if (names.contains("comment")) return;
+            inner->unset_prop("class");
+            inner->unset_prop("id");
+            wrapper = inner;
+        }
+    }
+
+    private static int paragraph_text_length(Xml.Node* node) {
+        if (node->name.down() == "p") return node_text(node).length;
+        int sum = 0;
+        for (Xml.Node* n = node->children; n != null; n = n->next) {
+            if (n->type == Xml.ElementType.ELEMENT_NODE && !is_skip_tag(n->name.down())) sum += paragraph_text_length(n);
+        }
+        return sum;
     }
 
     // For pages whose video isn't in the body markup, adds the page's lead video as the first block.
@@ -758,6 +810,197 @@ public class ArticleExtractorService : GLib.Object {
                     }
                 }
             }
+        }
+    }
+
+    // ---- Per-site rules ----
+
+    private const int MAX_PAGES = 10;
+
+    private static int count_words(Gee.List<ArticleBlock> blocks) {
+        int words = 0;
+        foreach (var block in blocks) {
+            if (block.kind == ArticleBlockKind.TEXT && block.text != null) words += ArticleReadingTimeCache.count_words(block.text);
+        }
+        return words;
+    }
+
+    private static Html.Doc* parse_document(string html, string url) {
+        int opts = Html.ParserOption.RECOVER | Html.ParserOption.NOERROR | Html.ParserOption.NOWARNING | Html.ParserOption.NONET;
+        return Html.Doc.read_memory(html.to_utf8(), (int) html.length, url, "UTF-8", opts);
+    }
+
+    // Fills in what guessing missed on sites with their own rules: a thin body, the byline,
+    // and the other pages of an article split over several.
+    private static void apply_site_rules(string html, string url, ExtractedArticle article, bool follow_pages) {
+        var rules = SiteRules.for_page(url, html);
+        if (rules == null) return;
+        string page = rules.prepare_html(html);
+        Html.Doc* doc = parse_document(page, url);
+        if (doc == null) return;
+
+        string? single_page = SiteRules.find_link(doc, rules.single_page_links, url);
+        string? next_page = SiteRules.find_link(doc, rules.next_page_links, url);
+        if (article.title.length == 0) article.title = SiteRules.first_text(doc, rules.title) ?? "";
+        if (article.author == null) article.author = SiteRules.first_text(doc, rules.author);
+        if (article.published == null) article.published = SiteRules.first_text(doc, rules.date);
+
+        int guessed_words = count_words(article.blocks);
+        if (guessed_words < THIN_WORDS) {
+            var found = body_by_rules(rules, doc, url, article.hero_image_url);
+            debug("ArticleExtractor: %s: site rules found %d words, guessing %d", url, count_words(found), guessed_words);
+            if (count_words(found) > guessed_words * CLEARLY_MORE) article.blocks = found;
+        }
+        delete doc;
+        if (follow_pages) add_other_pages(rules, url, single_page, next_page, article);
+    }
+
+    private static void add_other_pages(SiteRules rules, string url, string? single_page, string? first_next, ExtractedArticle article) {
+        if (single_page != null && single_page != url) {
+            string? html = fetch_html_sync(single_page);
+            var whole = html != null ? parse_html(html, single_page) : null;
+            if (whole != null && count_words(whole.blocks) > count_words(article.blocks)) {
+                article.blocks = whole.blocks;
+                return;
+            }
+        }
+
+        var visited = new Gee.HashSet<string>();
+        visited.add(url.split("#")[0]);
+        string? next = first_next;
+        while (next != null && visited.size < MAX_PAGES && visited.add(next.split("#")[0])) {
+            string page_url = next;
+            string? html = fetch_html_sync(page_url);
+            if (html == null) return;
+            append_new_blocks(article.blocks, parse_html(html, page_url).blocks);
+            Html.Doc* doc = parse_document(rules.prepare_html(html), page_url);
+            if (doc == null) return;
+            next = SiteRules.find_link(doc, rules.next_page_links, page_url);
+            delete doc;
+        }
+    }
+
+    // Every page repeats things like the lead picture; keep only what's new.
+    public static void append_new_blocks(Gee.List<ArticleBlock> blocks, Gee.List<ArticleBlock> more) {
+        var seen = new Gee.HashSet<string>();
+        foreach (var b in blocks) seen.add(b.text ?? b.video_url ?? b.image_url ?? "");
+        foreach (var b in more) {
+            if (seen.add(b.text ?? b.video_url ?? b.image_url ?? "")) blocks.add(b);
+        }
+    }
+
+    private static Gee.ArrayList<ArticleBlock> body_by_rules(SiteRules rules, Xml.Doc* doc, string url, string? hero_image_url) {
+        var blocks = new Gee.ArrayList<ArticleBlock>();
+        var seen_videos = new Gee.HashSet<string>();
+        rules.strip_clutter(doc);
+        foreach (string xpath in rules.body) {
+            Xml.Node* body = SiteRules.take_matches(doc, xpath);
+            if (body == null) continue;
+            for (Xml.Node* n = body->children; n != null; n = n->next) unmark_container(n);
+            normalize_body(body, rules.lazy_image_attribute);
+            extract_content_nodes(body->children, blocks, url, hero_image_url, seen_videos);
+            delete body;
+            if (blocks.size > 0) break;
+        }
+        return blocks;
+    }
+
+    private static bool is_content_tag(string tag) {
+        switch (tag) {
+            case "p": case "h2": case "h3": case "h4": case "blockquote": case "li": case "ul": case "ol":
+            case "img": case "picture": case "figure": case "video": case "iframe":
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    // A rule named this element, so its tag or class must not get it skipped as boilerplate.
+    private static void unmark_container(Xml.Node* n) {
+        if (n->type != Xml.ElementType.ELEMENT_NODE) return;
+        n->unset_prop("class");
+        n->unset_prop("id");
+        if (!is_content_tag(n->name.down())) n->set_name("div");
+    }
+
+    private static bool is_inline_tag(string tag) {
+        switch (tag) {
+            case "a": case "abbr": case "b": case "br": case "cite": case "code": case "del": case "em": case "font":
+            case "i": case "ins": case "mark": case "q": case "s": case "small": case "span": case "strong": case "sub":
+            case "sup": case "time": case "u":
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private static bool is_inline(Xml.Node* n) {
+        if (n->type != Xml.ElementType.ELEMENT_NODE) return true;
+        if (!is_inline_tag(n->name.down())) return false;
+        for (Xml.Node* c = n->children; c != null; c = c->next) {
+            if (!is_inline(c)) return false;
+        }
+        return true;
+    }
+
+    private static bool is_blank_text(Xml.Node* n) {
+        return n->type == Xml.ElementType.TEXT_NODE && (n->get_content() ?? "").strip().length == 0;
+    }
+
+    // Older sites separate paragraphs with <br><br> instead of <p>, and extract_content_nodes()
+    // only takes <p>. This gives such text the <p> it lacks.
+    private static void normalize_body(Xml.Node* container, string? lazy_attribute) {
+        Xml.Node* paragraph = null;
+        bool after_break = false;
+        Xml.Node* next = null;
+        for (Xml.Node* n = container->children; n != null; n = next) {
+            next = n->next;
+            string tag = n->type == Xml.ElementType.ELEMENT_NODE ? n->name.down() : "";
+            if (tag == "" && n->type != Xml.ElementType.TEXT_NODE && n->type != Xml.ElementType.CDATA_SECTION_NODE
+                && n->type != Xml.ElementType.ENTITY_REF_NODE) continue;
+
+            if (tag == "br") {
+                if (after_break) paragraph = null;
+                after_break = true;
+                // Keeps the words on both sides of a single break apart.
+                if (paragraph != null) paragraph->add_content(" ");
+                continue;
+            }
+            if (is_inline(n)) {
+                if (is_blank_text(n) && (paragraph == null || after_break)) continue;
+                if (paragraph == null) {
+                    paragraph = n->doc->new_node(null, "p");
+                    n->add_prev_sibling(paragraph);
+                }
+                after_break = false;
+                n->unlink();
+                paragraph->add_child(n);
+                continue;
+            }
+
+            paragraph = null;
+            after_break = false;
+            if (tag == "img" && lazy_attribute != null) {
+                string real = (n->get_prop(lazy_attribute) ?? "").strip();
+                if (real.length > 0) n->set_prop("src", real);
+            } else if ((tag == "a" && node_text(n).length == 0) || tag == "main" || tag == "center" || tag == "font") {
+                // A linked picture, or a wrapper extract_content_nodes() doesn't look into.
+                n->set_name("div");
+                normalize_body(n, lazy_attribute);
+            } else if (tag == "div" || tag == "section" || tag == "article" || tag == "span" || tag == "body") {
+                normalize_body(n, lazy_attribute);
+            } else if (tag == "figure" || tag == "picture" || tag == "p") {
+                if (lazy_attribute != null) use_lazy_images(n, lazy_attribute);
+            }
+        }
+    }
+
+    private static void use_lazy_images(Xml.Node* node, string attribute) {
+        for (Xml.Node* n = node->children; n != null; n = n->next) {
+            if (n->type != Xml.ElementType.ELEMENT_NODE) continue;
+            string real = n->name == "img" ? (n->get_prop(attribute) ?? "").strip() : "";
+            if (real.length > 0) n->set_prop("src", real);
+            use_lazy_images(n, attribute);
         }
     }
 

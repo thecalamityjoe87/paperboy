@@ -2,6 +2,7 @@ src/builders/cardBuilder.vala
 src/managers/content/categoryManager.vala
 src/managers/content/dailyBriefPage.vala
 src/managers/media/magazineLibraryManager.vala
+src/managers/media/podcastLibraryManager.vala
 src/managers/media/podcastManager.vala
 src/managers/ui/headerManager.vala
 src/managers/ui/loadingStateManager.vala
@@ -39,6 +40,8 @@ src/ui/dialogs/app/aboutDialog.vala
 src/ui/dialogs/app/locationDialog.vala
 src/ui/dialogs/app/onboardingDialog.vala
 src/ui/dialogs/app/prefsDialog.vala
+src/ui/components/feeds/feedCard.vala
+src/ui/dialogs/content/discoverFeedsDialog.vala
 src/ui/dialogs/content/feedRenameDialog.vala
 src/ui/dialogs/content/imageViewerDialog.vala
 src/ui/dialogs/content/shareDialog.vala
@@ -52,6 +55,8 @@ src/ui/menus/articleMenu.vala
 src/ui/menus/podcastMenu.vala
 src/ui/menus/sidebarMenu.vala
 src/ui/sidebarView.vala
+src/ui/compactSidebar.vala
+src/ui/controllers/sidebarModeController.vala
 src/utils/ui/dialogUtils.vala
 src/main.vala
 src/services/feeds/opmlService.vala
@@ -88,4 +93,5 @@ src/services/articles/articleSnippetService.vala
 src/services/cache/metaCache.vala
 src/services/cache/rssArticleCache.vala
 src/utils/net/urlUtils.vala
+src/utils/text/podcastCategoryUtils.vala
 data/io.github.thecalamityjoe87.Paperboy.desktop.in

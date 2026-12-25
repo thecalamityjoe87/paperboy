@@ -33,6 +33,12 @@
       <description>Whether the Shows list inside the sidebar's Podcasts section is expanded</description>
     </key>
 
+    <key name="sidebar-compact" type="b">
+      <default>false</default>
+      <summary>Compact sidebar</summary>
+      <description>Whether the sidebar only shows icons</description>
+    </key>
+
     <!-- Window State -->
     <key name="window-width" type="i">
       <default>1400</default>

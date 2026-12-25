@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperboy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 21:50-0600\n"
+"POT-Creation-Date: 2026-12-25 12:08-0600\n"
 "PO-Revision-Date: 2026-10-05 18:38-0500\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:402
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:354
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
 msgid "Feeds"
 msgstr "Nguồn cấp"
 
@@ -27,8 +27,8 @@ msgstr "Nguồn cấp"
 #: src/managers/ui/sidebarManager.vala:369
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:423
 #: src/services/feeds/unreadFetchService.vala:226
-#: src/ui/controllers/fetchNewsController.vala:1083
-#: src/services/articles/articleSnippetService.vala:239
+#: src/ui/controllers/fetchNewsController.vala:1133
+#: src/services/articles/articleSnippetService.vala:257
 msgid "Local News"
 msgstr "Tin địa phương"
 
@@ -40,13 +40,15 @@ msgstr "Tin địa phương"
 #: src/managers/ui/headerManager.vala:524
 #: src/services/fetchers/fetcherUtils.vala:39 src/utils/net/urlUtils.vala:115
 #: src/utils/net/urlUtils.vala:117 src/utils/net/urlUtils.vala:147
+#: src/utils/text/podcastCategoryUtils.vala:42
+#: src/utils/text/podcastCategoryUtils.vala:67
 msgid "News"
 msgstr "Tin tức"
 
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
-#: src/ui/components/articles/articleSheet.vala:537
-#: src/managers/content/articleManager.vala:1311
+#: src/ui/components/articles/articleSheet.vala:583
+#: src/managers/content/articleManager.vala:1386
 msgid "Searching for feed..."
 msgstr "Đang tìm nguồn cấp..."
 
@@ -131,22 +133,30 @@ msgstr "Mỹ"
 #: src/managers/ui/headerManager.vala:472
 #: src/services/fetchers/bbcFetcher.vala:72
 #: src/services/fetchers/fetcherUtils.vala:27
+#: src/utils/text/podcastCategoryUtils.vala:48
 msgid "Technology"
 msgstr "Công nghệ"
 
+#. Cryptocurrency.
 #: src/managers/content/categoryManager.vala:193
 #: src/managers/ui/headerManager.vala:473
 #: src/services/fetchers/bbcFetcher.vala:73
 #: src/services/fetchers/fetcherUtils.vala:28
 #: src/services/fetchers/pbsFetcher.vala:73
+#: src/utils/text/podcastCategoryUtils.vala:33
+#: src/utils/text/podcastCategoryUtils.vala:56
 msgid "Business"
 msgstr "Kinh doanh"
 
+#. Climate/Weather - PodcastIndex-only, closest Apple group.
 #: src/managers/content/categoryManager.vala:194
 #: src/managers/ui/headerManager.vala:475
 #: src/services/fetchers/bbcFetcher.vala:74
 #: src/services/fetchers/fetcherUtils.vala:32
 #: src/services/fetchers/pbsFetcher.vala:74
+#: src/utils/text/podcastCategoryUtils.vala:45
+#: src/utils/text/podcastCategoryUtils.vala:52
+#: src/utils/text/podcastCategoryUtils.vala:96
 msgid "Science"
 msgstr "Khoa học"
 
@@ -157,6 +167,7 @@ msgstr "Khoa học"
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:84
 #: src/services/fetchers/bbcFetcher.vala:75
 #: src/services/fetchers/fetcherUtils.vala:33
+#: src/utils/text/podcastCategoryUtils.vala:47
 msgid "Sports"
 msgstr "Thể thao"
 
@@ -218,7 +229,7 @@ msgstr "Kinh tế"
 #: src/managers/content/dailyBriefPage.vala:377
 #: src/managers/ui/headerManager.vala:464
 #: src/managers/ui/sidebarManager.vala:357
-#: src/managers/ui/sidebarManager.vala:889 src/managers/ui/trayManager.vala:168
+#: src/managers/ui/sidebarManager.vala:894 src/managers/ui/trayManager.vala:168
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:443
 #: src/services/fetchers/paperboyFetcher.vala:140
 msgid "Front Page"
@@ -234,7 +245,7 @@ msgstr "Thịnh hành"
 #: src/managers/ui/headerManager.vala:483
 #: src/managers/ui/sidebarManager.vala:358 src/managers/ui/trayManager.vala:168
 #: src/services/fetchers/fetcherUtils.vala:24
-#: src/ui/controllers/fetchNewsController.vala:584
+#: src/ui/controllers/fetchNewsController.vala:634
 msgid "My Feed"
 msgstr "Nguồn cấp của tôi"
 
@@ -247,6 +258,7 @@ msgstr "Đã lưu"
 #: src/managers/content/categoryManager.vala:208
 #: src/managers/ui/headerManager.vala:467
 #: src/managers/ui/sidebarManager.vala:361
+#: src/utils/text/podcastCategoryUtils.vala:37
 msgid "History"
 msgstr "Lịch sử"
 
@@ -362,7 +374,7 @@ msgstr "Xóa (%d)"
 
 #: src/managers/media/magazineLibraryManager.vala:650
 #: src/managers/media/magazineLibraryManager.vala:670
-#: src/ui/contentView.vala:858
+#: src/ui/contentView.vala:855
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:364
 msgid "Delete"
 msgstr "Xóa"
@@ -399,12 +411,12 @@ msgstr "vd: Công nghệ, Lịch sử, Truyện tranh"
 #: src/managers/media/magazineLibraryManager.vala:725
 #: src/managers/media/magazineLibraryManager.vala:781
 #: src/managers/media/magazineLibraryManager.vala:917
-#: src/ui/contentView.vala:855 src/ui/dialogs/app/locationDialog.vala:125
+#: src/ui/contentView.vala:852 src/ui/dialogs/app/locationDialog.vala:125
 #: src/ui/dialogs/content/feedRenameDialog.vala:42
 #: src/ui/dialogs/content/shareDialog.vala:222
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:331
-#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:847
-#: src/ui/sidebarView.vala:960 src/utils/ui/dialogUtils.vala:26
+#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:860
+#: src/ui/sidebarView.vala:945 src/utils/ui/dialogUtils.vala:26
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -413,17 +425,13 @@ msgid "Set"
 msgstr "Đặt"
 
 #: src/managers/media/magazineLibraryManager.vala:747
-#: src/ui/contentView.vala:246
+#: src/ui/contentView.vala:242
 msgid "Add Magazines"
 msgstr "Thêm tạp chí"
 
 #: src/managers/media/magazineLibraryManager.vala:748
-msgid ""
-"Enter a direct link to a PDF, a webpage that links to one or more PDFs, or "
-"choose a PDF you've already downloaded."
-msgstr ""
-"Nhập liên kết trực tiếp tới một tệp PDF, một trang web có liên kết tới một "
-"hoặc nhiều PDF, hoặc chọn một PDF bạn đã tải về."
+msgid "Enter a direct link to a PDF, a webpage that links to one or more PDFs, or choose a PDF you've already downloaded."
+msgstr "Nhập liên kết trực tiếp tới một tệp PDF, một trang web có liên kết tới một hoặc nhiều PDF, hoặc chọn một PDF bạn đã tải về."
 
 #: src/managers/media/magazineLibraryManager.vala:759
 msgid "Title (optional, direct PDF links/local files only)"
@@ -507,6 +515,62 @@ msgstr "Không thể thêm tạp chí"
 msgid "Adding magazines…"
 msgstr "Đang thêm tạp chí…"
 
+#: src/managers/media/podcastLibraryManager.vala:406
+msgid "Your Shows"
+msgstr "Chương trình của bạn"
+
+#. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
+#: src/managers/media/podcastLibraryManager.vala:454
+#: src/ui/components/podcasts/podcastCard.vala:96
+#: src/ui/components/podcasts/podcastPane.vala:169
+#: src/ui/components/podcasts/podcastPane.vala:513
+#: src/ui/components/sports/highlightCard.vala:124
+#: src/ui/components/sports/scoreCard.vala:125
+#: src/ui/components/sports/scoreCard.vala:135
+#: src/ui/components/sports/scoreCard.vala:177
+#: src/ui/components/sports/scoreCard.vala:179
+#: src/ui/components/feeds/feedCard.vala:99
+#: src/ui/dialogs/media/podcastDetailDialog.vala:368
+#: src/ui/dialogs/media/podcastPickerDialog.vala:60
+#, c-format
+msgid "%s · %s"
+msgstr "%s · %s"
+
+#: src/managers/media/podcastLibraryManager.vala:484
+msgid "Your Library Is Empty"
+msgstr "Thư viện của bạn đang trống"
+
+#: src/managers/media/podcastLibraryManager.vala:485
+msgid "Subscribe to shows and they'll appear here, with new episodes up top."
+msgstr "Đăng ký các chương trình và chúng sẽ xuất hiện ở đây, với các tập mới ở trên cùng."
+
+#. id stays "podcasts" (the routing key) - only title/icon change.
+#: src/managers/media/podcastLibraryManager.vala:488
+#: src/managers/media/podcastLibraryManager.vala:495
+#: src/managers/ui/headerManager.vala:487
+#: src/managers/ui/sidebarManager.vala:430
+msgid "Find Podcasts"
+msgstr "Tìm podcast"
+
+#: src/managers/media/podcastLibraryManager.vala:546
+#, c-format
+msgid "No shows in your library match \"%s\""
+msgstr "Không có chương trình nào trong thư viện của bạn khớp với \"%s\""
+
+#: src/managers/media/podcastLibraryManager.vala:547
+#, c-format
+msgid "%d show in your library matches \"%s\""
+msgid_plural "%d shows in your library match \"%s\""
+msgstr[0] "%d chương trình trong thư viện của bạn khớp với \"%s\""
+
+#: src/managers/media/podcastLibraryManager.vala:562
+msgid "<span size='26000'><b>UP NEXT</b></span>"
+msgstr "<span size='26000'><b>TIẾP THEO</b></span>"
+
+#: src/managers/media/podcastLibraryManager.vala:572
+msgid "Loading your library..."
+msgstr "Đang tải thư viện của bạn..."
+
 #: src/managers/media/podcastManager.vala:131
 msgid "Loading podcasts..."
 msgstr "Đang tải podcast..."
@@ -530,11 +594,11 @@ msgstr[0] "Kết quả tìm kiếm: tìm thấy %d podcast khớp với “%s”
 #. Same as MagazineLibraryManager - Podcasts skips begin_fetch(),
 #. so clear any empty-state/error overlay from the previous view.
 #. Shared with My Library, which titles this row "Up Next".
-#: src/managers/media/podcastManager.vala:291 src/ui/contentView.vala:344
+#: src/managers/media/podcastManager.vala:291 src/ui/contentView.vala:340
 msgid "<span size='26000'><b>START LISTENING</b></span>"
 msgstr "<span size='26000'><b>BẮT ĐẦU NGHE</b></span>"
 
-#: src/managers/media/podcastManager.vala:467 src/ui/contentView.vala:953
+#: src/managers/media/podcastManager.vala:467 src/ui/contentView.vala:920
 msgid "Loading..."
 msgstr "Đang tải..."
 
@@ -567,12 +631,11 @@ msgid "Clear history?"
 msgstr "Xóa lịch sử?"
 
 #: src/managers/ui/headerManager.vala:156
-msgid ""
-"This will permanently delete your reading history. This can't be undone."
+msgid "This will permanently delete your reading history. This can't be undone."
 msgstr "Thao tác này sẽ xóa vĩnh viễn lịch sử đọc của bạn. Không thể hoàn tác."
 
 #. History page action - lives in the title row since the date row is hidden there.
-#: src/managers/ui/headerManager.vala:156 src/ui/contentView.vala:166
+#: src/managers/ui/headerManager.vala:156 src/ui/contentView.vala:167
 msgid "Clear History"
 msgstr "Xóa lịch sử"
 
@@ -599,7 +662,7 @@ msgstr "Duyệt podcast"
 msgid "Subscribed"
 msgstr "Đã đăng ký"
 
-#: src/managers/ui/headerManager.vala:201 src/ui/contentView.vala:218
+#: src/managers/ui/headerManager.vala:201 src/ui/contentView.vala:214
 msgid "Add podcast"
 msgstr "Thêm podcast"
 
@@ -618,7 +681,7 @@ msgstr "lỗi không xác định"
 #. the terminal state change, and SidebarManager already
 #. listens to PodcastSubscriptionStore.subscription_added
 #. and rebuilds on its own.
-#: src/managers/ui/headerManager.vala:262 src/ui/sidebarView.vala:992
+#: src/managers/ui/headerManager.vala:262 src/ui/sidebarView.vala:977
 #, c-format
 msgid "Podcast added: %s"
 msgstr "Đã thêm podcast: %s"
@@ -637,7 +700,7 @@ msgstr "Nguồn cấp RSS"
 #: src/managers/ui/headerManager.vala:463
 #: src/managers/ui/sidebarManager.vala:354
 #: src/ui/dialogs/app/onboardingDialog.vala:749
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:204
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:217
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:53
 msgid "Daily Brief"
 msgstr "Tóm tắt hằng ngày"
@@ -645,18 +708,12 @@ msgstr "Tóm tắt hằng ngày"
 #. Create horizontal box for category label and source info
 #. Add category label (bigger size) - left aligned
 #: src/managers/ui/headerManager.vala:468
-#: src/managers/ui/headerManager.vala:470 src/ui/contentView.vala:146
+#: src/managers/ui/headerManager.vala:470 src/ui/contentView.vala:147
 #: src/services/fetchers/bbcFetcher.vala:80
 #: src/services/fetchers/fetcherUtils.vala:25
 #: src/services/fetchers/pbsFetcher.vala:78
 msgid "World News"
 msgstr "Tin thế giới"
-
-#. id stays "podcasts" (the routing key) - only title/icon change.
-#: src/managers/ui/headerManager.vala:487
-#: src/managers/ui/sidebarManager.vala:430
-msgid "Find Podcasts"
-msgstr "Tìm podcast"
 
 #: src/managers/ui/headerManager.vala:488
 #: src/managers/ui/sidebarManager.vala:426
@@ -669,33 +726,30 @@ msgstr "Thư viện của tôi"
 msgid "Magazine Rack"
 msgstr "Kệ tạp chí"
 
-#: src/managers/ui/loadingStateManager.vala:185
-#: src/managers/ui/loadingStateManager.vala:662
-#: src/managers/ui/loadingStateManager.vala:668 src/ui/appWindow.vala:1429
-#: src/ui/contentView.vala:1036 src/managers/ui/layoutManager.vala:498
+#: src/managers/ui/loadingStateManager.vala:188
+#: src/managers/ui/loadingStateManager.vala:701
+#: src/managers/ui/loadingStateManager.vala:707 src/ui/appWindow.vala:1454
+#: src/ui/contentView.vala:1003 src/managers/ui/layoutManager.vala:509
 msgid "<b>No more articles</b>"
 msgstr "<b>Không còn bài viết nào</b>"
 
-#: src/managers/ui/loadingStateManager.vala:185
-#: src/managers/ui/loadingStateManager.vala:662 src/ui/contentView.vala:1036
-#: src/managers/ui/layoutManager.vala:498
+#: src/managers/ui/loadingStateManager.vala:188
+#: src/managers/ui/loadingStateManager.vala:701 src/ui/contentView.vala:1003
+#: src/managers/ui/layoutManager.vala:509
 msgid "No more articles"
 msgstr "Không còn bài viết nào"
 
-#: src/managers/ui/loadingStateManager.vala:196
+#: src/managers/ui/loadingStateManager.vala:199
 msgid "Loading local news..."
 msgstr "Đang tải tin địa phương..."
 
-#: src/managers/ui/loadingStateManager.vala:198
+#: src/managers/ui/loadingStateManager.vala:201
 msgid "Loading content..."
 msgstr "Đang tải nội dung..."
 
-#: src/managers/ui/loadingStateManager.vala:251
-msgid ""
-"No articles could be loaded. Try refreshing or check your source settings."
-msgstr ""
-"Không thể tải bài viết nào. Hãy thử làm mới hoặc kiểm tra cài đặt nguồn của "
-"bạn."
+#: src/managers/ui/loadingStateManager.vala:254
+msgid "No articles could be loaded. Try refreshing or check your source settings."
+msgstr "Không thể tải bài viết nào. Hãy thử làm mới hoặc kiểm tra cài đặt nguồn của bạn."
 
 #. Centered empty state for a view that legitimately has nothing to
 #. show (History/Saved/Magazines library when empty). `icon_file` is a
@@ -704,66 +758,47 @@ msgstr ""
 #. its Refresh button. Also ends the initial phase and cancels the reveal
 #. timeouts - left armed, INITIAL_MAX_WAIT_MS later fires
 #. show_error_message() over this since no items were ever populated.
-#: src/managers/ui/loadingStateManager.vala:265
+#: src/managers/ui/loadingStateManager.vala:268
 msgid "Nothing here yet"
 msgstr "Chưa có gì ở đây"
 
-#: src/managers/ui/loadingStateManager.vala:395
+#: src/managers/ui/loadingStateManager.vala:398
 msgid "Personalized feed is disabled."
 msgstr "Nguồn cấp cá nhân hóa đang tắt."
 
-#: src/managers/ui/loadingStateManager.vala:397
-msgid ""
-"Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
-"'Enable personalized feed' toggle to see content from your feeds."
-msgstr ""
-"Mở menu chính (☰) → chọn Tùy chỉnh → thẻ 'Cá nhân hóa' → bật 'Bật nguồn cấp "
-"cá nhân hóa' để xem nội dung từ các nguồn cấp của bạn."
+#: src/managers/ui/loadingStateManager.vala:400
+msgid "Open the main menu (☰) → choose Preferences → 'Personalization' tab → 'Enable personalized feed' toggle to see content from your feeds."
+msgstr "Mở menu chính (☰) → chọn Tùy chỉnh → thẻ 'Cá nhân hóa' → bật 'Bật nguồn cấp cá nhân hóa' để xem nội dung từ các nguồn cấp của bạn."
 
-#: src/managers/ui/loadingStateManager.vala:403
+#: src/managers/ui/loadingStateManager.vala:406
 msgid "No custom RSS feeds followed."
 msgstr "Chưa theo dõi nguồn cấp RSS tùy chọn nào."
 
-#: src/managers/ui/loadingStateManager.vala:405
-msgid ""
-"You've enabled 'Custom sources only' mode. Follow and enable RSS feeds by "
-"clicking the button below or open the main menu (☰) → Preferences → "
-"'Personalization' tab."
-msgstr ""
-"Bạn đã bật chế độ 'Chỉ nguồn tùy chọn'. Hãy theo dõi và bật nguồn cấp RSS "
-"bằng nút bên dưới hoặc mở menu chính (☰) → Tùy chỉnh → thẻ 'Cá nhân hóa'."
+#: src/managers/ui/loadingStateManager.vala:408
+msgid "You've enabled 'Custom sources only' mode. Follow and enable RSS feeds by clicking the button below or open the main menu (☰) → Preferences → 'Personalization' tab."
+msgstr "Bạn đã bật chế độ 'Chỉ nguồn tùy chọn'. Hãy theo dõi và bật nguồn cấp RSS bằng nút bên dưới hoặc mở menu chính (☰) → Tùy chỉnh → thẻ 'Cá nhân hóa'."
 
-#: src/managers/ui/loadingStateManager.vala:411
+#: src/managers/ui/loadingStateManager.vala:414
 msgid "Personalized Feed is enabled but no categories are selected."
 msgstr "Nguồn cấp cá nhân hóa đang bật nhưng chưa chọn danh mục nào."
 
-#: src/managers/ui/loadingStateManager.vala:413
-msgid ""
-"Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
-"'Enable personalized feed' toggle and click its settings icon to select "
-"categories, or follow custom RSS feeds."
-msgstr ""
-"Mở menu chính (☰) → chọn Tùy chỉnh → thẻ 'Cá nhân hóa' → bật 'Bật nguồn cấp "
-"cá nhân hóa' rồi nhấn biểu tượng cài đặt để chọn danh mục, hoặc theo dõi "
-"nguồn cấp RSS tùy chọn."
+#: src/managers/ui/loadingStateManager.vala:416
+msgid "Open the main menu (☰) → choose Preferences → 'Personalization' tab → 'Enable personalized feed' toggle and click its settings icon to select categories, or follow custom RSS feeds."
+msgstr "Mở menu chính (☰) → chọn Tùy chỉnh → thẻ 'Cá nhân hóa' → bật 'Bật nguồn cấp cá nhân hóa' rồi nhấn biểu tượng cài đặt để chọn danh mục, hoặc theo dõi nguồn cấp RSS tùy chọn."
 
-#: src/managers/ui/loadingStateManager.vala:421 src/ui/contentView.vala:690
+#: src/managers/ui/loadingStateManager.vala:424 src/ui/contentView.vala:686
 msgid "Personalize My Feed"
 msgstr "Cá nhân hóa nguồn cấp của tôi"
 
-#: src/managers/ui/loadingStateManager.vala:423
+#: src/managers/ui/loadingStateManager.vala:426
 msgid "Daily Brief is turned off."
 msgstr "Tóm tắt hằng ngày đang tắt."
 
-#: src/managers/ui/loadingStateManager.vala:425
-msgid ""
-"Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
-"'Enable Daily Brief' toggle to get a new brief each day."
-msgstr ""
-"Mở menu chính (☰) → chọn Tùy chỉnh → thẻ 'Cá nhân hóa' → bật 'Bật Tóm tắt "
-"hằng ngày' để nhận bản tóm tắt mới mỗi ngày."
+#: src/managers/ui/loadingStateManager.vala:428
+msgid "Open the main menu (☰) → choose Preferences → 'Personalization' tab → 'Enable Daily Brief' toggle to get a new brief each day."
+msgstr "Mở menu chính (☰) → chọn Tùy chỉnh → thẻ 'Cá nhân hóa' → bật 'Bật Tóm tắt hằng ngày' để nhận bản tóm tắt mới mỗi ngày."
 
-#: src/managers/ui/loadingStateManager.vala:429
+#: src/managers/ui/loadingStateManager.vala:432
 msgid "Set Up Daily Brief"
 msgstr "Thiết lập Tóm tắt hằng ngày"
 
@@ -789,7 +824,7 @@ msgstr "Bản tóm tắt hằng ngày của bạn đã sẵn sàng"
 #: src/ui/dialogs/app/onboardingDialog.vala:717
 #: src/ui/dialogs/app/onboardingDialog.vala:759
 #: src/ui/controllers/myFeedExtrasController.vala:317
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:217
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:230
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:128
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:91
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:413
@@ -806,7 +841,7 @@ msgid_plural "%d new from %s"
 msgstr[0] "%d mục mới từ %s"
 
 #: src/managers/ui/sidebarManager.vala:389
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:231
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:244
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:115
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:144
 msgid "Categories"
@@ -824,7 +859,7 @@ msgstr "Tiếp tục podcast"
 msgid "Today's brief"
 msgstr "Tóm tắt hôm nay"
 
-#: src/managers/ui/trayManager.vala:146 src/ui/appWindow.vala:320
+#: src/managers/ui/trayManager.vala:146 src/ui/appWindow.vala:323
 msgid "Refresh news"
 msgstr "Làm mới tin tức"
 
@@ -832,7 +867,7 @@ msgstr "Làm mới tin tức"
 msgid "Open Paperboy"
 msgstr "Mở Paperboy"
 
-#: src/managers/ui/trayManager.vala:150 src/ui/appWindow.vala:338
+#: src/managers/ui/trayManager.vala:150 src/ui/appWindow.vala:342
 msgid "Quit"
 msgstr "Thoát"
 
@@ -942,32 +977,40 @@ msgid "Error loading feed"
 msgstr "Lỗi tải nguồn cấp"
 
 #. Main menu, on the sidebar's trailing (right) side
-#: src/ui/appWindow.vala:334 src/ui/dialogs/app/prefsDialog.vala:39
+#: src/ui/appWindow.vala:337 src/ui/dialogs/app/prefsDialog.vala:39
 msgid "Preferences"
 msgstr "Tùy chỉnh"
 
-#: src/ui/appWindow.vala:335 src/ui/sidebarView.vala:272
+#: src/ui/appWindow.vala:338 src/ui/sidebarView.vala:350
 msgid "Manage Locations"
 msgstr "Quản lý vị trí"
 
-#: src/ui/appWindow.vala:336
+#: src/ui/appWindow.vala:339 src/ui/controllers/sidebarModeController.vala:107
+msgid "Hide Sidebar"
+msgstr "Ẩn thanh bên"
+
+#: src/ui/appWindow.vala:340
 msgid "Show Welcome Tour"
 msgstr "Hiện hướng dẫn chào mừng"
 
-#: src/ui/appWindow.vala:337 src/ui/dialogs/app/aboutDialog.vala:100
+#: src/ui/appWindow.vala:341 src/ui/dialogs/app/aboutDialog.vala:100
 #: src/ui/dialogs/app/aboutDialog.vala:257
 msgid "About Paperboy"
 msgstr "Giới thiệu Paperboy"
 
-#: src/ui/appWindow.vala:343
+#: src/ui/appWindow.vala:347 src/ui/appWindow.vala:354
 msgid "Main Menu"
 msgstr "Menu chính"
 
-#: src/ui/appWindow.vala:357
-msgid "Toggle Sidebar"
-msgstr "Bật/tắt thanh bên"
+#: src/ui/appWindow.vala:376 src/ui/dialogs/app/onboardingDialog.vala:77
+msgid "Back"
+msgstr "Quay lại"
 
-#: src/ui/appWindow.vala:364 src/ui/appWindow.vala:557
+#: src/ui/appWindow.vala:379
+msgid "Forward"
+msgstr "Tiếp"
+
+#: src/ui/appWindow.vala:389 src/ui/appWindow.vala:583
 msgid "Search news for keywords…"
 msgstr "Tìm tin theo từ khóa…"
 
@@ -989,28 +1032,27 @@ msgstr "Tìm tin theo từ khóa…"
 #. Calling fetch_news() here instead would leave the loading
 #. spinner stuck forever, since nothing in that pipeline
 #. recognizes "podcasts" or ever calls fetch_finished().
-#: src/ui/appWindow.vala:529 src/ui/appWindow.vala:1063
+#: src/ui/appWindow.vala:555 src/ui/appWindow.vala:1088
 msgid "Search podcasts…"
 msgstr "Tìm podcast…"
 
 #. Same containers and same reasoning as Find Podcasts above.
-#: src/ui/appWindow.vala:540 src/ui/appWindow.vala:1066
+#: src/ui/appWindow.vala:566 src/ui/appWindow.vala:1091
 msgid "Search your library…"
 msgstr "Tìm trong thư viện của bạn…"
 
 #. Same reasoning as the podcasts branch above - Magazines
 #. isn't a FetchNewsController category either.
-#: src/ui/appWindow.vala:557 src/ui/appWindow.vala:1071
+#: src/ui/appWindow.vala:583 src/ui/appWindow.vala:1096
 msgid "Search magazines…"
 msgstr "Tìm tạp chí…"
 
-#: src/ui/appWindow.vala:1176
-msgid ""
-"Couldn't build a feed for this site right now. Paperboy will try again later."
+#: src/ui/appWindow.vala:1201
+msgid "Couldn't build a feed for this site right now. Paperboy will try again later."
 msgstr "Hiện không thể tạo nguồn cấp cho trang này. Paperboy sẽ thử lại sau."
 
 #. Also show a user-visible toast for immediate feedback
-#: src/ui/appWindow.vala:1345
+#: src/ui/appWindow.vala:1370
 msgid "Failed to load articles. Please try again."
 msgstr "Không thể tải bài viết. Vui lòng thử lại."
 
@@ -1023,7 +1065,7 @@ msgid "Loading snippet…"
 msgstr "Đang tải đoạn trích…"
 
 #: src/ui/components/articles/articlePane.vala:253
-#: src/ui/components/articles/articleSheet.vala:151
+#: src/ui/components/articles/articleSheet.vala:150
 #: src/ui/components/magazines/magazineReaderSheet.vala:418
 #: src/ui/dialogs/content/imageViewerDialog.vala:302
 #: src/ui/dialogs/media/podcastDetailDialog.vala:208
@@ -1032,19 +1074,19 @@ msgid "Close"
 msgstr "Đóng"
 
 #: src/ui/components/articles/articlePane.vala:302
-#: src/ui/components/articles/articleSheet.vala:544
-#: src/managers/content/articleManager.vala:1330
+#: src/ui/components/articles/articleSheet.vala:590
+#: src/managers/content/articleManager.vala:1405
 msgid "Removed article from saved"
 msgstr "Đã xóa bài viết khỏi mục đã lưu"
 
 #: src/ui/components/articles/articlePane.vala:309
-#: src/ui/components/articles/articleSheet.vala:549
-#: src/managers/content/articleManager.vala:1324
+#: src/ui/components/articles/articleSheet.vala:595
+#: src/managers/content/articleManager.vala:1399
 msgid "Added article to saved"
 msgstr "Đã lưu bài viết"
 
 #: src/ui/components/articles/articlePane.vala:336
-#: src/ui/components/articles/articleSheet.vala:158
+#: src/ui/components/articles/articleSheet.vala:157
 msgid "Article options"
 msgstr "Tùy chọn bài viết"
 
@@ -1059,68 +1101,65 @@ msgstr "Tùy chọn hiển thị bài viết và nguồn"
 msgid "No preview available. Open the article to read more."
 msgstr "Không có bản xem trước. Hãy mở bài viết để đọc thêm."
 
-#: src/ui/components/articles/articleSheet.vala:108
-#: src/ui/dialogs/app/onboardingDialog.vala:77
-msgid "Back"
-msgstr "Quay lại"
-
+#. Labeled, not arrows, so they read as moving between articles and
+#. never as the window's own Back and Forward.
 #: src/ui/components/articles/articleSheet.vala:114
-msgid "Forward"
-msgstr "Tiếp"
+msgid "Previous Article"
+msgstr "Bài viết trước"
 
-#: src/ui/components/articles/articleSheet.vala:120
+#: src/ui/components/articles/articleSheet.vala:119
+msgid "Next Article"
+msgstr "Bài viết tiếp theo"
+
+#: src/ui/components/articles/articleSheet.vala:131
 msgid "Reload article"
 msgstr "Tải lại bài viết"
 
-#: src/ui/components/articles/articleSheet.vala:132
-msgid "Reader view"
-msgstr "Chế độ đọc"
-
-#: src/ui/components/articles/articleSheet.vala:153
+#: src/ui/components/articles/articleSheet.vala:152
 msgid "Close article"
 msgstr "Đóng bài viết"
 
-#: src/ui/components/articles/articleSheet.vala:165
-#: src/ui/components/articles/articleSheet.vala:349
-#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1412
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:381
+#: src/ui/components/articles/articleSheet.vala:164
+#: src/ui/components/articles/articleSheet.vala:346
+#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1393
+#: src/ui/sidebarView.vala:1434 src/ui/dialogs/app/prefs/appPrefsPage.vala:394
 msgid "Notes"
 msgstr "Ghi chú"
 
-#: src/ui/components/articles/articleSheet.vala:248
+#: src/ui/components/articles/articleSheet.vala:245
 msgid "View comments"
 msgstr "Xem bình luận"
 
-#: src/ui/components/articles/articleSheet.vala:288
+#: src/ui/components/articles/articleSheet.vala:285
 msgid "Comments"
 msgstr "Bình luận"
 
-#: src/ui/components/articles/articleSheet.vala:293
+#: src/ui/components/articles/articleSheet.vala:290
 msgid "Close comments"
 msgstr "Đóng bình luận"
 
-#: src/ui/components/articles/articleSheet.vala:354
+#: src/ui/components/articles/articleSheet.vala:351
 #: src/ui/dialogs/notes/noteEditorDialog.vala:48
 msgid "New note"
 msgstr "Ghi chú mới"
 
-#: src/ui/components/articles/articleSheet.vala:362
+#: src/ui/components/articles/articleSheet.vala:359
 msgid "Close notes"
 msgstr "Đóng ghi chú"
 
-#: src/ui/components/articles/articleSheet.vala:383
+#: src/ui/components/articles/articleSheet.vala:380
 msgid "No notes yet."
 msgstr "Chưa có ghi chú."
 
-#: src/ui/components/articles/articleSheet.vala:726
+#: src/ui/components/articles/articleSheet.vala:784
 msgid "9+"
 msgstr "9+"
 
-#: src/ui/components/articles/articleSheet.vala:829
+#: src/ui/components/articles/articleSheet.vala:887
 msgid "No comments yet."
 msgstr "Chưa có bình luận."
 
-#: src/ui/components/articles/articleSheet.vala:829
+#: src/ui/components/articles/articleSheet.vala:887
 msgid "Couldn't load comments."
 msgstr "Không thể tải bình luận."
 
@@ -1130,7 +1169,7 @@ msgstr "Không thể tải bình luận."
 #. "Live" pill shown to the left of the Sports category's count badge
 #. while SportsLiveIndicatorManager reports a game in progress.
 #: src/ui/components/articles/categorySection.vala:146
-#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:664
+#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:721
 msgid "Live"
 msgstr "Trực tiếp"
 
@@ -1142,7 +1181,7 @@ msgstr "Trực tiếp"
 #. closure off a signal owned by `wrapper`.
 #. TRANSLATORS: %s is a category, e.g. "Go to Sports →"; in right-to-left
 #. languages put the arrow first and point it left ("← ...")
-#: src/ui/components/articles/categorySection.vala:461
+#: src/ui/components/articles/categorySection.vala:410
 #, c-format
 msgid "Go to %s →"
 msgstr "Đến %s →"
@@ -1292,24 +1331,10 @@ msgstr "Trang %d / %d"
 msgid "%d"
 msgstr "%d"
 
-#. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/components/podcasts/podcastCard.vala:96
-#: src/ui/components/podcasts/podcastPane.vala:169
-#: src/ui/components/podcasts/podcastPane.vala:513
-#: src/ui/components/sports/highlightCard.vala:124
-#: src/ui/components/sports/scoreCard.vala:125
-#: src/ui/components/sports/scoreCard.vala:135
-#: src/ui/components/sports/scoreCard.vala:177
-#: src/ui/components/sports/scoreCard.vala:179
-#: src/ui/dialogs/media/podcastDetailDialog.vala:368
-#: src/ui/dialogs/media/podcastPickerDialog.vala:60
-#, c-format
-msgid "%s · %s"
-msgstr "%s · %s"
-
 #: src/ui/components/podcasts/podcastCard.vala:104
 #: src/ui/components/podcasts/podcastPane.vala:587
 #: src/ui/dialogs/media/podcastDetailDialog.vala:439
+#: src/utils/text/podcastCategoryUtils.vala:111
 #, c-format
 msgid "%lldh %lldm"
 msgstr "%lld giờ %lld phút"
@@ -1317,6 +1342,7 @@ msgstr "%lld giờ %lld phút"
 #: src/ui/components/podcasts/podcastCard.vala:105
 #: src/ui/components/podcasts/podcastPane.vala:588
 #: src/ui/dialogs/media/podcastDetailDialog.vala:440
+#: src/utils/text/podcastCategoryUtils.vala:113
 #, c-format
 msgid "%lldm"
 msgstr "%lld phút"
@@ -1373,130 +1399,122 @@ msgstr "Xem trên trang"
 msgid "Loading reader view…"
 msgstr "Đang tải chế độ đọc…"
 
-#: src/ui/components/reader/readerView.vala:123
-msgid ""
-"Couldn't extract a reader view for this article.\n"
-"Turn off reader view above to read it on the live webpage instead."
-msgstr ""
-"Không thể tạo chế độ đọc cho bài viết này.\n"
-"Hãy tắt chế độ đọc ở trên để đọc trên trang web gốc."
-
-#: src/ui/components/reader/readerView.vala:482
+#: src/ui/components/reader/readerView.vala:437
 msgid "Open note"
 msgstr "Mở ghi chú"
 
-#: src/ui/components/reader/readerView.vala:511
+#: src/ui/components/reader/readerView.vala:466
 msgid "Reader view settings"
 msgstr "Cài đặt chế độ đọc"
 
 #. ---- Text size ----
-#: src/ui/components/reader/readerView.vala:524
+#: src/ui/components/reader/readerView.vala:479
 msgid "Text size"
 msgstr "Cỡ chữ"
 
-#: src/ui/components/reader/readerView.vala:531
+#: src/ui/components/reader/readerView.vala:486
 msgid "Decrease text size"
 msgstr "Giảm cỡ chữ"
 
-#: src/ui/components/reader/readerView.vala:536
+#: src/ui/components/reader/readerView.vala:491
 msgid "Increase text size"
 msgstr "Tăng cỡ chữ"
 
 #. ---- Font family ----
-#: src/ui/components/reader/readerView.vala:555
+#: src/ui/components/reader/readerView.vala:510
 msgid "Font"
 msgstr "Phông chữ"
 
-#: src/ui/components/reader/readerView.vala:562
+#: src/ui/components/reader/readerView.vala:517
 msgid "Sans"
 msgstr "Không chân"
 
-#: src/ui/components/reader/readerView.vala:563
+#: src/ui/components/reader/readerView.vala:518
 msgid "Serif"
 msgstr "Có chân"
 
-#: src/ui/components/reader/readerView.vala:564
+#: src/ui/components/reader/readerView.vala:519
 msgid "Mono"
 msgstr "Đơn cách"
 
 #. ---- Color scheme ----
-#: src/ui/components/reader/readerView.vala:584
+#: src/ui/components/reader/readerView.vala:539
 msgid "Color"
 msgstr "Màu"
 
-#: src/ui/components/reader/readerView.vala:628
+#: src/ui/components/reader/readerView.vala:583
 #: src/ui/dialogs/app/onboardingDialog.vala:339
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Light"
 msgstr "Sáng"
 
-#: src/ui/components/reader/readerView.vala:629
+#: src/ui/components/reader/readerView.vala:584
 msgid "Sepia"
 msgstr "Nâu đỏ"
 
-#: src/ui/components/reader/readerView.vala:630
+#: src/ui/components/reader/readerView.vala:585
 msgid "Gray"
 msgstr "Xám"
 
-#: src/ui/components/reader/readerView.vala:631
+#: src/ui/components/reader/readerView.vala:586
 #: src/ui/dialogs/app/onboardingDialog.vala:340
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Dark"
 msgstr "Tối"
 
-#: src/ui/components/reader/readerView.vala:632
+#: src/ui/components/reader/readerView.vala:587
 msgid "Night"
 msgstr "Ban đêm"
 
-#: src/ui/components/reader/readerView.vala:633
+#: src/ui/components/reader/readerView.vala:588
 msgid "Auto (match app theme)"
 msgstr "Tự động (theo chủ đề ứng dụng)"
 
-#: src/ui/components/reader/readerView.vala:649
+#: src/ui/components/reader/readerView.vala:604
 #, c-format
 msgid "%d%%"
 msgstr "%d%%"
 
-#: src/ui/components/reader/readerView.vala:844
+#: src/ui/components/reader/readerView.vala:795
 msgid "Untitled article"
 msgstr "Bài viết không có tiêu đề"
 
 #. TRANSLATORS: %s is the selected text, already shortened
-#: src/ui/components/reader/readerView.vala:999
+#: src/ui/components/reader/readerView.vala:950
 #, c-format
 msgid "Search Google for “%s”"
 msgstr "Tìm “%s” trên Google"
 
 #. TRANSLATORS: %s is the selected word
-#: src/ui/components/reader/readerView.vala:1001
+#: src/ui/components/reader/readerView.vala:952
 #, c-format
 msgid "Define “%s”"
 msgstr "Định nghĩa “%s”"
 
-#: src/ui/components/reader/readerView.vala:1117
+#: src/ui/components/reader/readerView.vala:1068
 #, c-format
 msgid "Looking up “%s”…"
 msgstr "Đang tra cứu “%s”…"
 
-#: src/ui/components/reader/readerView.vala:1155
+#: src/ui/components/reader/readerView.vala:1106
 msgid "No definition found."
 msgstr "Không tìm thấy định nghĩa."
 
-#: src/ui/components/reader/readerView.vala:1182
+#: src/ui/components/reader/readerView.vala:1133
 msgid "Search with Google"
 msgstr "Tìm bằng Google"
 
-#: src/ui/components/reader/readerView.vala:1256
-#: src/ui/components/reader/readerView.vala:1265
+#: src/ui/components/reader/readerView.vala:1207
+#: src/ui/components/reader/readerView.vala:1216
 msgid "Add note"
 msgstr "Thêm ghi chú"
 
-#: src/ui/components/reader/readerView.vala:1339
+#: src/ui/components/reader/readerView.vala:1290
 msgid "View full size"
 msgstr "Xem kích thước đầy đủ"
 
 #. TRANSLATORS: %s is the article's author
-#: src/ui/components/reader/readerView.vala:1358
+#: src/ui/components/reader/readerView.vala:1309
 #, c-format
 msgid "By %s"
 msgstr "Tác giả: %s"
@@ -1529,48 +1547,44 @@ msgstr "Hôm qua"
 msgid "Tomorrow"
 msgstr "Ngày mai"
 
-#: src/ui/contentView.vala:243
+#: src/ui/contentView.vala:239
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:48
 msgid "Organize Rack"
 msgstr "Sắp xếp kệ"
 
-#: src/ui/contentView.vala:388
+#: src/ui/contentView.vala:384
 msgid "TRENDING"
 msgstr "THỊNH HÀNH"
 
-#: src/ui/contentView.vala:460
+#: src/ui/contentView.vala:456
 msgid "MY TEAMS"
 msgstr "ĐỘI CỦA TÔI"
 
-#: src/ui/contentView.vala:712
+#: src/ui/contentView.vala:708
 msgid "To See Local News, Set Your Location in Preferences"
 msgstr "Để xem tin địa phương, hãy đặt vị trí trong Tùy chỉnh"
 
-#: src/ui/contentView.vala:721
-msgid ""
-"Open the main menu (☰) → choose 'Manage locations' to configure your city or "
-"postal code."
-msgstr ""
-"Mở menu chính (☰) → chọn 'Quản lý vị trí' để đặt thành phố hoặc mã bưu chính "
-"của bạn."
+#: src/ui/contentView.vala:717
+msgid "Open the main menu (☰) → choose 'Manage locations' to configure your city or postal code."
+msgstr "Mở menu chính (☰) → chọn 'Quản lý vị trí' để đặt thành phố hoặc mã bưu chính của bạn."
 
-#: src/ui/contentView.vala:729
+#: src/ui/contentView.vala:725
 msgid "Set Location"
 msgstr "Đặt vị trí"
 
-#: src/ui/contentView.vala:755
+#: src/ui/contentView.vala:751
 msgid "Something went wrong. Try refreshing..."
 msgstr "Đã xảy ra lỗi. Hãy thử làm mới..."
 
-#: src/ui/contentView.vala:763 src/ui/dialogs/app/prefsDialog.vala:83
+#: src/ui/contentView.vala:759 src/ui/dialogs/app/prefsDialog.vala:83
 msgid "Refresh"
 msgstr "Làm mới"
 
-#: src/ui/contentView.vala:852
+#: src/ui/contentView.vala:849
 msgid "Select all"
 msgstr "Chọn tất cả"
 
-#: src/ui/contentView.vala:948 src/ui/contentView.vala:1022
+#: src/ui/contentView.vala:915 src/ui/contentView.vala:989
 msgid "Load more articles"
 msgstr "Tải thêm bài viết"
 
@@ -1581,17 +1595,17 @@ msgstr "Tải thêm bài viết"
 #. icon on the transition into search mode (not every debounced
 #. keystroke) - update_category_icon() rebuilds/rasterizes it, and
 #. it's already correct for every keystroke after the first.
-#: src/ui/contentView.vala:1166 src/ui/contentView.vala:1167
+#: src/ui/contentView.vala:1133 src/ui/contentView.vala:1134
 msgid "Search results"
 msgstr "Kết quả tìm kiếm"
 
-#: src/ui/contentView.vala:1204
+#: src/ui/contentView.vala:1171
 #, c-format
 msgid "No articles found matching \"%s\""
 msgstr "Không tìm thấy bài viết nào khớp với \"%s\""
 
 #. Special switch when only one matching article is found
-#: src/ui/contentView.vala:1207
+#: src/ui/contentView.vala:1174
 #, c-format
 msgid "Search results: found %d article matching \"%s\""
 msgid_plural "Search results: found %d articles matching \"%s\""
@@ -1620,9 +1634,7 @@ msgstr "Ghi chú phát hành"
 
 #: src/ui/dialogs/app/aboutDialog.vala:174
 msgid "An all-in-one news app written in Vala, built with GTK4 and Libadwaita."
-msgstr ""
-"Ứng dụng tin tức tất cả trong một, viết bằng Vala, xây dựng với GTK4 và "
-"Libadwaita."
+msgstr "Ứng dụng tin tức tất cả trong một, viết bằng Vala, xây dựng với GTK4 và Libadwaita."
 
 #: src/ui/dialogs/app/aboutDialog.vala:205
 msgid "Links"
@@ -1694,12 +1706,8 @@ msgid_plural "You can save up to %d locations."
 msgstr[0] "Bạn có thể lưu tối đa %d vị trí."
 
 #: src/ui/dialogs/app/locationDialog.vala:246
-msgid ""
-"Couldn't resolve a location for that. Try a different city name or postal "
-"code."
-msgstr ""
-"Không thể xác định vị trí cho nội dung đó. Hãy thử tên thành phố hoặc mã bưu "
-"chính khác."
+msgid "Couldn't resolve a location for that. Try a different city name or postal code."
+msgstr "Không thể xác định vị trí cho nội dung đó. Hãy thử tên thành phố hoặc mã bưu chính khác."
 
 #. TRANSLATORS: the first %s is a city, the second the dialog's save button label
 #: src/ui/dialogs/app/locationDialog.vala:266
@@ -1722,8 +1730,7 @@ msgstr "Vùng đô thị lân cận"
 
 #: src/ui/dialogs/app/locationDialog.vala:281
 msgid "1 location slot left — pick one, or remove a location to add both."
-msgstr ""
-"Còn 1 chỗ cho vị trí — hãy chọn một, hoặc xóa một vị trí để thêm cả hai."
+msgstr "Còn 1 chỗ cho vị trí — hãy chọn một, hoặc xóa một vị trí để thêm cả hai."
 
 #: src/ui/dialogs/app/locationDialog.vala:312
 msgid "Enter a city name or postal code and press Search."
@@ -1748,13 +1755,11 @@ msgstr "Chào mừng đến với Paperboy"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:171
 msgid ""
-"Paperboy brings together news from the sources you trust, into one clean, "
-"distraction-free reader.\n"
+"Paperboy brings together news from the sources you trust, into one clean, distraction-free reader.\n"
 "\n"
 "Let's set a few things up before you get started."
 msgstr ""
-"Paperboy tập hợp tin tức từ các nguồn bạn tin cậy vào một trình đọc gọn "
-"gàng, không gây xao nhãng.\n"
+"Paperboy tập hợp tin tức từ các nguồn bạn tin cậy vào một trình đọc gọn gàng, không gây xao nhãng.\n"
 "\n"
 "Hãy thiết lập vài thứ trước khi bắt đầu."
 
@@ -1763,14 +1768,8 @@ msgid "Where Are You Reading From?"
 msgstr "Bạn đang đọc từ đâu?"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:213
-msgid ""
-"Your national news and Front Page come from this country. We've picked it "
-"from your system settings - change it if it's not right. You can change this "
-"anytime from Preferences."
-msgstr ""
-"Tin trong nước và Trang nhất của bạn đến từ quốc gia này. Chúng tôi đã chọn "
-"dựa trên cài đặt hệ thống - hãy đổi nếu chưa đúng. Bạn có thể thay đổi bất "
-"cứ lúc nào trong Tùy chỉnh."
+msgid "Your national news and Front Page come from this country. We've picked it from your system settings - change it if it's not right. You can change this anytime from Preferences."
+msgstr "Tin trong nước và Trang nhất của bạn đến từ quốc gia này. Chúng tôi đã chọn dựa trên cài đặt hệ thống - hãy đổi nếu chưa đúng. Bạn có thể thay đổi bất cứ lúc nào trong Tùy chỉnh."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:244
 msgid "Pick a Theme"
@@ -1790,40 +1789,24 @@ msgid "What Do You Want to Read?"
 msgstr "Bạn muốn đọc gì?"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:476
-msgid ""
-"Pick the topics you care about. They show up in the sidebar and make up My "
-"Feed - you can change them anytime from Preferences."
-msgstr ""
-"Chọn các chủ đề bạn quan tâm. Chúng sẽ xuất hiện ở thanh bên và tạo nên "
-"Nguồn cấp của tôi - bạn có thể thay đổi bất cứ lúc nào trong Tùy chỉnh."
+msgid "Pick the topics you care about. They show up in the sidebar and make up My Feed - you can change them anytime from Preferences."
+msgstr "Chọn các chủ đề bạn quan tâm. Chúng sẽ xuất hiện ở thanh bên và tạo nên Nguồn cấp của tôi - bạn có thể thay đổi bất cứ lúc nào trong Tùy chỉnh."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:537
 msgid "Choose Your Sources"
 msgstr "Chọn nguồn tin"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:542
-msgid ""
-"Paperboy pulls articles from across the web, including these outlets. Tap "
-"any you'd rather not see to hide their articles everywhere - you can change "
-"these anytime from Preferences."
-msgstr ""
-"Paperboy lấy bài viết từ khắp nơi trên web, bao gồm cả các tờ báo này. Nhấn "
-"vào tờ nào bạn không muốn xem để ẩn bài viết của họ ở mọi nơi - bạn có thể "
-"thay đổi bất cứ lúc nào trong Tùy chỉnh."
+msgid "Paperboy pulls articles from across the web, including these outlets. Tap any you'd rather not see to hide their articles everywhere - you can change these anytime from Preferences."
+msgstr "Paperboy lấy bài viết từ khắp nơi trên web, bao gồm cả các tờ báo này. Nhấn vào tờ nào bạn không muốn xem để ẩn bài viết của họ ở mọi nơi - bạn có thể thay đổi bất cứ lúc nào trong Tùy chỉnh."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:600
 msgid "Live Sports Scores"
 msgstr "Tỷ số thể thao trực tiếp"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:605
-msgid ""
-"See live scores from your favorite leagues right in the Sports category. "
-"Choose which leagues to follow - you can change this, and the order their "
-"sections appear in, anytime from Preferences."
-msgstr ""
-"Xem tỷ số trực tiếp của các giải đấu yêu thích ngay trong danh mục Thể thao. "
-"Chọn giải đấu để theo dõi – bạn có thể thay đổi điều này, cùng thứ tự các "
-"mục, bất cứ lúc nào trong Tùy chỉnh."
+msgid "See live scores from your favorite leagues right in the Sports category. Choose which leagues to follow - you can change this, and the order their sections appear in, anytime from Preferences."
+msgstr "Xem tỷ số trực tiếp của các giải đấu yêu thích ngay trong danh mục Thể thao. Chọn giải đấu để theo dõi – bạn có thể thay đổi điều này, cùng thứ tự các mục, bất cứ lúc nào trong Tùy chỉnh."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:613
 msgid "Show Score Cards"
@@ -1837,8 +1820,7 @@ msgstr "Bật Tóm tắt hằng ngày"
 #: src/ui/dialogs/app/onboardingDialog.vala:702
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:58
 msgid "A page with the day's top stories, put together once a day"
-msgstr ""
-"Trang tổng hợp các tin nổi bật trong ngày, được chuẩn bị mỗi ngày một lần"
+msgstr "Trang tổng hợp các tin nổi bật trong ngày, được chuẩn bị mỗi ngày một lần"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:706
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:64
@@ -1880,72 +1862,62 @@ msgid "Your Daily Brief"
 msgstr "Tóm tắt hằng ngày của bạn"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:727
-msgid ""
-"Once a day, Paperboy puts together a page with the top stories, along with "
-"the weather, markets, sports results and new podcast episodes. Choose when "
-"it's ready and what it shows - you can change this anytime from Preferences."
-msgstr ""
-"Mỗi ngày một lần, Paperboy tổng hợp một trang gồm các tin nổi bật, cùng thời "
-"tiết, thị trường, kết quả thể thao và các tập podcast mới. Chọn thời điểm "
-"trang sẵn sàng và nội dung hiển thị – bạn có thể thay đổi bất cứ lúc nào "
-"trong Tùy chỉnh."
+msgid "Once a day, Paperboy puts together a page with the top stories, along with the weather, markets, sports results and new podcast episodes. Choose when it's ready and what it shows - you can change this anytime from Preferences."
+msgstr "Mỗi ngày một lần, Paperboy tổng hợp một trang gồm các tin nổi bật, cùng thời tiết, thị trường, kết quả thể thao và các tập podcast mới. Chọn thời điểm trang sẵn sàng và nội dung hiển thị – bạn có thể thay đổi bất cứ lúc nào trong Tùy chỉnh."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:741
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:191
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:204
 msgid "Show notifications"
 msgstr "Hiện thông báo"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:741
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:188
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:201
 msgid "Shown while Paperboy is running but you're using another window."
 msgstr "Hiển thị khi Paperboy đang chạy và bạn đang dùng cửa sổ khác."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:745
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:197
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:210
 msgid "Breaking news"
 msgstr "Tin nóng"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:745
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:198
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:211
 msgid "When several major outlets report the same story, up to 3 times a day"
 msgstr "Khi nhiều hãng tin lớn cùng đưa một tin, tối đa 3 lần mỗi ngày"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:749
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:205
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:218
 msgid "When each day's brief is ready, or once quiet hours end"
 msgstr "Khi bản tóm tắt trong ngày đã sẵn sàng, hoặc khi hết giờ yên tĩnh"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:759
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:218
-msgid ""
-"New episodes of your shows. Right-click a show in the sidebar to mute it."
-msgstr ""
-"Tập mới của các chương trình bạn theo dõi. Nhấp chuột phải vào chương trình "
-"trong thanh bên để tắt thông báo."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:231
+msgid "New episodes of your shows. Right-click a show in the sidebar to mute it."
+msgstr "Tập mới của các chương trình bạn theo dõi. Nhấp chuột phải vào chương trình trong thanh bên để tắt thông báo."
 
 #. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
 #: src/ui/dialogs/app/onboardingDialog.vala:763
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:250
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:263
 msgid "Quiet hours"
 msgstr "Giờ yên tĩnh"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:763
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:251
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:264
 msgid "Anything new during these hours only shows in the sidebar"
 msgstr "Nội dung mới trong những giờ này chỉ hiện ở thanh bên"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:767
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:256
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:269
 msgid "From"
 msgstr "Từ"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:771
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:260
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:273
 msgid "To"
 msgstr "Đến"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:787
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:176
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:189
 msgid "Your system didn't allow Paperboy to run in the background"
 msgstr "Hệ thống của bạn không cho phép Paperboy chạy trong nền"
 
@@ -1954,27 +1926,16 @@ msgid "Get Notified"
 msgstr "Nhận thông báo"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:793
-msgid ""
-"Paperboy can tell you about breaking news, your Daily Brief and new podcast "
-"episodes. Feeds and categories can notify you too - right-click one in the "
-"sidebar. You can change this anytime from Preferences."
-msgstr ""
-"Paperboy có thể báo cho bạn tin nóng, bản tóm tắt hằng ngày và các tập "
-"podcast mới. Nguồn cấp và danh mục cũng có thể gửi thông báo – nhấp chuột "
-"phải vào một mục trong thanh bên. Bạn có thể thay đổi bất cứ lúc nào trong "
-"Tùy chỉnh."
+msgid "Paperboy can tell you about breaking news, your Daily Brief and new podcast episodes. Feeds and categories can notify you too - right-click one in the sidebar. You can change this anytime from Preferences."
+msgstr "Paperboy có thể báo cho bạn tin nóng, bản tóm tắt hằng ngày và các tập podcast mới. Nguồn cấp và danh mục cũng có thể gửi thông báo – nhấp chuột phải vào một mục trong thanh bên. Bạn có thể thay đổi bất cứ lúc nào trong Tùy chỉnh."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:811
 msgid "Local News, Too"
 msgstr "Cả tin địa phương"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:818
-msgid ""
-"Set your location to get a Local News feed for your area. You can do this "
-"now or anytime later from the main menu."
-msgstr ""
-"Đặt vị trí để nhận nguồn cấp Tin địa phương cho khu vực của bạn. Bạn có thể "
-"làm ngay hoặc sau này từ menu chính."
+msgid "Set your location to get a Local News feed for your area. You can do this now or anytime later from the main menu."
+msgstr "Đặt vị trí để nhận nguồn cấp Tin địa phương cho khu vực của bạn. Bạn có thể làm ngay hoặc sau này từ menu chính."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:825
 msgid "Set My Location"
@@ -1985,15 +1946,104 @@ msgid "Refresh Content?"
 msgstr "Làm mới nội dung?"
 
 #: src/ui/dialogs/app/prefsDialog.vala:80
-msgid ""
-"Changes have been made to your news sources. Would you like to refresh the "
-"content now?"
-msgstr ""
-"Nguồn tin của bạn đã thay đổi. Bạn có muốn làm mới nội dung ngay không?"
+msgid "Changes have been made to your news sources. Would you like to refresh the content now?"
+msgstr "Nguồn tin của bạn đã thay đổi. Bạn có muốn làm mới nội dung ngay không?"
 
 #: src/ui/dialogs/app/prefsDialog.vala:82
 msgid "Not Now"
 msgstr "Để sau"
+
+#: src/ui/components/feeds/feedCard.vala:79
+msgid "Show latest headlines"
+msgstr "Hiện các tiêu đề mới nhất"
+
+#: src/ui/components/feeds/feedCard.vala:98
+#, c-format
+msgid "%s follower"
+msgid_plural "%s followers"
+msgstr[0] "%s người theo dõi"
+
+#: src/ui/components/feeds/feedCard.vala:111
+msgid "No longer updated"
+msgstr "Không còn cập nhật"
+
+#: src/ui/components/feeds/feedCard.vala:112
+msgid "Rarely updated"
+msgstr "Hiếm khi cập nhật"
+
+#: src/ui/components/feeds/feedCard.vala:114
+#, c-format
+msgid "%d article a week"
+msgid_plural "%d articles a week"
+msgstr[0] "%d bài viết mỗi tuần"
+
+#: src/ui/components/feeds/feedCard.vala:117
+#, c-format
+msgid "%d article a day"
+msgid_plural "%d articles a day"
+msgstr[0] "%d bài viết mỗi ngày"
+
+#: src/ui/components/feeds/feedCard.vala:160
+msgid "This feed couldn't be loaded."
+msgstr "Không thể tải nguồn cấp này."
+
+#: src/ui/components/feeds/feedCard.vala:160
+msgid "This feed has no articles."
+msgstr "Nguồn cấp này không có bài viết nào."
+
+#: src/ui/components/feeds/feedCard.vala:163
+msgid "Latest headlines"
+msgstr "Tiêu đề mới nhất"
+
+#: src/ui/components/feeds/feedCard.vala:173
+msgid "Following"
+msgstr "Đang theo dõi"
+
+#: src/ui/components/feeds/feedCard.vala:173
+msgid "Follow"
+msgstr "Theo dõi"
+
+#: src/ui/components/feeds/feedCard.vala:178
+msgid "Couldn't Load Feed"
+msgstr "Không thể tải nguồn cấp"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:72
+#: src/ui/sidebarView.vala:358
+msgid "Discover Feeds"
+msgstr "Khám phá nguồn cấp"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:76
+msgid "Search for a site or subject…"
+msgstr "Tìm trang web hoặc chủ đề…"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:131
+msgid "Language of the feeds"
+msgstr "Ngôn ngữ của nguồn cấp"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:137
+msgid "Suggestions from Feedly"
+msgstr "Gợi ý từ Feedly"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:226
+msgid "Couldn't Load Feeds"
+msgstr "Không thể tải các nguồn cấp"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:226
+msgid "Check your connection and try again."
+msgstr "Hãy kiểm tra kết nối rồi thử lại."
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:254
+msgid "No Feeds Found"
+msgstr "Không tìm thấy nguồn cấp nào"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:254
+msgid "Try another search or a different language."
+msgstr "Hãy thử tìm kiếm khác hoặc ngôn ngữ khác."
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:287
+#: src/ui/sidebarView.vala:889
+msgid "Failed to add RSS feed"
+msgstr "Không thể thêm nguồn cấp RSS"
 
 #: src/ui/dialogs/content/feedRenameDialog.vala:34
 msgid "Rename feed"
@@ -2146,14 +2196,8 @@ msgid "Reset view?"
 msgstr "Đặt lại chế độ xem?"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:189
-msgid ""
-"Moves every magazine back to Uncategorized, clears your custom category "
-"order, and switches back to the grid view. This can't be undone, though no "
-"magazines themselves are removed from your library."
-msgstr ""
-"Chuyển mọi tạp chí về Chưa phân loại, xóa thứ tự danh mục tùy chọn và quay "
-"lại chế độ lưới. Không thể hoàn tác, nhưng không có tạp chí nào bị xóa khỏi "
-"thư viện."
+msgid "Moves every magazine back to Uncategorized, clears your custom category order, and switches back to the grid view. This can't be undone, though no magazines themselves are removed from your library."
+msgstr "Chuyển mọi tạp chí về Chưa phân loại, xóa thứ tự danh mục tùy chọn và quay lại chế độ lưới. Không thể hoàn tác, nhưng không có tạp chí nào bị xóa khỏi thư viện."
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:222
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:299
@@ -2190,24 +2234,16 @@ msgid "Delete \"%s\"?"
 msgstr "Xóa \"%s\"?"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:363
-msgid ""
-"Moves its magazines back to Uncategorized. This can't be undone, though no "
-"magazines themselves are removed from your library."
-msgstr ""
-"Chuyển các tạp chí của danh mục này về Chưa phân loại. Không thể hoàn tác, "
-"nhưng không có tạp chí nào bị xóa khỏi thư viện."
+msgid "Moves its magazines back to Uncategorized. This can't be undone, though no magazines themselves are removed from your library."
+msgstr "Chuyển các tạp chí của danh mục này về Chưa phân loại. Không thể hoàn tác, nhưng không có tạp chí nào bị xóa khỏi thư viện."
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:457
 msgid "New category name"
 msgstr "Tên danh mục mới"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:489
-msgid ""
-"Type a name above and tap Add to create a category row first, then drag "
-"magazines into it. Drag a row's handle to reorder categories."
-msgstr ""
-"Nhập tên ở trên rồi nhấn Thêm để tạo hàng danh mục trước, sau đó kéo tạp chí "
-"vào. Kéo tay cầm của hàng để sắp xếp lại danh mục."
+msgid "Type a name above and tap Add to create a category row first, then drag magazines into it. Drag a row's handle to reorder categories."
+msgstr "Nhập tên ở trên rồi nhấn Thêm để tạo hàng danh mục trước, sau đó kéo tạp chí vào. Kéo tay cầm của hàng để sắp xếp lại danh mục."
 
 #. Rough heuristic for "probably got truncated by the 4-line cap
 #. above" - good enough to decide whether "See more" is worth
@@ -2406,13 +2442,13 @@ msgid "Remove location"
 msgstr "Xóa vị trí"
 
 #: src/ui/menus/sidebarMenu.vala:92 src/ui/menus/sidebarMenu.vala:105
-#: src/ui/sidebarView.vala:518
+#: src/ui/sidebarView.vala:588
 #, c-format
 msgid "Notifications off for %s"
 msgstr "Đã tắt thông báo cho %s"
 
 #: src/ui/menus/sidebarMenu.vala:94 src/ui/menus/sidebarMenu.vala:107
-#: src/ui/sidebarView.vala:520
+#: src/ui/sidebarView.vala:590
 #, c-format
 msgid "Notifications on for %s"
 msgstr "Đã bật thông báo cho %s"
@@ -2457,35 +2493,43 @@ msgstr "Xóa"
 msgid "Feed removed"
 msgstr "Đã xóa nguồn cấp"
 
-#: src/ui/sidebarView.vala:276
-msgid "Manage Categories"
-msgstr "Quản lý danh mục"
-
-#: src/ui/sidebarView.vala:318 src/ui/sidebarView.vala:608
-#: src/ui/sidebarView.vala:697
+#: src/ui/sidebarView.vala:305 src/ui/sidebarView.vala:665
+#: src/ui/sidebarView.vala:750
 msgid "New articles"
 msgstr "Bài viết mới"
 
-#: src/ui/sidebarView.vala:319 src/ui/sidebarView.vala:471
-#: src/ui/sidebarView.vala:604
+#: src/ui/sidebarView.vala:306 src/ui/sidebarView.vala:541
+#: src/ui/sidebarView.vala:661
 msgid "New episodes"
 msgstr "Tập mới"
 
 #. TRANSLATORS: read aloud for the dot on the Categories title: new articles, a live game or an open stock market
-#: src/ui/sidebarView.vala:321
+#: src/ui/sidebarView.vala:308
 msgid "New or live"
 msgstr "Mới hoặc trực tiếp"
 
-#: src/ui/sidebarView.vala:455
+#: src/ui/sidebarView.vala:354
+msgid "Manage Categories"
+msgstr "Quản lý danh mục"
+
+#: src/ui/sidebarView.vala:361 src/ui/sidebarView.vala:844
+msgid "Add RSS Feed"
+msgstr "Thêm nguồn cấp RSS"
+
+#: src/ui/sidebarView.vala:363 src/ui/sidebarView.vala:933
+msgid "Add a Podcast"
+msgstr "Thêm podcast"
+
+#: src/ui/sidebarView.vala:525
 msgid "Shows"
 msgstr "Chương trình"
 
-#: src/ui/sidebarView.vala:522
+#: src/ui/sidebarView.vala:592
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:129
 msgid "Podcast notifications are turned off in Preferences"
 msgstr "Thông báo podcast đang tắt trong Tùy chỉnh"
 
-#: src/ui/sidebarView.vala:612
+#: src/ui/sidebarView.vala:669
 msgid "New brief"
 msgstr "Bản tóm tắt mới"
 
@@ -2493,63 +2537,75 @@ msgstr "Bản tóm tắt mới"
 #. while MarketStatusManager reports the US market as in its regular
 #. trading session. Same shape as Sports' ".live-pill" above, but its
 #. own green ".market-open-pill" class instead of that pill's red.
-#: src/ui/sidebarView.vala:677
+#: src/ui/sidebarView.vala:734
 msgid "Open"
 msgstr "Mở cửa"
 
-#: src/ui/sidebarView.vala:812 src/ui/sidebarView.vala:831
-msgid "Add RSS Feed"
-msgstr "Thêm nguồn cấp RSS"
-
-#: src/ui/sidebarView.vala:832
+#: src/ui/sidebarView.vala:845
 msgid "Enter the RSS feed URL:"
 msgstr "Nhập URL nguồn cấp RSS:"
 
-#: src/ui/sidebarView.vala:843
+#: src/ui/sidebarView.vala:856
 msgid "Feed name (optional)"
 msgstr "Tên nguồn cấp (không bắt buộc)"
 
-#: src/ui/sidebarView.vala:848
+#: src/ui/sidebarView.vala:861
 msgid "Add Feed"
 msgstr "Thêm nguồn cấp"
 
 #. Use the centralized ToastManager instead of creating Adw.Toast directly
-#: src/ui/sidebarView.vala:868
+#: src/ui/sidebarView.vala:881
 msgid "Discovering feed..."
 msgstr "Đang dò tìm nguồn cấp..."
 
-#: src/ui/sidebarView.vala:874
+#: src/ui/sidebarView.vala:887
 #, c-format
 msgid "RSS feed added: %s"
 msgstr "Đã thêm nguồn cấp RSS: %s"
 
-#: src/ui/sidebarView.vala:881
-msgid "Failed to add RSS feed"
-msgstr "Không thể thêm nguồn cấp RSS"
-
-#: src/ui/sidebarView.vala:929 src/ui/sidebarView.vala:948
-msgid "Add a Podcast"
-msgstr "Thêm podcast"
-
-#: src/ui/sidebarView.vala:949
+#: src/ui/sidebarView.vala:934
 msgid "Enter the podcast's RSS feed URL:"
 msgstr "Nhập URL nguồn cấp RSS của podcast:"
 
-#: src/ui/sidebarView.vala:961
+#: src/ui/sidebarView.vala:946
 msgid "Add Podcast"
 msgstr "Thêm podcast"
 
-#: src/ui/sidebarView.vala:978
+#: src/ui/sidebarView.vala:963
 msgid "Resolving podcast feed..."
 msgstr "Đang kiểm tra nguồn cấp podcast..."
 
-#: src/ui/sidebarView.vala:994
+#: src/ui/sidebarView.vala:979
 msgid "Failed to add podcast"
 msgstr "Không thể thêm podcast"
 
-#: src/ui/sidebarView.vala:1431
+#. The player's controls don't fit here, so this opens the full sidebar with them.
+#: src/ui/sidebarView.vala:1398 src/ui/sidebarView.vala:1453
 msgid "Now Playing"
 msgstr "Đang phát"
+
+#: src/ui/compactSidebar.vala:181
+#, c-format
+msgid "%s, %d unread"
+msgid_plural "%s, %d unread"
+msgstr[0] "%s, %d chưa đọc"
+
+#: src/ui/controllers/sidebarModeController.vala:105
+msgid "Full Sidebar"
+msgstr "Thanh bên đầy đủ"
+
+#: src/ui/controllers/sidebarModeController.vala:106
+#: src/ui/controllers/sidebarModeController.vala:125
+msgid "Compact Sidebar"
+msgstr "Thanh bên thu gọn"
+
+#: src/ui/controllers/sidebarModeController.vala:124
+msgid "Show Sidebar"
+msgstr "Hiện thanh bên"
+
+#: src/ui/controllers/sidebarModeController.vala:125
+msgid "Expand Sidebar"
+msgstr "Mở rộng thanh bên"
 
 #: src/ui/controllers/myFeedExtrasController.vala:278
 msgid "Your Scores"
@@ -2576,207 +2632,194 @@ msgstr "Chủ đề"
 msgid "Follow the system theme, or force light or dark mode"
 msgstr "Theo chủ đề hệ thống, hoặc luôn dùng chế độ sáng hay tối"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:89
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:83
+msgid "Sidebar"
+msgstr "Thanh bên"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:84
+msgid "Compact shows only icons, leaving more room for articles"
+msgstr "Chế độ thu gọn chỉ hiện biểu tượng, dành thêm chỗ cho bài viết"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:85
+msgid "Full"
+msgstr "Đầy đủ"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:85
+msgid "Compact"
+msgstr "Thu gọn"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:102
 msgid "Update Interval"
 msgstr "Khoảng thời gian cập nhật"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:90
-msgid ""
-"Short update intervals can trigger rate limits or cause requests to be "
-"blocked."
-msgstr ""
-"Khoảng cập nhật ngắn có thể vượt giới hạn yêu cầu hoặc khiến yêu cầu bị chặn."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:103
+msgid "Short update intervals can trigger rate limits or cause requests to be blocked."
+msgstr "Khoảng cập nhật ngắn có thể vượt giới hạn yêu cầu hoặc khiến yêu cầu bị chặn."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:91
-msgid ""
-"Updating feeds too often may look like automated traffic. Sites could "
-"temporarily block requests or refuse articles if too many are made in a "
-"short time. Choose a longer interval to avoid this."
-msgstr ""
-"Cập nhật nguồn cấp quá thường xuyên có thể trông giống lưu lượng tự động. "
-"Các trang có thể tạm chặn yêu cầu hoặc từ chối bài viết nếu có quá nhiều yêu "
-"cầu trong thời gian ngắn. Hãy chọn khoảng dài hơn để tránh điều này."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:104
+msgid "Updating feeds too often may look like automated traffic. Sites could temporarily block requests or refuse articles if too many are made in a short time. Choose a longer interval to avoid this."
+msgstr "Cập nhật nguồn cấp quá thường xuyên có thể trông giống lưu lượng tự động. Các trang có thể tạm chặn yêu cầu hoặc từ chối bài viết nếu có quá nhiều yêu cầu trong thời gian ngắn. Hãy chọn khoảng dài hơn để tránh điều này."
 
 #. "Manual" and "Sync Every" are radio-style check buttons.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:95
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:108
 msgid "Manual"
 msgstr "Thủ công"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:96
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:109
 msgid "No automatic synchronization"
 msgstr "Không đồng bộ tự động"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:103
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:116
 msgid "Sync Every"
 msgstr "Đồng bộ mỗi"
 
 #. from_strings() needs a NULL-terminated array: a fresh Vala string[]
 #. is one, the const array isn't. Literal _() here so xgettext sees them.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:112
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:125
 msgid "15 Minutes"
 msgstr "15 phút"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:113
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:126
 msgid "30 Minutes"
 msgstr "30 phút"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:114
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:127
 msgid "1 Hour"
 msgstr "1 giờ"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:115
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:128
 msgid "2 Hours"
 msgstr "2 giờ"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:116
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:129
 msgid "4 Hours"
 msgstr "4 giờ"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:173
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:186
 msgid "Background"
 msgstr "Chạy nền"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:187
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:200
 msgid "Notifications"
 msgstr "Thông báo"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:224
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:102
 msgid "RSS feeds"
 msgstr "Nguồn cấp RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:225
-msgid ""
-"New articles in feeds you choose. Right-click a feed in the sidebar to turn "
-"it on."
-msgstr ""
-"Bài viết mới trong các nguồn cấp bạn chọn. Nhấp chuột phải vào nguồn cấp "
-"trong thanh bên để bật thông báo."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:238
+msgid "New articles in feeds you choose. Right-click a feed in the sidebar to turn it on."
+msgstr "Bài viết mới trong các nguồn cấp bạn chọn. Nhấp chuột phải vào nguồn cấp trong thanh bên để bật thông báo."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:232
-msgid ""
-"New articles in categories you choose. Right-click a category in the sidebar "
-"to turn it on."
-msgstr ""
-"Bài viết mới trong các danh mục bạn chọn. Nhấp chuột phải vào danh mục trong "
-"thanh bên để bật thông báo."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:245
+msgid "New articles in categories you choose. Right-click a category in the sidebar to turn it on."
+msgstr "Bài viết mới trong các danh mục bạn chọn. Nhấp chuột phải vào danh mục trong thanh bên để bật thông báo."
 
 #. Built anew each time it's opened, since feeds can be renamed or removed in the Sources tab.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:239
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:252
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:56
 msgid "Feeds, categories, and podcasts"
 msgstr "Nguồn cấp, danh mục và podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:279
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:292
 msgid "Data"
 msgstr "Dữ liệu"
 
 #. Article content cache (MetaCache)
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:283
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:296
 msgid "Article content cache"
 msgstr "Bộ nhớ đệm nội dung bài viết"
 
 #. Sized off the main thread: it stats every cached file, which
 #. held up the dialog opening.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:286
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:299
 msgid "Calculating…"
 msgstr "Đang tính…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:297
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:330
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:310
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:343
 msgid "Clear"
 msgstr "Xóa"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:301
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:314
 msgid "Clear article content cache?"
 msgstr "Xóa bộ nhớ đệm nội dung bài viết?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:302
-msgid ""
-"This will delete cached article content and images. Previously read articles "
-"will need to be re-downloaded."
-msgstr ""
-"Thao tác này sẽ xóa nội dung và hình ảnh bài viết trong bộ nhớ đệm. Các bài "
-"đã đọc sẽ cần được tải lại."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
+msgid "This will delete cached article content and images. Previously read articles will need to be re-downloaded."
+msgstr "Thao tác này sẽ xóa nội dung và hình ảnh bài viết trong bộ nhớ đệm. Các bài đã đọc sẽ cần được tải lại."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:303
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:316
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:349
 msgid "Clear Cache"
 msgstr "Xóa bộ nhớ đệm"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:307
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:320
 msgid "0 bytes"
 msgstr "0 byte"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:308
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:321
 msgid "Cache cleared successfully"
 msgstr "Đã xóa bộ nhớ đệm"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:318
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:331
 msgid "RSS feed cache"
 msgstr "Bộ nhớ đệm nguồn cấp RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:334
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:347
 msgid "Clear RSS Feed Cache?"
 msgstr "Xóa bộ nhớ đệm nguồn cấp RSS?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:335
-msgid ""
-"This will delete all cached RSS feed listings. Feeds will load from the "
-"network next time."
-msgstr ""
-"Thao tác này sẽ xóa mọi danh sách nguồn cấp RSS trong bộ nhớ đệm. Lần sau "
-"nguồn cấp sẽ được tải từ mạng."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:348
+msgid "This will delete all cached RSS feed listings. Feeds will load from the network next time."
+msgstr "Thao tác này sẽ xóa mọi danh sách nguồn cấp RSS trong bộ nhớ đệm. Lần sau nguồn cấp sẽ được tải từ mạng."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:338
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:351
 msgid "0 bytes (0 articles)"
 msgstr "0 byte (0 bài viết)"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:339
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:352
 msgid "RSS feed cache cleared"
 msgstr "Đã xóa bộ nhớ đệm nguồn cấp RSS"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:352
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
 msgid "Backup &amp; Restore"
 msgstr "Sao lưu và khôi phục"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:355
-msgid ""
-"Export or import your custom RSS feeds and podcast subscriptions as an OPML "
-"file."
-msgstr ""
-"Xuất hoặc nhập các nguồn cấp RSS tùy chọn và đăng ký podcast dưới dạng tệp "
-"OPML."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:368
+msgid "Export or import your custom RSS feeds and podcast subscriptions as an OPML file."
+msgstr "Xuất hoặc nhập các nguồn cấp RSS tùy chọn và đăng ký podcast dưới dạng tệp OPML."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:357
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:370
 msgid "Export Feeds & Podcasts"
 msgstr "Xuất nguồn cấp và podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:358
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:371
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:378
 msgid "OPML files"
 msgstr "Tệp OPML"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:360
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
 msgid "Exported feeds and podcasts"
 msgstr "Đã xuất nguồn cấp và podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:364
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:377
 msgid "Import Feeds & Podcasts"
 msgstr "Nhập nguồn cấp và podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:379
 msgid "Importing feeds and podcasts…"
 msgstr "Đang nhập nguồn cấp và podcast…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:372
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:79
 #, c-format
 msgid "%d feed"
 msgid_plural "%d feeds"
 msgstr[0] "%d nguồn cấp"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:386
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:80
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:274
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
@@ -2786,91 +2829,77 @@ msgid_plural "%d podcasts"
 msgstr[0] "%d podcast"
 
 #. TRANSLATORS: e.g. "Imported 3 feeds and 1 podcast"
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:375
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:388
 #, c-format
 msgid "Imported %s and %s"
 msgstr "Đã nhập %s và %s"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:395
 msgid "Export or import your article notes as a JSON file."
 msgstr "Xuất hoặc nhập ghi chú bài viết dưới dạng tệp JSON."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:384
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:397
 msgid "Export Notes"
 msgstr "Xuất ghi chú"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:392
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:398
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:405
 msgid "JSON files"
 msgstr "Tệp JSON"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:387
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:400
 msgid "Exported notes"
 msgstr "Đã xuất ghi chú"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:391
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:404
 msgid "Import Notes"
 msgstr "Nhập ghi chú"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:394
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:407
 #, c-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
 msgstr[0] "Đã nhập %d ghi chú"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:404
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:417
 msgid "Danger Zone"
 msgstr "Vùng nguy hiểm"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:407
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:420
 msgid "Reset app to factory settings"
 msgstr "Đặt lại ứng dụng về cài đặt gốc"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:408
-msgid ""
-"Erases all sources, saved articles, notes, settings, and cached data, then "
-"restarts Paperboy as if freshly installed."
-msgstr ""
-"Xóa mọi nguồn, bài viết đã lưu, ghi chú, cài đặt và dữ liệu đệm, rồi khởi "
-"động lại Paperboy như vừa cài đặt."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:421
+msgid "Erases all sources, saved articles, notes, settings, and cached data, then restarts Paperboy as if freshly installed."
+msgstr "Xóa mọi nguồn, bài viết đã lưu, ghi chú, cài đặt và dữ liệu đệm, rồi khởi động lại Paperboy như vừa cài đặt."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:410
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:423
 msgid "Reset"
 msgstr "Đặt lại"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:414
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:427
 msgid "Reset to factory settings?"
 msgstr "Đặt lại về cài đặt gốc?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:415
-msgid ""
-"This permanently deletes all sources, saved articles, notes, and settings, "
-"and cannot be undone. Paperboy will restart as if freshly installed."
-msgstr ""
-"Thao tác này xóa vĩnh viễn mọi nguồn, bài viết đã lưu, ghi chú và cài đặt, "
-"và không thể hoàn tác. Paperboy sẽ khởi động lại như vừa cài đặt."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:428
+msgid "This permanently deletes all sources, saved articles, notes, and settings, and cannot be undone. Paperboy will restart as if freshly installed."
+msgstr "Thao tác này xóa vĩnh viễn mọi nguồn, bài viết đã lưu, ghi chú và cài đặt, và không thể hoàn tác. Paperboy sẽ khởi động lại như vừa cài đặt."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:429
 msgid "Reset App"
 msgstr "Đặt lại ứng dụng"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:432
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:445
 msgid "Experimental"
 msgstr "Thử nghiệm"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:435
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:448
 msgid "Show article comments"
 msgstr "Hiện bình luận bài viết"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:436
-msgid ""
-"Show a comments button on the reader page for articles with a discoverable "
-"comment source (native feed, Disqus, or Hacker News discussion). Coverage is "
-"limited - many sites don't expose comments through any of these."
-msgstr ""
-"Hiện nút bình luận trên trang đọc cho các bài viết có nguồn bình luận tìm "
-"được (nguồn cấp riêng, Disqus hoặc thảo luận trên Hacker News). Phạm vi còn "
-"hạn chế - nhiều trang không cung cấp bình luận theo cách nào trong số này."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:449
+msgid "Show a comments button on the reader page for articles with a discoverable comment source (native feed, Disqus, or Hacker News discussion). Coverage is limited - many sites don't expose comments through any of these."
+msgstr "Hiện nút bình luận trên trang đọc cho các bài viết có nguồn bình luận tìm được (nguồn cấp riêng, Disqus hoặc thảo luận trên Hacker News). Phạm vi còn hạn chế - nhiều trang không cung cấp bình luận theo cách nào trong số này."
 
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:48
 msgid "Search feeds, categories, and podcasts…"
@@ -2931,12 +2960,8 @@ msgid_plural "%d of %d categories"
 msgstr[0] "%d / %d danh mục"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:170
-msgid ""
-"Choose the categories shown in the sidebar and used for My Feed. Drag a row "
-"by its handle to reorder."
-msgstr ""
-"Chọn các danh mục hiện ở thanh bên và dùng cho Nguồn cấp của tôi. Kéo tay "
-"cầm của hàng để sắp xếp lại."
+msgid "Choose the categories shown in the sidebar and used for My Feed. Drag a row by its handle to reorder."
+msgstr "Chọn các danh mục hiện ở thanh bên và dùng cho Nguồn cấp của tôi. Kéo tay cầm của hàng để sắp xếp lại."
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:246
 msgid "Enable personalized feed"
@@ -2964,8 +2989,7 @@ msgstr "Chỉ nguồn cấp tùy chọn trong Nguồn cấp của tôi"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:280
 msgid "Only show followed RSS feeds in My Feed, hide built-in sources"
-msgstr ""
-"Chỉ hiện nguồn cấp RSS đang theo dõi trong Nguồn cấp của tôi, ẩn nguồn có sẵn"
+msgstr "Chỉ hiện nguồn cấp RSS đang theo dõi trong Nguồn cấp của tôi, ẩn nguồn có sẵn"
 
 #. ActionRow rather than SwitchRow, to fit a settings button
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:304
@@ -2995,8 +3019,7 @@ msgstr "Hiện ở danh mục"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:364
 msgid "Choose which of your followed RSS feeds appear in My Feed"
-msgstr ""
-"Chọn nguồn cấp RSS bạn đang theo dõi nào sẽ hiện trong Nguồn cấp của tôi"
+msgstr "Chọn nguồn cấp RSS bạn đang theo dõi nào sẽ hiện trong Nguồn cấp của tôi"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:373
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:155
@@ -3004,24 +3027,16 @@ msgid "No feeds followed yet"
 msgstr "Chưa theo dõi nguồn cấp nào"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:374
-msgid ""
-"Follow a custom RSS feed in Preferences -> Feeds first, then come back here "
-"to include it in My Feed."
-msgstr ""
-"Hãy theo dõi một nguồn cấp RSS tùy chọn trong Tùy chỉnh -> Nguồn cấp trước, "
-"rồi quay lại đây để đưa nó vào Nguồn cấp của tôi."
+msgid "Follow a custom RSS feed in Preferences -> Feeds first, then come back here to include it in My Feed."
+msgstr "Hãy theo dõi một nguồn cấp RSS tùy chọn trong Tùy chỉnh -> Nguồn cấp trước, rồi quay lại đây để đưa nó vào Nguồn cấp của tôi."
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:409
 msgid "My Feed Extras"
 msgstr "Phần bổ sung của Nguồn cấp của tôi"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:410
-msgid ""
-"Show a preview row for other features at the top of My Feed, with a button "
-"to jump to the full page"
-msgstr ""
-"Hiện một hàng xem trước các tính năng khác ở đầu Nguồn cấp của tôi, kèm nút "
-"để chuyển tới trang đầy đủ"
+msgid "Show a preview row for other features at the top of My Feed, with a button to jump to the full page"
+msgstr "Hiện một hàng xem trước các tính năng khác ở đầu Nguồn cấp của tôi, kèm nút để chuyển tới trang đầy đủ"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:411
 msgid "Sports scores"
@@ -3032,79 +3047,52 @@ msgid "Show recommendations"
 msgstr "Hiện đề xuất"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:447
-msgid ""
-"Suggest articles based on your reading history. This stays on your device."
-msgstr ""
-"Gợi ý bài viết dựa trên lịch sử đọc của bạn. Dữ liệu này chỉ lưu trên thiết "
-"bị của bạn."
+msgid "Suggest articles based on your reading history. This stays on your device."
+msgstr "Gợi ý bài viết dựa trên lịch sử đọc của bạn. Dữ liệu này chỉ lưu trên thiết bị của bạn."
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:463
 msgid "Reading"
 msgstr "Đọc"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:466
-msgid "Open articles in reader view"
-msgstr "Mở bài viết ở chế độ đọc"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:467
-msgid ""
-"Show an extracted, distraction-free view of the article text instead of the "
-"full webpage by default. You can still switch views per article."
-msgstr ""
-"Mặc định hiện văn bản bài viết đã trích xuất, không gây xao nhãng thay cho "
-"toàn bộ trang web. Bạn vẫn có thể chuyển chế độ cho từng bài."
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:475
 msgid "Clicking an article opens reader view directly"
 msgstr "Nhấn vào bài viết sẽ mở ngay chế độ đọc"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:476
-msgid ""
-"Skip the preview pane and jump straight into reader view when you click an "
-"article card"
-msgstr ""
-"Bỏ qua khung xem trước và vào thẳng chế độ đọc khi bạn nhấn vào thẻ bài viết"
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:467
+msgid "Skip the preview pane and jump straight into reader view when you click an article card"
+msgstr "Bỏ qua khung xem trước và vào thẳng chế độ đọc khi bạn nhấn vào thẻ bài viết"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:484
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:475
 msgid "Show quick-open buttons on hover"
 msgstr "Hiện nút mở nhanh khi di chuột"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:485
-msgid ""
-"Show reader view / preview buttons over an article card's image when you "
-"hover it"
-msgstr ""
-"Hiện nút chế độ đọc / xem trước trên ảnh của thẻ bài viết khi bạn di chuột "
-"lên"
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:476
+msgid "Show reader view / preview buttons over an article card's image when you hover it"
+msgstr "Hiện nút chế độ đọc / xem trước trên ảnh của thẻ bài viết khi bạn di chuột lên"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:502
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:493
 msgid "Market Cards"
 msgstr "Thẻ thị trường"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:503
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:494
 msgid "Choose whether the Business category shows live market index cards"
-msgstr ""
-"Chọn xem danh mục Kinh doanh có hiện thẻ chỉ số thị trường trực tiếp không"
+msgstr "Chọn xem danh mục Kinh doanh có hiện thẻ chỉ số thị trường trực tiếp không"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:506
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:497
 msgid "Show market cards"
 msgstr "Hiện thẻ thị trường"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:507
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:498
 msgid "Turn off to hide the live market index cards from the Business category"
 msgstr "Tắt để ẩn thẻ chỉ số thị trường trực tiếp khỏi danh mục Kinh doanh"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:521
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:512
 msgid "Show market status pill"
 msgstr "Hiện nhãn trạng thái thị trường"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:522
-msgid ""
-"Show an \"Open\" pill next to the Business sidebar count while the market is "
-"open"
-msgstr ""
-"Hiện nhãn \"Mở cửa\" cạnh số đếm Kinh doanh ở thanh bên khi thị trường đang "
-"mở cửa"
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:513
+msgid "Show an \"Open\" pill next to the Business sidebar count while the market is open"
+msgstr "Hiện nhãn \"Mở cửa\" cạnh số đếm Kinh doanh ở thanh bên khi thị trường đang mở cửa"
 
 #. TRANSLATORS: %s is the detected country, e.g. "Automatic (Germany)"
 #: src/ui/dialogs/app/prefs/prefsRows.vala:64
@@ -3121,12 +3109,8 @@ msgid "Keep running in the background"
 msgstr "Tiếp tục chạy trong nền"
 
 #: src/ui/dialogs/app/prefs/prefsRows.vala:99
-msgid ""
-"Closing the window leaves Paperboy checking for news, with an icon in the "
-"system tray where available. To quit, use the tray icon or the main menu."
-msgstr ""
-"Khi đóng cửa sổ, Paperboy vẫn tiếp tục kiểm tra tin tức và hiện biểu tượng "
-"trong khay hệ thống nếu có. Để thoát, hãy dùng biểu tượng đó hoặc menu chính."
+msgid "Closing the window leaves Paperboy checking for news, with an icon in the system tray where available. To quit, use the tray icon or the main menu."
+msgstr "Khi đóng cửa sổ, Paperboy vẫn tiếp tục kiểm tra tin tức và hiện biểu tượng trong khay hệ thống nếu có. Để thoát, hãy dùng biểu tượng đó hoặc menu chính."
 
 #: src/ui/dialogs/app/prefs/prefsRows.vala:107
 msgid "Check for news and podcast episodes"
@@ -3270,14 +3254,9 @@ msgstr "\"%s\" sẽ bị xóa."
 #. TRANSLATORS: %1$s is a magazine source's name, %2$d how many magazines were added from it
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:377
 #, c-format
-msgid ""
-"\"%1$s\" and the %2$d magazine added from it will be removed, including its "
-"downloaded file."
-msgid_plural ""
-"\"%1$s\" and the %2$d magazines added from it will be removed, including "
-"their downloaded files."
-msgstr[0] ""
-"\"%1$s\" và %2$d tạp chí đã thêm từ đó sẽ bị xóa, kèm theo các tệp đã tải về."
+msgid "\"%1$s\" and the %2$d magazine added from it will be removed, including its downloaded file."
+msgid_plural "\"%1$s\" and the %2$d magazines added from it will be removed, including their downloaded files."
+msgstr[0] "\"%1$s\" và %2$d tạp chí đã thêm từ đó sẽ bị xóa, kèm theo các tệp đã tải về."
 
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:381
 msgid "Remove source?"
@@ -3308,12 +3287,8 @@ msgid "Sports Score Cards"
 msgstr "Thẻ tỷ số thể thao"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:37
-msgid ""
-"Choose which leagues show score cards in the Sports category, and the order "
-"their sections appear in"
-msgstr ""
-"Chọn giải đấu nào hiện thẻ tỷ số trong danh mục Thể thao và thứ tự xuất hiện "
-"các mục của chúng"
+msgid "Choose which leagues show score cards in the Sports category, and the order their sections appear in"
+msgstr "Chọn giải đấu nào hiện thẻ tỷ số trong danh mục Thể thao và thứ tự xuất hiện các mục của chúng"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:40
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:306
@@ -3352,12 +3327,8 @@ msgid "Show live indicator"
 msgstr "Hiện chỉ báo trực tiếp"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:64
-msgid ""
-"Show a \"Live\" pill next to the Sports sidebar count while a game is in "
-"progress"
-msgstr ""
-"Hiện nhãn \"Trực tiếp\" cạnh số đếm Thể thao ở thanh bên khi có trận đang "
-"diễn ra"
+msgid "Show a \"Live\" pill next to the Sports sidebar count while a game is in progress"
+msgstr "Hiện nhãn \"Trực tiếp\" cạnh số đếm Thể thao ở thanh bên khi có trận đang diễn ra"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:108
 msgid "Europe"
@@ -3430,12 +3401,8 @@ msgid_plural "%d of %d leagues on"
 msgstr[0] "Đã bật %d / %d giải đấu"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:189
-msgid ""
-"Drag a league by its handle to set where its section appears in the Sports "
-"category. Only leagues that are on are listed."
-msgstr ""
-"Kéo tay cầm của giải đấu để đặt vị trí mục của nó trong danh mục Thể thao. "
-"Chỉ liệt kê các giải đấu đang bật."
+msgid "Drag a league by its handle to set where its section appears in the Sports category. Only leagues that are on are listed."
+msgstr "Kéo tay cầm của giải đấu để đặt vị trí mục của nó trong danh mục Thể thao. Chỉ liệt kê các giải đấu đang bật."
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:261
 msgid "No leagues are on"
@@ -3446,12 +3413,8 @@ msgid "Turn some on in Leagues"
 msgstr "Hãy bật vài giải trong Giải đấu"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:286
-msgid ""
-"Pick a league, then choose teams to follow - each followed team gets its own "
-"score-card row in \"My Teams\""
-msgstr ""
-"Chọn một giải đấu, rồi chọn đội để theo dõi - mỗi đội được theo dõi có một "
-"hàng thẻ tỷ số riêng trong \"Đội của tôi\""
+msgid "Pick a league, then choose teams to follow - each followed team gets its own score-card row in \"My Teams\""
+msgstr "Chọn một giải đấu, rồi chọn đội để theo dõi - mỗi đội được theo dõi có một hàng thẻ tỷ số riêng trong \"Đội của tôi\""
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:318
 msgid "Loading teams…"
@@ -3890,11 +3853,11 @@ msgstr "%A, %-d %B"
 msgid "%a %-m/%-d"
 msgstr "%a %-d/%-m"
 
-#: src/managers/content/articleManager.vala:186
+#: src/managers/content/articleManager.vala:238
 msgid "You're offline. Enable internet connection to view articles"
 msgstr "Bạn đang ngoại tuyến. Hãy bật kết nối internet để xem bài viết"
 
-#: src/managers/ui/layoutManager.vala:548
+#: src/managers/ui/layoutManager.vala:559
 msgid "More Stories"
 msgstr "Tin khác"
 
@@ -3915,12 +3878,12 @@ msgstr "Paperboy: Lỗi tải Top 10"
 msgid "Couldn't reach that page"
 msgstr "Không thể truy cập trang đó"
 
-#: src/ui/controllers/fetchNewsController.vala:294
+#: src/ui/controllers/fetchNewsController.vala:344
 msgid "No network connection detected. Check your connection and try again."
 msgstr "Không phát hiện kết nối mạng. Kiểm tra kết nối rồi thử lại."
 
-#: src/ui/controllers/fetchNewsController.vala:311
-#: src/ui/controllers/fetchNewsController.vala:675
+#: src/ui/controllers/fetchNewsController.vala:361
+#: src/ui/controllers/fetchNewsController.vala:725
 msgid "Offline - showing cached articles"
 msgstr "Ngoại tuyến - đang hiện bài viết từ bộ nhớ đệm"
 
@@ -3976,48 +3939,48 @@ msgid "RSS feeds: %d updated"
 msgid_plural "RSS feeds: %d updated"
 msgstr[0] "Nguồn cấp RSS: đã cập nhật %d"
 
-#: src/managers/content/sourceManager.vala:408
+#: src/managers/content/sourceManager.vala:404
 #, c-format
 msgid "Enabled %s"
 msgstr "Đã bật %s"
 
-#: src/managers/content/sourceManager.vala:422
+#: src/managers/content/sourceManager.vala:418
 msgid "Couldn't find this article's source"
 msgstr "Không tìm thấy nguồn của bài viết này"
 
-#: src/managers/content/sourceManager.vala:552
+#: src/managers/content/sourceManager.vala:548
 #, c-format
 msgid "Following %s"
 msgstr "Đang theo dõi %s"
 
-#: src/managers/content/sourceManager.vala:557
-#: src/managers/content/sourceManager.vala:693
+#: src/managers/content/sourceManager.vala:553
+#: src/managers/content/sourceManager.vala:689
 msgid "Source already followed"
 msgstr "Đã theo dõi nguồn này"
 
-#: src/managers/content/sourceManager.vala:585
+#: src/managers/content/sourceManager.vala:581
 msgid "Failed to discover RSS feed"
 msgstr "Không thể dò tìm nguồn cấp RSS"
 
-#: src/managers/content/sourceManager.vala:593
+#: src/managers/content/sourceManager.vala:589
 msgid "Generating feed for this source..."
 msgstr "Đang tạo nguồn cấp cho nguồn này..."
 
-#: src/managers/content/sourceManager.vala:606
+#: src/managers/content/sourceManager.vala:602
 msgid "Generated feed has no articles"
 msgstr "Nguồn cấp được tạo không có bài viết"
 
-#: src/managers/content/sourceManager.vala:688
+#: src/managers/content/sourceManager.vala:684
 #, c-format
 msgid "Following %s (%d article)"
 msgid_plural "Following %s (%d articles)"
 msgstr[0] "Đang theo dõi %s (%d bài viết)"
 
-#: src/managers/content/sourceManager.vala:700
+#: src/managers/content/sourceManager.vala:696
 msgid "No RSS feeds found"
 msgstr "Không tìm thấy nguồn cấp RSS"
 
-#: src/managers/content/sourceManager.vala:709
+#: src/managers/content/sourceManager.vala:705
 msgid "Error discovering RSS feed"
 msgstr "Lỗi khi dò tìm nguồn cấp RSS"
 
@@ -4142,6 +4105,68 @@ msgid "%s (%d article)"
 msgid_plural "%s (%d articles)"
 msgstr[0] "%s (%d bài viết)"
 
+#: src/utils/text/podcastCategoryUtils.vala:32
+msgid "Arts"
+msgstr "Nghệ thuật"
+
+#: src/utils/text/podcastCategoryUtils.vala:34
+msgid "Comedy"
+msgstr "Hài kịch"
+
+#: src/utils/text/podcastCategoryUtils.vala:35
+msgid "Education"
+msgstr "Giáo dục"
+
+#: src/utils/text/podcastCategoryUtils.vala:36
+msgid "Fiction"
+msgstr "Hư cấu"
+
+#: src/utils/text/podcastCategoryUtils.vala:38
+msgid "Health & Fitness"
+msgstr "Sức khỏe & Thể hình"
+
+#: src/utils/text/podcastCategoryUtils.vala:39
+msgid "Kids & Family"
+msgstr "Trẻ em & Gia đình"
+
+#. Tabletop/Role-Playing.
+#: src/utils/text/podcastCategoryUtils.vala:40
+#: src/utils/text/podcastCategoryUtils.vala:54
+#: src/utils/text/podcastCategoryUtils.vala:95
+msgid "Leisure"
+msgstr "Giải trí"
+
+#: src/utils/text/podcastCategoryUtils.vala:41
+msgid "Music"
+msgstr "Âm nhạc"
+
+#: src/utils/text/podcastCategoryUtils.vala:43
+msgid "Government"
+msgstr "Chính phủ"
+
+#: src/utils/text/podcastCategoryUtils.vala:44
+msgid "Religion & Spirituality"
+msgstr "Tôn giáo & Tâm linh"
+
+#: src/utils/text/podcastCategoryUtils.vala:46
+#: src/utils/text/podcastCategoryUtils.vala:97
+msgid "Society & Culture"
+msgstr "Xã hội & Văn hóa"
+
+#: src/utils/text/podcastCategoryUtils.vala:49
+msgid "True Crime"
+msgstr "Tội phạm có thật"
+
+#: src/utils/text/podcastCategoryUtils.vala:50
+#: src/utils/text/podcastCategoryUtils.vala:98
+msgid "TV & Film"
+msgstr "Truyền hình & Điện ảnh"
+
+#: src/utils/text/podcastCategoryUtils.vala:112
+#, c-format
+msgid "%lldh"
+msgstr "%lld giờ"
+
 #: data/io.github.thecalamityjoe87.Paperboy.desktop.in:2
 msgid "Paperboy"
 msgstr "Paperboy"
@@ -4158,3 +4183,22 @@ msgstr "Đọc tin từ các nguồn bạn tin cậy ở một nơi"
 #: data/io.github.thecalamityjoe87.Paperboy.desktop.in:10
 msgid "news;rss;reader;feed;aggregator;"
 msgstr "tin tức;news;rss;trình đọc;nguồn cấp;báo;tổng hợp;"
+
+#~ msgid "Toggle Sidebar"
+#~ msgstr "Bật/tắt thanh bên"
+
+#~ msgid "Reader view"
+#~ msgstr "Chế độ đọc"
+
+#~ msgid ""
+#~ "Couldn't extract a reader view for this article.\n"
+#~ "Turn off reader view above to read it on the live webpage instead."
+#~ msgstr ""
+#~ "Không thể tạo chế độ đọc cho bài viết này.\n"
+#~ "Hãy tắt chế độ đọc ở trên để đọc trên trang web gốc."
+
+#~ msgid "Open articles in reader view"
+#~ msgstr "Mở bài viết ở chế độ đọc"
+
+#~ msgid "Show an extracted, distraction-free view of the article text instead of the full webpage by default. You can still switch views per article."
+#~ msgstr "Mặc định hiện văn bản bài viết đã trích xuất, không gây xao nhãng thay cho toàn bộ trang web. Bạn vẫn có thể chuyển chế độ cho từng bài."

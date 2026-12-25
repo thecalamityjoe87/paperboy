@@ -141,6 +141,14 @@ else
   echo "Warning: data/resources/readability.js not found in source tree"
 fi
 
+# Per-site extraction rules for the reader view (see SiteRules)
+if [ -f "$ROOT_DIR/data/resources/site_rules.txt" ]; then
+  mkdir -p "$APPDIR/usr/share/paperboy/resources"
+  cp "$ROOT_DIR/data/resources/site_rules.txt" "$APPDIR/usr/share/paperboy/resources/site_rules.txt"
+else
+  echo "Warning: data/resources/site_rules.txt not found in source tree"
+fi
+
 # hls.js plays HLS video streams in the video dialog (see VideoPageServer)
 if [ -f "$ROOT_DIR/data/resources/hls.min.js" ]; then
   mkdir -p "$APPDIR/usr/share/paperboy/resources"

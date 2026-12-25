@@ -1,3 +1,36 @@
+paperboy (0.17.0b-1) unstable; urgency=low
+
+  * Feeds: add Discover Feeds, with shelves by subject, search, a language choice, follower counts and headline previews, using Feedly's public search
+  * Feeds: name feeds after their site when their own title is only a subject, in Discover Feeds, Add RSS Feed and OPML imports without names
+  * Feeds: look up logos by the site a feed belongs to instead of the feed's own host, with a fallback when a logo can't be downloaded
+  * Feeds: fixed the second of two feeds from the same site missing its logo when added close together
+  * Sidebar: add a compact mode that shows it as a strip of icons, switched with the header button, F9 or Preferences > App; Shift+F9 hides the sidebar
+  * Reader: find the text of more articles, using public domain site rules from FiveFilters as a fallback, and join articles split over several pages
+  * Add the sidebar-compact settings key
+  * Translate the new strings into all 20 languages, along with the podcast library and podcast categories, which were missing from POTFILES.in
+  * Add tests for feed discovery, feed names and article extraction, and a tool to update the site rules
+
+ -- Isaac Joseph <calamityjoe87@gmail.com>  Fri, 25 Dec 2026 00:00:00 +0000
+
+paperboy (0.16.2b-1) unstable; urgency=low
+
+  * Navigation: add Back and Forward between pages, from header buttons, Alt+Left/Right and the mouse's back and forward buttons, returning to the same articles and scroll position without fetching again
+  * Navigation: add PageSwipeArea, for going Back and Forward with a two-finger touchpad swipe or a drag from the edge of a touchscreen; sideways rows keep their own swipes
+  * Navigation: cover a page with a picture of it until it's rebuilt and back in place, so it doesn't flash, fade in again or move; only pages within two steps keep their pictures
+  * Navigation: cover the page being left when switching from the sidebar, so it no longer shows half changed
+  * Article grid: let cards share the page's width instead of forcing a minimum, which made category pages wider than narrower windows and blocked the swipe
+  * Add OverscrollBin: a rubber band at the ends of pages, the reader and sideways rows that follows a touchpad pull and carries a fling past the edge
+  * Reader: add "Previous Article" and "Next Article" buttons, with Alt+Left/Right, the arrow keys and the mouse's back and forward buttons, and scroll the page to the last article read on closing
+  * Reader: always show the article's text first and fall back to its webpage, replacing the reader view switch and the "Open articles in reader view" preference
+  * Reader: open links on an article's webpage in the default web browser
+  * Reader: extract BBC News stories with a video, and articles from Foreign Affairs, Fortune and Good e-Reader
+  * Reader: fixed articles split up by pictures stopping at the first one, and the "Published" line showing as the first paragraph
+  * Feeds: fixed the Podcast button's icon turning white once subscribed
+  * Daily Brief: fixed the check mark at the bottom sometimes showing as a missing icon
+  * Add tests for the navigation history, and a reader-probe developer tool that reports which articles reader view can extract
+
+ -- Isaac Joseph <calamityjoe87@gmail.com>  Fri, 25 Dec 2026 00:00:00 +0000
+
 paperboy (0.16.1b-1) unstable; urgency=low
 
   * Onboarding: add a Daily Brief page with the same switches as Preferences (on/off, time, weather, markets, sports, podcasts)

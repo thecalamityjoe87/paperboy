@@ -1,3 +1,14 @@
+# v0.17.0b - Discover Feeds, a Compact Sidebar, and a Better Reader
+
+- Discover Feeds, at the top of Feeds in the sidebar, helps you find new sites to follow. Browse by subject, or search for a site or topic, in the language you choose. Each feed shows how many people follow it and how often it publishes, and you can look at its latest headlines before you follow it
+- The sidebar can now shrink to a narrow strip of icons, leaving more room for your news. Use the sidebar button or F9 to switch, or choose Full or Compact under Sidebar in Preferences > App. Dots still show what's new, and each list has its own icon and name
+- You can still hide the sidebar completely: right-click the sidebar button, choose "Hide Sidebar" from the main menu, or press Shift+F9
+- Reader view now shows the full text of articles from more sites, and joins articles that are split over several pages
+- Feeds that only call themselves "News" or "Politics" are now added with the site's name, such as "HuffPost – Politics". Feeds you already follow keep their names, and a name you type yourself is never changed
+- Feeds you add by address or import from another app now get the site's own logo more often, instead of a generic icon
+- Fixed the second of two feeds from the same site sometimes missing its logo when you added them close together
+- Everything new is translated into all twenty languages Paperboy supports, along with your podcast library, podcast categories, and other text that was still in English
+
 # v0.16.2b - In-App Navigation: Back and Forward, and One Article After Another
 
 - Back and Forward buttons beside the sidebar button take you to the pages you were on before, like in a web browser, and to the same spot you left on each one, showing the same articles without loading the page again. Alt+Left and Alt+Right, and your mouse's back and forward buttons, do the same. Going to a page from the sidebar still starts it at the top

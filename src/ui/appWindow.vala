@@ -69,6 +69,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     // sports_live_indicator above, for a Business sidebar "Open" pill.
     public MarketStatusManager? market_status;
     public Adw.OverlaySplitView split_view;
+    public SidebarModeController sidebar_mode;
     // Dialogs are presented here so they center over the content column (see DialogUtils).
     public Gtk.Widget? content_dialog_host;
     public Adw.NavigationView nav_view;
@@ -335,6 +336,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     var menu = new Menu();
     menu.append(_("Preferences"), "app.change-source");
     menu.append(_("Manage Locations"), "app.manage-locations");
+    menu.append(_("Hide Sidebar"), "win.hide-sidebar");
     menu.append(_("Show Welcome Tour"), "app.show-onboarding");
     menu.append(_("About Paperboy"), "app.about");
     menu.append(_("Quit"), "app.quit");
@@ -345,19 +347,28 @@ public class NewsWindow : Adw.ApplicationWindow {
     menu_button.set_tooltip_text(_("Main Menu"));
     sidebar_header.pack_end(menu_button);
 
+    // The compact sidebar's header only has room for the menu.
+    var compact_menu_button = new Gtk.MenuButton();
+    compact_menu_button.set_icon_name(bundled_icon_name("open-menu-symbolic"));
+    compact_menu_button.set_menu_model(menu);
+    compact_menu_button.set_tooltip_text(_("Main Menu"));
+    var compact_header = new Adw.HeaderBar();
+    compact_header.add_css_class("flat");
+    compact_header.set_show_start_title_buttons(false);
+    compact_header.set_show_end_title_buttons(false);
+    compact_header.set_title_widget(compact_menu_button);
+
     // Content headerbar with search and window controls
     var content_header = new Adw.HeaderBar();
 
-    // Sidebar toggle button for NavigationSplitView. Plain Gtk.Button, not
-    // Gtk.ToggleButton - matches Vireo (gtk::Button, not a checkbox-style
-    // toggle) so it only highlights on hover/press, never showing the
-    // persistent "checked" background a ToggleButton gives its active
-    // state regardless of hover.
+    // Sidebar button (see SidebarModeController). Not a Gtk.ToggleButton, whose
+    // "checked" background would stay on while the sidebar is shown.
     var sidebar_toggle = new Gtk.Button();
     sidebar_toggle.add_css_class("flat");
     sidebar_toggle.set_icon_name(bundled_icon_name("sidebar-show-symbolic"));
-    sidebar_toggle.set_tooltip_text(_("Toggle Sidebar"));
-    content_header.pack_start(sidebar_toggle);
+    var sidebar_toggle_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
+    sidebar_toggle_box.append(sidebar_toggle);
+    content_header.pack_start(sidebar_toggle_box);
 
     // Back and Forward between pages, like a browser's.
     var back_button = new Gtk.Button.from_icon_name(bundled_icon_name("go-previous-symbolic"));
@@ -604,7 +615,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     // Request the completed navigation page from the view (use the
     // `sidebar_header` built earlier above), with the podcast mini-player
     // pinned to the sidebar's bottom edge.
-    Adw.NavigationPage sidebar_page = sidebar_view.build_navigation_page(sidebar_header, podcast_player_bar);
+    Adw.NavigationPage sidebar_page = sidebar_view.build_navigation_page(sidebar_header, compact_header, SidebarModeController.FULL_WIDTH, podcast_player_bar);
 
     // Wrap content in a NavigationPage for NavigationSplitView
     // We need to create the content page after setting up root_overlay
@@ -688,8 +699,6 @@ public class NewsWindow : Adw.ApplicationWindow {
 
     // Split view: sidebar + content
     split_view = new Adw.OverlaySplitView();
-    split_view.set_min_sidebar_width(278);
-    split_view.set_max_sidebar_width(278);
     split_view.set_sidebar_position(Gtk.PackType.START);
     split_view.show_sidebar = true; // Start with sidebar shown
     // Podcasts renders directly into ContentView's own containers
@@ -900,10 +909,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     split_view.set_sidebar(sidebar_page);
     split_view.set_content(content_page);
 
-    // Wire up sidebar toggle button to control sidebar visibility with smooth animation
-    sidebar_toggle.clicked.connect(() => {
-        split_view.show_sidebar = !split_view.show_sidebar;
-    });
+    sidebar_mode = new SidebarModeController(this, sidebar_view, sidebar_toggle, sidebar_header, content_header, refresh_btn);
 
     split_view.notify["show-sidebar"].connect(() => {
         update_main_content_size(split_view.show_sidebar);

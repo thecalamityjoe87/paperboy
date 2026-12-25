@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperboy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 21:50-0600\n"
+"POT-Creation-Date: 2026-12-25 12:08-0600\n"
 "PO-Revision-Date: 2026-10-05 18:38-0500\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:402
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:354
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
 msgid "Feeds"
 msgstr "피드"
 
@@ -27,8 +27,8 @@ msgstr "피드"
 #: src/managers/ui/sidebarManager.vala:369
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:423
 #: src/services/feeds/unreadFetchService.vala:226
-#: src/ui/controllers/fetchNewsController.vala:1083
-#: src/services/articles/articleSnippetService.vala:239
+#: src/ui/controllers/fetchNewsController.vala:1133
+#: src/services/articles/articleSnippetService.vala:257
 msgid "Local News"
 msgstr "지역 뉴스"
 
@@ -40,13 +40,15 @@ msgstr "지역 뉴스"
 #: src/managers/ui/headerManager.vala:524
 #: src/services/fetchers/fetcherUtils.vala:39 src/utils/net/urlUtils.vala:115
 #: src/utils/net/urlUtils.vala:117 src/utils/net/urlUtils.vala:147
+#: src/utils/text/podcastCategoryUtils.vala:42
+#: src/utils/text/podcastCategoryUtils.vala:67
 msgid "News"
 msgstr "뉴스"
 
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
-#: src/ui/components/articles/articleSheet.vala:537
-#: src/managers/content/articleManager.vala:1311
+#: src/ui/components/articles/articleSheet.vala:583
+#: src/managers/content/articleManager.vala:1386
 msgid "Searching for feed..."
 msgstr "피드 찾는 중..."
 
@@ -131,22 +133,30 @@ msgstr "미국"
 #: src/managers/ui/headerManager.vala:472
 #: src/services/fetchers/bbcFetcher.vala:72
 #: src/services/fetchers/fetcherUtils.vala:27
+#: src/utils/text/podcastCategoryUtils.vala:48
 msgid "Technology"
 msgstr "기술"
 
+#. Cryptocurrency.
 #: src/managers/content/categoryManager.vala:193
 #: src/managers/ui/headerManager.vala:473
 #: src/services/fetchers/bbcFetcher.vala:73
 #: src/services/fetchers/fetcherUtils.vala:28
 #: src/services/fetchers/pbsFetcher.vala:73
+#: src/utils/text/podcastCategoryUtils.vala:33
+#: src/utils/text/podcastCategoryUtils.vala:56
 msgid "Business"
 msgstr "비즈니스"
 
+#. Climate/Weather - PodcastIndex-only, closest Apple group.
 #: src/managers/content/categoryManager.vala:194
 #: src/managers/ui/headerManager.vala:475
 #: src/services/fetchers/bbcFetcher.vala:74
 #: src/services/fetchers/fetcherUtils.vala:32
 #: src/services/fetchers/pbsFetcher.vala:74
+#: src/utils/text/podcastCategoryUtils.vala:45
+#: src/utils/text/podcastCategoryUtils.vala:52
+#: src/utils/text/podcastCategoryUtils.vala:96
 msgid "Science"
 msgstr "과학"
 
@@ -157,6 +167,7 @@ msgstr "과학"
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:84
 #: src/services/fetchers/bbcFetcher.vala:75
 #: src/services/fetchers/fetcherUtils.vala:33
+#: src/utils/text/podcastCategoryUtils.vala:47
 msgid "Sports"
 msgstr "스포츠"
 
@@ -218,7 +229,7 @@ msgstr "경제"
 #: src/managers/content/dailyBriefPage.vala:377
 #: src/managers/ui/headerManager.vala:464
 #: src/managers/ui/sidebarManager.vala:357
-#: src/managers/ui/sidebarManager.vala:889 src/managers/ui/trayManager.vala:168
+#: src/managers/ui/sidebarManager.vala:894 src/managers/ui/trayManager.vala:168
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:443
 #: src/services/fetchers/paperboyFetcher.vala:140
 msgid "Front Page"
@@ -234,7 +245,7 @@ msgstr "인기"
 #: src/managers/ui/headerManager.vala:483
 #: src/managers/ui/sidebarManager.vala:358 src/managers/ui/trayManager.vala:168
 #: src/services/fetchers/fetcherUtils.vala:24
-#: src/ui/controllers/fetchNewsController.vala:584
+#: src/ui/controllers/fetchNewsController.vala:634
 msgid "My Feed"
 msgstr "내 피드"
 
@@ -247,6 +258,7 @@ msgstr "저장됨"
 #: src/managers/content/categoryManager.vala:208
 #: src/managers/ui/headerManager.vala:467
 #: src/managers/ui/sidebarManager.vala:361
+#: src/utils/text/podcastCategoryUtils.vala:37
 msgid "History"
 msgstr "기록"
 
@@ -362,7 +374,7 @@ msgstr "삭제 (%d)"
 
 #: src/managers/media/magazineLibraryManager.vala:650
 #: src/managers/media/magazineLibraryManager.vala:670
-#: src/ui/contentView.vala:858
+#: src/ui/contentView.vala:855
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:364
 msgid "Delete"
 msgstr "삭제"
@@ -390,8 +402,7 @@ msgstr "카테고리 설정"
 #: src/managers/media/magazineLibraryManager.vala:716
 #, c-format
 msgid "Group \"%s\" under a category - leave blank for Uncategorized."
-msgstr ""
-"\"%s\"을(를) 카테고리로 묶습니다. 카테고리 없음으로 두려면 비워 두세요."
+msgstr "\"%s\"을(를) 카테고리로 묶습니다. 카테고리 없음으로 두려면 비워 두세요."
 
 #: src/managers/media/magazineLibraryManager.vala:719
 msgid "e.g. Technology, History, Comics"
@@ -400,12 +411,12 @@ msgstr "예: 기술, 역사, 만화"
 #: src/managers/media/magazineLibraryManager.vala:725
 #: src/managers/media/magazineLibraryManager.vala:781
 #: src/managers/media/magazineLibraryManager.vala:917
-#: src/ui/contentView.vala:855 src/ui/dialogs/app/locationDialog.vala:125
+#: src/ui/contentView.vala:852 src/ui/dialogs/app/locationDialog.vala:125
 #: src/ui/dialogs/content/feedRenameDialog.vala:42
 #: src/ui/dialogs/content/shareDialog.vala:222
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:331
-#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:847
-#: src/ui/sidebarView.vala:960 src/utils/ui/dialogUtils.vala:26
+#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:860
+#: src/ui/sidebarView.vala:945 src/utils/ui/dialogUtils.vala:26
 msgid "Cancel"
 msgstr "취소"
 
@@ -414,17 +425,13 @@ msgid "Set"
 msgstr "설정"
 
 #: src/managers/media/magazineLibraryManager.vala:747
-#: src/ui/contentView.vala:246
+#: src/ui/contentView.vala:242
 msgid "Add Magazines"
 msgstr "잡지 추가"
 
 #: src/managers/media/magazineLibraryManager.vala:748
-msgid ""
-"Enter a direct link to a PDF, a webpage that links to one or more PDFs, or "
-"choose a PDF you've already downloaded."
-msgstr ""
-"PDF 직접 링크나 PDF 링크가 있는 웹 페이지를 입력하거나, 이미 다운로드한 PDF"
-"를 선택하세요."
+msgid "Enter a direct link to a PDF, a webpage that links to one or more PDFs, or choose a PDF you've already downloaded."
+msgstr "PDF 직접 링크나 PDF 링크가 있는 웹 페이지를 입력하거나, 이미 다운로드한 PDF를 선택하세요."
 
 #: src/managers/media/magazineLibraryManager.vala:759
 msgid "Title (optional, direct PDF links/local files only)"
@@ -508,6 +515,62 @@ msgstr "잡지를 추가하지 못했습니다"
 msgid "Adding magazines…"
 msgstr "잡지 추가 중…"
 
+#: src/managers/media/podcastLibraryManager.vala:406
+msgid "Your Shows"
+msgstr "내 프로그램"
+
+#. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
+#: src/managers/media/podcastLibraryManager.vala:454
+#: src/ui/components/podcasts/podcastCard.vala:96
+#: src/ui/components/podcasts/podcastPane.vala:169
+#: src/ui/components/podcasts/podcastPane.vala:513
+#: src/ui/components/sports/highlightCard.vala:124
+#: src/ui/components/sports/scoreCard.vala:125
+#: src/ui/components/sports/scoreCard.vala:135
+#: src/ui/components/sports/scoreCard.vala:177
+#: src/ui/components/sports/scoreCard.vala:179
+#: src/ui/components/feeds/feedCard.vala:99
+#: src/ui/dialogs/media/podcastDetailDialog.vala:368
+#: src/ui/dialogs/media/podcastPickerDialog.vala:60
+#, c-format
+msgid "%s · %s"
+msgstr "%s · %s"
+
+#: src/managers/media/podcastLibraryManager.vala:484
+msgid "Your Library Is Empty"
+msgstr "라이브러리가 비어 있음"
+
+#: src/managers/media/podcastLibraryManager.vala:485
+msgid "Subscribe to shows and they'll appear here, with new episodes up top."
+msgstr "프로그램을 구독하면 여기에 표시되며, 새 에피소드가 맨 위에 나옵니다."
+
+#. id stays "podcasts" (the routing key) - only title/icon change.
+#: src/managers/media/podcastLibraryManager.vala:488
+#: src/managers/media/podcastLibraryManager.vala:495
+#: src/managers/ui/headerManager.vala:487
+#: src/managers/ui/sidebarManager.vala:430
+msgid "Find Podcasts"
+msgstr "팟캐스트 찾기"
+
+#: src/managers/media/podcastLibraryManager.vala:546
+#, c-format
+msgid "No shows in your library match \"%s\""
+msgstr "라이브러리에 \"%s\"와(과) 일치하는 프로그램이 없습니다"
+
+#: src/managers/media/podcastLibraryManager.vala:547
+#, c-format
+msgid "%d show in your library matches \"%s\""
+msgid_plural "%d shows in your library match \"%s\""
+msgstr[0] "라이브러리에서 프로그램 %d개가 \"%s\"와(과) 일치합니다"
+
+#: src/managers/media/podcastLibraryManager.vala:562
+msgid "<span size='26000'><b>UP NEXT</b></span>"
+msgstr "<span size='26000'><b>다음 재생</b></span>"
+
+#: src/managers/media/podcastLibraryManager.vala:572
+msgid "Loading your library..."
+msgstr "라이브러리를 불러오는 중..."
+
 #: src/managers/media/podcastManager.vala:131
 msgid "Loading podcasts..."
 msgstr "팟캐스트 불러오는 중..."
@@ -531,11 +594,11 @@ msgstr[0] "검색 결과: “%2$s”와(과) 일치하는 팟캐스트 %1$d개�
 #. Same as MagazineLibraryManager - Podcasts skips begin_fetch(),
 #. so clear any empty-state/error overlay from the previous view.
 #. Shared with My Library, which titles this row "Up Next".
-#: src/managers/media/podcastManager.vala:291 src/ui/contentView.vala:344
+#: src/managers/media/podcastManager.vala:291 src/ui/contentView.vala:340
 msgid "<span size='26000'><b>START LISTENING</b></span>"
 msgstr "<span size='26000'><b>들어 보세요</b></span>"
 
-#: src/managers/media/podcastManager.vala:467 src/ui/contentView.vala:953
+#: src/managers/media/podcastManager.vala:467 src/ui/contentView.vala:920
 msgid "Loading..."
 msgstr "불러오는 중..."
 
@@ -568,12 +631,11 @@ msgid "Clear history?"
 msgstr "기록을 지울까요?"
 
 #: src/managers/ui/headerManager.vala:156
-msgid ""
-"This will permanently delete your reading history. This can't be undone."
+msgid "This will permanently delete your reading history. This can't be undone."
 msgstr "읽기 기록이 영구적으로 삭제됩니다. 되돌릴 수 없습니다."
 
 #. History page action - lives in the title row since the date row is hidden there.
-#: src/managers/ui/headerManager.vala:156 src/ui/contentView.vala:166
+#: src/managers/ui/headerManager.vala:156 src/ui/contentView.vala:167
 msgid "Clear History"
 msgstr "기록 지우기"
 
@@ -600,7 +662,7 @@ msgstr "팟캐스트 둘러보기"
 msgid "Subscribed"
 msgstr "구독함"
 
-#: src/managers/ui/headerManager.vala:201 src/ui/contentView.vala:218
+#: src/managers/ui/headerManager.vala:201 src/ui/contentView.vala:214
 msgid "Add podcast"
 msgstr "팟캐스트 추가"
 
@@ -619,7 +681,7 @@ msgstr "알 수 없는 오류"
 #. the terminal state change, and SidebarManager already
 #. listens to PodcastSubscriptionStore.subscription_added
 #. and rebuilds on its own.
-#: src/managers/ui/headerManager.vala:262 src/ui/sidebarView.vala:992
+#: src/managers/ui/headerManager.vala:262 src/ui/sidebarView.vala:977
 #, c-format
 msgid "Podcast added: %s"
 msgstr "팟캐스트를 추가했습니다: %s"
@@ -638,7 +700,7 @@ msgstr "RSS 피드"
 #: src/managers/ui/headerManager.vala:463
 #: src/managers/ui/sidebarManager.vala:354
 #: src/ui/dialogs/app/onboardingDialog.vala:749
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:204
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:217
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:53
 msgid "Daily Brief"
 msgstr "데일리 브리핑"
@@ -646,18 +708,12 @@ msgstr "데일리 브리핑"
 #. Create horizontal box for category label and source info
 #. Add category label (bigger size) - left aligned
 #: src/managers/ui/headerManager.vala:468
-#: src/managers/ui/headerManager.vala:470 src/ui/contentView.vala:146
+#: src/managers/ui/headerManager.vala:470 src/ui/contentView.vala:147
 #: src/services/fetchers/bbcFetcher.vala:80
 #: src/services/fetchers/fetcherUtils.vala:25
 #: src/services/fetchers/pbsFetcher.vala:78
 msgid "World News"
 msgstr "세계 뉴스"
-
-#. id stays "podcasts" (the routing key) - only title/icon change.
-#: src/managers/ui/headerManager.vala:487
-#: src/managers/ui/sidebarManager.vala:430
-msgid "Find Podcasts"
-msgstr "팟캐스트 찾기"
 
 #: src/managers/ui/headerManager.vala:488
 #: src/managers/ui/sidebarManager.vala:426
@@ -670,30 +726,29 @@ msgstr "내 라이브러리"
 msgid "Magazine Rack"
 msgstr "잡지 서가"
 
-#: src/managers/ui/loadingStateManager.vala:185
-#: src/managers/ui/loadingStateManager.vala:662
-#: src/managers/ui/loadingStateManager.vala:668 src/ui/appWindow.vala:1429
-#: src/ui/contentView.vala:1036 src/managers/ui/layoutManager.vala:498
+#: src/managers/ui/loadingStateManager.vala:188
+#: src/managers/ui/loadingStateManager.vala:701
+#: src/managers/ui/loadingStateManager.vala:707 src/ui/appWindow.vala:1454
+#: src/ui/contentView.vala:1003 src/managers/ui/layoutManager.vala:509
 msgid "<b>No more articles</b>"
 msgstr "<b>기사가 더 없습니다</b>"
 
-#: src/managers/ui/loadingStateManager.vala:185
-#: src/managers/ui/loadingStateManager.vala:662 src/ui/contentView.vala:1036
-#: src/managers/ui/layoutManager.vala:498
+#: src/managers/ui/loadingStateManager.vala:188
+#: src/managers/ui/loadingStateManager.vala:701 src/ui/contentView.vala:1003
+#: src/managers/ui/layoutManager.vala:509
 msgid "No more articles"
 msgstr "기사가 더 없습니다"
 
-#: src/managers/ui/loadingStateManager.vala:196
+#: src/managers/ui/loadingStateManager.vala:199
 msgid "Loading local news..."
 msgstr "지역 뉴스 불러오는 중..."
 
-#: src/managers/ui/loadingStateManager.vala:198
+#: src/managers/ui/loadingStateManager.vala:201
 msgid "Loading content..."
 msgstr "콘텐츠 불러오는 중..."
 
-#: src/managers/ui/loadingStateManager.vala:251
-msgid ""
-"No articles could be loaded. Try refreshing or check your source settings."
+#: src/managers/ui/loadingStateManager.vala:254
+msgid "No articles could be loaded. Try refreshing or check your source settings."
 msgstr "기사를 불러오지 못했습니다. 새로 고치거나 소스 설정을 확인하세요."
 
 #. Centered empty state for a view that legitimately has nothing to
@@ -703,65 +758,47 @@ msgstr "기사를 불러오지 못했습니다. 새로 고치거나 소스 설�
 #. its Refresh button. Also ends the initial phase and cancels the reveal
 #. timeouts - left armed, INITIAL_MAX_WAIT_MS later fires
 #. show_error_message() over this since no items were ever populated.
-#: src/managers/ui/loadingStateManager.vala:265
+#: src/managers/ui/loadingStateManager.vala:268
 msgid "Nothing here yet"
 msgstr "아직 아무것도 없습니다"
 
-#: src/managers/ui/loadingStateManager.vala:395
+#: src/managers/ui/loadingStateManager.vala:398
 msgid "Personalized feed is disabled."
 msgstr "맞춤 피드가 꺼져 있습니다."
 
-#: src/managers/ui/loadingStateManager.vala:397
-msgid ""
-"Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
-"'Enable personalized feed' toggle to see content from your feeds."
-msgstr ""
-"피드의 콘텐츠를 보려면 주 메뉴(☰) → 기본 설정 → '개인화' 탭 → '맞춤 피드 사"
-"용'을 켜세요."
+#: src/managers/ui/loadingStateManager.vala:400
+msgid "Open the main menu (☰) → choose Preferences → 'Personalization' tab → 'Enable personalized feed' toggle to see content from your feeds."
+msgstr "피드의 콘텐츠를 보려면 주 메뉴(☰) → 기본 설정 → '개인화' 탭 → '맞춤 피드 사용'을 켜세요."
 
-#: src/managers/ui/loadingStateManager.vala:403
+#: src/managers/ui/loadingStateManager.vala:406
 msgid "No custom RSS feeds followed."
 msgstr "팔로우 중인 사용자 RSS 피드가 없습니다."
 
-#: src/managers/ui/loadingStateManager.vala:405
-msgid ""
-"You've enabled 'Custom sources only' mode. Follow and enable RSS feeds by "
-"clicking the button below or open the main menu (☰) → Preferences → "
-"'Personalization' tab."
-msgstr ""
-"'사용자 소스만' 모드를 켰습니다. 아래 버튼을 눌러 RSS 피드를 팔로우하고 켜거"
-"나, 주 메뉴(☰) → 기본 설정 → '개인화' 탭을 여세요."
+#: src/managers/ui/loadingStateManager.vala:408
+msgid "You've enabled 'Custom sources only' mode. Follow and enable RSS feeds by clicking the button below or open the main menu (☰) → Preferences → 'Personalization' tab."
+msgstr "'사용자 소스만' 모드를 켰습니다. 아래 버튼을 눌러 RSS 피드를 팔로우하고 켜거나, 주 메뉴(☰) → 기본 설정 → '개인화' 탭을 여세요."
 
-#: src/managers/ui/loadingStateManager.vala:411
+#: src/managers/ui/loadingStateManager.vala:414
 msgid "Personalized Feed is enabled but no categories are selected."
 msgstr "맞춤 피드가 켜져 있지만 선택한 카테고리가 없습니다."
 
-#: src/managers/ui/loadingStateManager.vala:413
-msgid ""
-"Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
-"'Enable personalized feed' toggle and click its settings icon to select "
-"categories, or follow custom RSS feeds."
-msgstr ""
-"주 메뉴(☰) → 기본 설정 → '개인화' 탭 → '맞춤 피드 사용'을 켜고 설정 아이콘을 "
-"눌러 카테고리를 선택하거나, 사용자 RSS 피드를 팔로우하세요."
+#: src/managers/ui/loadingStateManager.vala:416
+msgid "Open the main menu (☰) → choose Preferences → 'Personalization' tab → 'Enable personalized feed' toggle and click its settings icon to select categories, or follow custom RSS feeds."
+msgstr "주 메뉴(☰) → 기본 설정 → '개인화' 탭 → '맞춤 피드 사용'을 켜고 설정 아이콘을 눌러 카테고리를 선택하거나, 사용자 RSS 피드를 팔로우하세요."
 
-#: src/managers/ui/loadingStateManager.vala:421 src/ui/contentView.vala:690
+#: src/managers/ui/loadingStateManager.vala:424 src/ui/contentView.vala:686
 msgid "Personalize My Feed"
 msgstr "내 피드 맞춤 설정"
 
-#: src/managers/ui/loadingStateManager.vala:423
+#: src/managers/ui/loadingStateManager.vala:426
 msgid "Daily Brief is turned off."
 msgstr "데일리 브리핑이 꺼져 있습니다."
 
-#: src/managers/ui/loadingStateManager.vala:425
-msgid ""
-"Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
-"'Enable Daily Brief' toggle to get a new brief each day."
-msgstr ""
-"매일 새 브리핑을 받으려면 주 메뉴(☰) → 기본 설정 → '개인화' 탭 → '데일리 브리"
-"핑 사용'을 켜세요."
+#: src/managers/ui/loadingStateManager.vala:428
+msgid "Open the main menu (☰) → choose Preferences → 'Personalization' tab → 'Enable Daily Brief' toggle to get a new brief each day."
+msgstr "매일 새 브리핑을 받으려면 주 메뉴(☰) → 기본 설정 → '개인화' 탭 → '데일리 브리핑 사용'을 켜세요."
 
-#: src/managers/ui/loadingStateManager.vala:429
+#: src/managers/ui/loadingStateManager.vala:432
 msgid "Set Up Daily Brief"
 msgstr "데일리 브리핑 설정"
 
@@ -787,7 +824,7 @@ msgstr "데일리 브리핑이 준비되었습니다"
 #: src/ui/dialogs/app/onboardingDialog.vala:717
 #: src/ui/dialogs/app/onboardingDialog.vala:759
 #: src/ui/controllers/myFeedExtrasController.vala:317
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:217
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:230
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:128
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:91
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:413
@@ -804,7 +841,7 @@ msgid_plural "%d new from %s"
 msgstr[0] "%2$s의 새 항목 %1$d개"
 
 #: src/managers/ui/sidebarManager.vala:389
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:231
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:244
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:115
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:144
 msgid "Categories"
@@ -822,7 +859,7 @@ msgstr "팟캐스트 계속 재생"
 msgid "Today's brief"
 msgstr "오늘의 브리핑"
 
-#: src/managers/ui/trayManager.vala:146 src/ui/appWindow.vala:320
+#: src/managers/ui/trayManager.vala:146 src/ui/appWindow.vala:323
 msgid "Refresh news"
 msgstr "뉴스 새로 고침"
 
@@ -830,7 +867,7 @@ msgstr "뉴스 새로 고침"
 msgid "Open Paperboy"
 msgstr "Paperboy 열기"
 
-#: src/managers/ui/trayManager.vala:150 src/ui/appWindow.vala:338
+#: src/managers/ui/trayManager.vala:150 src/ui/appWindow.vala:342
 msgid "Quit"
 msgstr "종료"
 
@@ -940,32 +977,40 @@ msgid "Error loading feed"
 msgstr "피드를 불러오는 중 오류"
 
 #. Main menu, on the sidebar's trailing (right) side
-#: src/ui/appWindow.vala:334 src/ui/dialogs/app/prefsDialog.vala:39
+#: src/ui/appWindow.vala:337 src/ui/dialogs/app/prefsDialog.vala:39
 msgid "Preferences"
 msgstr "기본 설정"
 
-#: src/ui/appWindow.vala:335 src/ui/sidebarView.vala:272
+#: src/ui/appWindow.vala:338 src/ui/sidebarView.vala:350
 msgid "Manage Locations"
 msgstr "위치 관리"
 
-#: src/ui/appWindow.vala:336
+#: src/ui/appWindow.vala:339 src/ui/controllers/sidebarModeController.vala:107
+msgid "Hide Sidebar"
+msgstr "사이드바 숨기기"
+
+#: src/ui/appWindow.vala:340
 msgid "Show Welcome Tour"
 msgstr "환영 둘러보기 보기"
 
-#: src/ui/appWindow.vala:337 src/ui/dialogs/app/aboutDialog.vala:100
+#: src/ui/appWindow.vala:341 src/ui/dialogs/app/aboutDialog.vala:100
 #: src/ui/dialogs/app/aboutDialog.vala:257
 msgid "About Paperboy"
 msgstr "Paperboy 정보"
 
-#: src/ui/appWindow.vala:343
+#: src/ui/appWindow.vala:347 src/ui/appWindow.vala:354
 msgid "Main Menu"
 msgstr "주 메뉴"
 
-#: src/ui/appWindow.vala:357
-msgid "Toggle Sidebar"
-msgstr "사이드바 표시/숨기기"
+#: src/ui/appWindow.vala:376 src/ui/dialogs/app/onboardingDialog.vala:77
+msgid "Back"
+msgstr "뒤로"
 
-#: src/ui/appWindow.vala:364 src/ui/appWindow.vala:557
+#: src/ui/appWindow.vala:379
+msgid "Forward"
+msgstr "앞으로"
+
+#: src/ui/appWindow.vala:389 src/ui/appWindow.vala:583
 msgid "Search news for keywords…"
 msgstr "키워드로 뉴스 검색…"
 
@@ -987,30 +1032,27 @@ msgstr "키워드로 뉴스 검색…"
 #. Calling fetch_news() here instead would leave the loading
 #. spinner stuck forever, since nothing in that pipeline
 #. recognizes "podcasts" or ever calls fetch_finished().
-#: src/ui/appWindow.vala:529 src/ui/appWindow.vala:1063
+#: src/ui/appWindow.vala:555 src/ui/appWindow.vala:1088
 msgid "Search podcasts…"
 msgstr "팟캐스트 검색…"
 
 #. Same containers and same reasoning as Find Podcasts above.
-#: src/ui/appWindow.vala:540 src/ui/appWindow.vala:1066
+#: src/ui/appWindow.vala:566 src/ui/appWindow.vala:1091
 msgid "Search your library…"
 msgstr "라이브러리 검색…"
 
 #. Same reasoning as the podcasts branch above - Magazines
 #. isn't a FetchNewsController category either.
-#: src/ui/appWindow.vala:557 src/ui/appWindow.vala:1071
+#: src/ui/appWindow.vala:583 src/ui/appWindow.vala:1096
 msgid "Search magazines…"
 msgstr "잡지 검색…"
 
-#: src/ui/appWindow.vala:1176
-msgid ""
-"Couldn't build a feed for this site right now. Paperboy will try again later."
-msgstr ""
-"지금은 이 사이트의 피드를 만들 수 없습니다. Paperboy가 나중에 다시 시도합니"
-"다."
+#: src/ui/appWindow.vala:1201
+msgid "Couldn't build a feed for this site right now. Paperboy will try again later."
+msgstr "지금은 이 사이트의 피드를 만들 수 없습니다. Paperboy가 나중에 다시 시도합니다."
 
 #. Also show a user-visible toast for immediate feedback
-#: src/ui/appWindow.vala:1345
+#: src/ui/appWindow.vala:1370
 msgid "Failed to load articles. Please try again."
 msgstr "기사를 불러오지 못했습니다. 다시 시도하세요."
 
@@ -1023,7 +1065,7 @@ msgid "Loading snippet…"
 msgstr "요약 불러오는 중…"
 
 #: src/ui/components/articles/articlePane.vala:253
-#: src/ui/components/articles/articleSheet.vala:151
+#: src/ui/components/articles/articleSheet.vala:150
 #: src/ui/components/magazines/magazineReaderSheet.vala:418
 #: src/ui/dialogs/content/imageViewerDialog.vala:302
 #: src/ui/dialogs/media/podcastDetailDialog.vala:208
@@ -1032,19 +1074,19 @@ msgid "Close"
 msgstr "닫기"
 
 #: src/ui/components/articles/articlePane.vala:302
-#: src/ui/components/articles/articleSheet.vala:544
-#: src/managers/content/articleManager.vala:1330
+#: src/ui/components/articles/articleSheet.vala:590
+#: src/managers/content/articleManager.vala:1405
 msgid "Removed article from saved"
 msgstr "저장한 기사에서 삭제했습니다"
 
 #: src/ui/components/articles/articlePane.vala:309
-#: src/ui/components/articles/articleSheet.vala:549
-#: src/managers/content/articleManager.vala:1324
+#: src/ui/components/articles/articleSheet.vala:595
+#: src/managers/content/articleManager.vala:1399
 msgid "Added article to saved"
 msgstr "기사를 저장했습니다"
 
 #: src/ui/components/articles/articlePane.vala:336
-#: src/ui/components/articles/articleSheet.vala:158
+#: src/ui/components/articles/articleSheet.vala:157
 msgid "Article options"
 msgstr "기사 옵션"
 
@@ -1059,68 +1101,65 @@ msgstr "기사 보기 및 소스 옵션"
 msgid "No preview available. Open the article to read more."
 msgstr "미리 보기가 없습니다. 기사를 열어 더 읽어 보세요."
 
-#: src/ui/components/articles/articleSheet.vala:108
-#: src/ui/dialogs/app/onboardingDialog.vala:77
-msgid "Back"
-msgstr "뒤로"
-
+#. Labeled, not arrows, so they read as moving between articles and
+#. never as the window's own Back and Forward.
 #: src/ui/components/articles/articleSheet.vala:114
-msgid "Forward"
-msgstr "앞으로"
+msgid "Previous Article"
+msgstr "이전 기사"
 
-#: src/ui/components/articles/articleSheet.vala:120
+#: src/ui/components/articles/articleSheet.vala:119
+msgid "Next Article"
+msgstr "다음 기사"
+
+#: src/ui/components/articles/articleSheet.vala:131
 msgid "Reload article"
 msgstr "기사 새로 고침"
 
-#: src/ui/components/articles/articleSheet.vala:132
-msgid "Reader view"
-msgstr "읽기 모드"
-
-#: src/ui/components/articles/articleSheet.vala:153
+#: src/ui/components/articles/articleSheet.vala:152
 msgid "Close article"
 msgstr "기사 닫기"
 
-#: src/ui/components/articles/articleSheet.vala:165
-#: src/ui/components/articles/articleSheet.vala:349
-#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1412
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:381
+#: src/ui/components/articles/articleSheet.vala:164
+#: src/ui/components/articles/articleSheet.vala:346
+#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1393
+#: src/ui/sidebarView.vala:1434 src/ui/dialogs/app/prefs/appPrefsPage.vala:394
 msgid "Notes"
 msgstr "메모"
 
-#: src/ui/components/articles/articleSheet.vala:248
+#: src/ui/components/articles/articleSheet.vala:245
 msgid "View comments"
 msgstr "댓글 보기"
 
-#: src/ui/components/articles/articleSheet.vala:288
+#: src/ui/components/articles/articleSheet.vala:285
 msgid "Comments"
 msgstr "댓글"
 
-#: src/ui/components/articles/articleSheet.vala:293
+#: src/ui/components/articles/articleSheet.vala:290
 msgid "Close comments"
 msgstr "댓글 닫기"
 
-#: src/ui/components/articles/articleSheet.vala:354
+#: src/ui/components/articles/articleSheet.vala:351
 #: src/ui/dialogs/notes/noteEditorDialog.vala:48
 msgid "New note"
 msgstr "새 메모"
 
-#: src/ui/components/articles/articleSheet.vala:362
+#: src/ui/components/articles/articleSheet.vala:359
 msgid "Close notes"
 msgstr "메모 닫기"
 
-#: src/ui/components/articles/articleSheet.vala:383
+#: src/ui/components/articles/articleSheet.vala:380
 msgid "No notes yet."
 msgstr "아직 메모가 없습니다."
 
-#: src/ui/components/articles/articleSheet.vala:726
+#: src/ui/components/articles/articleSheet.vala:784
 msgid "9+"
 msgstr "9+"
 
-#: src/ui/components/articles/articleSheet.vala:829
+#: src/ui/components/articles/articleSheet.vala:887
 msgid "No comments yet."
 msgstr "아직 댓글이 없습니다."
 
-#: src/ui/components/articles/articleSheet.vala:829
+#: src/ui/components/articles/articleSheet.vala:887
 msgid "Couldn't load comments."
 msgstr "댓글을 불러오지 못했습니다."
 
@@ -1130,7 +1169,7 @@ msgstr "댓글을 불러오지 못했습니다."
 #. "Live" pill shown to the left of the Sports category's count badge
 #. while SportsLiveIndicatorManager reports a game in progress.
 #: src/ui/components/articles/categorySection.vala:146
-#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:664
+#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:721
 msgid "Live"
 msgstr "라이브"
 
@@ -1142,7 +1181,7 @@ msgstr "라이브"
 #. closure off a signal owned by `wrapper`.
 #. TRANSLATORS: %s is a category, e.g. "Go to Sports →"; in right-to-left
 #. languages put the arrow first and point it left ("← ...")
-#: src/ui/components/articles/categorySection.vala:461
+#: src/ui/components/articles/categorySection.vala:410
 #, c-format
 msgid "Go to %s →"
 msgstr "%s(으)로 이동 →"
@@ -1292,24 +1331,10 @@ msgstr "%d / %d페이지"
 msgid "%d"
 msgstr "%d"
 
-#. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/components/podcasts/podcastCard.vala:96
-#: src/ui/components/podcasts/podcastPane.vala:169
-#: src/ui/components/podcasts/podcastPane.vala:513
-#: src/ui/components/sports/highlightCard.vala:124
-#: src/ui/components/sports/scoreCard.vala:125
-#: src/ui/components/sports/scoreCard.vala:135
-#: src/ui/components/sports/scoreCard.vala:177
-#: src/ui/components/sports/scoreCard.vala:179
-#: src/ui/dialogs/media/podcastDetailDialog.vala:368
-#: src/ui/dialogs/media/podcastPickerDialog.vala:60
-#, c-format
-msgid "%s · %s"
-msgstr "%s · %s"
-
 #: src/ui/components/podcasts/podcastCard.vala:104
 #: src/ui/components/podcasts/podcastPane.vala:587
 #: src/ui/dialogs/media/podcastDetailDialog.vala:439
+#: src/utils/text/podcastCategoryUtils.vala:111
 #, c-format
 msgid "%lldh %lldm"
 msgstr "%lld시간 %lld분"
@@ -1317,6 +1342,7 @@ msgstr "%lld시간 %lld분"
 #: src/ui/components/podcasts/podcastCard.vala:105
 #: src/ui/components/podcasts/podcastPane.vala:588
 #: src/ui/dialogs/media/podcastDetailDialog.vala:440
+#: src/utils/text/podcastCategoryUtils.vala:113
 #, c-format
 msgid "%lldm"
 msgstr "%lld분"
@@ -1373,130 +1399,122 @@ msgstr "사이트에서 보기"
 msgid "Loading reader view…"
 msgstr "읽기 모드 불러오는 중…"
 
-#: src/ui/components/reader/readerView.vala:123
-msgid ""
-"Couldn't extract a reader view for this article.\n"
-"Turn off reader view above to read it on the live webpage instead."
-msgstr ""
-"이 기사의 읽기 모드를 만들지 못했습니다.\n"
-"위에서 읽기 모드를 끄면 원래 웹 페이지에서 읽을 수 있습니다."
-
-#: src/ui/components/reader/readerView.vala:482
+#: src/ui/components/reader/readerView.vala:437
 msgid "Open note"
 msgstr "메모 열기"
 
-#: src/ui/components/reader/readerView.vala:511
+#: src/ui/components/reader/readerView.vala:466
 msgid "Reader view settings"
 msgstr "읽기 모드 설정"
 
 #. ---- Text size ----
-#: src/ui/components/reader/readerView.vala:524
+#: src/ui/components/reader/readerView.vala:479
 msgid "Text size"
 msgstr "글자 크기"
 
-#: src/ui/components/reader/readerView.vala:531
+#: src/ui/components/reader/readerView.vala:486
 msgid "Decrease text size"
 msgstr "글자 작게"
 
-#: src/ui/components/reader/readerView.vala:536
+#: src/ui/components/reader/readerView.vala:491
 msgid "Increase text size"
 msgstr "글자 크게"
 
 #. ---- Font family ----
-#: src/ui/components/reader/readerView.vala:555
+#: src/ui/components/reader/readerView.vala:510
 msgid "Font"
 msgstr "글꼴"
 
-#: src/ui/components/reader/readerView.vala:562
+#: src/ui/components/reader/readerView.vala:517
 msgid "Sans"
 msgstr "고딕"
 
-#: src/ui/components/reader/readerView.vala:563
+#: src/ui/components/reader/readerView.vala:518
 msgid "Serif"
 msgstr "명조"
 
-#: src/ui/components/reader/readerView.vala:564
+#: src/ui/components/reader/readerView.vala:519
 msgid "Mono"
 msgstr "고정폭"
 
 #. ---- Color scheme ----
-#: src/ui/components/reader/readerView.vala:584
+#: src/ui/components/reader/readerView.vala:539
 msgid "Color"
 msgstr "색상"
 
-#: src/ui/components/reader/readerView.vala:628
+#: src/ui/components/reader/readerView.vala:583
 #: src/ui/dialogs/app/onboardingDialog.vala:339
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Light"
 msgstr "밝게"
 
-#: src/ui/components/reader/readerView.vala:629
+#: src/ui/components/reader/readerView.vala:584
 msgid "Sepia"
 msgstr "세피아"
 
-#: src/ui/components/reader/readerView.vala:630
+#: src/ui/components/reader/readerView.vala:585
 msgid "Gray"
 msgstr "회색"
 
-#: src/ui/components/reader/readerView.vala:631
+#: src/ui/components/reader/readerView.vala:586
 #: src/ui/dialogs/app/onboardingDialog.vala:340
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Dark"
 msgstr "어둡게"
 
-#: src/ui/components/reader/readerView.vala:632
+#: src/ui/components/reader/readerView.vala:587
 msgid "Night"
 msgstr "야간"
 
-#: src/ui/components/reader/readerView.vala:633
+#: src/ui/components/reader/readerView.vala:588
 msgid "Auto (match app theme)"
 msgstr "자동 (앱 테마 따르기)"
 
-#: src/ui/components/reader/readerView.vala:649
+#: src/ui/components/reader/readerView.vala:604
 #, c-format
 msgid "%d%%"
 msgstr "%d%%"
 
-#: src/ui/components/reader/readerView.vala:844
+#: src/ui/components/reader/readerView.vala:795
 msgid "Untitled article"
 msgstr "제목 없는 기사"
 
 #. TRANSLATORS: %s is the selected text, already shortened
-#: src/ui/components/reader/readerView.vala:999
+#: src/ui/components/reader/readerView.vala:950
 #, c-format
 msgid "Search Google for “%s”"
 msgstr "Google에서 “%s” 검색"
 
 #. TRANSLATORS: %s is the selected word
-#: src/ui/components/reader/readerView.vala:1001
+#: src/ui/components/reader/readerView.vala:952
 #, c-format
 msgid "Define “%s”"
 msgstr "“%s” 뜻 찾기"
 
-#: src/ui/components/reader/readerView.vala:1117
+#: src/ui/components/reader/readerView.vala:1068
 #, c-format
 msgid "Looking up “%s”…"
 msgstr "“%s” 찾는 중…"
 
-#: src/ui/components/reader/readerView.vala:1155
+#: src/ui/components/reader/readerView.vala:1106
 msgid "No definition found."
 msgstr "정의를 찾을 수 없습니다."
 
-#: src/ui/components/reader/readerView.vala:1182
+#: src/ui/components/reader/readerView.vala:1133
 msgid "Search with Google"
 msgstr "Google로 검색"
 
-#: src/ui/components/reader/readerView.vala:1256
-#: src/ui/components/reader/readerView.vala:1265
+#: src/ui/components/reader/readerView.vala:1207
+#: src/ui/components/reader/readerView.vala:1216
 msgid "Add note"
 msgstr "메모 추가"
 
-#: src/ui/components/reader/readerView.vala:1339
+#: src/ui/components/reader/readerView.vala:1290
 msgid "View full size"
 msgstr "원래 크기로 보기"
 
 #. TRANSLATORS: %s is the article's author
-#: src/ui/components/reader/readerView.vala:1358
+#: src/ui/components/reader/readerView.vala:1309
 #, c-format
 msgid "By %s"
 msgstr "글: %s"
@@ -1529,46 +1547,44 @@ msgstr "어제"
 msgid "Tomorrow"
 msgstr "내일"
 
-#: src/ui/contentView.vala:243
+#: src/ui/contentView.vala:239
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:48
 msgid "Organize Rack"
 msgstr "서가 정리"
 
-#: src/ui/contentView.vala:388
+#: src/ui/contentView.vala:384
 msgid "TRENDING"
 msgstr "인기"
 
-#: src/ui/contentView.vala:460
+#: src/ui/contentView.vala:456
 msgid "MY TEAMS"
 msgstr "내 팀"
 
-#: src/ui/contentView.vala:712
+#: src/ui/contentView.vala:708
 msgid "To See Local News, Set Your Location in Preferences"
 msgstr "지역 뉴스를 보려면 기본 설정에서 위치를 설정하세요"
 
-#: src/ui/contentView.vala:721
-msgid ""
-"Open the main menu (☰) → choose 'Manage locations' to configure your city or "
-"postal code."
+#: src/ui/contentView.vala:717
+msgid "Open the main menu (☰) → choose 'Manage locations' to configure your city or postal code."
 msgstr "도시나 우편번호를 설정하려면 주 메뉴(☰) → '위치 관리'를 선택하세요."
 
-#: src/ui/contentView.vala:729
+#: src/ui/contentView.vala:725
 msgid "Set Location"
 msgstr "위치 설정"
 
-#: src/ui/contentView.vala:755
+#: src/ui/contentView.vala:751
 msgid "Something went wrong. Try refreshing..."
 msgstr "문제가 발생했습니다. 새로 고쳐 보세요..."
 
-#: src/ui/contentView.vala:763 src/ui/dialogs/app/prefsDialog.vala:83
+#: src/ui/contentView.vala:759 src/ui/dialogs/app/prefsDialog.vala:83
 msgid "Refresh"
 msgstr "새로 고침"
 
-#: src/ui/contentView.vala:852
+#: src/ui/contentView.vala:849
 msgid "Select all"
 msgstr "모두 선택"
 
-#: src/ui/contentView.vala:948 src/ui/contentView.vala:1022
+#: src/ui/contentView.vala:915 src/ui/contentView.vala:989
 msgid "Load more articles"
 msgstr "기사 더 불러오기"
 
@@ -1579,17 +1595,17 @@ msgstr "기사 더 불러오기"
 #. icon on the transition into search mode (not every debounced
 #. keystroke) - update_category_icon() rebuilds/rasterizes it, and
 #. it's already correct for every keystroke after the first.
-#: src/ui/contentView.vala:1166 src/ui/contentView.vala:1167
+#: src/ui/contentView.vala:1133 src/ui/contentView.vala:1134
 msgid "Search results"
 msgstr "검색 결과"
 
-#: src/ui/contentView.vala:1204
+#: src/ui/contentView.vala:1171
 #, c-format
 msgid "No articles found matching \"%s\""
 msgstr "\"%s\"와(과) 일치하는 기사가 없습니다"
 
 #. Special switch when only one matching article is found
-#: src/ui/contentView.vala:1207
+#: src/ui/contentView.vala:1174
 #, c-format
 msgid "Search results: found %d article matching \"%s\""
 msgid_plural "Search results: found %d articles matching \"%s\""
@@ -1690,9 +1706,7 @@ msgid_plural "You can save up to %d locations."
 msgstr[0] "위치는 최대 %d개까지 저장할 수 있습니다."
 
 #: src/ui/dialogs/app/locationDialog.vala:246
-msgid ""
-"Couldn't resolve a location for that. Try a different city name or postal "
-"code."
+msgid "Couldn't resolve a location for that. Try a different city name or postal code."
 msgstr "위치를 찾지 못했습니다. 다른 도시 이름이나 우편번호를 입력해 보세요."
 
 #. TRANSLATORS: the first %s is a city, the second the dialog's save button label
@@ -1716,9 +1730,7 @@ msgstr "가까운 대도시권"
 
 #: src/ui/dialogs/app/locationDialog.vala:281
 msgid "1 location slot left — pick one, or remove a location to add both."
-msgstr ""
-"위치를 1개만 더 추가할 수 있습니다 — 하나를 선택하거나, 둘 다 추가하려면 위"
-"치 하나를 삭제하세요."
+msgstr "위치를 1개만 더 추가할 수 있습니다 — 하나를 선택하거나, 둘 다 추가하려면 위치 하나를 삭제하세요."
 
 #: src/ui/dialogs/app/locationDialog.vala:312
 msgid "Enter a city name or postal code and press Search."
@@ -1743,13 +1755,11 @@ msgstr "Paperboy에 오신 것을 환영합니다"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:171
 msgid ""
-"Paperboy brings together news from the sources you trust, into one clean, "
-"distraction-free reader.\n"
+"Paperboy brings together news from the sources you trust, into one clean, distraction-free reader.\n"
 "\n"
 "Let's set a few things up before you get started."
 msgstr ""
-"Paperboy는 신뢰하는 소스의 뉴스를 방해 요소 없는 깔끔한 리더 하나에 모아 줍니"
-"다.\n"
+"Paperboy는 신뢰하는 소스의 뉴스를 방해 요소 없는 깔끔한 리더 하나에 모아 줍니다.\n"
 "\n"
 "시작하기 전에 몇 가지를 설정하겠습니다."
 
@@ -1758,13 +1768,8 @@ msgid "Where Are You Reading From?"
 msgstr "어디에서 읽고 계신가요?"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:213
-msgid ""
-"Your national news and Front Page come from this country. We've picked it "
-"from your system settings - change it if it's not right. You can change this "
-"anytime from Preferences."
-msgstr ""
-"국내 뉴스와 첫 페이지는 이 국가의 뉴스로 채워집니다. 시스템 설정을 바탕으로 "
-"골랐으니 맞지 않으면 바꾸세요. 언제든지 기본 설정에서 바꿀 수 있습니다."
+msgid "Your national news and Front Page come from this country. We've picked it from your system settings - change it if it's not right. You can change this anytime from Preferences."
+msgstr "국내 뉴스와 첫 페이지는 이 국가의 뉴스로 채워집니다. 시스템 설정을 바탕으로 골랐으니 맞지 않으면 바꾸세요. 언제든지 기본 설정에서 바꿀 수 있습니다."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:244
 msgid "Pick a Theme"
@@ -1784,40 +1789,24 @@ msgid "What Do You Want to Read?"
 msgstr "무엇을 읽고 싶으세요?"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:476
-msgid ""
-"Pick the topics you care about. They show up in the sidebar and make up My "
-"Feed - you can change them anytime from Preferences."
-msgstr ""
-"관심 있는 주제를 고르세요. 사이드바에 표시되고 내 피드를 구성합니다. 언제든"
-"지 기본 설정에서 바꿀 수 있습니다."
+msgid "Pick the topics you care about. They show up in the sidebar and make up My Feed - you can change them anytime from Preferences."
+msgstr "관심 있는 주제를 고르세요. 사이드바에 표시되고 내 피드를 구성합니다. 언제든지 기본 설정에서 바꿀 수 있습니다."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:537
 msgid "Choose Your Sources"
 msgstr "소스 선택"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:542
-msgid ""
-"Paperboy pulls articles from across the web, including these outlets. Tap "
-"any you'd rather not see to hide their articles everywhere - you can change "
-"these anytime from Preferences."
-msgstr ""
-"Paperboy는 이 언론사들을 포함해 웹 곳곳에서 기사를 가져옵니다. 보고 싶지 않"
-"은 곳을 누르면 그 기사가 모든 곳에서 숨겨집니다. 언제든지 기본 설정에서 바꿀 "
-"수 있습니다."
+msgid "Paperboy pulls articles from across the web, including these outlets. Tap any you'd rather not see to hide their articles everywhere - you can change these anytime from Preferences."
+msgstr "Paperboy는 이 언론사들을 포함해 웹 곳곳에서 기사를 가져옵니다. 보고 싶지 않은 곳을 누르면 그 기사가 모든 곳에서 숨겨집니다. 언제든지 기본 설정에서 바꿀 수 있습니다."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:600
 msgid "Live Sports Scores"
 msgstr "실시간 스포츠 점수"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:605
-msgid ""
-"See live scores from your favorite leagues right in the Sports category. "
-"Choose which leagues to follow - you can change this, and the order their "
-"sections appear in, anytime from Preferences."
-msgstr ""
-"좋아하는 리그의 실시간 점수를 스포츠 카테고리에서 바로 확인하세요. 팔로우할 "
-"리그를 고르세요 – 이 설정과 각 섹션의 순서는 언제든지 기본 설정에서 바꿀 수 "
-"있습니다."
+msgid "See live scores from your favorite leagues right in the Sports category. Choose which leagues to follow - you can change this, and the order their sections appear in, anytime from Preferences."
+msgstr "좋아하는 리그의 실시간 점수를 스포츠 카테고리에서 바로 확인하세요. 팔로우할 리그를 고르세요 – 이 설정과 각 섹션의 순서는 언제든지 기본 설정에서 바꿀 수 있습니다."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:613
 msgid "Show Score Cards"
@@ -1873,71 +1862,62 @@ msgid "Your Daily Brief"
 msgstr "나의 데일리 브리핑"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:727
-msgid ""
-"Once a day, Paperboy puts together a page with the top stories, along with "
-"the weather, markets, sports results and new podcast episodes. Choose when "
-"it's ready and what it shows - you can change this anytime from Preferences."
-msgstr ""
-"Paperboy는 하루에 한 번 주요 뉴스와 함께 날씨, 시장, 스포츠 결과, 팟캐스트 "
-"새 에피소드를 담은 페이지를 만듭니다. 언제 준비되고 무엇을 보여 줄지 고르세"
-"요 – 언제든지 기본 설정에서 바꿀 수 있습니다."
+msgid "Once a day, Paperboy puts together a page with the top stories, along with the weather, markets, sports results and new podcast episodes. Choose when it's ready and what it shows - you can change this anytime from Preferences."
+msgstr "Paperboy는 하루에 한 번 주요 뉴스와 함께 날씨, 시장, 스포츠 결과, 팟캐스트 새 에피소드를 담은 페이지를 만듭니다. 언제 준비되고 무엇을 보여 줄지 고르세요 – 언제든지 기본 설정에서 바꿀 수 있습니다."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:741
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:191
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:204
 msgid "Show notifications"
 msgstr "알림 표시"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:741
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:188
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:201
 msgid "Shown while Paperboy is running but you're using another window."
 msgstr "Paperboy가 실행 중이고 다른 창을 사용할 때 표시됩니다."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:745
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:197
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:210
 msgid "Breaking news"
 msgstr "속보"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:745
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:198
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:211
 msgid "When several major outlets report the same story, up to 3 times a day"
 msgstr "여러 주요 언론사가 같은 소식을 보도하면 하루 최대 3번 알립니다"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:749
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:205
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:218
 msgid "When each day's brief is ready, or once quiet hours end"
 msgstr "그날의 브리핑이 준비되거나 방해 금지 시간이 끝나면 알립니다"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:759
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:218
-msgid ""
-"New episodes of your shows. Right-click a show in the sidebar to mute it."
-msgstr ""
-"구독 중인 프로그램의 새 에피소드입니다. 사이드바에서 프로그램을 마우스 오른"
-"쪽 버튼으로 클릭하면 알림을 끌 수 있습니다."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:231
+msgid "New episodes of your shows. Right-click a show in the sidebar to mute it."
+msgstr "구독 중인 프로그램의 새 에피소드입니다. 사이드바에서 프로그램을 마우스 오른쪽 버튼으로 클릭하면 알림을 끌 수 있습니다."
 
 #. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
 #: src/ui/dialogs/app/onboardingDialog.vala:763
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:250
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:263
 msgid "Quiet hours"
 msgstr "방해 금지 시간"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:763
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:251
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:264
 msgid "Anything new during these hours only shows in the sidebar"
 msgstr "이 시간 동안의 새 소식은 사이드바에만 표시됩니다"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:767
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:256
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:269
 msgid "From"
 msgstr "시작"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:771
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:260
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:273
 msgid "To"
 msgstr "종료"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:787
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:176
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:189
 msgid "Your system didn't allow Paperboy to run in the background"
 msgstr "시스템에서 Paperboy의 백그라운드 실행을 허용하지 않았습니다"
 
@@ -1946,26 +1926,16 @@ msgid "Get Notified"
 msgstr "알림 받기"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:793
-msgid ""
-"Paperboy can tell you about breaking news, your Daily Brief and new podcast "
-"episodes. Feeds and categories can notify you too - right-click one in the "
-"sidebar. You can change this anytime from Preferences."
-msgstr ""
-"Paperboy는 속보, 데일리 브리핑, 팟캐스트 새 에피소드를 알려 드릴 수 있습니"
-"다. 피드와 카테고리도 알림을 보낼 수 있습니다 – 사이드바에서 마우스 오른쪽 버"
-"튼으로 클릭하세요. 언제든지 기본 설정에서 바꿀 수 있습니다."
+msgid "Paperboy can tell you about breaking news, your Daily Brief and new podcast episodes. Feeds and categories can notify you too - right-click one in the sidebar. You can change this anytime from Preferences."
+msgstr "Paperboy는 속보, 데일리 브리핑, 팟캐스트 새 에피소드를 알려 드릴 수 있습니다. 피드와 카테고리도 알림을 보낼 수 있습니다 – 사이드바에서 마우스 오른쪽 버튼으로 클릭하세요. 언제든지 기본 설정에서 바꿀 수 있습니다."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:811
 msgid "Local News, Too"
 msgstr "지역 뉴스도"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:818
-msgid ""
-"Set your location to get a Local News feed for your area. You can do this "
-"now or anytime later from the main menu."
-msgstr ""
-"위치를 설정하면 내 지역의 지역 뉴스 피드를 받을 수 있습니다. 지금 설정하거나 "
-"나중에 주 메뉴에서 설정하세요."
+msgid "Set your location to get a Local News feed for your area. You can do this now or anytime later from the main menu."
+msgstr "위치를 설정하면 내 지역의 지역 뉴스 피드를 받을 수 있습니다. 지금 설정하거나 나중에 주 메뉴에서 설정하세요."
 
 #: src/ui/dialogs/app/onboardingDialog.vala:825
 msgid "Set My Location"
@@ -1976,14 +1946,104 @@ msgid "Refresh Content?"
 msgstr "콘텐츠를 새로 고칠까요?"
 
 #: src/ui/dialogs/app/prefsDialog.vala:80
-msgid ""
-"Changes have been made to your news sources. Would you like to refresh the "
-"content now?"
+msgid "Changes have been made to your news sources. Would you like to refresh the content now?"
 msgstr "뉴스 소스가 변경되었습니다. 지금 콘텐츠를 새로 고칠까요?"
 
 #: src/ui/dialogs/app/prefsDialog.vala:82
 msgid "Not Now"
 msgstr "나중에"
+
+#: src/ui/components/feeds/feedCard.vala:79
+msgid "Show latest headlines"
+msgstr "최신 헤드라인 표시"
+
+#: src/ui/components/feeds/feedCard.vala:98
+#, c-format
+msgid "%s follower"
+msgid_plural "%s followers"
+msgstr[0] "팔로워 %s명"
+
+#: src/ui/components/feeds/feedCard.vala:111
+msgid "No longer updated"
+msgstr "더 이상 업데이트되지 않음"
+
+#: src/ui/components/feeds/feedCard.vala:112
+msgid "Rarely updated"
+msgstr "드물게 업데이트됨"
+
+#: src/ui/components/feeds/feedCard.vala:114
+#, c-format
+msgid "%d article a week"
+msgid_plural "%d articles a week"
+msgstr[0] "주당 기사 %d개"
+
+#: src/ui/components/feeds/feedCard.vala:117
+#, c-format
+msgid "%d article a day"
+msgid_plural "%d articles a day"
+msgstr[0] "하루 기사 %d개"
+
+#: src/ui/components/feeds/feedCard.vala:160
+msgid "This feed couldn't be loaded."
+msgstr "이 피드를 불러올 수 없습니다."
+
+#: src/ui/components/feeds/feedCard.vala:160
+msgid "This feed has no articles."
+msgstr "이 피드에는 기사가 없습니다."
+
+#: src/ui/components/feeds/feedCard.vala:163
+msgid "Latest headlines"
+msgstr "최신 헤드라인"
+
+#: src/ui/components/feeds/feedCard.vala:173
+msgid "Following"
+msgstr "팔로우 중"
+
+#: src/ui/components/feeds/feedCard.vala:173
+msgid "Follow"
+msgstr "팔로우"
+
+#: src/ui/components/feeds/feedCard.vala:178
+msgid "Couldn't Load Feed"
+msgstr "피드를 불러올 수 없음"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:72
+#: src/ui/sidebarView.vala:358
+msgid "Discover Feeds"
+msgstr "피드 찾아보기"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:76
+msgid "Search for a site or subject…"
+msgstr "사이트 또는 주제 검색…"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:131
+msgid "Language of the feeds"
+msgstr "피드 언어"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:137
+msgid "Suggestions from Feedly"
+msgstr "Feedly 추천"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:226
+msgid "Couldn't Load Feeds"
+msgstr "피드를 불러올 수 없음"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:226
+msgid "Check your connection and try again."
+msgstr "연결을 확인하고 다시 시도하세요."
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:254
+msgid "No Feeds Found"
+msgstr "피드를 찾을 수 없음"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:254
+msgid "Try another search or a different language."
+msgstr "다른 검색어나 다른 언어로 시도해 보세요."
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:287
+#: src/ui/sidebarView.vala:889
+msgid "Failed to add RSS feed"
+msgstr "RSS 피드를 추가하지 못했습니다"
 
 #: src/ui/dialogs/content/feedRenameDialog.vala:34
 msgid "Rename feed"
@@ -2136,14 +2196,8 @@ msgid "Reset view?"
 msgstr "보기를 초기화할까요?"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:189
-msgid ""
-"Moves every magazine back to Uncategorized, clears your custom category "
-"order, and switches back to the grid view. This can't be undone, though no "
-"magazines themselves are removed from your library."
-msgstr ""
-"모든 잡지를 카테고리 없음으로 되돌리고, 사용자 카테고리 순서를 지우고, 격자 "
-"보기로 돌아갑니다. 되돌릴 수 없지만 라이브러리에서 잡지가 삭제되지는 않습니"
-"다."
+msgid "Moves every magazine back to Uncategorized, clears your custom category order, and switches back to the grid view. This can't be undone, though no magazines themselves are removed from your library."
+msgstr "모든 잡지를 카테고리 없음으로 되돌리고, 사용자 카테고리 순서를 지우고, 격자 보기로 돌아갑니다. 되돌릴 수 없지만 라이브러리에서 잡지가 삭제되지는 않습니다."
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:222
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:299
@@ -2180,24 +2234,16 @@ msgid "Delete \"%s\"?"
 msgstr "\"%s\"을(를) 삭제할까요?"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:363
-msgid ""
-"Moves its magazines back to Uncategorized. This can't be undone, though no "
-"magazines themselves are removed from your library."
-msgstr ""
-"이 카테고리의 잡지를 카테고리 없음으로 되돌립니다. 되돌릴 수 없지만 라이브러"
-"리에서 잡지가 삭제되지는 않습니다."
+msgid "Moves its magazines back to Uncategorized. This can't be undone, though no magazines themselves are removed from your library."
+msgstr "이 카테고리의 잡지를 카테고리 없음으로 되돌립니다. 되돌릴 수 없지만 라이브러리에서 잡지가 삭제되지는 않습니다."
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:457
 msgid "New category name"
 msgstr "새 카테고리 이름"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:489
-msgid ""
-"Type a name above and tap Add to create a category row first, then drag "
-"magazines into it. Drag a row's handle to reorder categories."
-msgstr ""
-"위에 이름을 입력하고 추가를 눌러 카테고리 줄을 먼저 만든 다음, 잡지를 끌어다 "
-"넣으세요. 줄의 핸들을 끌면 카테고리 순서를 바꿀 수 있습니다."
+msgid "Type a name above and tap Add to create a category row first, then drag magazines into it. Drag a row's handle to reorder categories."
+msgstr "위에 이름을 입력하고 추가를 눌러 카테고리 줄을 먼저 만든 다음, 잡지를 끌어다 넣으세요. 줄의 핸들을 끌면 카테고리 순서를 바꿀 수 있습니다."
 
 #. Rough heuristic for "probably got truncated by the 4-line cap
 #. above" - good enough to decide whether "See more" is worth
@@ -2212,8 +2258,7 @@ msgstr "팟캐스트 선택"
 
 #: src/ui/dialogs/media/podcastPickerDialog.vala:33
 msgid "This site publishes more than one podcast - select which ones to add."
-msgstr ""
-"이 사이트에는 팟캐스트가 여러 개 있습니다. 추가할 팟캐스트를 선택하세요."
+msgstr "이 사이트에는 팟캐스트가 여러 개 있습니다. 추가할 팟캐스트를 선택하세요."
 
 #: src/ui/dialogs/media/podcastPickerDialog.vala:59
 #, c-format
@@ -2397,13 +2442,13 @@ msgid "Remove location"
 msgstr "위치 삭제"
 
 #: src/ui/menus/sidebarMenu.vala:92 src/ui/menus/sidebarMenu.vala:105
-#: src/ui/sidebarView.vala:518
+#: src/ui/sidebarView.vala:588
 #, c-format
 msgid "Notifications off for %s"
 msgstr "%s 알림을 껐습니다"
 
 #: src/ui/menus/sidebarMenu.vala:94 src/ui/menus/sidebarMenu.vala:107
-#: src/ui/sidebarView.vala:520
+#: src/ui/sidebarView.vala:590
 #, c-format
 msgid "Notifications on for %s"
 msgstr "%s 알림을 켰습니다"
@@ -2448,35 +2493,43 @@ msgstr "삭제"
 msgid "Feed removed"
 msgstr "피드를 삭제했습니다"
 
-#: src/ui/sidebarView.vala:276
-msgid "Manage Categories"
-msgstr "카테고리 관리"
-
-#: src/ui/sidebarView.vala:318 src/ui/sidebarView.vala:608
-#: src/ui/sidebarView.vala:697
+#: src/ui/sidebarView.vala:305 src/ui/sidebarView.vala:665
+#: src/ui/sidebarView.vala:750
 msgid "New articles"
 msgstr "새 기사"
 
-#: src/ui/sidebarView.vala:319 src/ui/sidebarView.vala:471
-#: src/ui/sidebarView.vala:604
+#: src/ui/sidebarView.vala:306 src/ui/sidebarView.vala:541
+#: src/ui/sidebarView.vala:661
 msgid "New episodes"
 msgstr "새 에피소드"
 
 #. TRANSLATORS: read aloud for the dot on the Categories title: new articles, a live game or an open stock market
-#: src/ui/sidebarView.vala:321
+#: src/ui/sidebarView.vala:308
 msgid "New or live"
 msgstr "새 항목 또는 라이브"
 
-#: src/ui/sidebarView.vala:455
+#: src/ui/sidebarView.vala:354
+msgid "Manage Categories"
+msgstr "카테고리 관리"
+
+#: src/ui/sidebarView.vala:361 src/ui/sidebarView.vala:844
+msgid "Add RSS Feed"
+msgstr "RSS 피드 추가"
+
+#: src/ui/sidebarView.vala:363 src/ui/sidebarView.vala:933
+msgid "Add a Podcast"
+msgstr "팟캐스트 추가"
+
+#: src/ui/sidebarView.vala:525
 msgid "Shows"
 msgstr "프로그램"
 
-#: src/ui/sidebarView.vala:522
+#: src/ui/sidebarView.vala:592
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:129
 msgid "Podcast notifications are turned off in Preferences"
 msgstr "기본 설정에서 팟캐스트 알림이 꺼져 있습니다"
 
-#: src/ui/sidebarView.vala:612
+#: src/ui/sidebarView.vala:669
 msgid "New brief"
 msgstr "새 브리핑"
 
@@ -2484,63 +2537,75 @@ msgstr "새 브리핑"
 #. while MarketStatusManager reports the US market as in its regular
 #. trading session. Same shape as Sports' ".live-pill" above, but its
 #. own green ".market-open-pill" class instead of that pill's red.
-#: src/ui/sidebarView.vala:677
+#: src/ui/sidebarView.vala:734
 msgid "Open"
 msgstr "개장"
 
-#: src/ui/sidebarView.vala:812 src/ui/sidebarView.vala:831
-msgid "Add RSS Feed"
-msgstr "RSS 피드 추가"
-
-#: src/ui/sidebarView.vala:832
+#: src/ui/sidebarView.vala:845
 msgid "Enter the RSS feed URL:"
 msgstr "RSS 피드 URL을 입력하세요:"
 
-#: src/ui/sidebarView.vala:843
+#: src/ui/sidebarView.vala:856
 msgid "Feed name (optional)"
 msgstr "피드 이름 (선택 사항)"
 
-#: src/ui/sidebarView.vala:848
+#: src/ui/sidebarView.vala:861
 msgid "Add Feed"
 msgstr "피드 추가"
 
 #. Use the centralized ToastManager instead of creating Adw.Toast directly
-#: src/ui/sidebarView.vala:868
+#: src/ui/sidebarView.vala:881
 msgid "Discovering feed..."
 msgstr "피드 찾는 중..."
 
-#: src/ui/sidebarView.vala:874
+#: src/ui/sidebarView.vala:887
 #, c-format
 msgid "RSS feed added: %s"
 msgstr "RSS 피드를 추가했습니다: %s"
 
-#: src/ui/sidebarView.vala:881
-msgid "Failed to add RSS feed"
-msgstr "RSS 피드를 추가하지 못했습니다"
-
-#: src/ui/sidebarView.vala:929 src/ui/sidebarView.vala:948
-msgid "Add a Podcast"
-msgstr "팟캐스트 추가"
-
-#: src/ui/sidebarView.vala:949
+#: src/ui/sidebarView.vala:934
 msgid "Enter the podcast's RSS feed URL:"
 msgstr "팟캐스트 RSS 피드 URL을 입력하세요:"
 
-#: src/ui/sidebarView.vala:961
+#: src/ui/sidebarView.vala:946
 msgid "Add Podcast"
 msgstr "팟캐스트 추가"
 
-#: src/ui/sidebarView.vala:978
+#: src/ui/sidebarView.vala:963
 msgid "Resolving podcast feed..."
 msgstr "팟캐스트 피드 확인 중..."
 
-#: src/ui/sidebarView.vala:994
+#: src/ui/sidebarView.vala:979
 msgid "Failed to add podcast"
 msgstr "팟캐스트를 추가하지 못했습니다"
 
-#: src/ui/sidebarView.vala:1431
+#. The player's controls don't fit here, so this opens the full sidebar with them.
+#: src/ui/sidebarView.vala:1398 src/ui/sidebarView.vala:1453
 msgid "Now Playing"
 msgstr "지금 재생 중"
+
+#: src/ui/compactSidebar.vala:181
+#, c-format
+msgid "%s, %d unread"
+msgid_plural "%s, %d unread"
+msgstr[0] "%s, 읽지 않음 %d개"
+
+#: src/ui/controllers/sidebarModeController.vala:105
+msgid "Full Sidebar"
+msgstr "전체 사이드바"
+
+#: src/ui/controllers/sidebarModeController.vala:106
+#: src/ui/controllers/sidebarModeController.vala:125
+msgid "Compact Sidebar"
+msgstr "간단한 사이드바"
+
+#: src/ui/controllers/sidebarModeController.vala:124
+msgid "Show Sidebar"
+msgstr "사이드바 표시"
+
+#: src/ui/controllers/sidebarModeController.vala:125
+msgid "Expand Sidebar"
+msgstr "사이드바 펼치기"
 
 #: src/ui/controllers/myFeedExtrasController.vala:278
 msgid "Your Scores"
@@ -2567,204 +2632,194 @@ msgstr "테마"
 msgid "Follow the system theme, or force light or dark mode"
 msgstr "시스템 테마를 따르거나 밝은 모드 또는 어두운 모드로 고정합니다"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:89
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:83
+msgid "Sidebar"
+msgstr "사이드바"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:84
+msgid "Compact shows only icons, leaving more room for articles"
+msgstr "간단히를 선택하면 아이콘만 표시되어 기사를 볼 공간이 넓어집니다"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:85
+msgid "Full"
+msgstr "전체"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:85
+msgid "Compact"
+msgstr "간단히"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:102
 msgid "Update Interval"
 msgstr "업데이트 간격"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:90
-msgid ""
-"Short update intervals can trigger rate limits or cause requests to be "
-"blocked."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:103
+msgid "Short update intervals can trigger rate limits or cause requests to be blocked."
 msgstr "업데이트 간격이 짧으면 요청 제한에 걸리거나 요청이 차단될 수 있습니다."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:91
-msgid ""
-"Updating feeds too often may look like automated traffic. Sites could "
-"temporarily block requests or refuse articles if too many are made in a "
-"short time. Choose a longer interval to avoid this."
-msgstr ""
-"피드를 너무 자주 업데이트하면 자동화된 트래픽처럼 보일 수 있습니다. 짧은 시간"
-"에 요청이 너무 많으면 사이트가 요청을 일시적으로 차단하거나 기사를 거부할 수 "
-"있습니다. 이를 피하려면 더 긴 간격을 선택하세요."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:104
+msgid "Updating feeds too often may look like automated traffic. Sites could temporarily block requests or refuse articles if too many are made in a short time. Choose a longer interval to avoid this."
+msgstr "피드를 너무 자주 업데이트하면 자동화된 트래픽처럼 보일 수 있습니다. 짧은 시간에 요청이 너무 많으면 사이트가 요청을 일시적으로 차단하거나 기사를 거부할 수 있습니다. 이를 피하려면 더 긴 간격을 선택하세요."
 
 #. "Manual" and "Sync Every" are radio-style check buttons.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:95
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:108
 msgid "Manual"
 msgstr "수동"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:96
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:109
 msgid "No automatic synchronization"
 msgstr "자동 동기화 안 함"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:103
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:116
 msgid "Sync Every"
 msgstr "동기화 간격"
 
 #. from_strings() needs a NULL-terminated array: a fresh Vala string[]
 #. is one, the const array isn't. Literal _() here so xgettext sees them.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:112
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:125
 msgid "15 Minutes"
 msgstr "15분"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:113
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:126
 msgid "30 Minutes"
 msgstr "30분"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:114
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:127
 msgid "1 Hour"
 msgstr "1시간"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:115
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:128
 msgid "2 Hours"
 msgstr "2시간"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:116
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:129
 msgid "4 Hours"
 msgstr "4시간"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:173
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:186
 msgid "Background"
 msgstr "백그라운드"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:187
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:200
 msgid "Notifications"
 msgstr "알림"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:224
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:102
 msgid "RSS feeds"
 msgstr "RSS 피드"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:225
-msgid ""
-"New articles in feeds you choose. Right-click a feed in the sidebar to turn "
-"it on."
-msgstr ""
-"선택한 피드의 새 기사입니다. 사이드바에서 피드를 마우스 오른쪽 버튼으로 클릭"
-"하면 알림을 켤 수 있습니다."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:238
+msgid "New articles in feeds you choose. Right-click a feed in the sidebar to turn it on."
+msgstr "선택한 피드의 새 기사입니다. 사이드바에서 피드를 마우스 오른쪽 버튼으로 클릭하면 알림을 켤 수 있습니다."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:232
-msgid ""
-"New articles in categories you choose. Right-click a category in the sidebar "
-"to turn it on."
-msgstr ""
-"선택한 카테고리의 새 기사입니다. 사이드바에서 카테고리를 마우스 오른쪽 버튼으"
-"로 클릭하면 알림을 켤 수 있습니다."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:245
+msgid "New articles in categories you choose. Right-click a category in the sidebar to turn it on."
+msgstr "선택한 카테고리의 새 기사입니다. 사이드바에서 카테고리를 마우스 오른쪽 버튼으로 클릭하면 알림을 켤 수 있습니다."
 
 #. Built anew each time it's opened, since feeds can be renamed or removed in the Sources tab.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:239
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:252
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:56
 msgid "Feeds, categories, and podcasts"
 msgstr "피드, 카테고리 및 팟캐스트"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:279
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:292
 msgid "Data"
 msgstr "데이터"
 
 #. Article content cache (MetaCache)
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:283
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:296
 msgid "Article content cache"
 msgstr "기사 콘텐츠 캐시"
 
 #. Sized off the main thread: it stats every cached file, which
 #. held up the dialog opening.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:286
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:299
 msgid "Calculating…"
 msgstr "계산 중…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:297
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:330
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:310
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:343
 msgid "Clear"
 msgstr "지우기"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:301
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:314
 msgid "Clear article content cache?"
 msgstr "기사 콘텐츠 캐시를 지울까요?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:302
-msgid ""
-"This will delete cached article content and images. Previously read articles "
-"will need to be re-downloaded."
-msgstr ""
-"캐시된 기사 콘텐츠와 이미지가 삭제됩니다. 이전에 읽은 기사는 다시 다운로드해"
-"야 합니다."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
+msgid "This will delete cached article content and images. Previously read articles will need to be re-downloaded."
+msgstr "캐시된 기사 콘텐츠와 이미지가 삭제됩니다. 이전에 읽은 기사는 다시 다운로드해야 합니다."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:303
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:316
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:349
 msgid "Clear Cache"
 msgstr "캐시 지우기"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:307
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:320
 msgid "0 bytes"
 msgstr "0바이트"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:308
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:321
 msgid "Cache cleared successfully"
 msgstr "캐시를 지웠습니다"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:318
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:331
 msgid "RSS feed cache"
 msgstr "RSS 피드 캐시"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:334
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:347
 msgid "Clear RSS Feed Cache?"
 msgstr "RSS 피드 캐시를 지울까요?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:335
-msgid ""
-"This will delete all cached RSS feed listings. Feeds will load from the "
-"network next time."
-msgstr ""
-"캐시된 RSS 피드 목록이 모두 삭제됩니다. 다음에는 네트워크에서 피드를 불러옵니"
-"다."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:348
+msgid "This will delete all cached RSS feed listings. Feeds will load from the network next time."
+msgstr "캐시된 RSS 피드 목록이 모두 삭제됩니다. 다음에는 네트워크에서 피드를 불러옵니다."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:338
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:351
 msgid "0 bytes (0 articles)"
 msgstr "0바이트 (기사 0개)"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:339
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:352
 msgid "RSS feed cache cleared"
 msgstr "RSS 피드 캐시를 지웠습니다"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:352
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
 msgid "Backup &amp; Restore"
 msgstr "백업 및 복원"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:355
-msgid ""
-"Export or import your custom RSS feeds and podcast subscriptions as an OPML "
-"file."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:368
+msgid "Export or import your custom RSS feeds and podcast subscriptions as an OPML file."
 msgstr "사용자 RSS 피드와 팟캐스트 구독을 OPML 파일로 내보내거나 가져옵니다."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:357
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:370
 msgid "Export Feeds & Podcasts"
 msgstr "피드 및 팟캐스트 내보내기"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:358
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:371
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:378
 msgid "OPML files"
 msgstr "OPML 파일"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:360
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
 msgid "Exported feeds and podcasts"
 msgstr "피드와 팟캐스트를 내보냈습니다"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:364
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:377
 msgid "Import Feeds & Podcasts"
 msgstr "피드 및 팟캐스트 가져오기"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:379
 msgid "Importing feeds and podcasts…"
 msgstr "피드와 팟캐스트 가져오는 중…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:372
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:79
 #, c-format
 msgid "%d feed"
 msgid_plural "%d feeds"
 msgstr[0] "피드 %d개"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:386
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:80
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:274
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
@@ -2774,91 +2829,77 @@ msgid_plural "%d podcasts"
 msgstr[0] "팟캐스트 %d개"
 
 #. TRANSLATORS: e.g. "Imported 3 feeds and 1 podcast"
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:375
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:388
 #, c-format
 msgid "Imported %s and %s"
 msgstr "%s, %s을(를) 가져왔습니다"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:395
 msgid "Export or import your article notes as a JSON file."
 msgstr "기사 메모를 JSON 파일로 내보내거나 가져옵니다."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:384
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:397
 msgid "Export Notes"
 msgstr "메모 내보내기"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:392
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:398
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:405
 msgid "JSON files"
 msgstr "JSON 파일"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:387
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:400
 msgid "Exported notes"
 msgstr "메모를 내보냈습니다"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:391
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:404
 msgid "Import Notes"
 msgstr "메모 가져오기"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:394
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:407
 #, c-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
 msgstr[0] "메모 %d개를 가져왔습니다"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:404
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:417
 msgid "Danger Zone"
 msgstr "위험 구역"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:407
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:420
 msgid "Reset app to factory settings"
 msgstr "앱을 초기 설정으로 재설정"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:408
-msgid ""
-"Erases all sources, saved articles, notes, settings, and cached data, then "
-"restarts Paperboy as if freshly installed."
-msgstr ""
-"모든 소스, 저장한 기사, 메모, 설정, 캐시 데이터를 지우고 새로 설치한 것처럼 "
-"Paperboy를 다시 시작합니다."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:421
+msgid "Erases all sources, saved articles, notes, settings, and cached data, then restarts Paperboy as if freshly installed."
+msgstr "모든 소스, 저장한 기사, 메모, 설정, 캐시 데이터를 지우고 새로 설치한 것처럼 Paperboy를 다시 시작합니다."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:410
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:423
 msgid "Reset"
 msgstr "재설정"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:414
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:427
 msgid "Reset to factory settings?"
 msgstr "초기 설정으로 재설정할까요?"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:415
-msgid ""
-"This permanently deletes all sources, saved articles, notes, and settings, "
-"and cannot be undone. Paperboy will restart as if freshly installed."
-msgstr ""
-"모든 소스, 저장한 기사, 메모, 설정이 영구적으로 삭제되며 되돌릴 수 없습니다. "
-"Paperboy가 새로 설치한 것처럼 다시 시작됩니다."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:428
+msgid "This permanently deletes all sources, saved articles, notes, and settings, and cannot be undone. Paperboy will restart as if freshly installed."
+msgstr "모든 소스, 저장한 기사, 메모, 설정이 영구적으로 삭제되며 되돌릴 수 없습니다. Paperboy가 새로 설치한 것처럼 다시 시작됩니다."
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:429
 msgid "Reset App"
 msgstr "앱 재설정"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:432
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:445
 msgid "Experimental"
 msgstr "실험 기능"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:435
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:448
 msgid "Show article comments"
 msgstr "기사 댓글 표시"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:436
-msgid ""
-"Show a comments button on the reader page for articles with a discoverable "
-"comment source (native feed, Disqus, or Hacker News discussion). Coverage is "
-"limited - many sites don't expose comments through any of these."
-msgstr ""
-"댓글 소스(자체 피드, Disqus, Hacker News 토론)를 찾을 수 있는 기사의 읽기 페"
-"이지에 댓글 버튼을 표시합니다. 지원 범위가 제한적이며, 많은 사이트는 이런 방"
-"법으로 댓글을 제공하지 않습니다."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:449
+msgid "Show a comments button on the reader page for articles with a discoverable comment source (native feed, Disqus, or Hacker News discussion). Coverage is limited - many sites don't expose comments through any of these."
+msgstr "댓글 소스(자체 피드, Disqus, Hacker News 토론)를 찾을 수 있는 기사의 읽기 페이지에 댓글 버튼을 표시합니다. 지원 범위가 제한적이며, 많은 사이트는 이런 방법으로 댓글을 제공하지 않습니다."
 
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:48
 msgid "Search feeds, categories, and podcasts…"
@@ -2919,12 +2960,8 @@ msgid_plural "%d of %d categories"
 msgstr[0] "카테고리 %d/%d개"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:170
-msgid ""
-"Choose the categories shown in the sidebar and used for My Feed. Drag a row "
-"by its handle to reorder."
-msgstr ""
-"사이드바에 표시되고 내 피드에 쓰일 카테고리를 고르세요. 줄의 핸들을 끌어 순서"
-"를 바꿀 수 있습니다."
+msgid "Choose the categories shown in the sidebar and used for My Feed. Drag a row by its handle to reorder."
+msgstr "사이드바에 표시되고 내 피드에 쓰일 카테고리를 고르세요. 줄의 핸들을 끌어 순서를 바꿀 수 있습니다."
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:246
 msgid "Enable personalized feed"
@@ -2990,24 +3027,16 @@ msgid "No feeds followed yet"
 msgstr "아직 팔로우 중인 피드가 없습니다"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:374
-msgid ""
-"Follow a custom RSS feed in Preferences -> Feeds first, then come back here "
-"to include it in My Feed."
-msgstr ""
-"먼저 기본 설정 -> 피드에서 사용자 RSS 피드를 팔로우한 다음, 여기로 돌아와 내 "
-"피드에 포함하세요."
+msgid "Follow a custom RSS feed in Preferences -> Feeds first, then come back here to include it in My Feed."
+msgstr "먼저 기본 설정 -> 피드에서 사용자 RSS 피드를 팔로우한 다음, 여기로 돌아와 내 피드에 포함하세요."
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:409
 msgid "My Feed Extras"
 msgstr "내 피드 추가 기능"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:410
-msgid ""
-"Show a preview row for other features at the top of My Feed, with a button "
-"to jump to the full page"
-msgstr ""
-"내 피드 맨 위에 다른 기능의 미리 보기 줄과 전체 페이지로 가는 버튼을 표시합니"
-"다"
+msgid "Show a preview row for other features at the top of My Feed, with a button to jump to the full page"
+msgstr "내 피드 맨 위에 다른 기능의 미리 보기 줄과 전체 페이지로 가는 버튼을 표시합니다"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:411
 msgid "Sports scores"
@@ -3018,8 +3047,7 @@ msgid "Show recommendations"
 msgstr "추천 표시"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:447
-msgid ""
-"Suggest articles based on your reading history. This stays on your device."
+msgid "Suggest articles based on your reading history. This stays on your device."
 msgstr "읽기 기록을 바탕으로 기사를 추천합니다. 이 정보는 기기에만 저장됩니다."
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:463
@@ -3027,65 +3055,44 @@ msgid "Reading"
 msgstr "읽기"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:466
-msgid "Open articles in reader view"
-msgstr "기사를 읽기 모드로 열기"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:467
-msgid ""
-"Show an extracted, distraction-free view of the article text instead of the "
-"full webpage by default. You can still switch views per article."
-msgstr ""
-"기본적으로 전체 웹 페이지 대신 방해 요소 없이 추출한 기사 본문을 보여 줍니"
-"다. 기사마다 보기를 바꿀 수도 있습니다."
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:475
 msgid "Clicking an article opens reader view directly"
 msgstr "기사를 클릭하면 바로 읽기 모드로 열기"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:476
-msgid ""
-"Skip the preview pane and jump straight into reader view when you click an "
-"article card"
-msgstr ""
-"기사 카드를 클릭하면 미리 보기 창을 건너뛰고 바로 읽기 모드로 이동합니다"
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:467
+msgid "Skip the preview pane and jump straight into reader view when you click an article card"
+msgstr "기사 카드를 클릭하면 미리 보기 창을 건너뛰고 바로 읽기 모드로 이동합니다"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:484
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:475
 msgid "Show quick-open buttons on hover"
 msgstr "마우스를 올리면 빠른 열기 버튼 표시"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:485
-msgid ""
-"Show reader view / preview buttons over an article card's image when you "
-"hover it"
-msgstr ""
-"기사 카드 이미지에 마우스를 올리면 읽기 모드 / 미리 보기 버튼을 표시합니다"
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:476
+msgid "Show reader view / preview buttons over an article card's image when you hover it"
+msgstr "기사 카드 이미지에 마우스를 올리면 읽기 모드 / 미리 보기 버튼을 표시합니다"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:502
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:493
 msgid "Market Cards"
 msgstr "시장 카드"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:503
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:494
 msgid "Choose whether the Business category shows live market index cards"
 msgstr "비즈니스 카테고리에 실시간 시장 지수 카드를 표시할지 고르세요"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:506
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:497
 msgid "Show market cards"
 msgstr "시장 카드 표시"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:507
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:498
 msgid "Turn off to hide the live market index cards from the Business category"
 msgstr "끄면 비즈니스 카테고리에서 실시간 시장 지수 카드를 숨깁니다"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:521
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:512
 msgid "Show market status pill"
 msgstr "시장 상태 표시"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:522
-msgid ""
-"Show an \"Open\" pill next to the Business sidebar count while the market is "
-"open"
-msgstr ""
-"장이 열려 있는 동안 사이드바의 비즈니스 개수 옆에 \"개장\" 표시를 보여 줍니다"
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:513
+msgid "Show an \"Open\" pill next to the Business sidebar count while the market is open"
+msgstr "장이 열려 있는 동안 사이드바의 비즈니스 개수 옆에 \"개장\" 표시를 보여 줍니다"
 
 #. TRANSLATORS: %s is the detected country, e.g. "Automatic (Germany)"
 #: src/ui/dialogs/app/prefs/prefsRows.vala:64
@@ -3102,13 +3109,8 @@ msgid "Keep running in the background"
 msgstr "백그라운드에서 계속 실행"
 
 #: src/ui/dialogs/app/prefs/prefsRows.vala:99
-msgid ""
-"Closing the window leaves Paperboy checking for news, with an icon in the "
-"system tray where available. To quit, use the tray icon or the main menu."
-msgstr ""
-"창을 닫아도 Paperboy가 계속 뉴스를 확인하며, 사용할 수 있는 경우 시스템 트레"
-"이에 아이콘을 표시합니다. 종료하려면 트레이 아이콘이나 기본 메뉴를 사용하세"
-"요."
+msgid "Closing the window leaves Paperboy checking for news, with an icon in the system tray where available. To quit, use the tray icon or the main menu."
+msgstr "창을 닫아도 Paperboy가 계속 뉴스를 확인하며, 사용할 수 있는 경우 시스템 트레이에 아이콘을 표시합니다. 종료하려면 트레이 아이콘이나 기본 메뉴를 사용하세요."
 
 #: src/ui/dialogs/app/prefs/prefsRows.vala:107
 msgid "Check for news and podcast episodes"
@@ -3238,8 +3240,7 @@ msgstr[0] "소스 %d개"
 
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:355
 msgid "No sources yet. Websites you add from the Magazines page show up here."
-msgstr ""
-"아직 소스가 없습니다. 잡지 페이지에서 추가한 웹사이트가 여기에 표시됩니다."
+msgstr "아직 소스가 없습니다. 잡지 페이지에서 추가한 웹사이트가 여기에 표시됩니다."
 
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:369
 msgid "Remove source"
@@ -3253,14 +3254,9 @@ msgstr "\"%s\"이(가) 삭제됩니다."
 #. TRANSLATORS: %1$s is a magazine source's name, %2$d how many magazines were added from it
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:377
 #, c-format
-msgid ""
-"\"%1$s\" and the %2$d magazine added from it will be removed, including its "
-"downloaded file."
-msgid_plural ""
-"\"%1$s\" and the %2$d magazines added from it will be removed, including "
-"their downloaded files."
-msgstr[0] ""
-"\"%1$s\"와(과) 여기서 추가한 잡지 %2$d개가 다운로드한 파일과 함께 삭제됩니다."
+msgid "\"%1$s\" and the %2$d magazine added from it will be removed, including its downloaded file."
+msgid_plural "\"%1$s\" and the %2$d magazines added from it will be removed, including their downloaded files."
+msgstr[0] "\"%1$s\"와(과) 여기서 추가한 잡지 %2$d개가 다운로드한 파일과 함께 삭제됩니다."
 
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:381
 msgid "Remove source?"
@@ -3278,9 +3274,7 @@ msgstr "위치 추가"
 #, c-format
 msgid "%d of %d location added. Remove one to add another."
 msgid_plural "%d of %d locations added. Remove one to add another."
-msgstr[0] ""
-"위치 %2$d개 중 %1$d개를 추가했습니다. 다른 위치를 추가하려면 하나를 삭제하세"
-"요."
+msgstr[0] "위치 %2$d개 중 %1$d개를 추가했습니다. 다른 위치를 추가하려면 하나를 삭제하세요."
 
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:452
 #, c-format
@@ -3293,9 +3287,7 @@ msgid "Sports Score Cards"
 msgstr "스포츠 점수 카드"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:37
-msgid ""
-"Choose which leagues show score cards in the Sports category, and the order "
-"their sections appear in"
+msgid "Choose which leagues show score cards in the Sports category, and the order their sections appear in"
 msgstr "스포츠 카테고리에 점수 카드를 표시할 리그와 각 섹션의 순서를 고르세요"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:40
@@ -3335,11 +3327,8 @@ msgid "Show live indicator"
 msgstr "라이브 표시"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:64
-msgid ""
-"Show a \"Live\" pill next to the Sports sidebar count while a game is in "
-"progress"
-msgstr ""
-"경기가 진행 중일 때 사이드바의 스포츠 개수 옆에 \"라이브\" 표시를 보여 줍니다"
+msgid "Show a \"Live\" pill next to the Sports sidebar count while a game is in progress"
+msgstr "경기가 진행 중일 때 사이드바의 스포츠 개수 옆에 \"라이브\" 표시를 보여 줍니다"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:108
 msgid "Europe"
@@ -3412,12 +3401,8 @@ msgid_plural "%d of %d leagues on"
 msgstr[0] "리그 %2$d개 중 %1$d개 켜짐"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:189
-msgid ""
-"Drag a league by its handle to set where its section appears in the Sports "
-"category. Only leagues that are on are listed."
-msgstr ""
-"리그의 핸들을 끌어 스포츠 카테고리에서 해당 섹션이 표시될 위치를 정하세요. 켜"
-"진 리그만 표시됩니다."
+msgid "Drag a league by its handle to set where its section appears in the Sports category. Only leagues that are on are listed."
+msgstr "리그의 핸들을 끌어 스포츠 카테고리에서 해당 섹션이 표시될 위치를 정하세요. 켜진 리그만 표시됩니다."
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:261
 msgid "No leagues are on"
@@ -3428,12 +3413,8 @@ msgid "Turn some on in Leagues"
 msgstr "리그에서 몇 개를 켜세요"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:286
-msgid ""
-"Pick a league, then choose teams to follow - each followed team gets its own "
-"score-card row in \"My Teams\""
-msgstr ""
-"리그를 고른 다음 팔로우할 팀을 고르세요. 팔로우한 팀마다 \"내 팀\"에 점수 카"
-"드 줄이 생깁니다"
+msgid "Pick a league, then choose teams to follow - each followed team gets its own score-card row in \"My Teams\""
+msgstr "리그를 고른 다음 팔로우할 팀을 고르세요. 팔로우한 팀마다 \"내 팀\"에 점수 카드 줄이 생깁니다"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:318
 msgid "Loading teams…"
@@ -3872,11 +3853,11 @@ msgstr "%-m월 %-d일 %A"
 msgid "%a %-m/%-d"
 msgstr "%-m/%-d (%a)"
 
-#: src/managers/content/articleManager.vala:186
+#: src/managers/content/articleManager.vala:238
 msgid "You're offline. Enable internet connection to view articles"
 msgstr "오프라인 상태입니다. 기사를 보려면 인터넷에 연결하세요"
 
-#: src/managers/ui/layoutManager.vala:548
+#: src/managers/ui/layoutManager.vala:559
 msgid "More Stories"
 msgstr "더 많은 기사"
 
@@ -3897,12 +3878,12 @@ msgstr "Paperboy: 톱 10을 불러오는 중 오류"
 msgid "Couldn't reach that page"
 msgstr "페이지에 연결할 수 없습니다"
 
-#: src/ui/controllers/fetchNewsController.vala:294
+#: src/ui/controllers/fetchNewsController.vala:344
 msgid "No network connection detected. Check your connection and try again."
 msgstr "네트워크 연결이 감지되지 않습니다. 연결을 확인하고 다시 시도하세요."
 
-#: src/ui/controllers/fetchNewsController.vala:311
-#: src/ui/controllers/fetchNewsController.vala:675
+#: src/ui/controllers/fetchNewsController.vala:361
+#: src/ui/controllers/fetchNewsController.vala:725
 msgid "Offline - showing cached articles"
 msgstr "오프라인 - 캐시된 기사를 표시합니다"
 
@@ -3958,48 +3939,48 @@ msgid "RSS feeds: %d updated"
 msgid_plural "RSS feeds: %d updated"
 msgstr[0] "RSS 피드: %d개 업데이트됨"
 
-#: src/managers/content/sourceManager.vala:408
+#: src/managers/content/sourceManager.vala:404
 #, c-format
 msgid "Enabled %s"
 msgstr "%s 켬"
 
-#: src/managers/content/sourceManager.vala:422
+#: src/managers/content/sourceManager.vala:418
 msgid "Couldn't find this article's source"
 msgstr "이 기사의 소스를 찾지 못했습니다"
 
-#: src/managers/content/sourceManager.vala:552
+#: src/managers/content/sourceManager.vala:548
 #, c-format
 msgid "Following %s"
 msgstr "%s 팔로우 중"
 
-#: src/managers/content/sourceManager.vala:557
-#: src/managers/content/sourceManager.vala:693
+#: src/managers/content/sourceManager.vala:553
+#: src/managers/content/sourceManager.vala:689
 msgid "Source already followed"
 msgstr "이미 팔로우 중인 소스입니다"
 
-#: src/managers/content/sourceManager.vala:585
+#: src/managers/content/sourceManager.vala:581
 msgid "Failed to discover RSS feed"
 msgstr "RSS 피드를 찾지 못했습니다"
 
-#: src/managers/content/sourceManager.vala:593
+#: src/managers/content/sourceManager.vala:589
 msgid "Generating feed for this source..."
 msgstr "이 소스의 피드를 만드는 중..."
 
-#: src/managers/content/sourceManager.vala:606
+#: src/managers/content/sourceManager.vala:602
 msgid "Generated feed has no articles"
 msgstr "만든 피드에 기사가 없습니다"
 
-#: src/managers/content/sourceManager.vala:688
+#: src/managers/content/sourceManager.vala:684
 #, c-format
 msgid "Following %s (%d article)"
 msgid_plural "Following %s (%d articles)"
 msgstr[0] "%s 팔로우 중 (기사 %d개)"
 
-#: src/managers/content/sourceManager.vala:700
+#: src/managers/content/sourceManager.vala:696
 msgid "No RSS feeds found"
 msgstr "RSS 피드가 없습니다"
 
-#: src/managers/content/sourceManager.vala:709
+#: src/managers/content/sourceManager.vala:705
 msgid "Error discovering RSS feed"
 msgstr "RSS 피드를 찾는 중 오류"
 
@@ -4124,6 +4105,68 @@ msgid "%s (%d article)"
 msgid_plural "%s (%d articles)"
 msgstr[0] "%s (기사 %d개)"
 
+#: src/utils/text/podcastCategoryUtils.vala:32
+msgid "Arts"
+msgstr "예술"
+
+#: src/utils/text/podcastCategoryUtils.vala:34
+msgid "Comedy"
+msgstr "코미디"
+
+#: src/utils/text/podcastCategoryUtils.vala:35
+msgid "Education"
+msgstr "교육"
+
+#: src/utils/text/podcastCategoryUtils.vala:36
+msgid "Fiction"
+msgstr "픽션"
+
+#: src/utils/text/podcastCategoryUtils.vala:38
+msgid "Health & Fitness"
+msgstr "건강 및 피트니스"
+
+#: src/utils/text/podcastCategoryUtils.vala:39
+msgid "Kids & Family"
+msgstr "어린이 및 가족"
+
+#. Tabletop/Role-Playing.
+#: src/utils/text/podcastCategoryUtils.vala:40
+#: src/utils/text/podcastCategoryUtils.vala:54
+#: src/utils/text/podcastCategoryUtils.vala:95
+msgid "Leisure"
+msgstr "여가"
+
+#: src/utils/text/podcastCategoryUtils.vala:41
+msgid "Music"
+msgstr "음악"
+
+#: src/utils/text/podcastCategoryUtils.vala:43
+msgid "Government"
+msgstr "정부"
+
+#: src/utils/text/podcastCategoryUtils.vala:44
+msgid "Religion & Spirituality"
+msgstr "종교 및 영성"
+
+#: src/utils/text/podcastCategoryUtils.vala:46
+#: src/utils/text/podcastCategoryUtils.vala:97
+msgid "Society & Culture"
+msgstr "사회 및 문화"
+
+#: src/utils/text/podcastCategoryUtils.vala:49
+msgid "True Crime"
+msgstr "실제 범죄"
+
+#: src/utils/text/podcastCategoryUtils.vala:50
+#: src/utils/text/podcastCategoryUtils.vala:98
+msgid "TV & Film"
+msgstr "TV 및 영화"
+
+#: src/utils/text/podcastCategoryUtils.vala:112
+#, c-format
+msgid "%lldh"
+msgstr "%lld시간"
+
 #: data/io.github.thecalamityjoe87.Paperboy.desktop.in:2
 msgid "Paperboy"
 msgstr "Paperboy"
@@ -4140,3 +4183,22 @@ msgstr "신뢰하는 소스의 뉴스를 한곳에서 읽으세요"
 #: data/io.github.thecalamityjoe87.Paperboy.desktop.in:10
 msgid "news;rss;reader;feed;aggregator;"
 msgstr "뉴스;news;rss;리더;피드;신문;애그리게이터;"
+
+#~ msgid "Toggle Sidebar"
+#~ msgstr "사이드바 표시/숨기기"
+
+#~ msgid "Reader view"
+#~ msgstr "읽기 모드"
+
+#~ msgid ""
+#~ "Couldn't extract a reader view for this article.\n"
+#~ "Turn off reader view above to read it on the live webpage instead."
+#~ msgstr ""
+#~ "이 기사의 읽기 모드를 만들지 못했습니다.\n"
+#~ "위에서 읽기 모드를 끄면 원래 웹 페이지에서 읽을 수 있습니다."
+
+#~ msgid "Open articles in reader view"
+#~ msgstr "기사를 읽기 모드로 열기"
+
+#~ msgid "Show an extracted, distraction-free view of the article text instead of the full webpage by default. You can still switch views per article."
+#~ msgstr "기본적으로 전체 웹 페이지 대신 방해 요소 없이 추출한 기사 본문을 보여 줍니다. 기사마다 보기를 바꿀 수도 있습니다."

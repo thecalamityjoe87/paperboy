@@ -78,6 +78,19 @@ public class AppPrefsPage : Adw.PreferencesPage {
         theme_row.add_suffix(theme_dropdown);
         theme_row.set_activatable_widget(theme_dropdown);
         group.add(theme_row);
+
+        var sidebar_row = new Adw.ActionRow();
+        sidebar_row.set_title(_("Sidebar"));
+        sidebar_row.set_subtitle(_("Compact shows only icons, leaving more room for articles"));
+        var sidebar_dropdown = new Gtk.DropDown.from_strings(new string[] { _("Full"), _("Compact") });
+        sidebar_dropdown.set_valign(Gtk.Align.CENTER);
+        sidebar_dropdown.set_selected(prefs.sidebar_compact ? 1 : 0);
+        sidebar_dropdown.notify["selected"].connect(() => {
+            ctx.win.sidebar_mode.set_compact(sidebar_dropdown.get_selected() == 1);
+        });
+        sidebar_row.add_suffix(sidebar_dropdown);
+        sidebar_row.set_activatable_widget(sidebar_dropdown);
+        group.add(sidebar_row);
         return group;
     }
 

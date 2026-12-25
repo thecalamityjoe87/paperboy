@@ -1,5 +1,5 @@
 project('paperboy', 'vala',
-  version : '0.16.2b',
+  version : '0.17.0b',
   meson_version : '>=0.59.0'
 )
 
@@ -50,6 +50,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/ui/appWindow.vala',
     'src/ui/contentView.vala',
     'src/ui/sidebarView.vala',
+    'src/ui/compactSidebar.vala',
 
     # UI components
     'src/ui/components/articles/articleCard.vala',
@@ -74,6 +75,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/ui/components/magazines/magazineCard.vala',
     'src/ui/components/magazines/magazineReaderSheet.vala',
     'src/ui/components/magazines/magazineTocPane.vala',
+    'src/ui/components/feeds/feedCard.vala',
     'src/ui/components/podcasts/podcastCard.vala',
     'src/ui/components/podcasts/podcastHeroCard.vala',
     'src/ui/components/podcasts/podcastPane.vala',
@@ -86,6 +88,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/ui/controllers/fetchNewsController.vala',
     'src/ui/controllers/myFeedExtrasController.vala',
     'src/ui/controllers/searchController.vala',
+    'src/ui/controllers/sidebarModeController.vala',
     'src/ui/controllers/sportsScoresController.vala',
     'src/ui/controllers/stocksTickerController.vala',
 
@@ -100,6 +103,7 @@ paperboy_core = static_library('paperboy-core', [
     'src/ui/dialogs/app/prefs/prefsRows.vala',
     'src/ui/dialogs/app/prefs/sourcesPrefsPage.vala',
     'src/ui/dialogs/app/prefs/sportsPrefsGroup.vala',
+    'src/ui/dialogs/content/discoverFeedsDialog.vala',
     'src/ui/dialogs/content/feedRenameDialog.vala',
     'src/ui/dialogs/content/imageViewerDialog.vala',
     'src/ui/dialogs/content/shareDialog.vala',
@@ -155,6 +159,7 @@ paperboy_core = static_library('paperboy-core', [
 
     # Services
     'src/services/articles/articleExtractorService.vala',
+    'src/services/articles/siteRules.vala',
     'src/services/articles/articleShareService.vala',
     'src/services/articles/articleSnippetService.vala',
     'src/services/articles/articleStateStore.vala',
@@ -190,6 +195,8 @@ paperboy_core = static_library('paperboy-core', [
     'src/services/brief/dailyBriefPicker.vala',
     'src/services/brief/dailyBriefBuilder.vala',
     'src/services/brief/dailyBriefStore.vala',
+    'src/services/feeds/feedDiscoveryService.vala',
+    'src/services/feeds/feedTitles.vala',
     'src/services/feeds/fetchContext.vala',
     'src/services/feeds/viewSession.vala',
     'src/services/feeds/generatedFeedService.vala',
@@ -383,3 +390,6 @@ install_data('data/resources/readability.js', install_dir: join_paths(get_option
 
 # hls.js (Apache-2.0), used by VideoPageServer to play HLS streams WebKit can't play natively.
 install_data('data/resources/hls.min.js', install_dir: join_paths(get_option('datadir'), 'paperboy', 'resources'))
+
+# Reader view's per-site article rules (see tools/update_site_rules.py)
+install_data('data/resources/site_rules.txt', install_dir: join_paths(get_option('datadir'), 'paperboy', 'resources'))

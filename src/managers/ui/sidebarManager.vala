@@ -1218,10 +1218,12 @@ public class SidebarManager : GLib.Object {
     /**
      * Add a new RSS feed with robust metadata discovery
      */
-    public void add_rss_feed(string name, string url, owned RssFeedAddedCallback callback) {
+    public void add_rss_feed(string name, string url, owned RssFeedAddedCallback callback, string? site_url = null, string? logo_url = null) {
         window.source_manager.add_rss_feed_with_discovery(url, name, (success, discovered_name) => {
+            // The row only shows once the feed is enabled, after its source_added signal.
+            if (success) rebuild_sidebar();
             callback(success, discovered_name);
-        });
+        }, site_url, logo_url);
     }
 
     /**

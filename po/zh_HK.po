@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperboy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 21:50-0600\n"
+"POT-Creation-Date: 2026-12-25 12:08-0600\n"
 "PO-Revision-Date: 2026-10-05 18:38-0500\n"
 "Last-Translator: \n"
 "Language-Team: Chinese (Hong Kong)\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/builders/cardBuilder.vala:31 src/managers/ui/sidebarManager.vala:402
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:354
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:367
 msgid "Feeds"
 msgstr "訂閱源"
 
@@ -27,8 +27,8 @@ msgstr "訂閱源"
 #: src/managers/ui/sidebarManager.vala:369
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:423
 #: src/services/feeds/unreadFetchService.vala:226
-#: src/ui/controllers/fetchNewsController.vala:1083
-#: src/services/articles/articleSnippetService.vala:239
+#: src/ui/controllers/fetchNewsController.vala:1133
+#: src/services/articles/articleSnippetService.vala:257
 msgid "Local News"
 msgstr "在地新聞"
 
@@ -40,13 +40,15 @@ msgstr "在地新聞"
 #: src/managers/ui/headerManager.vala:524
 #: src/services/fetchers/fetcherUtils.vala:39 src/utils/net/urlUtils.vala:115
 #: src/utils/net/urlUtils.vala:117 src/utils/net/urlUtils.vala:147
+#: src/utils/text/podcastCategoryUtils.vala:42
+#: src/utils/text/podcastCategoryUtils.vala:67
 msgid "News"
 msgstr "新聞"
 
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
-#: src/ui/components/articles/articleSheet.vala:537
-#: src/managers/content/articleManager.vala:1311
+#: src/ui/components/articles/articleSheet.vala:583
+#: src/managers/content/articleManager.vala:1386
 msgid "Searching for feed..."
 msgstr "正在搜尋訂閱源..."
 
@@ -131,22 +133,30 @@ msgstr "美國"
 #: src/managers/ui/headerManager.vala:472
 #: src/services/fetchers/bbcFetcher.vala:72
 #: src/services/fetchers/fetcherUtils.vala:27
+#: src/utils/text/podcastCategoryUtils.vala:48
 msgid "Technology"
 msgstr "科技"
 
+#. Cryptocurrency.
 #: src/managers/content/categoryManager.vala:193
 #: src/managers/ui/headerManager.vala:473
 #: src/services/fetchers/bbcFetcher.vala:73
 #: src/services/fetchers/fetcherUtils.vala:28
 #: src/services/fetchers/pbsFetcher.vala:73
+#: src/utils/text/podcastCategoryUtils.vala:33
+#: src/utils/text/podcastCategoryUtils.vala:56
 msgid "Business"
 msgstr "商業"
 
+#. Climate/Weather - PodcastIndex-only, closest Apple group.
 #: src/managers/content/categoryManager.vala:194
 #: src/managers/ui/headerManager.vala:475
 #: src/services/fetchers/bbcFetcher.vala:74
 #: src/services/fetchers/fetcherUtils.vala:32
 #: src/services/fetchers/pbsFetcher.vala:74
+#: src/utils/text/podcastCategoryUtils.vala:45
+#: src/utils/text/podcastCategoryUtils.vala:52
+#: src/utils/text/podcastCategoryUtils.vala:96
 msgid "Science"
 msgstr "科學"
 
@@ -157,6 +167,7 @@ msgstr "科學"
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:84
 #: src/services/fetchers/bbcFetcher.vala:75
 #: src/services/fetchers/fetcherUtils.vala:33
+#: src/utils/text/podcastCategoryUtils.vala:47
 msgid "Sports"
 msgstr "體育"
 
@@ -218,7 +229,7 @@ msgstr "經濟"
 #: src/managers/content/dailyBriefPage.vala:377
 #: src/managers/ui/headerManager.vala:464
 #: src/managers/ui/sidebarManager.vala:357
-#: src/managers/ui/sidebarManager.vala:889 src/managers/ui/trayManager.vala:168
+#: src/managers/ui/sidebarManager.vala:894 src/managers/ui/trayManager.vala:168
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:443
 #: src/services/fetchers/paperboyFetcher.vala:140
 msgid "Front Page"
@@ -234,7 +245,7 @@ msgstr "熱門"
 #: src/managers/ui/headerManager.vala:483
 #: src/managers/ui/sidebarManager.vala:358 src/managers/ui/trayManager.vala:168
 #: src/services/fetchers/fetcherUtils.vala:24
-#: src/ui/controllers/fetchNewsController.vala:584
+#: src/ui/controllers/fetchNewsController.vala:634
 msgid "My Feed"
 msgstr "我的動態"
 
@@ -247,6 +258,7 @@ msgstr "已儲存"
 #: src/managers/content/categoryManager.vala:208
 #: src/managers/ui/headerManager.vala:467
 #: src/managers/ui/sidebarManager.vala:361
+#: src/utils/text/podcastCategoryUtils.vala:37
 msgid "History"
 msgstr "歷史記錄"
 
@@ -362,7 +374,7 @@ msgstr "刪除（%d）"
 
 #: src/managers/media/magazineLibraryManager.vala:650
 #: src/managers/media/magazineLibraryManager.vala:670
-#: src/ui/contentView.vala:858
+#: src/ui/contentView.vala:855
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:364
 msgid "Delete"
 msgstr "刪除"
@@ -399,12 +411,12 @@ msgstr "例如：科技、歷史、漫畫"
 #: src/managers/media/magazineLibraryManager.vala:725
 #: src/managers/media/magazineLibraryManager.vala:781
 #: src/managers/media/magazineLibraryManager.vala:917
-#: src/ui/contentView.vala:855 src/ui/dialogs/app/locationDialog.vala:125
+#: src/ui/contentView.vala:852 src/ui/dialogs/app/locationDialog.vala:125
 #: src/ui/dialogs/content/feedRenameDialog.vala:42
 #: src/ui/dialogs/content/shareDialog.vala:222
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:331
-#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:847
-#: src/ui/sidebarView.vala:960 src/utils/ui/dialogUtils.vala:26
+#: src/ui/dialogs/media/podcastPickerDialog.vala:99 src/ui/sidebarView.vala:860
+#: src/ui/sidebarView.vala:945 src/utils/ui/dialogUtils.vala:26
 msgid "Cancel"
 msgstr "取消"
 
@@ -413,16 +425,13 @@ msgid "Set"
 msgstr "設定"
 
 #: src/managers/media/magazineLibraryManager.vala:747
-#: src/ui/contentView.vala:246
+#: src/ui/contentView.vala:242
 msgid "Add Magazines"
 msgstr "新增雜誌"
 
 #: src/managers/media/magazineLibraryManager.vala:748
-msgid ""
-"Enter a direct link to a PDF, a webpage that links to one or more PDFs, or "
-"choose a PDF you've already downloaded."
-msgstr ""
-"請輸入 PDF 的直接連結、含有一或多個 PDF 連結的網頁，或選擇已下載的 PDF。"
+msgid "Enter a direct link to a PDF, a webpage that links to one or more PDFs, or choose a PDF you've already downloaded."
+msgstr "請輸入 PDF 的直接連結、含有一或多個 PDF 連結的網頁，或選擇已下載的 PDF。"
 
 #: src/managers/media/magazineLibraryManager.vala:759
 msgid "Title (optional, direct PDF links/local files only)"
@@ -506,6 +515,62 @@ msgstr "無法新增雜誌"
 msgid "Adding magazines…"
 msgstr "正在新增雜誌…"
 
+#: src/managers/media/podcastLibraryManager.vala:406
+msgid "Your Shows"
+msgstr "你的節目"
+
+#. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
+#: src/managers/media/podcastLibraryManager.vala:454
+#: src/ui/components/podcasts/podcastCard.vala:96
+#: src/ui/components/podcasts/podcastPane.vala:169
+#: src/ui/components/podcasts/podcastPane.vala:513
+#: src/ui/components/sports/highlightCard.vala:124
+#: src/ui/components/sports/scoreCard.vala:125
+#: src/ui/components/sports/scoreCard.vala:135
+#: src/ui/components/sports/scoreCard.vala:177
+#: src/ui/components/sports/scoreCard.vala:179
+#: src/ui/components/feeds/feedCard.vala:99
+#: src/ui/dialogs/media/podcastDetailDialog.vala:368
+#: src/ui/dialogs/media/podcastPickerDialog.vala:60
+#, c-format
+msgid "%s · %s"
+msgstr "%s · %s"
+
+#: src/managers/media/podcastLibraryManager.vala:484
+msgid "Your Library Is Empty"
+msgstr "你的媒體庫是空的"
+
+#: src/managers/media/podcastLibraryManager.vala:485
+msgid "Subscribe to shows and they'll appear here, with new episodes up top."
+msgstr "訂閱節目後，它們會顯示在這裡，新單集排在最上方。"
+
+#. id stays "podcasts" (the routing key) - only title/icon change.
+#: src/managers/media/podcastLibraryManager.vala:488
+#: src/managers/media/podcastLibraryManager.vala:495
+#: src/managers/ui/headerManager.vala:487
+#: src/managers/ui/sidebarManager.vala:430
+msgid "Find Podcasts"
+msgstr "尋找 Podcast"
+
+#: src/managers/media/podcastLibraryManager.vala:546
+#, c-format
+msgid "No shows in your library match \"%s\""
+msgstr "媒體庫中沒有符合「%s」的節目"
+
+#: src/managers/media/podcastLibraryManager.vala:547
+#, c-format
+msgid "%d show in your library matches \"%s\""
+msgid_plural "%d shows in your library match \"%s\""
+msgstr[0] "媒體庫中有 %d 個節目符合「%s」"
+
+#: src/managers/media/podcastLibraryManager.vala:562
+msgid "<span size='26000'><b>UP NEXT</b></span>"
+msgstr "<span size='26000'><b>接著播放</b></span>"
+
+#: src/managers/media/podcastLibraryManager.vala:572
+msgid "Loading your library..."
+msgstr "正在載入你的媒體庫..."
+
 #: src/managers/media/podcastManager.vala:131
 msgid "Loading podcasts..."
 msgstr "正在載入 Podcast..."
@@ -529,11 +594,11 @@ msgstr[0] "搜尋結果：找到 %d 個符合「%s」的 Podcast"
 #. Same as MagazineLibraryManager - Podcasts skips begin_fetch(),
 #. so clear any empty-state/error overlay from the previous view.
 #. Shared with My Library, which titles this row "Up Next".
-#: src/managers/media/podcastManager.vala:291 src/ui/contentView.vala:344
+#: src/managers/media/podcastManager.vala:291 src/ui/contentView.vala:340
 msgid "<span size='26000'><b>START LISTENING</b></span>"
 msgstr "<span size='26000'><b>開始收聽</b></span>"
 
-#: src/managers/media/podcastManager.vala:467 src/ui/contentView.vala:953
+#: src/managers/media/podcastManager.vala:467 src/ui/contentView.vala:920
 msgid "Loading..."
 msgstr "正在載入..."
 
@@ -566,12 +631,11 @@ msgid "Clear history?"
 msgstr "要清除歷史記錄嗎？"
 
 #: src/managers/ui/headerManager.vala:156
-msgid ""
-"This will permanently delete your reading history. This can't be undone."
+msgid "This will permanently delete your reading history. This can't be undone."
 msgstr "這會永久刪除你的閱讀歷史記錄，且無法復原。"
 
 #. History page action - lives in the title row since the date row is hidden there.
-#: src/managers/ui/headerManager.vala:156 src/ui/contentView.vala:166
+#: src/managers/ui/headerManager.vala:156 src/ui/contentView.vala:167
 msgid "Clear History"
 msgstr "清除歷史記錄"
 
@@ -598,7 +662,7 @@ msgstr "瀏覽 Podcast"
 msgid "Subscribed"
 msgstr "已訂閱"
 
-#: src/managers/ui/headerManager.vala:201 src/ui/contentView.vala:218
+#: src/managers/ui/headerManager.vala:201 src/ui/contentView.vala:214
 msgid "Add podcast"
 msgstr "新增 Podcast"
 
@@ -617,7 +681,7 @@ msgstr "未知錯誤"
 #. the terminal state change, and SidebarManager already
 #. listens to PodcastSubscriptionStore.subscription_added
 #. and rebuilds on its own.
-#: src/managers/ui/headerManager.vala:262 src/ui/sidebarView.vala:992
+#: src/managers/ui/headerManager.vala:262 src/ui/sidebarView.vala:977
 #, c-format
 msgid "Podcast added: %s"
 msgstr "已新增 Podcast：%s"
@@ -636,7 +700,7 @@ msgstr "RSS 訂閱源"
 #: src/managers/ui/headerManager.vala:463
 #: src/managers/ui/sidebarManager.vala:354
 #: src/ui/dialogs/app/onboardingDialog.vala:749
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:204
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:217
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:53
 msgid "Daily Brief"
 msgstr "每日簡報"
@@ -644,18 +708,12 @@ msgstr "每日簡報"
 #. Create horizontal box for category label and source info
 #. Add category label (bigger size) - left aligned
 #: src/managers/ui/headerManager.vala:468
-#: src/managers/ui/headerManager.vala:470 src/ui/contentView.vala:146
+#: src/managers/ui/headerManager.vala:470 src/ui/contentView.vala:147
 #: src/services/fetchers/bbcFetcher.vala:80
 #: src/services/fetchers/fetcherUtils.vala:25
 #: src/services/fetchers/pbsFetcher.vala:78
 msgid "World News"
 msgstr "國際新聞"
-
-#. id stays "podcasts" (the routing key) - only title/icon change.
-#: src/managers/ui/headerManager.vala:487
-#: src/managers/ui/sidebarManager.vala:430
-msgid "Find Podcasts"
-msgstr "尋找 Podcast"
 
 #: src/managers/ui/headerManager.vala:488
 #: src/managers/ui/sidebarManager.vala:426
@@ -668,30 +726,29 @@ msgstr "我的媒體庫"
 msgid "Magazine Rack"
 msgstr "雜誌架"
 
-#: src/managers/ui/loadingStateManager.vala:185
-#: src/managers/ui/loadingStateManager.vala:662
-#: src/managers/ui/loadingStateManager.vala:668 src/ui/appWindow.vala:1429
-#: src/ui/contentView.vala:1036 src/managers/ui/layoutManager.vala:498
+#: src/managers/ui/loadingStateManager.vala:188
+#: src/managers/ui/loadingStateManager.vala:701
+#: src/managers/ui/loadingStateManager.vala:707 src/ui/appWindow.vala:1454
+#: src/ui/contentView.vala:1003 src/managers/ui/layoutManager.vala:509
 msgid "<b>No more articles</b>"
 msgstr "<b>沒有更多文章了</b>"
 
-#: src/managers/ui/loadingStateManager.vala:185
-#: src/managers/ui/loadingStateManager.vala:662 src/ui/contentView.vala:1036
-#: src/managers/ui/layoutManager.vala:498
+#: src/managers/ui/loadingStateManager.vala:188
+#: src/managers/ui/loadingStateManager.vala:701 src/ui/contentView.vala:1003
+#: src/managers/ui/layoutManager.vala:509
 msgid "No more articles"
 msgstr "沒有更多文章了"
 
-#: src/managers/ui/loadingStateManager.vala:196
+#: src/managers/ui/loadingStateManager.vala:199
 msgid "Loading local news..."
 msgstr "正在載入在地新聞..."
 
-#: src/managers/ui/loadingStateManager.vala:198
+#: src/managers/ui/loadingStateManager.vala:201
 msgid "Loading content..."
 msgstr "正在載入內容..."
 
-#: src/managers/ui/loadingStateManager.vala:251
-msgid ""
-"No articles could be loaded. Try refreshing or check your source settings."
+#: src/managers/ui/loadingStateManager.vala:254
+msgid "No articles could be loaded. Try refreshing or check your source settings."
 msgstr "無法載入任何文章。請嘗試重新整理，或檢查來源設定。"
 
 #. Centered empty state for a view that legitimately has nothing to
@@ -701,65 +758,47 @@ msgstr "無法載入任何文章。請嘗試重新整理，或檢查來源設定
 #. its Refresh button. Also ends the initial phase and cancels the reveal
 #. timeouts - left armed, INITIAL_MAX_WAIT_MS later fires
 #. show_error_message() over this since no items were ever populated.
-#: src/managers/ui/loadingStateManager.vala:265
+#: src/managers/ui/loadingStateManager.vala:268
 msgid "Nothing here yet"
 msgstr "這裡還沒有內容"
 
-#: src/managers/ui/loadingStateManager.vala:395
+#: src/managers/ui/loadingStateManager.vala:398
 msgid "Personalized feed is disabled."
 msgstr "個人化動態已停用。"
 
-#: src/managers/ui/loadingStateManager.vala:397
-msgid ""
-"Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
-"'Enable personalized feed' toggle to see content from your feeds."
-msgstr ""
-"開啟主選單（☰）→ 選擇「偏好設定」→「個人化」分頁 → 開啟「啟用個人化動態」，即"
-"可查看你的訂閱源內容。"
+#: src/managers/ui/loadingStateManager.vala:400
+msgid "Open the main menu (☰) → choose Preferences → 'Personalization' tab → 'Enable personalized feed' toggle to see content from your feeds."
+msgstr "開啟主選單（☰）→ 選擇「偏好設定」→「個人化」分頁 → 開啟「啟用個人化動態」，即可查看你的訂閱源內容。"
 
-#: src/managers/ui/loadingStateManager.vala:403
+#: src/managers/ui/loadingStateManager.vala:406
 msgid "No custom RSS feeds followed."
 msgstr "未追蹤任何自訂 RSS 訂閱源。"
 
-#: src/managers/ui/loadingStateManager.vala:405
-msgid ""
-"You've enabled 'Custom sources only' mode. Follow and enable RSS feeds by "
-"clicking the button below or open the main menu (☰) → Preferences → "
-"'Personalization' tab."
-msgstr ""
-"你已啟用「僅限自訂來源」模式。請點選下方按鈕追蹤並啟用 RSS 訂閱源，或開啟主選"
-"單（☰）→「偏好設定」→「個人化」分頁。"
+#: src/managers/ui/loadingStateManager.vala:408
+msgid "You've enabled 'Custom sources only' mode. Follow and enable RSS feeds by clicking the button below or open the main menu (☰) → Preferences → 'Personalization' tab."
+msgstr "你已啟用「僅限自訂來源」模式。請點選下方按鈕追蹤並啟用 RSS 訂閱源，或開啟主選單（☰）→「偏好設定」→「個人化」分頁。"
 
-#: src/managers/ui/loadingStateManager.vala:411
+#: src/managers/ui/loadingStateManager.vala:414
 msgid "Personalized Feed is enabled but no categories are selected."
 msgstr "個人化動態已啟用，但尚未選擇任何分類。"
 
-#: src/managers/ui/loadingStateManager.vala:413
-msgid ""
-"Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
-"'Enable personalized feed' toggle and click its settings icon to select "
-"categories, or follow custom RSS feeds."
-msgstr ""
-"開啟主選單（☰）→ 選擇「偏好設定」→「個人化」分頁 → 開啟「啟用個人化動態」並點"
-"選其設定圖示以選擇分類，或追蹤自訂 RSS 訂閱源。"
+#: src/managers/ui/loadingStateManager.vala:416
+msgid "Open the main menu (☰) → choose Preferences → 'Personalization' tab → 'Enable personalized feed' toggle and click its settings icon to select categories, or follow custom RSS feeds."
+msgstr "開啟主選單（☰）→ 選擇「偏好設定」→「個人化」分頁 → 開啟「啟用個人化動態」並點選其設定圖示以選擇分類，或追蹤自訂 RSS 訂閱源。"
 
-#: src/managers/ui/loadingStateManager.vala:421 src/ui/contentView.vala:690
+#: src/managers/ui/loadingStateManager.vala:424 src/ui/contentView.vala:686
 msgid "Personalize My Feed"
 msgstr "自訂我的動態"
 
-#: src/managers/ui/loadingStateManager.vala:423
+#: src/managers/ui/loadingStateManager.vala:426
 msgid "Daily Brief is turned off."
 msgstr "每日簡報已停用。"
 
-#: src/managers/ui/loadingStateManager.vala:425
-msgid ""
-"Open the main menu (☰) → choose Preferences → 'Personalization' tab → "
-"'Enable Daily Brief' toggle to get a new brief each day."
-msgstr ""
-"開啟主選單（☰）→ 選擇「偏好設定」→「個人化」分頁 → 開啟「啟用每日簡報」，即可"
-"每天取得新的簡報。"
+#: src/managers/ui/loadingStateManager.vala:428
+msgid "Open the main menu (☰) → choose Preferences → 'Personalization' tab → 'Enable Daily Brief' toggle to get a new brief each day."
+msgstr "開啟主選單（☰）→ 選擇「偏好設定」→「個人化」分頁 → 開啟「啟用每日簡報」，即可每天取得新的簡報。"
 
-#: src/managers/ui/loadingStateManager.vala:429
+#: src/managers/ui/loadingStateManager.vala:432
 msgid "Set Up Daily Brief"
 msgstr "設定每日簡報"
 
@@ -785,7 +824,7 @@ msgstr "你的每日簡報已準備好"
 #: src/ui/dialogs/app/onboardingDialog.vala:717
 #: src/ui/dialogs/app/onboardingDialog.vala:759
 #: src/ui/controllers/myFeedExtrasController.vala:317
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:217
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:230
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:128
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:91
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:413
@@ -802,7 +841,7 @@ msgid_plural "%d new from %s"
 msgstr[0] "%2$s 有 %1$d 則新內容"
 
 #: src/managers/ui/sidebarManager.vala:389
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:231
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:244
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:115
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:144
 msgid "Categories"
@@ -820,7 +859,7 @@ msgstr "繼續播放 Podcast"
 msgid "Today's brief"
 msgstr "今日簡報"
 
-#: src/managers/ui/trayManager.vala:146 src/ui/appWindow.vala:320
+#: src/managers/ui/trayManager.vala:146 src/ui/appWindow.vala:323
 msgid "Refresh news"
 msgstr "重新整理新聞"
 
@@ -828,7 +867,7 @@ msgstr "重新整理新聞"
 msgid "Open Paperboy"
 msgstr "開啟 Paperboy"
 
-#: src/managers/ui/trayManager.vala:150 src/ui/appWindow.vala:338
+#: src/managers/ui/trayManager.vala:150 src/ui/appWindow.vala:342
 msgid "Quit"
 msgstr "結束"
 
@@ -938,32 +977,40 @@ msgid "Error loading feed"
 msgstr "載入訂閱源時發生錯誤"
 
 #. Main menu, on the sidebar's trailing (right) side
-#: src/ui/appWindow.vala:334 src/ui/dialogs/app/prefsDialog.vala:39
+#: src/ui/appWindow.vala:337 src/ui/dialogs/app/prefsDialog.vala:39
 msgid "Preferences"
 msgstr "偏好設定"
 
-#: src/ui/appWindow.vala:335 src/ui/sidebarView.vala:272
+#: src/ui/appWindow.vala:338 src/ui/sidebarView.vala:350
 msgid "Manage Locations"
 msgstr "管理位置"
 
-#: src/ui/appWindow.vala:336
+#: src/ui/appWindow.vala:339 src/ui/controllers/sidebarModeController.vala:107
+msgid "Hide Sidebar"
+msgstr "隱藏側邊欄"
+
+#: src/ui/appWindow.vala:340
 msgid "Show Welcome Tour"
 msgstr "顯示歡迎導覽"
 
-#: src/ui/appWindow.vala:337 src/ui/dialogs/app/aboutDialog.vala:100
+#: src/ui/appWindow.vala:341 src/ui/dialogs/app/aboutDialog.vala:100
 #: src/ui/dialogs/app/aboutDialog.vala:257
 msgid "About Paperboy"
 msgstr "關於 Paperboy"
 
-#: src/ui/appWindow.vala:343
+#: src/ui/appWindow.vala:347 src/ui/appWindow.vala:354
 msgid "Main Menu"
 msgstr "主選單"
 
-#: src/ui/appWindow.vala:357
-msgid "Toggle Sidebar"
-msgstr "切換側邊欄"
+#: src/ui/appWindow.vala:376 src/ui/dialogs/app/onboardingDialog.vala:77
+msgid "Back"
+msgstr "返回"
 
-#: src/ui/appWindow.vala:364 src/ui/appWindow.vala:557
+#: src/ui/appWindow.vala:379
+msgid "Forward"
+msgstr "前進"
+
+#: src/ui/appWindow.vala:389 src/ui/appWindow.vala:583
 msgid "Search news for keywords…"
 msgstr "依關鍵字搜尋新聞…"
 
@@ -985,28 +1032,27 @@ msgstr "依關鍵字搜尋新聞…"
 #. Calling fetch_news() here instead would leave the loading
 #. spinner stuck forever, since nothing in that pipeline
 #. recognizes "podcasts" or ever calls fetch_finished().
-#: src/ui/appWindow.vala:529 src/ui/appWindow.vala:1063
+#: src/ui/appWindow.vala:555 src/ui/appWindow.vala:1088
 msgid "Search podcasts…"
 msgstr "搜尋 Podcast…"
 
 #. Same containers and same reasoning as Find Podcasts above.
-#: src/ui/appWindow.vala:540 src/ui/appWindow.vala:1066
+#: src/ui/appWindow.vala:566 src/ui/appWindow.vala:1091
 msgid "Search your library…"
 msgstr "搜尋你的媒體庫…"
 
 #. Same reasoning as the podcasts branch above - Magazines
 #. isn't a FetchNewsController category either.
-#: src/ui/appWindow.vala:557 src/ui/appWindow.vala:1071
+#: src/ui/appWindow.vala:583 src/ui/appWindow.vala:1096
 msgid "Search magazines…"
 msgstr "搜尋雜誌…"
 
-#: src/ui/appWindow.vala:1176
-msgid ""
-"Couldn't build a feed for this site right now. Paperboy will try again later."
+#: src/ui/appWindow.vala:1201
+msgid "Couldn't build a feed for this site right now. Paperboy will try again later."
 msgstr "目前無法為此網站產生訂閱源。Paperboy 稍後會再次嘗試。"
 
 #. Also show a user-visible toast for immediate feedback
-#: src/ui/appWindow.vala:1345
+#: src/ui/appWindow.vala:1370
 msgid "Failed to load articles. Please try again."
 msgstr "無法載入文章。請再試一次。"
 
@@ -1019,7 +1065,7 @@ msgid "Loading snippet…"
 msgstr "正在載入摘要…"
 
 #: src/ui/components/articles/articlePane.vala:253
-#: src/ui/components/articles/articleSheet.vala:151
+#: src/ui/components/articles/articleSheet.vala:150
 #: src/ui/components/magazines/magazineReaderSheet.vala:418
 #: src/ui/dialogs/content/imageViewerDialog.vala:302
 #: src/ui/dialogs/media/podcastDetailDialog.vala:208
@@ -1028,19 +1074,19 @@ msgid "Close"
 msgstr "關閉"
 
 #: src/ui/components/articles/articlePane.vala:302
-#: src/ui/components/articles/articleSheet.vala:544
-#: src/managers/content/articleManager.vala:1330
+#: src/ui/components/articles/articleSheet.vala:590
+#: src/managers/content/articleManager.vala:1405
 msgid "Removed article from saved"
 msgstr "已從已儲存移除文章"
 
 #: src/ui/components/articles/articlePane.vala:309
-#: src/ui/components/articles/articleSheet.vala:549
-#: src/managers/content/articleManager.vala:1324
+#: src/ui/components/articles/articleSheet.vala:595
+#: src/managers/content/articleManager.vala:1399
 msgid "Added article to saved"
 msgstr "已儲存文章"
 
 #: src/ui/components/articles/articlePane.vala:336
-#: src/ui/components/articles/articleSheet.vala:158
+#: src/ui/components/articles/articleSheet.vala:157
 msgid "Article options"
 msgstr "文章選項"
 
@@ -1055,68 +1101,65 @@ msgstr "文章檢視與來源選項"
 msgid "No preview available. Open the article to read more."
 msgstr "無法預覽。請開啟文章閱讀更多內容。"
 
-#: src/ui/components/articles/articleSheet.vala:108
-#: src/ui/dialogs/app/onboardingDialog.vala:77
-msgid "Back"
-msgstr "返回"
-
+#. Labeled, not arrows, so they read as moving between articles and
+#. never as the window's own Back and Forward.
 #: src/ui/components/articles/articleSheet.vala:114
-msgid "Forward"
-msgstr "前進"
+msgid "Previous Article"
+msgstr "上一篇文章"
 
-#: src/ui/components/articles/articleSheet.vala:120
+#: src/ui/components/articles/articleSheet.vala:119
+msgid "Next Article"
+msgstr "下一篇文章"
+
+#: src/ui/components/articles/articleSheet.vala:131
 msgid "Reload article"
 msgstr "重新載入文章"
 
-#: src/ui/components/articles/articleSheet.vala:132
-msgid "Reader view"
-msgstr "閱讀模式"
-
-#: src/ui/components/articles/articleSheet.vala:153
+#: src/ui/components/articles/articleSheet.vala:152
 msgid "Close article"
 msgstr "關閉文章"
 
-#: src/ui/components/articles/articleSheet.vala:165
-#: src/ui/components/articles/articleSheet.vala:349
-#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1412
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:381
+#: src/ui/components/articles/articleSheet.vala:164
+#: src/ui/components/articles/articleSheet.vala:346
+#: src/ui/dialogs/notes/notesBrowserDialog.vala:43 src/ui/sidebarView.vala:1393
+#: src/ui/sidebarView.vala:1434 src/ui/dialogs/app/prefs/appPrefsPage.vala:394
 msgid "Notes"
 msgstr "筆記"
 
-#: src/ui/components/articles/articleSheet.vala:248
+#: src/ui/components/articles/articleSheet.vala:245
 msgid "View comments"
 msgstr "查看留言"
 
-#: src/ui/components/articles/articleSheet.vala:288
+#: src/ui/components/articles/articleSheet.vala:285
 msgid "Comments"
 msgstr "留言"
 
-#: src/ui/components/articles/articleSheet.vala:293
+#: src/ui/components/articles/articleSheet.vala:290
 msgid "Close comments"
 msgstr "關閉留言"
 
-#: src/ui/components/articles/articleSheet.vala:354
+#: src/ui/components/articles/articleSheet.vala:351
 #: src/ui/dialogs/notes/noteEditorDialog.vala:48
 msgid "New note"
 msgstr "新增筆記"
 
-#: src/ui/components/articles/articleSheet.vala:362
+#: src/ui/components/articles/articleSheet.vala:359
 msgid "Close notes"
 msgstr "關閉筆記"
 
-#: src/ui/components/articles/articleSheet.vala:383
+#: src/ui/components/articles/articleSheet.vala:380
 msgid "No notes yet."
 msgstr "尚無筆記。"
 
-#: src/ui/components/articles/articleSheet.vala:726
+#: src/ui/components/articles/articleSheet.vala:784
 msgid "9+"
 msgstr "9+"
 
-#: src/ui/components/articles/articleSheet.vala:829
+#: src/ui/components/articles/articleSheet.vala:887
 msgid "No comments yet."
 msgstr "尚無留言。"
 
-#: src/ui/components/articles/articleSheet.vala:829
+#: src/ui/components/articles/articleSheet.vala:887
 msgid "Couldn't load comments."
 msgstr "無法載入留言。"
 
@@ -1126,7 +1169,7 @@ msgstr "無法載入留言。"
 #. "Live" pill shown to the left of the Sports category's count badge
 #. while SportsLiveIndicatorManager reports a game in progress.
 #: src/ui/components/articles/categorySection.vala:146
-#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:664
+#: src/ui/components/sports/leagueBadge.vala:101 src/ui/sidebarView.vala:721
 msgid "Live"
 msgstr "直播"
 
@@ -1138,7 +1181,7 @@ msgstr "直播"
 #. closure off a signal owned by `wrapper`.
 #. TRANSLATORS: %s is a category, e.g. "Go to Sports →"; in right-to-left
 #. languages put the arrow first and point it left ("← ...")
-#: src/ui/components/articles/categorySection.vala:461
+#: src/ui/components/articles/categorySection.vala:410
 #, c-format
 msgid "Go to %s →"
 msgstr "前往%s →"
@@ -1288,24 +1331,10 @@ msgstr "第 %d 頁，共 %d 頁"
 msgid "%d"
 msgstr "%d"
 
-#. if/else, not a ternary: Vala frees the printf() temp in that form before it's used.
-#: src/ui/components/podcasts/podcastCard.vala:96
-#: src/ui/components/podcasts/podcastPane.vala:169
-#: src/ui/components/podcasts/podcastPane.vala:513
-#: src/ui/components/sports/highlightCard.vala:124
-#: src/ui/components/sports/scoreCard.vala:125
-#: src/ui/components/sports/scoreCard.vala:135
-#: src/ui/components/sports/scoreCard.vala:177
-#: src/ui/components/sports/scoreCard.vala:179
-#: src/ui/dialogs/media/podcastDetailDialog.vala:368
-#: src/ui/dialogs/media/podcastPickerDialog.vala:60
-#, c-format
-msgid "%s · %s"
-msgstr "%s · %s"
-
 #: src/ui/components/podcasts/podcastCard.vala:104
 #: src/ui/components/podcasts/podcastPane.vala:587
 #: src/ui/dialogs/media/podcastDetailDialog.vala:439
+#: src/utils/text/podcastCategoryUtils.vala:111
 #, c-format
 msgid "%lldh %lldm"
 msgstr "%lld 小時 %lld 分"
@@ -1313,6 +1342,7 @@ msgstr "%lld 小時 %lld 分"
 #: src/ui/components/podcasts/podcastCard.vala:105
 #: src/ui/components/podcasts/podcastPane.vala:588
 #: src/ui/dialogs/media/podcastDetailDialog.vala:440
+#: src/utils/text/podcastCategoryUtils.vala:113
 #, c-format
 msgid "%lldm"
 msgstr "%lld 分"
@@ -1369,130 +1399,122 @@ msgstr "在網站上觀看"
 msgid "Loading reader view…"
 msgstr "正在載入閱讀模式…"
 
-#: src/ui/components/reader/readerView.vala:123
-msgid ""
-"Couldn't extract a reader view for this article.\n"
-"Turn off reader view above to read it on the live webpage instead."
-msgstr ""
-"無法為這篇文章擷取閱讀模式。\n"
-"請關閉上方的閱讀模式，改在原始網頁上閱讀。"
-
-#: src/ui/components/reader/readerView.vala:482
+#: src/ui/components/reader/readerView.vala:437
 msgid "Open note"
 msgstr "開啟筆記"
 
-#: src/ui/components/reader/readerView.vala:511
+#: src/ui/components/reader/readerView.vala:466
 msgid "Reader view settings"
 msgstr "閱讀模式設定"
 
 #. ---- Text size ----
-#: src/ui/components/reader/readerView.vala:524
+#: src/ui/components/reader/readerView.vala:479
 msgid "Text size"
 msgstr "文字大小"
 
-#: src/ui/components/reader/readerView.vala:531
+#: src/ui/components/reader/readerView.vala:486
 msgid "Decrease text size"
 msgstr "縮小文字"
 
-#: src/ui/components/reader/readerView.vala:536
+#: src/ui/components/reader/readerView.vala:491
 msgid "Increase text size"
 msgstr "放大文字"
 
 #. ---- Font family ----
-#: src/ui/components/reader/readerView.vala:555
+#: src/ui/components/reader/readerView.vala:510
 msgid "Font"
 msgstr "字型"
 
-#: src/ui/components/reader/readerView.vala:562
+#: src/ui/components/reader/readerView.vala:517
 msgid "Sans"
 msgstr "無襯線"
 
-#: src/ui/components/reader/readerView.vala:563
+#: src/ui/components/reader/readerView.vala:518
 msgid "Serif"
 msgstr "襯線"
 
-#: src/ui/components/reader/readerView.vala:564
+#: src/ui/components/reader/readerView.vala:519
 msgid "Mono"
 msgstr "等寬"
 
 #. ---- Color scheme ----
-#: src/ui/components/reader/readerView.vala:584
+#: src/ui/components/reader/readerView.vala:539
 msgid "Color"
 msgstr "色彩"
 
-#: src/ui/components/reader/readerView.vala:628
+#: src/ui/components/reader/readerView.vala:583
 #: src/ui/dialogs/app/onboardingDialog.vala:339
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Light"
 msgstr "淺色"
 
-#: src/ui/components/reader/readerView.vala:629
+#: src/ui/components/reader/readerView.vala:584
 msgid "Sepia"
 msgstr "復古"
 
-#: src/ui/components/reader/readerView.vala:630
+#: src/ui/components/reader/readerView.vala:585
 msgid "Gray"
 msgstr "灰色"
 
-#: src/ui/components/reader/readerView.vala:631
+#: src/ui/components/reader/readerView.vala:586
 #: src/ui/dialogs/app/onboardingDialog.vala:340
 #: src/ui/dialogs/app/prefs/appPrefsPage.vala:62
 msgid "Dark"
 msgstr "深色"
 
-#: src/ui/components/reader/readerView.vala:632
+#: src/ui/components/reader/readerView.vala:587
 msgid "Night"
 msgstr "夜間"
 
-#: src/ui/components/reader/readerView.vala:633
+#: src/ui/components/reader/readerView.vala:588
 msgid "Auto (match app theme)"
 msgstr "自動（跟隨 App 主題）"
 
-#: src/ui/components/reader/readerView.vala:649
+#: src/ui/components/reader/readerView.vala:604
 #, c-format
 msgid "%d%%"
 msgstr "%d%%"
 
-#: src/ui/components/reader/readerView.vala:844
+#: src/ui/components/reader/readerView.vala:795
 msgid "Untitled article"
 msgstr "無標題文章"
 
 #. TRANSLATORS: %s is the selected text, already shortened
-#: src/ui/components/reader/readerView.vala:999
+#: src/ui/components/reader/readerView.vala:950
 #, c-format
 msgid "Search Google for “%s”"
 msgstr "在 Google 中搜尋「%s」"
 
 #. TRANSLATORS: %s is the selected word
-#: src/ui/components/reader/readerView.vala:1001
+#: src/ui/components/reader/readerView.vala:952
 #, c-format
 msgid "Define “%s”"
 msgstr "查詢「%s」的釋義"
 
-#: src/ui/components/reader/readerView.vala:1117
+#: src/ui/components/reader/readerView.vala:1068
 #, c-format
 msgid "Looking up “%s”…"
 msgstr "正在查詢「%s」…"
 
-#: src/ui/components/reader/readerView.vala:1155
+#: src/ui/components/reader/readerView.vala:1106
 msgid "No definition found."
 msgstr "找不到釋義。"
 
-#: src/ui/components/reader/readerView.vala:1182
+#: src/ui/components/reader/readerView.vala:1133
 msgid "Search with Google"
 msgstr "使用 Google 搜尋"
 
-#: src/ui/components/reader/readerView.vala:1256
-#: src/ui/components/reader/readerView.vala:1265
+#: src/ui/components/reader/readerView.vala:1207
+#: src/ui/components/reader/readerView.vala:1216
 msgid "Add note"
 msgstr "新增筆記"
 
-#: src/ui/components/reader/readerView.vala:1339
+#: src/ui/components/reader/readerView.vala:1290
 msgid "View full size"
 msgstr "以原始大小檢視"
 
 #. TRANSLATORS: %s is the article's author
-#: src/ui/components/reader/readerView.vala:1358
+#: src/ui/components/reader/readerView.vala:1309
 #, c-format
 msgid "By %s"
 msgstr "作者：%s"
@@ -1525,46 +1547,44 @@ msgstr "昨天"
 msgid "Tomorrow"
 msgstr "明天"
 
-#: src/ui/contentView.vala:243
+#: src/ui/contentView.vala:239
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:48
 msgid "Organize Rack"
 msgstr "整理雜誌架"
 
-#: src/ui/contentView.vala:388
+#: src/ui/contentView.vala:384
 msgid "TRENDING"
 msgstr "熱門"
 
-#: src/ui/contentView.vala:460
+#: src/ui/contentView.vala:456
 msgid "MY TEAMS"
 msgstr "我的球隊"
 
-#: src/ui/contentView.vala:712
+#: src/ui/contentView.vala:708
 msgid "To See Local News, Set Your Location in Preferences"
 msgstr "若要查看在地新聞，請在偏好設定中設定你的位置"
 
-#: src/ui/contentView.vala:721
-msgid ""
-"Open the main menu (☰) → choose 'Manage locations' to configure your city or "
-"postal code."
+#: src/ui/contentView.vala:717
+msgid "Open the main menu (☰) → choose 'Manage locations' to configure your city or postal code."
 msgstr "開啟主選單（☰）→ 選擇「管理位置」來設定你的城市或郵遞區號。"
 
-#: src/ui/contentView.vala:729
+#: src/ui/contentView.vala:725
 msgid "Set Location"
 msgstr "設定位置"
 
-#: src/ui/contentView.vala:755
+#: src/ui/contentView.vala:751
 msgid "Something went wrong. Try refreshing..."
 msgstr "發生問題。請嘗試重新整理..."
 
-#: src/ui/contentView.vala:763 src/ui/dialogs/app/prefsDialog.vala:83
+#: src/ui/contentView.vala:759 src/ui/dialogs/app/prefsDialog.vala:83
 msgid "Refresh"
 msgstr "重新整理"
 
-#: src/ui/contentView.vala:852
+#: src/ui/contentView.vala:849
 msgid "Select all"
 msgstr "全選"
 
-#: src/ui/contentView.vala:948 src/ui/contentView.vala:1022
+#: src/ui/contentView.vala:915 src/ui/contentView.vala:989
 msgid "Load more articles"
 msgstr "載入更多文章"
 
@@ -1575,17 +1595,17 @@ msgstr "載入更多文章"
 #. icon on the transition into search mode (not every debounced
 #. keystroke) - update_category_icon() rebuilds/rasterizes it, and
 #. it's already correct for every keystroke after the first.
-#: src/ui/contentView.vala:1166 src/ui/contentView.vala:1167
+#: src/ui/contentView.vala:1133 src/ui/contentView.vala:1134
 msgid "Search results"
 msgstr "搜尋結果"
 
-#: src/ui/contentView.vala:1204
+#: src/ui/contentView.vala:1171
 #, c-format
 msgid "No articles found matching \"%s\""
 msgstr "找不到符合「%s」的文章"
 
 #. Special switch when only one matching article is found
-#: src/ui/contentView.vala:1207
+#: src/ui/contentView.vala:1174
 #, c-format
 msgid "Search results: found %d article matching \"%s\""
 msgid_plural "Search results: found %d articles matching \"%s\""
@@ -1686,9 +1706,7 @@ msgid_plural "You can save up to %d locations."
 msgstr[0] "最多可儲存 %d 個位置。"
 
 #: src/ui/dialogs/app/locationDialog.vala:246
-msgid ""
-"Couldn't resolve a location for that. Try a different city name or postal "
-"code."
+msgid "Couldn't resolve a location for that. Try a different city name or postal code."
 msgstr "無法解析該位置。請嘗試其他城市名稱或郵遞區號。"
 
 #. TRANSLATORS: the first %s is a city, the second the dialog's save button label
@@ -1737,8 +1755,7 @@ msgstr "歡迎使用 Paperboy"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:171
 msgid ""
-"Paperboy brings together news from the sources you trust, into one clean, "
-"distraction-free reader.\n"
+"Paperboy brings together news from the sources you trust, into one clean, distraction-free reader.\n"
 "\n"
 "Let's set a few things up before you get started."
 msgstr ""
@@ -1751,13 +1768,8 @@ msgid "Where Are You Reading From?"
 msgstr "你在哪裡閱讀？"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:213
-msgid ""
-"Your national news and Front Page come from this country. We've picked it "
-"from your system settings - change it if it's not right. You can change this "
-"anytime from Preferences."
-msgstr ""
-"你的國內新聞和頭版來自這個國家。我們根據你的系統設定選擇了它 - 如果不正確請變"
-"更。你隨時可以在偏好設定中變更。"
+msgid "Your national news and Front Page come from this country. We've picked it from your system settings - change it if it's not right. You can change this anytime from Preferences."
+msgstr "你的國內新聞和頭版來自這個國家。我們根據你的系統設定選擇了它 - 如果不正確請變更。你隨時可以在偏好設定中變更。"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:244
 msgid "Pick a Theme"
@@ -1777,38 +1789,24 @@ msgid "What Do You Want to Read?"
 msgstr "你想閱讀什麼？"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:476
-msgid ""
-"Pick the topics you care about. They show up in the sidebar and make up My "
-"Feed - you can change them anytime from Preferences."
-msgstr ""
-"選擇你感興趣的主題。它們會顯示在側邊欄並組成「我的動態」- 你隨時可以在偏好設"
-"定中變更。"
+msgid "Pick the topics you care about. They show up in the sidebar and make up My Feed - you can change them anytime from Preferences."
+msgstr "選擇你感興趣的主題。它們會顯示在側邊欄並組成「我的動態」- 你隨時可以在偏好設定中變更。"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:537
 msgid "Choose Your Sources"
 msgstr "選擇你的來源"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:542
-msgid ""
-"Paperboy pulls articles from across the web, including these outlets. Tap "
-"any you'd rather not see to hide their articles everywhere - you can change "
-"these anytime from Preferences."
-msgstr ""
-"Paperboy 會從整個網路擷取文章，包括這些媒體。點選你不想看到的媒體即可在所有地"
-"方隱藏其文章 - 你隨時可以在偏好設定中變更。"
+msgid "Paperboy pulls articles from across the web, including these outlets. Tap any you'd rather not see to hide their articles everywhere - you can change these anytime from Preferences."
+msgstr "Paperboy 會從整個網路擷取文章，包括這些媒體。點選你不想看到的媒體即可在所有地方隱藏其文章 - 你隨時可以在偏好設定中變更。"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:600
 msgid "Live Sports Scores"
 msgstr "即時體育比分"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:605
-msgid ""
-"See live scores from your favorite leagues right in the Sports category. "
-"Choose which leagues to follow - you can change this, and the order their "
-"sections appear in, anytime from Preferences."
-msgstr ""
-"直接在「體育」分類中查看你喜愛聯賽的即時比分。選擇要追蹤的聯賽 – 你隨時可以在"
-"偏好設定中變更此設定及各區段的順序。"
+msgid "See live scores from your favorite leagues right in the Sports category. Choose which leagues to follow - you can change this, and the order their sections appear in, anytime from Preferences."
+msgstr "直接在「體育」分類中查看你喜愛聯賽的即時比分。選擇要追蹤的聯賽 – 你隨時可以在偏好設定中變更此設定及各區段的順序。"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:613
 msgid "Show Score Cards"
@@ -1864,68 +1862,62 @@ msgid "Your Daily Brief"
 msgstr "你的每日簡報"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:727
-msgid ""
-"Once a day, Paperboy puts together a page with the top stories, along with "
-"the weather, markets, sports results and new podcast episodes. Choose when "
-"it's ready and what it shows - you can change this anytime from Preferences."
-msgstr ""
-"Paperboy 每天會整理一頁頭條新聞，並附上天氣、市場、體育賽果和 Podcast 新單"
-"集。選擇它何時準備好以及顯示哪些內容 – 你隨時可以在偏好設定中變更。"
+msgid "Once a day, Paperboy puts together a page with the top stories, along with the weather, markets, sports results and new podcast episodes. Choose when it's ready and what it shows - you can change this anytime from Preferences."
+msgstr "Paperboy 每天會整理一頁頭條新聞，並附上天氣、市場、體育賽果和 Podcast 新單集。選擇它何時準備好以及顯示哪些內容 – 你隨時可以在偏好設定中變更。"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:741
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:191
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:204
 msgid "Show notifications"
 msgstr "顯示通知"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:741
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:188
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:201
 msgid "Shown while Paperboy is running but you're using another window."
 msgstr "當 Paperboy 正在執行而你在使用其他視窗時顯示。"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:745
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:197
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:210
 msgid "Breaking news"
 msgstr "突發新聞"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:745
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:198
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:211
 msgid "When several major outlets report the same story, up to 3 times a day"
 msgstr "當多家主要媒體報道同一則新聞時通知，每天最多 3 次"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:749
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:205
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:218
 msgid "When each day's brief is ready, or once quiet hours end"
 msgstr "當天的簡報準備好時，或勿擾時段結束後通知"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:759
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:218
-msgid ""
-"New episodes of your shows. Right-click a show in the sidebar to mute it."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:231
+msgid "New episodes of your shows. Right-click a show in the sidebar to mute it."
 msgstr "你的節目的新單集。在側邊欄中以右鍵點按節目即可將其靜音。"
 
 #. Not an Adw.ExpanderRow: its arrow would push the switch out of line with the others.
 #: src/ui/dialogs/app/onboardingDialog.vala:763
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:250
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:263
 msgid "Quiet hours"
 msgstr "勿擾時段"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:763
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:251
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:264
 msgid "Anything new during these hours only shows in the sidebar"
 msgstr "此時段內的新內容只會顯示在側邊欄"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:767
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:256
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:269
 msgid "From"
 msgstr "從"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:771
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:260
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:273
 msgid "To"
 msgstr "至"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:787
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:176
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:189
 msgid "Your system didn't allow Paperboy to run in the background"
 msgstr "系統不允許 Paperboy 在背景執行"
 
@@ -1934,25 +1926,16 @@ msgid "Get Notified"
 msgstr "接收通知"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:793
-msgid ""
-"Paperboy can tell you about breaking news, your Daily Brief and new podcast "
-"episodes. Feeds and categories can notify you too - right-click one in the "
-"sidebar. You can change this anytime from Preferences."
-msgstr ""
-"Paperboy 可以提醒你突發新聞、每日簡報和 Podcast 新單集。訂閱源和分類也可以發"
-"送通知 – 在側邊欄中以右鍵點按即可開啟。你隨時可以在偏好設定中變更。"
+msgid "Paperboy can tell you about breaking news, your Daily Brief and new podcast episodes. Feeds and categories can notify you too - right-click one in the sidebar. You can change this anytime from Preferences."
+msgstr "Paperboy 可以提醒你突發新聞、每日簡報和 Podcast 新單集。訂閱源和分類也可以發送通知 – 在側邊欄中以右鍵點按即可開啟。你隨時可以在偏好設定中變更。"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:811
 msgid "Local News, Too"
 msgstr "還有在地新聞"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:818
-msgid ""
-"Set your location to get a Local News feed for your area. You can do this "
-"now or anytime later from the main menu."
-msgstr ""
-"設定你的位置即可取得你所在地區的在地新聞動態。你可以現在設定，或稍後從主選單"
-"設定。"
+msgid "Set your location to get a Local News feed for your area. You can do this now or anytime later from the main menu."
+msgstr "設定你的位置即可取得你所在地區的在地新聞動態。你可以現在設定，或稍後從主選單設定。"
 
 #: src/ui/dialogs/app/onboardingDialog.vala:825
 msgid "Set My Location"
@@ -1963,14 +1946,104 @@ msgid "Refresh Content?"
 msgstr "要重新整理內容嗎？"
 
 #: src/ui/dialogs/app/prefsDialog.vala:80
-msgid ""
-"Changes have been made to your news sources. Would you like to refresh the "
-"content now?"
+msgid "Changes have been made to your news sources. Would you like to refresh the content now?"
 msgstr "你的新聞來源已變更。要立即重新整理內容嗎？"
 
 #: src/ui/dialogs/app/prefsDialog.vala:82
 msgid "Not Now"
 msgstr "稍後再說"
+
+#: src/ui/components/feeds/feedCard.vala:79
+msgid "Show latest headlines"
+msgstr "顯示最新標題"
+
+#: src/ui/components/feeds/feedCard.vala:98
+#, c-format
+msgid "%s follower"
+msgid_plural "%s followers"
+msgstr[0] "%s 位追蹤者"
+
+#: src/ui/components/feeds/feedCard.vala:111
+msgid "No longer updated"
+msgstr "已停止更新"
+
+#: src/ui/components/feeds/feedCard.vala:112
+msgid "Rarely updated"
+msgstr "很少更新"
+
+#: src/ui/components/feeds/feedCard.vala:114
+#, c-format
+msgid "%d article a week"
+msgid_plural "%d articles a week"
+msgstr[0] "每週 %d 篇文章"
+
+#: src/ui/components/feeds/feedCard.vala:117
+#, c-format
+msgid "%d article a day"
+msgid_plural "%d articles a day"
+msgstr[0] "每天 %d 篇文章"
+
+#: src/ui/components/feeds/feedCard.vala:160
+msgid "This feed couldn't be loaded."
+msgstr "無法載入此訂閱源。"
+
+#: src/ui/components/feeds/feedCard.vala:160
+msgid "This feed has no articles."
+msgstr "此訂閱源沒有文章。"
+
+#: src/ui/components/feeds/feedCard.vala:163
+msgid "Latest headlines"
+msgstr "最新標題"
+
+#: src/ui/components/feeds/feedCard.vala:173
+msgid "Following"
+msgstr "追蹤中"
+
+#: src/ui/components/feeds/feedCard.vala:173
+msgid "Follow"
+msgstr "追蹤"
+
+#: src/ui/components/feeds/feedCard.vala:178
+msgid "Couldn't Load Feed"
+msgstr "無法載入訂閱源"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:72
+#: src/ui/sidebarView.vala:358
+msgid "Discover Feeds"
+msgstr "探索訂閱源"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:76
+msgid "Search for a site or subject…"
+msgstr "搜尋網站或主題…"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:131
+msgid "Language of the feeds"
+msgstr "訂閱源的語言"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:137
+msgid "Suggestions from Feedly"
+msgstr "來自 Feedly 的建議"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:226
+msgid "Couldn't Load Feeds"
+msgstr "無法載入訂閱源"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:226
+msgid "Check your connection and try again."
+msgstr "請檢查網絡連線，然後再試一次。"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:254
+msgid "No Feeds Found"
+msgstr "找不到訂閱源"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:254
+msgid "Try another search or a different language."
+msgstr "請嘗試其他搜尋字詞或其他語言。"
+
+#: src/ui/dialogs/content/discoverFeedsDialog.vala:287
+#: src/ui/sidebarView.vala:889
+msgid "Failed to add RSS feed"
+msgstr "無法新增 RSS 訂閱源"
 
 #: src/ui/dialogs/content/feedRenameDialog.vala:34
 msgid "Rename feed"
@@ -2123,13 +2196,8 @@ msgid "Reset view?"
 msgstr "要重設檢視嗎？"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:189
-msgid ""
-"Moves every magazine back to Uncategorized, clears your custom category "
-"order, and switches back to the grid view. This can't be undone, though no "
-"magazines themselves are removed from your library."
-msgstr ""
-"將所有雜誌移回「未分類」、清除自訂的分類順序，並切換回格狀檢視。此動作無法復"
-"原，但不會從書庫中移除任何雜誌。"
+msgid "Moves every magazine back to Uncategorized, clears your custom category order, and switches back to the grid view. This can't be undone, though no magazines themselves are removed from your library."
+msgstr "將所有雜誌移回「未分類」、清除自訂的分類順序，並切換回格狀檢視。此動作無法復原，但不會從書庫中移除任何雜誌。"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:222
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:299
@@ -2166,23 +2234,16 @@ msgid "Delete \"%s\"?"
 msgstr "要刪除「%s」嗎？"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:363
-msgid ""
-"Moves its magazines back to Uncategorized. This can't be undone, though no "
-"magazines themselves are removed from your library."
-msgstr ""
-"將其中的雜誌移回「未分類」。此動作無法復原，但不會從書庫中移除任何雜誌。"
+msgid "Moves its magazines back to Uncategorized. This can't be undone, though no magazines themselves are removed from your library."
+msgstr "將其中的雜誌移回「未分類」。此動作無法復原，但不會從書庫中移除任何雜誌。"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:457
 msgid "New category name"
 msgstr "新分類名稱"
 
 #: src/ui/dialogs/media/magazineOrganizeDialog.vala:489
-msgid ""
-"Type a name above and tap Add to create a category row first, then drag "
-"magazines into it. Drag a row's handle to reorder categories."
-msgstr ""
-"在上方輸入名稱並點選「新增」以先建立分類列，然後將雜誌拖曳進去。拖曳列的把手"
-"即可重新排列分類。"
+msgid "Type a name above and tap Add to create a category row first, then drag magazines into it. Drag a row's handle to reorder categories."
+msgstr "在上方輸入名稱並點選「新增」以先建立分類列，然後將雜誌拖曳進去。拖曳列的把手即可重新排列分類。"
 
 #. Rough heuristic for "probably got truncated by the 4-line cap
 #. above" - good enough to decide whether "See more" is worth
@@ -2381,13 +2442,13 @@ msgid "Remove location"
 msgstr "移除位置"
 
 #: src/ui/menus/sidebarMenu.vala:92 src/ui/menus/sidebarMenu.vala:105
-#: src/ui/sidebarView.vala:518
+#: src/ui/sidebarView.vala:588
 #, c-format
 msgid "Notifications off for %s"
 msgstr "已關閉 %s 的通知"
 
 #: src/ui/menus/sidebarMenu.vala:94 src/ui/menus/sidebarMenu.vala:107
-#: src/ui/sidebarView.vala:520
+#: src/ui/sidebarView.vala:590
 #, c-format
 msgid "Notifications on for %s"
 msgstr "已開啟 %s 的通知"
@@ -2432,35 +2493,43 @@ msgstr "移除"
 msgid "Feed removed"
 msgstr "已移除訂閱源"
 
-#: src/ui/sidebarView.vala:276
-msgid "Manage Categories"
-msgstr "管理分類"
-
-#: src/ui/sidebarView.vala:318 src/ui/sidebarView.vala:608
-#: src/ui/sidebarView.vala:697
+#: src/ui/sidebarView.vala:305 src/ui/sidebarView.vala:665
+#: src/ui/sidebarView.vala:750
 msgid "New articles"
 msgstr "新文章"
 
-#: src/ui/sidebarView.vala:319 src/ui/sidebarView.vala:471
-#: src/ui/sidebarView.vala:604
+#: src/ui/sidebarView.vala:306 src/ui/sidebarView.vala:541
+#: src/ui/sidebarView.vala:661
 msgid "New episodes"
 msgstr "新單集"
 
 #. TRANSLATORS: read aloud for the dot on the Categories title: new articles, a live game or an open stock market
-#: src/ui/sidebarView.vala:321
+#: src/ui/sidebarView.vala:308
 msgid "New or live"
 msgstr "新內容或直播"
 
-#: src/ui/sidebarView.vala:455
+#: src/ui/sidebarView.vala:354
+msgid "Manage Categories"
+msgstr "管理分類"
+
+#: src/ui/sidebarView.vala:361 src/ui/sidebarView.vala:844
+msgid "Add RSS Feed"
+msgstr "新增 RSS 訂閱源"
+
+#: src/ui/sidebarView.vala:363 src/ui/sidebarView.vala:933
+msgid "Add a Podcast"
+msgstr "新增 Podcast"
+
+#: src/ui/sidebarView.vala:525
 msgid "Shows"
 msgstr "節目"
 
-#: src/ui/sidebarView.vala:522
+#: src/ui/sidebarView.vala:592
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:129
 msgid "Podcast notifications are turned off in Preferences"
 msgstr "Podcast 通知已在偏好設定中關閉"
 
-#: src/ui/sidebarView.vala:612
+#: src/ui/sidebarView.vala:669
 msgid "New brief"
 msgstr "新簡報"
 
@@ -2468,63 +2537,75 @@ msgstr "新簡報"
 #. while MarketStatusManager reports the US market as in its regular
 #. trading session. Same shape as Sports' ".live-pill" above, but its
 #. own green ".market-open-pill" class instead of that pill's red.
-#: src/ui/sidebarView.vala:677
+#: src/ui/sidebarView.vala:734
 msgid "Open"
 msgstr "開盤"
 
-#: src/ui/sidebarView.vala:812 src/ui/sidebarView.vala:831
-msgid "Add RSS Feed"
-msgstr "新增 RSS 訂閱源"
-
-#: src/ui/sidebarView.vala:832
+#: src/ui/sidebarView.vala:845
 msgid "Enter the RSS feed URL:"
 msgstr "請輸入 RSS 訂閱源網址："
 
-#: src/ui/sidebarView.vala:843
+#: src/ui/sidebarView.vala:856
 msgid "Feed name (optional)"
 msgstr "訂閱源名稱（選填）"
 
-#: src/ui/sidebarView.vala:848
+#: src/ui/sidebarView.vala:861
 msgid "Add Feed"
 msgstr "新增訂閱源"
 
 #. Use the centralized ToastManager instead of creating Adw.Toast directly
-#: src/ui/sidebarView.vala:868
+#: src/ui/sidebarView.vala:881
 msgid "Discovering feed..."
 msgstr "正在搜尋訂閱源..."
 
-#: src/ui/sidebarView.vala:874
+#: src/ui/sidebarView.vala:887
 #, c-format
 msgid "RSS feed added: %s"
 msgstr "已新增 RSS 訂閱源：%s"
 
-#: src/ui/sidebarView.vala:881
-msgid "Failed to add RSS feed"
-msgstr "無法新增 RSS 訂閱源"
-
-#: src/ui/sidebarView.vala:929 src/ui/sidebarView.vala:948
-msgid "Add a Podcast"
-msgstr "新增 Podcast"
-
-#: src/ui/sidebarView.vala:949
+#: src/ui/sidebarView.vala:934
 msgid "Enter the podcast's RSS feed URL:"
 msgstr "請輸入 Podcast 的 RSS 訂閱源網址："
 
-#: src/ui/sidebarView.vala:961
+#: src/ui/sidebarView.vala:946
 msgid "Add Podcast"
 msgstr "新增 Podcast"
 
-#: src/ui/sidebarView.vala:978
+#: src/ui/sidebarView.vala:963
 msgid "Resolving podcast feed..."
 msgstr "正在解析 Podcast 訂閱源..."
 
-#: src/ui/sidebarView.vala:994
+#: src/ui/sidebarView.vala:979
 msgid "Failed to add podcast"
 msgstr "無法新增 Podcast"
 
-#: src/ui/sidebarView.vala:1431
+#. The player's controls don't fit here, so this opens the full sidebar with them.
+#: src/ui/sidebarView.vala:1398 src/ui/sidebarView.vala:1453
 msgid "Now Playing"
 msgstr "正在播放"
+
+#: src/ui/compactSidebar.vala:181
+#, c-format
+msgid "%s, %d unread"
+msgid_plural "%s, %d unread"
+msgstr[0] "%s，%d 則未讀"
+
+#: src/ui/controllers/sidebarModeController.vala:105
+msgid "Full Sidebar"
+msgstr "完整側邊欄"
+
+#: src/ui/controllers/sidebarModeController.vala:106
+#: src/ui/controllers/sidebarModeController.vala:125
+msgid "Compact Sidebar"
+msgstr "精簡側邊欄"
+
+#: src/ui/controllers/sidebarModeController.vala:124
+msgid "Show Sidebar"
+msgstr "顯示側邊欄"
+
+#: src/ui/controllers/sidebarModeController.vala:125
+msgid "Expand Sidebar"
+msgstr "展開側邊欄"
 
 #: src/ui/controllers/myFeedExtrasController.vala:278
 msgid "Your Scores"
@@ -2551,195 +2632,194 @@ msgstr "主題"
 msgid "Follow the system theme, or force light or dark mode"
 msgstr "跟隨系統主題，或強制使用淺色或深色模式"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:89
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:83
+msgid "Sidebar"
+msgstr "側邊欄"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:84
+msgid "Compact shows only icons, leaving more room for articles"
+msgstr "精簡模式只顯示圖示，為文章留出更多空間"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:85
+msgid "Full"
+msgstr "完整"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:85
+msgid "Compact"
+msgstr "精簡"
+
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:102
 msgid "Update Interval"
 msgstr "更新間隔"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:90
-msgid ""
-"Short update intervals can trigger rate limits or cause requests to be "
-"blocked."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:103
+msgid "Short update intervals can trigger rate limits or cause requests to be blocked."
 msgstr "更新間隔太短可能會觸發頻率限制或導致請求被封鎖。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:91
-msgid ""
-"Updating feeds too often may look like automated traffic. Sites could "
-"temporarily block requests or refuse articles if too many are made in a "
-"short time. Choose a longer interval to avoid this."
-msgstr ""
-"過於頻繁地更新訂閱源可能看起來像自動化流量。如果短時間內請求過多，網站可能會"
-"暫時封鎖請求或拒絕提供文章。請選擇較長的間隔以避免這種情況。"
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:104
+msgid "Updating feeds too often may look like automated traffic. Sites could temporarily block requests or refuse articles if too many are made in a short time. Choose a longer interval to avoid this."
+msgstr "過於頻繁地更新訂閱源可能看起來像自動化流量。如果短時間內請求過多，網站可能會暫時封鎖請求或拒絕提供文章。請選擇較長的間隔以避免這種情況。"
 
 #. "Manual" and "Sync Every" are radio-style check buttons.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:95
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:108
 msgid "Manual"
 msgstr "手動"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:96
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:109
 msgid "No automatic synchronization"
 msgstr "不自動同步"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:103
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:116
 msgid "Sync Every"
 msgstr "同步間隔"
 
 #. from_strings() needs a NULL-terminated array: a fresh Vala string[]
 #. is one, the const array isn't. Literal _() here so xgettext sees them.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:112
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:125
 msgid "15 Minutes"
 msgstr "15 分鐘"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:113
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:126
 msgid "30 Minutes"
 msgstr "30 分鐘"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:114
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:127
 msgid "1 Hour"
 msgstr "1 小時"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:115
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:128
 msgid "2 Hours"
 msgstr "2 小時"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:116
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:129
 msgid "4 Hours"
 msgstr "4 小時"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:173
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:186
 msgid "Background"
 msgstr "背景"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:187
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:200
 msgid "Notifications"
 msgstr "通知"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:224
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:237
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:102
 msgid "RSS feeds"
 msgstr "RSS 訂閱源"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:225
-msgid ""
-"New articles in feeds you choose. Right-click a feed in the sidebar to turn "
-"it on."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:238
+msgid "New articles in feeds you choose. Right-click a feed in the sidebar to turn it on."
 msgstr "你所選訂閱源中的新文章。在側邊欄中以右鍵點按訂閱源即可開啟。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:232
-msgid ""
-"New articles in categories you choose. Right-click a category in the sidebar "
-"to turn it on."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:245
+msgid "New articles in categories you choose. Right-click a category in the sidebar to turn it on."
 msgstr "你所選分類中的新文章。在側邊欄中以右鍵點按分類即可開啟。"
 
 #. Built anew each time it's opened, since feeds can be renamed or removed in the Sources tab.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:239
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:252
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:56
 msgid "Feeds, categories, and podcasts"
 msgstr "訂閱源、分類和 Podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:279
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:292
 msgid "Data"
 msgstr "資料"
 
 #. Article content cache (MetaCache)
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:283
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:296
 msgid "Article content cache"
 msgstr "文章內容快取"
 
 #. Sized off the main thread: it stats every cached file, which
 #. held up the dialog opening.
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:286
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:299
 msgid "Calculating…"
 msgstr "正在計算…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:297
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:330
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:310
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:343
 msgid "Clear"
 msgstr "清除"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:301
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:314
 msgid "Clear article content cache?"
 msgstr "要清除文章內容快取嗎？"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:302
-msgid ""
-"This will delete cached article content and images. Previously read articles "
-"will need to be re-downloaded."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:315
+msgid "This will delete cached article content and images. Previously read articles will need to be re-downloaded."
 msgstr "這會刪除快取的文章內容和圖片。先前讀過的文章需要重新下載。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:303
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:336
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:316
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:349
 msgid "Clear Cache"
 msgstr "清除快取"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:307
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:320
 msgid "0 bytes"
 msgstr "0 位元組"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:308
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:321
 msgid "Cache cleared successfully"
 msgstr "已成功清除快取"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:318
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:331
 msgid "RSS feed cache"
 msgstr "RSS 訂閱源快取"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:334
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:347
 msgid "Clear RSS Feed Cache?"
 msgstr "要清除 RSS 訂閱源快取嗎？"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:335
-msgid ""
-"This will delete all cached RSS feed listings. Feeds will load from the "
-"network next time."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:348
+msgid "This will delete all cached RSS feed listings. Feeds will load from the network next time."
 msgstr "這會刪除所有快取的 RSS 訂閱源清單。下次將從網路載入訂閱源。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:338
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:351
 msgid "0 bytes (0 articles)"
 msgstr "0 位元組（0 篇文章）"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:339
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:352
 msgid "RSS feed cache cleared"
 msgstr "已清除 RSS 訂閱源快取"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:352
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
 msgid "Backup &amp; Restore"
 msgstr "備份與還原"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:355
-msgid ""
-"Export or import your custom RSS feeds and podcast subscriptions as an OPML "
-"file."
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:368
+msgid "Export or import your custom RSS feeds and podcast subscriptions as an OPML file."
 msgstr "以 OPML 檔案匯出或匯入你的自訂 RSS 訂閱源和 Podcast 訂閱。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:357
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:370
 msgid "Export Feeds & Podcasts"
 msgstr "匯出訂閱源與 Podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:358
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:365
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:371
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:378
 msgid "OPML files"
 msgstr "OPML 檔案"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:360
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
 msgid "Exported feeds and podcasts"
 msgstr "已匯出訂閱源與 Podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:364
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:377
 msgid "Import Feeds & Podcasts"
 msgstr "匯入訂閱源與 Podcast"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:366
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:379
 msgid "Importing feeds and podcasts…"
 msgstr "正在匯入訂閱源與 Podcast…"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:372
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:79
 #, c-format
 msgid "%d feed"
 msgid_plural "%d feeds"
 msgstr[0] "%d 個訂閱源"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:373
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:386
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:80
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:274
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:321
@@ -2749,90 +2829,77 @@ msgid_plural "%d podcasts"
 msgstr[0] "%d 個 Podcast"
 
 #. TRANSLATORS: e.g. "Imported 3 feeds and 1 podcast"
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:375
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:388
 #, c-format
 msgid "Imported %s and %s"
 msgstr "已匯入%s和%s"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:382
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:395
 msgid "Export or import your article notes as a JSON file."
 msgstr "以 JSON 檔案匯出或匯入你的文章筆記。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:384
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:397
 msgid "Export Notes"
 msgstr "匯出筆記"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:385
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:392
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:398
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:405
 msgid "JSON files"
 msgstr "JSON 檔案"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:387
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:400
 msgid "Exported notes"
 msgstr "已匯出筆記"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:391
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:404
 msgid "Import Notes"
 msgstr "匯入筆記"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:394
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:407
 #, c-format
 msgid "Imported %d note"
 msgid_plural "Imported %d notes"
 msgstr[0] "已匯入 %d 則筆記"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:404
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:417
 msgid "Danger Zone"
 msgstr "危險區域"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:407
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:420
 msgid "Reset app to factory settings"
 msgstr "將 App 重設為原廠設定"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:408
-msgid ""
-"Erases all sources, saved articles, notes, settings, and cached data, then "
-"restarts Paperboy as if freshly installed."
-msgstr ""
-"清除所有來源、已儲存的文章、筆記、設定與快取資料，然後如同全新安裝般重新啟動 "
-"Paperboy。"
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:421
+msgid "Erases all sources, saved articles, notes, settings, and cached data, then restarts Paperboy as if freshly installed."
+msgstr "清除所有來源、已儲存的文章、筆記、設定與快取資料，然後如同全新安裝般重新啟動 Paperboy。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:410
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:423
 msgid "Reset"
 msgstr "重設"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:414
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:427
 msgid "Reset to factory settings?"
 msgstr "要重設為原廠設定嗎？"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:415
-msgid ""
-"This permanently deletes all sources, saved articles, notes, and settings, "
-"and cannot be undone. Paperboy will restart as if freshly installed."
-msgstr ""
-"這會永久刪除所有來源、已儲存的文章、筆記與設定，且無法復原。Paperboy 將如同全"
-"新安裝般重新啟動。"
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:428
+msgid "This permanently deletes all sources, saved articles, notes, and settings, and cannot be undone. Paperboy will restart as if freshly installed."
+msgstr "這會永久刪除所有來源、已儲存的文章、筆記與設定，且無法復原。Paperboy 將如同全新安裝般重新啟動。"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:416
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:429
 msgid "Reset App"
 msgstr "重設 App"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:432
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:445
 msgid "Experimental"
 msgstr "實驗性功能"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:435
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:448
 msgid "Show article comments"
 msgstr "顯示文章留言"
 
-#: src/ui/dialogs/app/prefs/appPrefsPage.vala:436
-msgid ""
-"Show a comments button on the reader page for articles with a discoverable "
-"comment source (native feed, Disqus, or Hacker News discussion). Coverage is "
-"limited - many sites don't expose comments through any of these."
-msgstr ""
-"對於可找到留言來源（原生訂閱源、Disqus 或 Hacker News 討論）的文章，在閱讀頁"
-"面上顯示留言按鈕。支援範圍有限 - 許多網站不透過這些方式提供留言。"
+#: src/ui/dialogs/app/prefs/appPrefsPage.vala:449
+msgid "Show a comments button on the reader page for articles with a discoverable comment source (native feed, Disqus, or Hacker News discussion). Coverage is limited - many sites don't expose comments through any of these."
+msgstr "對於可找到留言來源（原生訂閱源、Disqus 或 Hacker News 討論）的文章，在閱讀頁面上顯示留言按鈕。支援範圍有限 - 許多網站不透過這些方式提供留言。"
 
 #: src/ui/dialogs/app/prefs/notificationPrefsPage.vala:48
 msgid "Search feeds, categories, and podcasts…"
@@ -2893,9 +2960,7 @@ msgid_plural "%d of %d categories"
 msgstr[0] "%d／%d 個分類"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:170
-msgid ""
-"Choose the categories shown in the sidebar and used for My Feed. Drag a row "
-"by its handle to reorder."
+msgid "Choose the categories shown in the sidebar and used for My Feed. Drag a row by its handle to reorder."
 msgstr "選擇側邊欄中顯示並用於「我的動態」的分類。拖曳列的把手即可重新排序。"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:246
@@ -2962,21 +3027,15 @@ msgid "No feeds followed yet"
 msgstr "尚未追蹤任何訂閱源"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:374
-msgid ""
-"Follow a custom RSS feed in Preferences -> Feeds first, then come back here "
-"to include it in My Feed."
-msgstr ""
-"請先在「偏好設定」->「訂閱源」中追蹤一個自訂 RSS 訂閱源，再回到這裡將它加入"
-"「我的動態」。"
+msgid "Follow a custom RSS feed in Preferences -> Feeds first, then come back here to include it in My Feed."
+msgstr "請先在「偏好設定」->「訂閱源」中追蹤一個自訂 RSS 訂閱源，再回到這裡將它加入「我的動態」。"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:409
 msgid "My Feed Extras"
 msgstr "「我的動態」附加內容"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:410
-msgid ""
-"Show a preview row for other features at the top of My Feed, with a button "
-"to jump to the full page"
+msgid "Show a preview row for other features at the top of My Feed, with a button to jump to the full page"
 msgstr "在「我的動態」頂端顯示其他功能的預覽列，並附上前往完整頁面的按鈕"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:411
@@ -2988,8 +3047,7 @@ msgid "Show recommendations"
 msgstr "顯示推薦"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:447
-msgid ""
-"Suggest articles based on your reading history. This stays on your device."
+msgid "Suggest articles based on your reading history. This stays on your device."
 msgstr "根據你的閱讀歷史記錄推薦文章。這些資料只會保留在你的裝置上。"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:463
@@ -2997,60 +3055,43 @@ msgid "Reading"
 msgstr "閱讀"
 
 #: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:466
-msgid "Open articles in reader view"
-msgstr "以閱讀模式開啟文章"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:467
-msgid ""
-"Show an extracted, distraction-free view of the article text instead of the "
-"full webpage by default. You can still switch views per article."
-msgstr ""
-"預設顯示擷取後無干擾的文章文字，而非完整網頁。你仍可針對每篇文章切換檢視。"
-
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:475
 msgid "Clicking an article opens reader view directly"
 msgstr "點選文章直接開啟閱讀模式"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:476
-msgid ""
-"Skip the preview pane and jump straight into reader view when you click an "
-"article card"
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:467
+msgid "Skip the preview pane and jump straight into reader view when you click an article card"
 msgstr "點選文章卡片時略過預覽窗格，直接進入閱讀模式"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:484
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:475
 msgid "Show quick-open buttons on hover"
 msgstr "滑鼠停留時顯示快速開啟按鈕"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:485
-msgid ""
-"Show reader view / preview buttons over an article card's image when you "
-"hover it"
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:476
+msgid "Show reader view / preview buttons over an article card's image when you hover it"
 msgstr "滑鼠停留在文章卡片的圖片上時，顯示閱讀模式／預覽按鈕"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:502
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:493
 msgid "Market Cards"
 msgstr "市場卡片"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:503
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:494
 msgid "Choose whether the Business category shows live market index cards"
 msgstr "選擇「商業」分類是否顯示即時市場指數卡片"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:506
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:497
 msgid "Show market cards"
 msgstr "顯示市場卡片"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:507
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:498
 msgid "Turn off to hide the live market index cards from the Business category"
 msgstr "關閉後將在「商業」分類中隱藏即時市場指數卡片"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:521
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:512
 msgid "Show market status pill"
 msgstr "顯示市場狀態標籤"
 
-#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:522
-msgid ""
-"Show an \"Open\" pill next to the Business sidebar count while the market is "
-"open"
+#: src/ui/dialogs/app/prefs/personalizationPrefsPage.vala:513
+msgid "Show an \"Open\" pill next to the Business sidebar count while the market is open"
 msgstr "市場開盤期間，在側邊欄「商業」計數旁顯示「開盤」標籤"
 
 #. TRANSLATORS: %s is the detected country, e.g. "Automatic (Germany)"
@@ -3068,12 +3109,8 @@ msgid "Keep running in the background"
 msgstr "在背景繼續執行"
 
 #: src/ui/dialogs/app/prefs/prefsRows.vala:99
-msgid ""
-"Closing the window leaves Paperboy checking for news, with an icon in the "
-"system tray where available. To quit, use the tray icon or the main menu."
-msgstr ""
-"關閉視窗後，Paperboy 會繼續檢查新聞，並在系統匣可用時顯示圖示。若要結束，請使"
-"用系統匣圖示或主選單。"
+msgid "Closing the window leaves Paperboy checking for news, with an icon in the system tray where available. To quit, use the tray icon or the main menu."
+msgstr "關閉視窗後，Paperboy 會繼續檢查新聞，並在系統匣可用時顯示圖示。若要結束，請使用系統匣圖示或主選單。"
 
 #: src/ui/dialogs/app/prefs/prefsRows.vala:107
 msgid "Check for news and podcast episodes"
@@ -3217,12 +3254,8 @@ msgstr "「%s」將被移除。"
 #. TRANSLATORS: %1$s is a magazine source's name, %2$d how many magazines were added from it
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:377
 #, c-format
-msgid ""
-"\"%1$s\" and the %2$d magazine added from it will be removed, including its "
-"downloaded file."
-msgid_plural ""
-"\"%1$s\" and the %2$d magazines added from it will be removed, including "
-"their downloaded files."
+msgid "\"%1$s\" and the %2$d magazine added from it will be removed, including its downloaded file."
+msgid_plural "\"%1$s\" and the %2$d magazines added from it will be removed, including their downloaded files."
 msgstr[0] "「%1$s」以及從中新增的 %2$d 本雜誌將被移除，包括已下載的檔案。"
 
 #: src/ui/dialogs/app/prefs/sourcesPrefsPage.vala:381
@@ -3254,9 +3287,7 @@ msgid "Sports Score Cards"
 msgstr "體育比分卡片"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:37
-msgid ""
-"Choose which leagues show score cards in the Sports category, and the order "
-"their sections appear in"
+msgid "Choose which leagues show score cards in the Sports category, and the order their sections appear in"
 msgstr "選擇哪些聯賽在「體育」分類中顯示比分卡片，以及各區段的顯示順序"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:40
@@ -3296,9 +3327,7 @@ msgid "Show live indicator"
 msgstr "顯示直播指示"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:64
-msgid ""
-"Show a \"Live\" pill next to the Sports sidebar count while a game is in "
-"progress"
+msgid "Show a \"Live\" pill next to the Sports sidebar count while a game is in progress"
 msgstr "比賽進行期間，在側邊欄「體育」計數旁顯示「直播」標籤"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:108
@@ -3372,11 +3401,8 @@ msgid_plural "%d of %d leagues on"
 msgstr[0] "已開啟 %d／%d 個聯賽"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:189
-msgid ""
-"Drag a league by its handle to set where its section appears in the Sports "
-"category. Only leagues that are on are listed."
-msgstr ""
-"拖曳聯賽的把手，即可設定其區段在「體育」分類中的位置。只會列出已開啟的聯賽。"
+msgid "Drag a league by its handle to set where its section appears in the Sports category. Only leagues that are on are listed."
+msgstr "拖曳聯賽的把手，即可設定其區段在「體育」分類中的位置。只會列出已開啟的聯賽。"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:261
 msgid "No leagues are on"
@@ -3387,12 +3413,8 @@ msgid "Turn some on in Leagues"
 msgstr "請在「聯賽」中開啟一些"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:286
-msgid ""
-"Pick a league, then choose teams to follow - each followed team gets its own "
-"score-card row in \"My Teams\""
-msgstr ""
-"選擇一個聯賽，然後選擇要追蹤的球隊 - 每支追蹤的球隊都會在「我的球隊」中擁有自"
-"己的比分卡片列"
+msgid "Pick a league, then choose teams to follow - each followed team gets its own score-card row in \"My Teams\""
+msgstr "選擇一個聯賽，然後選擇要追蹤的球隊 - 每支追蹤的球隊都會在「我的球隊」中擁有自己的比分卡片列"
 
 #: src/ui/dialogs/app/prefs/sportsPrefsGroup.vala:318
 msgid "Loading teams…"
@@ -3831,11 +3853,11 @@ msgstr "%-m月%-d日 %A"
 msgid "%a %-m/%-d"
 msgstr "%-m/%-d（%a）"
 
-#: src/managers/content/articleManager.vala:186
+#: src/managers/content/articleManager.vala:238
 msgid "You're offline. Enable internet connection to view articles"
 msgstr "你目前離線。請連上網路以查看文章"
 
-#: src/managers/ui/layoutManager.vala:548
+#: src/managers/ui/layoutManager.vala:559
 msgid "More Stories"
 msgstr "更多報導"
 
@@ -3856,12 +3878,12 @@ msgstr "Paperboy：載入十大新聞時發生錯誤"
 msgid "Couldn't reach that page"
 msgstr "無法連上該頁面"
 
-#: src/ui/controllers/fetchNewsController.vala:294
+#: src/ui/controllers/fetchNewsController.vala:344
 msgid "No network connection detected. Check your connection and try again."
 msgstr "未偵測到網絡連線。請檢查連線，然後重試。"
 
-#: src/ui/controllers/fetchNewsController.vala:311
-#: src/ui/controllers/fetchNewsController.vala:675
+#: src/ui/controllers/fetchNewsController.vala:361
+#: src/ui/controllers/fetchNewsController.vala:725
 msgid "Offline - showing cached articles"
 msgstr "離線 - 顯示快取的文章"
 
@@ -3917,48 +3939,48 @@ msgid "RSS feeds: %d updated"
 msgid_plural "RSS feeds: %d updated"
 msgstr[0] "RSS 訂閱源：已更新 %d 個"
 
-#: src/managers/content/sourceManager.vala:408
+#: src/managers/content/sourceManager.vala:404
 #, c-format
 msgid "Enabled %s"
 msgstr "已啟用 %s"
 
-#: src/managers/content/sourceManager.vala:422
+#: src/managers/content/sourceManager.vala:418
 msgid "Couldn't find this article's source"
 msgstr "找不到這篇文章的來源"
 
-#: src/managers/content/sourceManager.vala:552
+#: src/managers/content/sourceManager.vala:548
 #, c-format
 msgid "Following %s"
 msgstr "已追蹤 %s"
 
-#: src/managers/content/sourceManager.vala:557
-#: src/managers/content/sourceManager.vala:693
+#: src/managers/content/sourceManager.vala:553
+#: src/managers/content/sourceManager.vala:689
 msgid "Source already followed"
 msgstr "已追蹤此來源"
 
-#: src/managers/content/sourceManager.vala:585
+#: src/managers/content/sourceManager.vala:581
 msgid "Failed to discover RSS feed"
 msgstr "無法探索 RSS 訂閱源"
 
-#: src/managers/content/sourceManager.vala:593
+#: src/managers/content/sourceManager.vala:589
 msgid "Generating feed for this source..."
 msgstr "正在為此來源產生訂閱源..."
 
-#: src/managers/content/sourceManager.vala:606
+#: src/managers/content/sourceManager.vala:602
 msgid "Generated feed has no articles"
 msgstr "產生的訂閱源沒有文章"
 
-#: src/managers/content/sourceManager.vala:688
+#: src/managers/content/sourceManager.vala:684
 #, c-format
 msgid "Following %s (%d article)"
 msgid_plural "Following %s (%d articles)"
 msgstr[0] "已追蹤 %s（%d 篇文章）"
 
-#: src/managers/content/sourceManager.vala:700
+#: src/managers/content/sourceManager.vala:696
 msgid "No RSS feeds found"
 msgstr "找不到 RSS 訂閱源"
 
-#: src/managers/content/sourceManager.vala:709
+#: src/managers/content/sourceManager.vala:705
 msgid "Error discovering RSS feed"
 msgstr "探索 RSS 訂閱源時發生錯誤"
 
@@ -4083,6 +4105,68 @@ msgid "%s (%d article)"
 msgid_plural "%s (%d articles)"
 msgstr[0] "%s（%d 篇文章）"
 
+#: src/utils/text/podcastCategoryUtils.vala:32
+msgid "Arts"
+msgstr "藝術"
+
+#: src/utils/text/podcastCategoryUtils.vala:34
+msgid "Comedy"
+msgstr "喜劇"
+
+#: src/utils/text/podcastCategoryUtils.vala:35
+msgid "Education"
+msgstr "教育"
+
+#: src/utils/text/podcastCategoryUtils.vala:36
+msgid "Fiction"
+msgstr "虛構"
+
+#: src/utils/text/podcastCategoryUtils.vala:38
+msgid "Health & Fitness"
+msgstr "健康與健身"
+
+#: src/utils/text/podcastCategoryUtils.vala:39
+msgid "Kids & Family"
+msgstr "兒童與家庭"
+
+#. Tabletop/Role-Playing.
+#: src/utils/text/podcastCategoryUtils.vala:40
+#: src/utils/text/podcastCategoryUtils.vala:54
+#: src/utils/text/podcastCategoryUtils.vala:95
+msgid "Leisure"
+msgstr "休閒"
+
+#: src/utils/text/podcastCategoryUtils.vala:41
+msgid "Music"
+msgstr "音樂"
+
+#: src/utils/text/podcastCategoryUtils.vala:43
+msgid "Government"
+msgstr "政府"
+
+#: src/utils/text/podcastCategoryUtils.vala:44
+msgid "Religion & Spirituality"
+msgstr "宗教與靈性"
+
+#: src/utils/text/podcastCategoryUtils.vala:46
+#: src/utils/text/podcastCategoryUtils.vala:97
+msgid "Society & Culture"
+msgstr "社會與文化"
+
+#: src/utils/text/podcastCategoryUtils.vala:49
+msgid "True Crime"
+msgstr "真實犯罪"
+
+#: src/utils/text/podcastCategoryUtils.vala:50
+#: src/utils/text/podcastCategoryUtils.vala:98
+msgid "TV & Film"
+msgstr "電視與電影"
+
+#: src/utils/text/podcastCategoryUtils.vala:112
+#, c-format
+msgid "%lldh"
+msgstr "%lld 小時"
+
 #: data/io.github.thecalamityjoe87.Paperboy.desktop.in:2
 msgid "Paperboy"
 msgstr "Paperboy"
@@ -4099,3 +4183,22 @@ msgstr "在同一個地方閱讀你信任的來源的新聞"
 #: data/io.github.thecalamityjoe87.Paperboy.desktop.in:10
 msgid "news;rss;reader;feed;aggregator;"
 msgstr "新聞;news;rss;閱讀器;訂閱源;報紙;聚合器;"
+
+#~ msgid "Toggle Sidebar"
+#~ msgstr "切換側邊欄"
+
+#~ msgid "Reader view"
+#~ msgstr "閱讀模式"
+
+#~ msgid ""
+#~ "Couldn't extract a reader view for this article.\n"
+#~ "Turn off reader view above to read it on the live webpage instead."
+#~ msgstr ""
+#~ "無法為這篇文章擷取閱讀模式。\n"
+#~ "請關閉上方的閱讀模式，改在原始網頁上閱讀。"
+
+#~ msgid "Open articles in reader view"
+#~ msgstr "以閱讀模式開啟文章"
+
+#~ msgid "Show an extracted, distraction-free view of the article text instead of the full webpage by default. You can still switch views per article."
+#~ msgstr "預設顯示擷取後無干擾的文章文字，而非完整網頁。你仍可針對每篇文章切換檢視。"

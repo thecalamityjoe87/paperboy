@@ -192,7 +192,8 @@ namespace Paperboy {
             if (updated != null) source_updated(updated);
         }
 
-        public bool add_source(string name, string url, string? icon_filename = null) {
+        // `fetch_logo` is false when the caller looks up a better logo itself.
+        public bool add_source(string name, string url, string? icon_filename = null, bool fetch_logo = true) {
             if (db == null) {
                 GLib.warning("Database not initialized");
                 return false;
@@ -245,6 +246,7 @@ namespace Paperboy {
             if (added != null) {
                 source_added(added); 
             }
+            if (!fetch_logo) return true;
 
             // Best-effort: write per-source metadata so user-provided display
             // names appear in `source_info/*.json`. We attempt to derive a host

@@ -26,6 +26,8 @@ using Xml;
 public delegate void RssFeedAddCallback(bool success, string feed_name);
 
  public class SourceManager : GLib.Object {
+    private const int SITE_NAME_TIMEOUT_SECONDS = 15;
+
 
     // Source name for Local News articles when no city is set. It's a
     // tracking key (ArticleStateStore, feedback, follows), so it stays in
@@ -183,64 +185,37 @@ public delegate void RssFeedAddCallback(bool success, string feed_name);
 
 
     // Fetches the feed to discover its real title and a favicon before adding it.
-    public void add_rss_feed_with_discovery(string feed_url, string? user_provided_name, owned RssFeedAddCallback callback) {
+    // A feed's own address is often on another host (e.g. FeedBurner), which has no logo to
+    // find, so the site's is used: `site_url` if known, or else the one the feed gives.
+    public void add_rss_feed_with_discovery(string feed_url, string? user_provided_name, owned RssFeedAddCallback callback,
+                                            string? site_url = null, string? site_logo_url = null) {
         new Thread<void*>("rss-add-with-discovery", () => {
             string final_name = user_provided_name != null && user_provided_name.length > 0 ? user_provided_name : "";
-            string? logo_url = null;
+            string? logo_url = site_logo_url;
             string? host = null;
 
             try {
-                host = UrlUtils.extract_host_from_url(feed_url);
-
-                if (final_name.length == 0) {
-                    try {
-                        var msg = new Soup.Message("GET", feed_url);
-                        msg.get_request_headers().append("User-Agent", Paperboy.HttpClientUtils.USER_AGENT_DEFAULT);
-
-                        GLib.Bytes? response = window.session.send_and_read(msg, null);
-                        var status = msg.get_status();
-
-                        if (status == Soup.Status.OK && response != null) {
-                            string body = (string) response.get_data();
-
-                            final_name = extract_feed_title_from_xml(body);
-
-                            if (final_name.length == 0 && host != null) {
-                                final_name = host.replace("www.", "");
-                            }
-                        }
-                    } catch (GLib.Error e) {
-                        GLib.warning("Failed to fetch RSS feed for title extraction: %s", e.message);
-                    }
+                string? site = site_url;
+                string? body = null;
+                if (final_name.length == 0 || site == null) {
+                    var response = Paperboy.HttpClientUtils.get_default().fetch_sync(feed_url, null);
+                    if (response.is_success() && response.body != null) body = response.get_body_string();
                 }
+                if (site == null && body != null) site = RssValidatorUtils.extract_site_url(body);
+                if (site == null) site = feed_url;
+                host = UrlUtils.extract_host_from_url(site);
+                if (final_name.length == 0 && body != null) final_name = find_feed_name(body, site);
+                bool has_name = final_name.length > 0;
+                if (!has_name) final_name = host.length > 0 ? host : feed_url;
 
-                if (final_name.length == 0 && host != null) {
-                    final_name = host.replace("www.", "");
-                } else if (final_name.length == 0) {
-                    final_name = feed_url;
-                }
-
-                string? existing_display_name = null;
-                bool force_update_meta = false;
                 if (host != null) {
+                    string? existing_display_name = null;
                     string? existing_logo_url = null;
                     string? existing_filename = null;
-                    SourceMetadata.get_source_info_by_url(feed_url, out existing_display_name, out existing_logo_url, out existing_filename);
+                    SourceMetadata.get_source_info_by_url(site, out existing_display_name, out existing_logo_url, out existing_filename);
+                    if (!has_name && existing_display_name != null && existing_display_name.length > 0) final_name = existing_display_name;
 
-                    // Prefer the newly discovered title over an existing domain-like name
-                    // (e.g. "example.com") when the discovered one looks more human.
-                    if (existing_display_name != null && existing_display_name.length > 0 && final_name != null && final_name.length > 0) {
-                        bool existing_is_domain = existing_display_name.index_of(".") >= 0 && existing_display_name.index_of(" ") < 0;
-                        string final_name_lower = final_name.down();
-                        bool new_is_more_human = (final_name.index_of(" ") >= 0) || (final_name_lower != null && final_name != final_name_lower);
-                        if (existing_is_domain && new_is_more_human) {
-                            force_update_meta = true;
-                        } else {
-                            final_name = existing_display_name;
-                        }
-                    }
-
-                    if (existing_logo_url != null && existing_logo_url.length > 0) {
+                    if (logo_url == null && existing_logo_url != null && existing_logo_url.length > 0) {
                         logo_url = existing_logo_url;
                     }
                 }
@@ -248,16 +223,11 @@ public delegate void RssFeedAddCallback(bool success, string feed_name);
                 if (logo_url == null && host != null) {
                     try {
                         string api_url = "https://paperboybackend.onrender.com/logos?domain=" + host;
-                        var msg = new Soup.Message("GET", api_url);
-                        msg.get_request_headers().append("User-Agent", Paperboy.HttpClientUtils.USER_AGENT_DEFAULT);
-                        
-                        GLib.Bytes? response = window.session.send_and_read(msg, null);
-                        var status = msg.get_status();
-                        
-                        if (status == Soup.Status.OK && response != null) {
-                            string body = (string) response.get_data();
+                        var response = Paperboy.HttpClientUtils.get_default().fetch_sync(api_url, null);
+                        if (response.is_success() && response.body != null) {
+                            string logo_info = response.get_body_string();
                             var parser = new Json.Parser();
-                            parser.load_from_data(body, -1);
+                            parser.load_from_data(logo_info, -1);
                             var root = parser.get_root();
                             
                             if (root != null && root.get_node_type() == Json.NodeType.OBJECT) {
@@ -276,11 +246,16 @@ public delegate void RssFeedAddCallback(bool success, string feed_name);
                     logo_url = SourceMetadata.google_favicon_url(host);
                 }
 
+                if (user_provided_name == null || user_provided_name.length == 0) {
+                    final_name = FeedDiscoveryService.unused_name(final_name, host.length > 0 ? host : feed_url);
+                }
+
                 var store = Paperboy.RssSourceStore.get_instance();
-                bool success = store.add_source(final_name, feed_url, null);
+                bool success = store.add_source(final_name, feed_url, null, logo_url == null);
 
                 if (success && logo_url != null && host != null) {
-                    SourceMetadata.update_index_and_fetch(host, final_name, logo_url, "https://" + host, window.session, feed_url);
+                    SourceMetadata.update_index_and_fetch(host, final_name, logo_url, "https://" + host, null, feed_url,
+                        SourceMetadata.google_favicon_url(host));
                 }
 
                 GLib.Idle.add(() => {
@@ -303,6 +278,27 @@ public delegate void RssFeedAddCallback(bool success, string feed_name);
 
             return null;
         });
+    }
+
+    // The feed's title, with the site's name if it only says "News". Empty if it has none.
+    // Not for the main thread, which has to be free to look up the site.
+    private string find_feed_name(string body, string site) {
+        string title = extract_feed_title_from_xml(body);
+        if (title.length == 0) return title;
+        string host = UrlUtils.extract_host_from_url(site);
+        string about = body.split("<item", 2)[0].split("<entry", 2)[0];
+        bool needs_name;
+        string name = FeedTitles.readable(title, host, about, null, out needs_name);
+        if (!needs_name) return name;
+
+        var found = new AsyncQueue<string>();
+        GLib.Idle.add(() => {
+            FeedTitles.find_site_name(site, (site_name) => found.push(site_name ?? ""));
+            return false;
+        });
+        string? site_name = found.timeout_pop(SITE_NAME_TIMEOUT_SECONDS * TimeSpan.SECOND);
+        if (site_name == null || site_name.length == 0) return name;
+        return FeedTitles.readable(title, host, about, site_name, out needs_name);
     }
 
     // Recursively search an Xml.Node subtree for the first <title> element

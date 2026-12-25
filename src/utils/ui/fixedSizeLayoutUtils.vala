@@ -39,6 +39,30 @@ namespace Paperboy {
             container.set_layout_manager(new Gtk.CustomLayout(null, measure_func, allocate_func));
         }
 
+        // Lets `container` get narrower than `width`, cutting off its child instead of squeezing it.
+        public static void clip_to_width(Gtk.Widget container, int width) {
+            container.set_data<int>("clip-width", width);
+            container.set_overflow(Gtk.Overflow.HIDDEN);
+            container.set_layout_manager(new Gtk.CustomLayout(null, measure_clipped, allocate_clipped));
+        }
+
+        private static void measure_clipped(Gtk.Widget widget, Gtk.Orientation orientation, int for_size,
+                                            out int minimum, out int natural,
+                                            out int minimum_baseline, out int natural_baseline) {
+            minimum = 0;
+            natural = widget.get_data<int>("clip-width");
+            minimum_baseline = -1;
+            natural_baseline = -1;
+            if (orientation == Gtk.Orientation.HORIZONTAL) return;
+            var child = widget.get_first_child();
+            if (child != null) child.measure(orientation, int.max(for_size, natural), out minimum, out natural, null, null);
+        }
+
+        private static void allocate_clipped(Gtk.Widget widget, int width, int height, int baseline) {
+            var child = widget.get_first_child();
+            if (child != null) child.allocate(int.max(width, widget.get_data<int>("clip-width")), height, baseline, null);
+        }
+
         private static void measure_func(Gtk.Widget widget, Gtk.Orientation orientation, int for_size,
                                           out int minimum, out int natural,
                                           out int minimum_baseline, out int natural_baseline) {

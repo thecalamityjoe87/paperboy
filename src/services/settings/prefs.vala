@@ -153,6 +153,12 @@ public class NewsPreferences : GLib.Object {
         set { settings.set_boolean("sidebar-popular-categories-expanded", value); }
     }
 
+    // The sidebar as a strip of icons.
+    public bool sidebar_compact {
+        get { return settings.get_boolean("sidebar-compact"); }
+        set { settings.set_boolean("sidebar-compact", value); }
+    }
+
     public bool sidebar_podcasts_expanded {
         get { return settings.get_boolean("sidebar-podcasts-expanded"); }
         set { settings.set_boolean("sidebar-podcasts-expanded", value); }

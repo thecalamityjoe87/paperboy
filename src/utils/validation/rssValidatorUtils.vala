@@ -262,6 +262,29 @@ public class RssValidatorUtils : GLib.Object {
         return null;
     }
 
+    // Address of the website a feed belongs to, or null if it doesn't give one.
+    public static string? extract_site_url(string xml_content) {
+        Xml.Doc* doc = parse_feed_xml(xml_content);
+        if (doc == null) return null;
+        string? url = null;
+        Xml.Node* root = doc->get_root_element();
+        if (root != null) {
+            Xml.Node* feed = root;
+            for (Xml.Node* n = root->children; n != null; n = n->next) {
+                if (n->type == Xml.ElementType.ELEMENT_NODE && n->name == "channel") feed = n;
+            }
+            for (Xml.Node* n = feed->children; n != null && url == null; n = n->next) {
+                if (n->type != Xml.ElementType.ELEMENT_NODE || n->name != "link") continue;
+                // Atom has it in an attribute, next to links to the feed itself.
+                string rel = n->get_prop("rel") ?? "alternate";
+                string link = (n->get_prop("href") ?? n->get_content()).strip();
+                if (rel == "alternate" && UrlUtils.is_http_url(link)) url = link;
+            }
+        }
+        delete doc;
+        return url;
+    }
+
     /**
      * Clean RSS content by removing trailing garbage (e.g. HTML appended by generators)
      * 
