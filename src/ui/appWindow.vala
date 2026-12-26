@@ -77,6 +77,8 @@ public class NewsWindow : Adw.ApplicationWindow {
     public Gtk.Box article_preview_content;
     public ArticlePane article_pane;
     public ArticleSheet article_sheet;
+    // A video's page opened over the reader, while it's open.
+    public ArticleSheet? standalone_sheet = null;
     public Gtk.Overlay root_overlay;
     public ToastManager? toast_manager;
     public Managers.NotificationManager? notification_manager;
@@ -322,7 +324,10 @@ public class NewsWindow : Adw.ApplicationWindow {
     refresh_btn.set_child(refresh_stack);
     refresh_btn.set_tooltip_text(_("Refresh news"));
     refresh_btn.clicked.connect (() => {
-        fetch_news();
+        // Reloads what's in front: an open article, else the page.
+        if (standalone_sheet != null && standalone_sheet.is_open()) standalone_sheet.reload();
+        else if (article_sheet != null && article_sheet.is_open()) article_sheet.reload();
+        else fetch_news();
     });
     sidebar_header.pack_start(refresh_btn);
 
@@ -859,6 +864,9 @@ public class NewsWindow : Adw.ApplicationWindow {
     this.article_sheet = new ArticleSheet(this);
     root_overlay.add_overlay(this.article_sheet.get_widget());
     this.article_sheet.enable_article_navigation();
+    this.article_sheet.open_changed.connect(() => {
+        refresh_btn.set_tooltip_text(article_sheet.is_open() ? _("Reload article") : _("Refresh news"));
+    });
 
     // Podcast detail pane: slides up from the bottom edge of the content
     // view specifically (full width of this column, not the whole window

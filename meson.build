@@ -54,6 +54,7 @@ paperboy_core = static_library('paperboy-core', [
 
     # UI components
     'src/ui/components/articles/articleCard.vala',
+    'src/ui/components/articles/articlePagerButton.vala',
     'src/ui/components/articles/articlePane.vala',
     'src/ui/components/articles/articleSheet.vala',
     'src/ui/components/articles/categorySection.vala',

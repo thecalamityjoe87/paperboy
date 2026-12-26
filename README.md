@@ -14,6 +14,10 @@
 
 <table align="center">
   <tr>
+    <td><img src="images/screenshot23.png" width="380" alt="Discover Feeds with floating topic cards"/></td>
+    <td><img src="images/screenshot24.png" width="380" alt="Reader view with a preview of the next article"/></td>
+  </tr>
+  <tr>
     <td><img src="images/screenshot21.png" width="380" alt="Daily Brief top stories"/></td>
     <td><img src="images/screenshot22.png" width="380" alt="Daily Brief markets, sports and new episodes"/></td>
   </tr>

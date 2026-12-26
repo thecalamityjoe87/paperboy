@@ -6,6 +6,8 @@ paperboy (0.17.0b-1) unstable; urgency=low
   * Feeds: fixed the second of two feeds from the same site missing its logo when added close together
   * Sidebar: add a compact mode that shows it as a strip of icons, switched with the header button, F9 or Preferences > App; Shift+F9 hides the sidebar
   * Reader: find the text of more articles, using public domain site rules from FiveFilters as a fallback, and join articles split over several pages
+  * Reader: replace the Previous Article and Next Article header buttons with round arrows at the left and right edges, shown when the pointer is near and expanding on hover to preview the article's picture, headline, source and age
+  * Reader: remove its own reload button; the window's reload button now reloads the open article, or refreshes the news when none is open
   * Add the sidebar-compact settings key
   * Translate the new strings into all 20 languages, along with the podcast library and podcast categories, which were missing from POTFILES.in
   * Add tests for feed discovery, feed names and article extraction, and a tool to update the site rules

@@ -28,10 +28,8 @@ public class ArticleSheet : GLib.Object {
     private Gtk.Box content_box;
     private Gtk.Button? close_btn;
     private Gtk.Button? options_btn;
-    private Gtk.Button? previous_btn;
-    private Gtk.Button? next_btn;
-    private Gtk.Box? article_pager;
-    private Gtk.Button? refresh_btn;
+    private ArticlePagerButton? previous_btn;
+    private ArticlePagerButton? next_btn;
     // Popups and videos: one web page, no articles to step through.
     private bool standalone = false;
     // True while the live page is showing because reader view couldn't read the article.
@@ -41,6 +39,8 @@ public class ArticleSheet : GLib.Object {
     private Gtk.Stack? view_stack;
     private ReaderView? reader_view;
     private string? reader_loaded_url = null;
+    // The URL reader view is fetching now, if any.
+    private string? reader_loading_url = null;
     private string? reader_title = null;
     // The URL the web view last loaded; it stays unloaded while reader view is shown.
     private string? web_loaded_url = null;
@@ -73,6 +73,8 @@ public class ArticleSheet : GLib.Object {
     private WebKit.UserStyleSheet? adblock_sheet;
 
     public signal void closed();
+    // is_open() changed; unlike closed, this comes as the sheet starts to slide away.
+    public signal void open_changed();
     private bool is_destroyed = false;
 
     public ArticleSheet(NewsWindow parent) {
@@ -93,6 +95,7 @@ public class ArticleSheet : GLib.Object {
         nav_view.add_css_class("article-sheet");
         var root_page = new Adw.NavigationPage(new Gtk.Box(Gtk.Orientation.VERTICAL, 0), "Root");
         nav_view.push(root_page);
+        nav_view.notify["visible-page"].connect(() => { if (!is_destroyed) open_changed(); });
 
         // Content box
         content_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
@@ -108,36 +111,6 @@ public class ArticleSheet : GLib.Object {
         header.set_margin_end(8);
         header.set_hexpand(true);
         header.add_css_class("sheet-header");
-
-        // Labeled, not arrows, so they read as moving between articles and
-        // never as the window's own Back and Forward.
-        previous_btn = new Gtk.Button.with_label(_("Previous Article"));
-        previous_btn.set_can_focus(false);
-        previous_btn.set_sensitive(false);
-        previous_btn.clicked.connect(() => { step_article(-1); });
-
-        next_btn = new Gtk.Button.with_label(_("Next Article"));
-        next_btn.set_can_focus(false);
-        next_btn.set_sensitive(false);
-        next_btn.clicked.connect(() => { step_article(1); });
-
-        article_pager = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
-        article_pager.add_css_class("linked");
-        article_pager.append(previous_btn);
-        article_pager.append(next_btn);
-
-        refresh_btn = new Gtk.Button.from_icon_name("view-refresh-symbolic");
-        refresh_btn.add_css_class("flat");
-        refresh_btn.set_tooltip_text(_("Reload article"));
-        refresh_btn.clicked.connect(() => {
-            if (is_destroyed) return;
-            if (showing_web) {
-                if (webview != null) webview.reload();
-            } else {
-                reader_loaded_url = null;
-                show_reader_view();
-            }
-        });
 
         reader_view = new ReaderView(parent_window);
 
@@ -169,8 +142,6 @@ public class ArticleSheet : GLib.Object {
             if (notes_toggle_btn.get_active()) load_notes();
         });
 
-        header.append(article_pager);
-        header.append(refresh_btn);
         header.append(spacer);
         header.append(reader_view.get_settings_button());
         header.append(notes_toggle_btn);
@@ -208,6 +179,7 @@ public class ArticleSheet : GLib.Object {
             bool open = comments_split.get_show_sidebar();
             if (comments_toggle_btn != null && !open) comments_toggle_btn.set_active(false);
             update_comments_fab_visibility();
+            update_nav_buttons();
         });
 
         // Notes gets its own OverlaySplitView, nested outside comments_split,
@@ -230,6 +202,7 @@ public class ArticleSheet : GLib.Object {
             bool open = notes_split.get_show_sidebar();
             if (notes_toggle_btn != null && !open) notes_toggle_btn.set_active(false);
             update_comments_fab_visibility();
+            update_nav_buttons();
         });
 
         var view_overlay = new Gtk.Overlay();
@@ -237,6 +210,14 @@ public class ArticleSheet : GLib.Object {
         view_overlay.set_vexpand(true);
         view_overlay.set_child(notes_split);
         content_box.append(view_overlay);
+
+        previous_btn = new ArticlePagerButton(_("Previous Article"), false);
+        previous_btn.clicked.connect(() => { step_article(-1); });
+        view_overlay.add_overlay(previous_btn);
+        next_btn = new ArticlePagerButton(_("Next Article"), true);
+        next_btn.clicked.connect(() => { step_article(1); });
+        view_overlay.add_overlay(next_btn);
+        ArticlePagerButton.watch_edges(view_overlay, previous_btn, next_btn);
 
         comments_toggle_btn = new Gtk.ToggleButton();
         var comments_toggle_icon = new Gtk.Image.from_icon_name(bundled_comments_icon_name());
@@ -485,11 +466,12 @@ public class ArticleSheet : GLib.Object {
     public static ArticleSheet show_standalone(NewsWindow parent_window) {
         var sheet = new ArticleSheet(parent_window);
         sheet.standalone = true;
-        sheet.article_pager.set_visible(false);
         parent_window.root_overlay.add_overlay(sheet.get_widget());
+        parent_window.standalone_sheet = sheet;
         ulong closed_handler = 0;
         closed_handler = sheet.closed.connect(() => {
             parent_window.root_overlay.remove_overlay(sheet.get_widget());
+            if (parent_window.standalone_sheet == sheet) parent_window.standalone_sheet = null;
             sheet.destroy();
             sheet.disconnect(closed_handler);
         });
@@ -497,13 +479,17 @@ public class ArticleSheet : GLib.Object {
     }
 
     // Previous and Next go through the cards on the page the article was opened
-    // from; both are off when it came from elsewhere (a notification, a note).
+    // from; they're hidden when it came from elsewhere (a notification, a note),
+    // and while a pane is open, since they'd float over it.
     private void update_nav_buttons() {
         if (previous_btn == null || next_btn == null) return;
         var manager = parent_window != null ? parent_window.article_manager : null;
-        bool can_step = !standalone && current_url != null && manager != null;
-        previous_btn.set_sensitive(can_step && manager.has_adjacent_article(current_url, -1));
-        next_btn.set_sensitive(can_step && manager.has_adjacent_article(current_url, 1));
+        bool can_step = !standalone && current_url != null && manager != null && !is_pane_open();
+        var previous = can_step ? manager.get_adjacent_article(current_url, -1) : null;
+        var next = can_step ? manager.get_adjacent_article(current_url, 1) : null;
+        var images = parent_window != null ? parent_window.image_manager : null;
+        previous_btn.show_article(previous, images);
+        next_btn.show_article(next, images);
     }
 
     public void step_article(int direction) {
@@ -552,9 +538,12 @@ public class ArticleSheet : GLib.Object {
     // it whenever either pane is open so it doesn't float over the pane.
     private void update_comments_fab_visibility() {
         if (comments_fab_overlay == null) return;
-        bool comments_open = comments_split != null && comments_split.get_show_sidebar();
-        bool notes_open = notes_split != null && notes_split.get_show_sidebar();
-        comments_fab_overlay.set_visible(!comments_open && !notes_open);
+        comments_fab_overlay.set_visible(!is_pane_open());
+    }
+
+    private bool is_pane_open() {
+        return (comments_split != null && comments_split.get_show_sidebar())
+            || (notes_split != null && notes_split.get_show_sidebar());
     }
 
     // Same options as an article card's context menu (open in browser,
@@ -644,11 +633,6 @@ public class ArticleSheet : GLib.Object {
             return null;
         });
 
-        webview.load_changed.connect((_) => {
-            if (is_destroyed) return;
-            if (refresh_btn != null && webview != null && showing_web) refresh_btn.set_sensitive(!webview.is_loading);
-        });
-
         webview.decide_policy.connect((decision, decision_type) => {
             if (is_destroyed) return false;
             if (decision_type != WebKit.PolicyDecisionType.NAVIGATION_ACTION && decision_type != WebKit.PolicyDecisionType.NEW_WINDOW_ACTION) return false;
@@ -678,13 +662,14 @@ public class ArticleSheet : GLib.Object {
         showing_web = false;
         view_stack.set_visible_child_name("reader");
         reader_view.get_settings_button().set_visible(true);
-        if (refresh_btn != null) refresh_btn.set_sensitive(true);
 
         if (current_url != null && reader_loaded_url != current_url) {
             reader_view.show_loading();
             string url_snapshot = current_url;
+            reader_loading_url = url_snapshot;
             ArticleExtractorService.extract_async(url_snapshot, true, (extracted) => {
                 if (is_destroyed || current_url != url_snapshot) return;
+                reader_loading_url = null;
                 if (is_readable(extracted)) {
                     reader_loaded_url = url_snapshot;
                     reader_title = extracted.title;
@@ -695,6 +680,22 @@ public class ArticleSheet : GLib.Object {
                     show_web_view();
                 }
             });
+        }
+    }
+
+    // The window's reload button, while the sheet is open.
+    public void reload() {
+        if (is_destroyed || current_url == null) return;
+        // Would swap the article you're reading for an error page.
+        if (!GLib.NetworkMonitor.get_default().get_network_available()) {
+            parent_window.show_toast(_("You're offline. Enable internet connection to view articles"));
+            return;
+        }
+        if (showing_web) {
+            if (webview != null) webview.reload();
+        } else if (reader_loading_url != current_url) {
+            reader_loaded_url = null;
+            show_reader_view();
         }
     }
 
@@ -1025,6 +1026,7 @@ public class ArticleSheet : GLib.Object {
         if (!is_open()) stepped = false;
         current_url = url;
         reader_loaded_url = null;
+        reader_loading_url = null;
         reader_title = null;
         current_source_name_encoded = source_name_encoded;
         // Rebuilt so reader view never sits over the previous article's live page.
@@ -1090,8 +1092,6 @@ public class ArticleSheet : GLib.Object {
         options_btn = null;
         previous_btn = null;
         next_btn = null;
-        article_pager = null;
-        refresh_btn = null;
         view_stack = null;
         reader_view = null;
         current_url = null;

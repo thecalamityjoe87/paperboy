@@ -6,6 +6,8 @@
 - The sidebar can now shrink to a narrow strip of icons, leaving more room for your news. Use the sidebar button or F9 to switch, or choose Full or Compact under Sidebar in Preferences > App. Dots still show what's new, and each list has its own icon and name
 - You can still hide the sidebar completely: right-click the sidebar button, choose "Hide Sidebar" from the main menu, or press Shift+F9
 - Reader view now shows the full text of articles from more sites, and joins articles that are split over several pages
+- The reader's "Previous Article" and "Next Article" buttons are now round arrows at its left and right edges. They stay out of sight while you read and appear when you move the pointer near an edge. Point at one and it opens out to show the article it leads to, with its picture, headline, source, and how old it is
+- The reload button at the top of the window now reloads the article when you have one open in the reader, so the reader no longer has a reload button of its own
 - Feeds that only call themselves "News" or "Politics" are now added with the site's name, such as "HuffPost – Politics". Feeds you already follow keep their names, and a name you type yourself is never changed
 - Feeds you add by address or import from another app now get the site's own logo more often, instead of a generic icon
 - Fixed the second of two feeds from the same site sometimes missing its logo when you added them close together

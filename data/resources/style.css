@@ -1008,6 +1008,44 @@ button.pill {
     background-color: @view_bg_color;
 }
 
+/* The reader's Previous and Next (see ArticlePagerButton): the same circle as
+   .magazine-reader-nav, shown only near its edge. The radius is half the circle's
+   size, and stays that as it opens. */
+.article-pager-button {
+    background-color: alpha(black, 0.6);
+    color: white;
+    border-radius: 26px;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    opacity: 0;
+    transition: opacity 160ms ease, background-color 160ms ease;
+}
+
+.article-pager-button.active {
+    opacity: 1;
+}
+
+/* Less see-through once open, since it has text to read over the article's. */
+.article-pager-button.open {
+    background-color: alpha(black, 0.88);
+}
+
+/* .article-sheet:backdrop makes everything opaque, which would show it in an unfocused window. */
+.article-sheet:backdrop .article-pager-button:not(.active) {
+    opacity: 0;
+}
+
+/* As .scroll-nav-arrow-label in a .magazine-reader-nav. */
+.article-pager-arrow {
+    font-weight: 800;
+    font-size: 18.4px;
+}
+
+.article-pager-thumb {
+    border-radius: 6px;
+}
+
 /* Targets the WebView's own internal background node inside ArticleSheet.
    Several GTK top-level CSS nodes also carry a generic "background" class
    (popover.background, tooltip.background, ...) - since any such node
