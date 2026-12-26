@@ -10,6 +10,7 @@
 - Feeds you add by address or import from another app now get the site's own logo more often, instead of a generic icon
 - Fixed the second of two feeds from the same site sometimes missing its logo when you added them close together
 - Fixed articles showing without their pictures: those from The Guardian and Sports Illustrated, those about Google's Pixel phones, and any whose pictures were still loading when you reloaded the page, or left it and came back
+- Fixed the New York Times sometimes blocking Paperboy as a bot. Paperboy now only loads a New York Times article's page when you open it, so some of its cards may not show a reading time or picture
 - Fixed Discover Podcasts and your podcast library sometimes staying empty after the podcast server was too busy to answer
 - Podcast lists and episodes are now saved, so they still show when you're offline or the server is busy, and your library's saved episodes show right away
 - If podcasts can't load and nothing is saved yet, Paperboy now tells you why and gives you a "Try Again" button

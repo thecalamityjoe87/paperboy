@@ -875,6 +875,9 @@ public class ArticleSheet : GLib.Object {
                 }
                 try_coral();
             });
+        } else if (UrlUtils.blocks_background_fetches(url_snapshot)) {
+            // Every provider before Hacker News would request the article page again.
+            try_hn();
         } else {
             try_native_discovery();
         }

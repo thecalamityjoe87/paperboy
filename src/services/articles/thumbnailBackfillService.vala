@@ -192,7 +192,7 @@ public class ThumbnailBackfillService : GLib.Object {
             if (req.window.loading_state != null) req.window.loading_state.on_backfill_finished();
             if (req.batch != null) req.batch.finished();
             maybe_start_next();
-        });
+        }, true);
     }
 
     private static void apply_thumbnail(NewsWindow window, Gtk.Picture pic, string thumbnail_url, int fallback_w = 0, int fallback_h = 0) {

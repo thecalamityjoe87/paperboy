@@ -79,6 +79,7 @@ public class ArticleSnippetService : GLib.Object {
         new Thread<void*>("snippet-fetch", () => {
             string result = "";
             string published = "";
+            if (!UrlUtils.blocks_background_fetches(url)) {
                 var client = Paperboy.HttpClientUtils.get_default();
                 var options = new Paperboy.HttpClientUtils.RequestOptions().with_browser_headers();
                 var http_response = client.fetch_sync(url, options);
@@ -98,6 +99,7 @@ public class ArticleSnippetService : GLib.Object {
 
                     published = extract_published_from_html(html);
                 }
+            }
             string final = result;
 
             // The live fetch above can come back empty for reasons that have

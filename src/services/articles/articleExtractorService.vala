@@ -65,12 +65,21 @@ public class ArticleExtractorService : GLib.Object {
     // each hidden WebView it opens is expensive and uncapped, so background,
     // best-effort callers (e.g. thumbnail backfill) should pass false and
     // just accept whatever the plain fetch found.
-    public static void extract_async(string url, bool allow_rendered_fallback, owned ArticleExtractedCallback on_done) {
+    // background: the reader didn't ask for this article, so leave sites that object alone.
+    public static void extract_async(string url, bool allow_rendered_fallback, owned ArticleExtractedCallback on_done, bool background = false) {
         new Thread<void*>("article-extract", () => {
             // Google News links only redirect via JS, so decode them up front.
             string target_url = url;
             if (GoogleNewsUrlResolver.is_google_news_url(url)) {
                 target_url = GoogleNewsUrlResolver.resolve_sync(url) ?? url;
+            }
+
+            if (background && UrlUtils.blocks_background_fetches(target_url)) {
+                Idle.add(() => {
+                    on_done(new ExtractedArticle());
+                    return false;
+                });
+                return null;
             }
 
             string? html = fetch_html_sync(target_url);

@@ -193,6 +193,7 @@ namespace Paperboy {
                 if (resolved == null) return;
                 article.url = resolved;
             }
+            if (UrlUtils.blocks_background_fetches(article.url)) return;
             var options = new HttpClientUtils.RequestOptions().with_browser_headers();
             var response = HttpClientUtils.get_default().fetch_sync(article.url, options);
             if (response.is_success()) read_page(article, response.get_body_string() ?? "");
