@@ -141,12 +141,28 @@ else
   echo "Warning: data/resources/readability.js not found in source tree"
 fi
 
+# Per-site extraction rules for the reader view (see SiteRules)
+if [ -f "$ROOT_DIR/data/resources/site_rules.txt" ]; then
+  mkdir -p "$APPDIR/usr/share/paperboy/resources"
+  cp "$ROOT_DIR/data/resources/site_rules.txt" "$APPDIR/usr/share/paperboy/resources/site_rules.txt"
+else
+  echo "Warning: data/resources/site_rules.txt not found in source tree"
+fi
+
 # hls.js plays HLS video streams in the video dialog (see VideoPageServer)
 if [ -f "$ROOT_DIR/data/resources/hls.min.js" ]; then
   mkdir -p "$APPDIR/usr/share/paperboy/resources"
   cp "$ROOT_DIR/data/resources/hls.min.js" "$APPDIR/usr/share/paperboy/resources/hls.min.js"
 else
   echo "Warning: data/resources/hls.min.js not found in source tree"
+fi
+
+# Copy the feed list behind Discover Feeds
+if [ -f "$ROOT_DIR/data/feeds/catalog.json" ]; then
+  mkdir -p "$APPDIR/usr/share/paperboy/feeds"
+  cp "$ROOT_DIR/data/feeds/catalog.json" "$APPDIR/usr/share/paperboy/feeds/catalog.json"
+else
+  echo "Warning: data/feeds/catalog.json not found in source tree"
 fi
 
 # Copy release_notes.md into AppDir data dir so DataPaths finds it at runtime
@@ -283,10 +299,12 @@ else
   echo "Warning: icons not found in $ICON_SRC_DIR"
 fi
 
-# Copy banner image (fall back if not present)
+# Copy banner image and topic pictures (fall back if not present)
 IMAGE_SRC_DIR="$ROOT_DIR/data/images"
 if [ -d "$IMAGE_SRC_DIR" ]; then
   cp "$IMAGE_SRC_DIR/paperboy-banner.png" "$APPDIR/usr/share/paperboy/images/paperboy-banner.png" 2>/dev/null || true
+  # Pictures for the topics in Discover Feeds
+  cp -r "$IMAGE_SRC_DIR/topics" "$APPDIR/usr/share/paperboy/images/"
 else
   echo "Warning: banner image not found in $IMAGE_SRC_DIR"
 fi

@@ -401,6 +401,20 @@ namespace Managers {
             anim.play();
         }
 
+        public delegate void ValueFunc(double value);
+
+        // Runs `on_value` from one number to another, for what isn't a widget property.
+        // One at a time per widget: a new run replaces the last.
+        public void animate_value(Gtk.Widget widget, double from, double to, owned ValueFunc on_value, uint duration_ms = 250) {
+            var running = widget.get_data<Adw.TimedAnimation>("value-anim");
+            if (running != null) running.pause();
+            var target = new Adw.CallbackAnimationTarget((value) => { on_value(value); });
+            var anim = new Adw.TimedAnimation(widget, from, to, duration_ms, target);
+            anim.set_easing(Adw.Easing.EASE_OUT_CUBIC);
+            widget.set_data("value-anim", anim);
+            anim.play();
+        }
+
         // Ends every card fade-in at once, fully shown: for a page being left, whose
         // picture should be the finished page.
         public void finish_entrances() {

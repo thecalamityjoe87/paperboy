@@ -104,7 +104,7 @@ public class CategoryIconsUtils : GLib.Object {
             case "history": return "history-mono.svg";
             case "magazines": return "magazine-mono.svg";
             case "podcasts": return "podcast-mono.svg";
-            // Sidebar's "Find Podcasts" row only - distinct from "podcasts"
+            // Sidebar's "Discover Podcasts" row only - distinct from "podcasts"
             // above (used by subscription rows) so this icon swap doesn't
             // affect them.
             case "podcasts_discover": return "antenna-mono.svg";

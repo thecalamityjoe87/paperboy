@@ -69,6 +69,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     // sports_live_indicator above, for a Business sidebar "Open" pill.
     public MarketStatusManager? market_status;
     public Adw.OverlaySplitView split_view;
+    public SidebarModeController sidebar_mode;
     // Dialogs are presented here so they center over the content column (see DialogUtils).
     public Gtk.Widget? content_dialog_host;
     public Adw.NavigationView nav_view;
@@ -76,6 +77,8 @@ public class NewsWindow : Adw.ApplicationWindow {
     public Gtk.Box article_preview_content;
     public ArticlePane article_pane;
     public ArticleSheet article_sheet;
+    // A video's page opened over the reader, while it's open.
+    public ArticleSheet? standalone_sheet = null;
     public Gtk.Overlay root_overlay;
     public ToastManager? toast_manager;
     public Managers.NotificationManager? notification_manager;
@@ -321,7 +324,10 @@ public class NewsWindow : Adw.ApplicationWindow {
     refresh_btn.set_child(refresh_stack);
     refresh_btn.set_tooltip_text(_("Refresh news"));
     refresh_btn.clicked.connect (() => {
-        fetch_news();
+        // Reloads what's in front: an open article, else the page.
+        if (standalone_sheet != null && standalone_sheet.is_open()) standalone_sheet.reload();
+        else if (article_sheet != null && article_sheet.is_open()) article_sheet.reload();
+        else fetch_news();
     });
     sidebar_header.pack_start(refresh_btn);
 
@@ -335,6 +341,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     var menu = new Menu();
     menu.append(_("Preferences"), "app.change-source");
     menu.append(_("Manage Locations"), "app.manage-locations");
+    menu.append(_("Hide Sidebar"), "win.hide-sidebar");
     menu.append(_("Show Welcome Tour"), "app.show-onboarding");
     menu.append(_("About Paperboy"), "app.about");
     menu.append(_("Quit"), "app.quit");
@@ -345,19 +352,28 @@ public class NewsWindow : Adw.ApplicationWindow {
     menu_button.set_tooltip_text(_("Main Menu"));
     sidebar_header.pack_end(menu_button);
 
+    // The compact sidebar's header only has room for the menu.
+    var compact_menu_button = new Gtk.MenuButton();
+    compact_menu_button.set_icon_name(bundled_icon_name("open-menu-symbolic"));
+    compact_menu_button.set_menu_model(menu);
+    compact_menu_button.set_tooltip_text(_("Main Menu"));
+    var compact_header = new Adw.HeaderBar();
+    compact_header.add_css_class("flat");
+    compact_header.set_show_start_title_buttons(false);
+    compact_header.set_show_end_title_buttons(false);
+    compact_header.set_title_widget(compact_menu_button);
+
     // Content headerbar with search and window controls
     var content_header = new Adw.HeaderBar();
 
-    // Sidebar toggle button for NavigationSplitView. Plain Gtk.Button, not
-    // Gtk.ToggleButton - matches Vireo (gtk::Button, not a checkbox-style
-    // toggle) so it only highlights on hover/press, never showing the
-    // persistent "checked" background a ToggleButton gives its active
-    // state regardless of hover.
+    // Sidebar button (see SidebarModeController). Not a Gtk.ToggleButton, whose
+    // "checked" background would stay on while the sidebar is shown.
     var sidebar_toggle = new Gtk.Button();
     sidebar_toggle.add_css_class("flat");
     sidebar_toggle.set_icon_name(bundled_icon_name("sidebar-show-symbolic"));
-    sidebar_toggle.set_tooltip_text(_("Toggle Sidebar"));
-    content_header.pack_start(sidebar_toggle);
+    var sidebar_toggle_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
+    sidebar_toggle_box.append(sidebar_toggle);
+    content_header.pack_start(sidebar_toggle_box);
 
     // Back and Forward between pages, like a browser's.
     var back_button = new Gtk.Button.from_icon_name(bundled_icon_name("go-previous-symbolic"));
@@ -551,7 +567,7 @@ public class NewsWindow : Adw.ApplicationWindow {
             return;
         }
         if (category == Managers.PodcastLibraryManager.CATEGORY_ID) {
-            // Same containers and same reasoning as Find Podcasts above.
+            // Same containers and same reasoning as Discover Podcasts above.
             search_entry.set_placeholder_text(_("Search your library…"));
             search_entry.set_text("");
             if (search_manager != null) search_manager.reset_query_state();
@@ -604,7 +620,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     // Request the completed navigation page from the view (use the
     // `sidebar_header` built earlier above), with the podcast mini-player
     // pinned to the sidebar's bottom edge.
-    Adw.NavigationPage sidebar_page = sidebar_view.build_navigation_page(sidebar_header, podcast_player_bar);
+    Adw.NavigationPage sidebar_page = sidebar_view.build_navigation_page(sidebar_header, compact_header, SidebarModeController.FULL_WIDTH, podcast_player_bar);
 
     // Wrap content in a NavigationPage for NavigationSplitView
     // We need to create the content page after setting up root_overlay
@@ -688,8 +704,6 @@ public class NewsWindow : Adw.ApplicationWindow {
 
     // Split view: sidebar + content
     split_view = new Adw.OverlaySplitView();
-    split_view.set_min_sidebar_width(278);
-    split_view.set_max_sidebar_width(278);
     split_view.set_sidebar_position(Gtk.PackType.START);
     split_view.show_sidebar = true; // Start with sidebar shown
     // Podcasts renders directly into ContentView's own containers
@@ -703,7 +717,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     // to tear down podcast content when the user navigates to a news
     // category - see the category_selected handler above.
     podcast_manager = new Managers.PodcastManager(this, content_view, podcast_playback, podcast_pane);
-    // My Library - same containers/approach as Find Podcasts above.
+    // My Library - same containers/approach as Discover Podcasts above.
     podcast_library_manager = new Managers.PodcastLibraryManager(this, content_view, podcast_playback);
     magazine_manager = new Managers.MagazineLibraryManager(this, content_view);
     magazine_reader_sheet = new MagazineReaderSheet(this);
@@ -850,6 +864,9 @@ public class NewsWindow : Adw.ApplicationWindow {
     this.article_sheet = new ArticleSheet(this);
     root_overlay.add_overlay(this.article_sheet.get_widget());
     this.article_sheet.enable_article_navigation();
+    this.article_sheet.open_changed.connect(() => {
+        refresh_btn.set_tooltip_text(article_sheet.is_open() ? _("Reload article") : _("Refresh news"));
+    });
 
     // Podcast detail pane: slides up from the bottom edge of the content
     // view specifically (full width of this column, not the whole window
@@ -900,10 +917,7 @@ public class NewsWindow : Adw.ApplicationWindow {
     split_view.set_sidebar(sidebar_page);
     split_view.set_content(content_page);
 
-    // Wire up sidebar toggle button to control sidebar visibility with smooth animation
-    sidebar_toggle.clicked.connect(() => {
-        split_view.show_sidebar = !split_view.show_sidebar;
-    });
+    sidebar_mode = new SidebarModeController(this, sidebar_view, sidebar_toggle, sidebar_header, content_header, refresh_btn);
 
     split_view.notify["show-sidebar"].connect(() => {
         update_main_content_size(split_view.show_sidebar);

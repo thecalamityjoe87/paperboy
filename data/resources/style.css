@@ -49,7 +49,7 @@
 
 /* Faint divider between the hero and Sports score sections, and between
    the score sections and the article grid below (see ContentView's
-   hero_scores_separator/scores_articles_separator). */
+   hero_scores_separator/scores_articles_heading). */
 .section-divider {
     min-height: 1px;
     background-color: alpha(@borders, 0.7);
@@ -292,6 +292,11 @@ dialog.video-player floating-sheet > sheet {
     font-size: 0.80em;
     font-weight: 450;
     color: alpha(currentColor, 0.60);
+}
+
+/* Room for two lines even when one is enough, so the Follow buttons line up. */
+.feed-card-description {
+    min-height: 2.8em;
 }
 
 /* Hero cards lay text/picture side by side, so only the right edge rounds. */
@@ -1003,6 +1008,44 @@ button.pill {
     background-color: @view_bg_color;
 }
 
+/* The reader's Previous and Next (see ArticlePagerButton): the same circle as
+   .magazine-reader-nav, shown only near its edge. The radius is half the circle's
+   size, and stays that as it opens. */
+.article-pager-button {
+    background-color: alpha(black, 0.6);
+    color: white;
+    border-radius: 26px;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    opacity: 0;
+    transition: opacity 160ms ease, background-color 160ms ease;
+}
+
+.article-pager-button.active {
+    opacity: 1;
+}
+
+/* Less see-through once open, since it has text to read over the article's. */
+.article-pager-button.open {
+    background-color: alpha(black, 0.88);
+}
+
+/* .article-sheet:backdrop makes everything opaque, which would show it in an unfocused window. */
+.article-sheet:backdrop .article-pager-button:not(.active) {
+    opacity: 0;
+}
+
+/* As .scroll-nav-arrow-label in a .magazine-reader-nav. */
+.article-pager-arrow {
+    font-weight: 800;
+    font-size: 18.4px;
+}
+
+.article-pager-thumb {
+    border-radius: 6px;
+}
+
 /* Targets the WebView's own internal background node inside ArticleSheet.
    Several GTK top-level CSS nodes also carry a generic "background" class
    (popover.background, tooltip.background, ...) - since any such node
@@ -1705,6 +1748,41 @@ navigation-split-view>widget.sidebar-pane headerbar:backdrop {
     margin-right: 1px;
 }
 
+/* The sidebar as a strip of icons (see CompactSidebar). */
+.compact-sidebar-list {
+    padding: 6px;
+}
+
+.compact-sidebar .sidebar-item-row {
+    padding: 7px;
+    min-width: 0;
+    min-height: 0;
+}
+
+.compact-sidebar .sidebar-item-row.compact-sidebar-section {
+    padding: 5px 0;
+    margin-top: 6px;
+}
+
+.compact-sidebar .compact-sidebar-section-name {
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.compact-sidebar .compact-sidebar-dot {
+    min-width: 8px;
+    min-height: 8px;
+    padding: 0;
+    margin: 0;
+    border-radius: 9999px;
+    box-shadow: 0 0 0 2px @sidebar_bg_color;
+}
+
+.compact-sidebar .compact-sidebar-dot.sidebar-new-dot {
+    background-color: @accent_bg_color;
+}
+
 /* Unread Count Badge. Alignment is anchored by the label's own
    xalign(1.0) in build_badge_widget(), not by margin - don't try to fix
    alignment issues with a margin-left/margin-right offset here. */
@@ -1757,6 +1835,57 @@ navigation-split-view>widget.sidebar-pane headerbar:backdrop {
     background-color: @accent_bg_color;
     color: @accent_fg_color;
 }
+
+/* Discover Feeds: logos are circles on a light backing, like the sidebar's. */
+.feed-card .circular-logo {
+    border-radius: 50%;
+    background-color: rgba(246, 243, 236, 0.92);
+    box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.2), 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.feed-card menubutton > button {
+    padding: 16px 12px 12px;
+    border-radius: 12px;
+    font-weight: normal;
+}
+
+.discover-feeds flowboxchild,
+.discover-feeds flowboxchild:hover {
+    padding: 0;
+    background: none;
+}
+
+/* The topics floating at the top of Discover Feeds: small versions of the
+   podcast hero cards. */
+.floating-topic {
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+    transition: box-shadow 200ms ease;
+}
+
+.floating-topic:hover {
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.floating-topic-label {
+    padding: 22px 9px 6px;
+    color: white;
+    font-size: 0.93em;
+    font-weight: 800;
+}
+
+.topic-color-0 { background: linear-gradient(to bottom right, #c2410c, #9a3412); }
+.topic-color-1 { background: linear-gradient(to bottom right, #7c3aed, #5b21b6); }
+.topic-color-2 { background: linear-gradient(to bottom right, #0f766e, #115e59); }
+.topic-color-3 { background: linear-gradient(to bottom right, #be185d, #9d174d); }
+.topic-color-4 { background: linear-gradient(to bottom right, #2563eb, #1e40af); }
+.topic-color-5 { background: linear-gradient(to bottom right, #15803d, #166534); }
+.topic-color-6 { background: linear-gradient(to bottom right, #b91c1c, #991b1b); }
+.topic-color-7 { background: linear-gradient(to bottom right, #0369a1, #075985); }
+.topic-color-8 { background: linear-gradient(to bottom right, #a21caf, #86198f); }
+.topic-color-9 { background: linear-gradient(to bottom right, #a16207, #854d0e); }
 
 /* FlowBox cells are wider than the 96px tile they contain, so suppress
    GTK's default flowboxchild:hover (which paints the full cell) in favor

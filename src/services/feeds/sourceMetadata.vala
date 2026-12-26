@@ -352,7 +352,7 @@ public class SourceMetadata : GLib.Object {
     // Public entry: record mapping and attempt to download the logo into
     // a canonical filename. This is best-effort and runs the network work
     // in a background thread so it won't block the UI.
-    public static void update_index_and_fetch(string provider_key, string display_name, string? logo_url, string? source_url, Soup.Session? session = null, string? rss_feed_url = null) {
+    public static void update_index_and_fetch(string provider_key, string display_name, string? logo_url, string? source_url, Soup.Session? session = null, string? rss_feed_url = null, string? fallback_logo_url = null) {
         if (logo_url == null || logo_url.length == 0) {
             warning("SourceMetadata: skipping fetch, logo_url is null or empty");
             return;
@@ -391,19 +391,20 @@ public class SourceMetadata : GLib.Object {
                 return;
             }
             
-            // Check if download is already in progress for this URL
+            // Check if this file is already being downloaded. Not by URL: feeds from
+            // the same site share one, and each saves its own copy.
             // Ensure collection is initialized (race condition protection)
             if (downloads_in_progress == null) {
                 downloads_in_progress = new Gee.HashSet<string>();
             }
-            if (downloads_in_progress.contains(logo_url)) {
+            if (downloads_in_progress.contains(target)) {
                 download_mutex.unlock();
                 message("SourceMetadata: download already in progress for %s", logo_url);
                 return;
             }
 
             // Mark this download as in progress
-            downloads_in_progress.add(logo_url);
+            downloads_in_progress.add(target);
             download_mutex.unlock();
 
             // Logo doesn't exist yet - download in background thread
@@ -418,103 +419,11 @@ public class SourceMetadata : GLib.Object {
                     }
                     string tpath = GLib.Path.build_filename(ldir, filename);
 
-                    message("SourceMetadata: fetching logo from %s", logo_url);
-                    var client = Paperboy.HttpClientUtils.get_default();
-                    var http_response = client.fetch_sync(logo_url, null);
-
-                    if (!http_response.is_success()) {
-                        warning("SourceMetadata: HTTP request failed for %s (status: %u)", logo_url, http_response.status_code);
-                        return null;
-                    }
-                    
-                    if (http_response.body == null) {
-                        warning("SourceMetadata: HTTP response body is null for %s", logo_url);
-                        return null;
-                    }
-                    
-                    // Validate content size
-                    int64 content_length = (int64)http_response.body.get_size();
-                    if (content_length > MAX_DOWNLOAD_SIZE) {
-                        warning("SourceMetadata: content too large for %s (%lld bytes, max %lld)", 
-                        logo_url, content_length, MAX_DOWNLOAD_SIZE);
-                        return null;
-                    }
-                    
-                    if (content_length == 0) {
-                        warning("SourceMetadata: empty response body for %s", logo_url);
-                        return null;
-                    }
-                    
-                    // Validate Content-Type if available
-                    string? content_type = http_response.get_header("content-type");
-                    if (content_type != null && content_type.length > 0) {
-                        string? ct_lower = content_type.down();
-                        if (ct_lower != null) {
-                            bool is_image = ct_lower.has_prefix("image/");
-                            if (!is_image) {
-                                warning("SourceMetadata: invalid Content-Type for %s: %s (expected image/*)",
-                                logo_url, content_type);
-                                return null;
-                            }
-                        }
-                    }
-
-                    bool saved = false;
-                    try {
-                        unowned uint8[] body_data = http_response.body.get_data();
-                        uint8[] data = new uint8[body_data.length];
-                        Memory.copy(data, body_data, body_data.length);
-                        
-                        // Validate image magic numbers (basic check)
-                        if (!is_valid_image_data(data)) {
-                            warning("SourceMetadata: data does not appear to be a valid image for %s", logo_url);
-                            return null;
-                        }
-
-                        Gdk.Pixbuf? pb = PixbufUtils.decode(data);
-                        
-                        if (pb != null) {
-                            try {
-                                // If the decoded pixbuf is very small (e.g., a 16x16
-                                // favicon), skip saving it — prefer higher-resolution
-                                // logos. This prevents low-res favicons from overwriting
-                                // proper metadata images.
-                                int pw = 0; int ph = 0;
-                                try { pw = pb.get_width(); } catch (GLib.Error _) { pw = 0; }
-                                try { ph = pb.get_height(); } catch (GLib.Error _) { ph = 0; }
-                                const int MIN_SAVE_DIM = 32;
-                                if (pw < MIN_SAVE_DIM || ph < MIN_SAVE_DIM) {
-                                    message("SourceMetadata: skipping save of small logo for %s -> %s (pixbuf=%dx%d)", 
-                                    logo_url, tpath, pw, ph);
-                                } else {
-                                    // Thread-safe file save: check again if file exists
-                                    download_mutex.lock();
-                                    bool exists_now = GLib.FileUtils.test(tpath, GLib.FileTest.EXISTS);
-                                    if (!exists_now) {
-                                        try {
-                                            message("SourceMetadata: saving logo for %s -> %s (response size=%d bytes, pixbuf=%dx%d)", 
-                                            logo_url, tpath, data.length, pw, ph);
-                                            pb.savev(tpath, "png", null, null);
-                                            saved = true;
-                                        } catch (GLib.Error e) {
-                                            warning("SourceMetadata: failed to save pixbuf to %s: %s", tpath, e.message);
-                                        }
-                                    } else {
-                                        message("SourceMetadata: file was created by another thread: %s", tpath);
-                                    }
-                                    download_mutex.unlock();
-                                }
-                            } catch (GLib.Error e) {
-                                warning("SourceMetadata: error processing pixbuf for %s: %s", logo_url, e.message);
-                            }
-                        } else {
-                            // If PixbufLoader couldn't produce a pixbuf, don't attempt
-                            // to write the raw body bytes as a string (that corrupts
-                            // binary data). Log and skip saving in that case.
-                            warning("SourceMetadata: failed to parse image data for %s", tpath);
-                        }
-                    } catch (GLib.Error e) {
-                        warning("SourceMetadata: error loading image data for %s: %s", logo_url, e.message);
+                    string used_url = logo_url;
+                    bool saved = download_logo(logo_url, tpath);
+                    if (!saved && fallback_logo_url != null && fallback_logo_url != logo_url) {
+                        used_url = fallback_logo_url;
+                        saved = download_logo(fallback_logo_url, tpath);
                     }
 
                     // If we saved a valid image, write provider metadata (including
@@ -524,7 +433,7 @@ public class SourceMetadata : GLib.Object {
                     // non-existent or tiny files.
                     if (saved) {
                         try { 
-                            write_provider_meta(filename, display_name, logo_url, source_url); 
+                            write_provider_meta(filename, display_name, used_url, source_url); 
                         } catch (GLib.Error e) {
                             warning("SourceMetadata: failed to write metadata: %s", e.message);
                         }
@@ -547,7 +456,7 @@ public class SourceMetadata : GLib.Object {
                     // Always remove from in-progress set when done
                     download_mutex.lock();
                     if (downloads_in_progress != null) {
-                        downloads_in_progress.remove(logo_url);
+                        downloads_in_progress.remove(target);
                     }
                     download_mutex.unlock();
                 }
@@ -559,6 +468,109 @@ public class SourceMetadata : GLib.Object {
         }
     }
     
+    // Saves the image at `logo_url` as `tpath`. False if it's missing, broken or too small.
+    private static bool download_logo(string logo_url, string tpath) {
+        message("SourceMetadata: fetching logo from %s", logo_url);
+        var client = Paperboy.HttpClientUtils.get_default();
+        var http_response = client.fetch_sync(logo_url, null);
+
+        if (!http_response.is_success()) {
+            warning("SourceMetadata: HTTP request failed for %s (status: %u)", logo_url, http_response.status_code);
+            return false;
+        }
+        
+        if (http_response.body == null) {
+            warning("SourceMetadata: HTTP response body is null for %s", logo_url);
+            return false;
+        }
+        
+        // Validate content size
+        int64 content_length = (int64)http_response.body.get_size();
+        if (content_length > MAX_DOWNLOAD_SIZE) {
+            warning("SourceMetadata: content too large for %s (%lld bytes, max %lld)", 
+            logo_url, content_length, MAX_DOWNLOAD_SIZE);
+            return false;
+        }
+        
+        if (content_length == 0) {
+            warning("SourceMetadata: empty response body for %s", logo_url);
+            return false;
+        }
+        
+        // Validate Content-Type if available
+        string? content_type = http_response.get_header("content-type");
+        if (content_type != null && content_type.length > 0) {
+            string? ct_lower = content_type.down();
+            if (ct_lower != null) {
+                bool is_image = ct_lower.has_prefix("image/");
+                if (!is_image) {
+                    warning("SourceMetadata: invalid Content-Type for %s: %s (expected image/*)",
+                    logo_url, content_type);
+                    return false;
+                }
+            }
+        }
+
+        bool saved = false;
+        try {
+            unowned uint8[] body_data = http_response.body.get_data();
+            uint8[] data = new uint8[body_data.length];
+            Memory.copy(data, body_data, body_data.length);
+            
+            // Validate image magic numbers (basic check)
+            if (!is_valid_image_data(data)) {
+                warning("SourceMetadata: data does not appear to be a valid image for %s", logo_url);
+                return false;
+            }
+
+            Gdk.Pixbuf? pb = PixbufUtils.decode(data);
+            
+            if (pb != null) {
+                try {
+                    // If the decoded pixbuf is very small (e.g., a 16x16
+                    // favicon), skip saving it — prefer higher-resolution
+                    // logos. This prevents low-res favicons from overwriting
+                    // proper metadata images.
+                    int pw = 0; int ph = 0;
+                    try { pw = pb.get_width(); } catch (GLib.Error _) { pw = 0; }
+                    try { ph = pb.get_height(); } catch (GLib.Error _) { ph = 0; }
+                    const int MIN_SAVE_DIM = 32;
+                    if (pw < MIN_SAVE_DIM || ph < MIN_SAVE_DIM) {
+                        message("SourceMetadata: skipping save of small logo for %s -> %s (pixbuf=%dx%d)", 
+                        logo_url, tpath, pw, ph);
+                    } else {
+                        // Thread-safe file save: check again if file exists
+                        download_mutex.lock();
+                        bool exists_now = GLib.FileUtils.test(tpath, GLib.FileTest.EXISTS);
+                        if (!exists_now) {
+                            try {
+                                message("SourceMetadata: saving logo for %s -> %s (response size=%d bytes, pixbuf=%dx%d)", 
+                                logo_url, tpath, data.length, pw, ph);
+                                pb.savev(tpath, "png", null, null);
+                                saved = true;
+                            } catch (GLib.Error e) {
+                                warning("SourceMetadata: failed to save pixbuf to %s: %s", tpath, e.message);
+                            }
+                        } else {
+                            message("SourceMetadata: file was created by another thread: %s", tpath);
+                        }
+                        download_mutex.unlock();
+                    }
+                } catch (GLib.Error e) {
+                    warning("SourceMetadata: error processing pixbuf for %s: %s", logo_url, e.message);
+                }
+            } else {
+                // If PixbufLoader couldn't produce a pixbuf, don't attempt
+                // to write the raw body bytes as a string (that corrupts
+                // binary data). Log and skip saving in that case.
+                warning("SourceMetadata: failed to parse image data for %s", tpath);
+            }
+        } catch (GLib.Error e) {
+            warning("SourceMetadata: error loading image data for %s: %s", logo_url, e.message);
+        }
+        return saved;
+    }
+
     // Validate image data by checking magic numbers
     private static bool is_valid_image_data(uint8[] data) {
         if (data.length < 8) return false;

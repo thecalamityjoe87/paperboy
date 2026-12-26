@@ -21,7 +21,6 @@ private class ImageDownloadJob : GLib.Object {
     public string url;
     public int target_w;
     public int target_h;
-    public uint gen_seq;
     public int device_scale;
     public Soup.Session session;
     public MetaCache? meta_cache;
@@ -47,6 +46,55 @@ private class DownloadOutcome : GLib.Object {
     public Gdk.Pixbuf? pixbuf;
 }
 
+// The pictures waiting for each image being downloaded, and the page visit (see
+// FetchContext) that last asked for it. Main thread only.
+public class DownloadWaiters : GLib.Object {
+    private class Entry {
+        public uint visit;
+        public Gee.ArrayList<GLib.Object> pictures = new Gee.ArrayList<GLib.Object>();
+    }
+
+    private Gee.HashMap<string, Entry> entries = new Gee.HashMap<string, Entry>();
+
+    public int size { get { return entries.size; } }
+
+    // True if nothing was waiting for `url` yet, so its download has to be started.
+    public bool add(string url, GLib.Object picture, uint visit) {
+        var entry = entries.get(url);
+        bool first = entry == null;
+        if (first) {
+            entry = new Entry();
+            entries.set(url, entry);
+        }
+        entry.visit = visit;
+        entry.pictures.add(picture);
+        return first;
+    }
+
+    // Whether the page being visited still wants `url`. It's the pictures' visit that
+    // counts, not the download's: after a reload the first page's download arrives
+    // first, and it's just as good for the new page's cards.
+    public bool wanted_by(string url, uint visit) {
+        var entry = entries.get(url);
+        return entry != null && entry.visit == visit;
+    }
+
+    public Gee.List<GLib.Object> pictures_for(string url) {
+        var entry = entries.get(url);
+        return entry != null ? entry.pictures : new Gee.ArrayList<GLib.Object>();
+    }
+
+    public void remove(string url) {
+        entries.unset(url);
+    }
+
+    public Gee.ArrayList<string> urls() {
+        var urls = new Gee.ArrayList<string>();
+        urls.add_all(entries.keys);
+        return urls;
+    }
+}
+
 public class ImageManager : GLib.Object {
     public weak NewsWindow window;
     private Gee.HashMap<string, int> download_retry_counts;
@@ -56,7 +104,7 @@ public class ImageManager : GLib.Object {
     private GLib.ThreadPool<CachedImageJob> cached_load_pool;
 
     public Gee.HashMap<string, string> requested_image_sizes;
-    public Gee.HashMap<string, Gee.ArrayList<Gtk.Picture>> pending_downloads;
+    public DownloadWaiters pending_downloads;
     public Gee.HashMap<Gtk.Picture, DeferredRequest> deferred_downloads;
     public Gee.HashMap<Gtk.Picture, bool> pending_local_placeholder;
     public Gee.HashMap<Gtk.Picture, HeroRequest> hero_requests;
@@ -85,7 +133,7 @@ public class ImageManager : GLib.Object {
         window = w;
         download_retry_counts = new Gee.HashMap<string, int>();
         requested_image_sizes = new Gee.HashMap<string, string>();
-        pending_downloads = new Gee.HashMap<string, Gee.ArrayList<Gtk.Picture>>();
+        pending_downloads = new DownloadWaiters();
         deferred_downloads = new Gee.HashMap<Gtk.Picture, DeferredRequest>();
         pending_local_placeholder = new Gee.HashMap<Gtk.Picture, bool>();
         hero_requests = new Gee.HashMap<Gtk.Picture, HeroRequest>();
@@ -225,12 +273,11 @@ public class ImageManager : GLib.Object {
             string url = job.url;
             int target_w = job.target_w;
             int target_h = job.target_h;
-            uint gen_seq = job.gen_seq;
             bool ignore_fetch_context = job.ignore_fetch_context;
 
             var outcome = fetch_and_decode(job);
             Idle.add(() => {
-                deliver_download_outcome(url, target_w, target_h, gen_seq, outcome, ignore_fetch_context);
+                deliver_download_outcome(url, target_w, target_h, outcome, ignore_fetch_context);
                 return false;
             });
         } finally {
@@ -280,6 +327,8 @@ public class ImageManager : GLib.Object {
     // left, by image URL, given straight back instead of loaded again. Null otherwise.
     public Gee.HashMap<string, Gdk.Paintable>? replay_pictures = null;
     private const string IMAGE_URL_KEY = "paperboy-image-url";
+    // Set once a picture shows its image, not a placeholder.
+    private const string IMAGE_SHOWN_KEY = "paperboy-image-shown";
 
     // Every picture asked to show an image since the page began, so the images
     // can be kept when you leave it (NavigationManager). Emptied as a page begins.
@@ -295,7 +344,7 @@ public class ImageManager : GLib.Object {
         foreach (var pic in page_pictures) {
             string? url = pic.get_data<string>(IMAGE_URL_KEY);
             var paintable = pic.get_paintable();
-            if (url == null || paintable == null) continue;
+            if (url == null || paintable == null || !pic.get_data<bool>(IMAGE_SHOWN_KEY)) continue;
             var had = pictures.get(url);
             if (had == null || paintable.get_intrinsic_width() > had.get_intrinsic_width()) pictures.set(url, paintable);
         }
@@ -316,6 +365,7 @@ public class ImageManager : GLib.Object {
             cache.set_texture(key, tex);
         }
         image.set_paintable(tex);
+        image.set_data<bool>(IMAGE_SHOWN_KEY, true);
     }
 
     // Caches a finished decode; small ones also go to the "any size" entry.
@@ -360,6 +410,7 @@ public class ImageManager : GLib.Object {
     // Placeholder for a failed load: local-news art if the picture was marked
     // for it, else the source's branding, else a plain gradient.
     private void set_fallback_placeholder_for(Gtk.Picture pic, int w, int h, string url) {
+        pic.set_data<bool>(IMAGE_SHOWN_KEY, false);
         if (pending_local_placeholder.has_key(pic) && pending_local_placeholder.get(pic)) {
             PlaceholderBuilder.set_local_placeholder_image(pic, w, h);
             pending_local_placeholder.unset(pic);
@@ -390,9 +441,8 @@ public class ImageManager : GLib.Object {
     public void start_image_download_for_url(string url, int target_w, int target_h, bool ignore_fetch_context = false) {
         // Decode for the sharpest display among the waiting pictures.
         int device_scale = 1;
-        var waiting = pending_downloads.get(url);
-        if (waiting != null) {
-            foreach (var pic in waiting) device_scale = int.max(device_scale, pic.get_scale_factor());
+        foreach (var pic in pending_downloads.pictures_for(url)) {
+            device_scale = int.max(device_scale, ((Gtk.Picture) pic).get_scale_factor());
         }
 
         // A pool, not a thread per image: each new thread gets its own malloc
@@ -401,7 +451,6 @@ public class ImageManager : GLib.Object {
         job.url = url;
         job.target_w = target_w;
         job.target_h = target_h;
-        job.gen_seq = FetchContext.current;
         job.device_scale = device_scale;
         job.session = window.session;
         job.meta_cache = window.meta_cache;
@@ -414,12 +463,12 @@ public class ImageManager : GLib.Object {
         }
     }
 
-    // Drops the result if the user has switched views since the download
-    // started, unless it isn't view-bound. protected_download_urls covers a
-    // view-free request that joined a download a view-bound one started.
-    private void deliver_download_outcome(string url, int target_w, int target_h, uint gen_seq, DownloadOutcome outcome, bool ignore_fetch_context = false) {
-        if (!ignore_fetch_context && !protected_download_urls.contains(url) && FetchContext.current != gen_seq) {
-            pending_downloads.unset(url);
+    // Drops the result if only a view the user has left was waiting for it, unless
+    // it isn't view-bound. protected_download_urls covers a view-free request that
+    // joined a download a view-bound one started.
+    private void deliver_download_outcome(string url, int target_w, int target_h, DownloadOutcome outcome, bool ignore_fetch_context = false) {
+        if (!ignore_fetch_context && !protected_download_urls.contains(url) && !pending_downloads.wanted_by(url, FetchContext.current)) {
+            pending_downloads.remove(url);
             forget_requested_size(url);
             return;
         }
@@ -433,18 +482,17 @@ public class ImageManager : GLib.Object {
         var cache = active_cache();
         if (ok) store_decoded(cache, url, target_w, target_h, size_key, pixbuf);
 
-        var list = pending_downloads.get(url);
-        if (list != null) {
-            foreach (var pic in list) {
-                if (ok) {
-                    show_texture(pic, cache, size_key, pixbuf);
-                    pending_local_placeholder.unset(pic);
-                } else {
-                    set_fallback_placeholder_for(pic, target_w, target_h, url);
-                }
-                notify_loaded(pic);
+        var waiting = pending_downloads.pictures_for(url);
+        pending_downloads.remove(url);
+        foreach (var item in waiting) {
+            var pic = (Gtk.Picture) item;
+            if (ok) {
+                show_texture(pic, cache, size_key, pixbuf);
+                pending_local_placeholder.unset(pic);
+            } else {
+                set_fallback_placeholder_for(pic, target_w, target_h, url);
             }
-            pending_downloads.unset(url);
+            notify_loaded(pic);
         }
         forget_requested_size(url);
     }
@@ -483,6 +531,7 @@ public class ImageManager : GLib.Object {
         var kept = replay_pictures != null ? replay_pictures.get(url) : null;
         if (kept != null) {
             image.set_paintable(kept);
+            image.set_data<bool>(IMAGE_SHOWN_KEY, true);
             notify_loaded(image);
             return;
         }
@@ -549,15 +598,7 @@ public class ImageManager : GLib.Object {
         try {
             if (ignore_fetch_context) protected_download_urls.add(url);
 
-            var existing = pending_downloads.get(url);
-            if (existing != null) {
-                existing.add(image);
-                return;
-            }
-
-            var list = new Gee.ArrayList<Gtk.Picture>();
-            list.add(image);
-            pending_downloads.set(url, list);
+            if (!pending_downloads.add(url, image, FetchContext.current)) return;
             remember_requested_size(url, target_w, target_h);
         } finally {
             download_mutex.unlock();
@@ -605,15 +646,15 @@ public class ImageManager : GLib.Object {
             var keys_to_remove = new Gee.ArrayList<string>();
 
             int count = 0;
-            foreach (var entry in pending_downloads.entries) {
+            foreach (var key in pending_downloads.urls()) {
                 if (count >= to_remove) break;
-                if (protected_download_urls.contains(entry.key)) continue;
-                keys_to_remove.add(entry.key);
+                if (protected_download_urls.contains(key)) continue;
+                keys_to_remove.add(key);
                 count++;
             }
 
             foreach (var key in keys_to_remove) {
-                pending_downloads.unset(key);
+                pending_downloads.remove(key);
                 requested_image_sizes.unset(key);
             }
         }
@@ -625,11 +666,9 @@ public class ImageManager : GLib.Object {
     public void clear_view_requests() {
         download_mutex.lock();
         try {
-            var drop = new Gee.ArrayList<string>();
-            foreach (var key in pending_downloads.keys) {
-                if (!protected_download_urls.contains(key)) drop.add(key);
+            foreach (var key in pending_downloads.urls()) {
+                if (!protected_download_urls.contains(key)) pending_downloads.remove(key);
             }
-            foreach (var key in drop) pending_downloads.unset(key);
         } finally {
             download_mutex.unlock();
         }

@@ -61,6 +61,15 @@ public class UrlUtils {
         return url != null && (url.has_prefix("http://") || url.has_prefix("https://"));
     }
 
+    // Sites that turn away automated page requests and flag the reader's own connection
+    // for them. Nothing should fetch their pages unless the reader opened the article.
+    // Their RSS feeds are fine to fetch.
+    public static bool blocks_background_fetches(string? url) {
+        string host = extract_host_from_url(url);
+        if (host == "rss.nytimes.com") return false;
+        return host == "nytimes.com" || host.has_suffix(".nytimes.com");
+    }
+
     // Extract host portion from a URL (e.g., "https://www.example.com/path" -> "example.com").
     public static string extract_host_from_url(string? url) {
         if (url == null) return "";

@@ -96,7 +96,7 @@ public class PodcastCategoryUtils : GLib.Object {
             case "Science & Medicine": return _("Science");
             case "Society and Culture": return _("Society & Culture");
             case "TV and Film": return _("TV & Film");
-            default: return t;
+            default: return _(t);
         }
     }
 

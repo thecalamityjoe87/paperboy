@@ -21,6 +21,27 @@ using Gee;
 using GLib;
 using Cairo;
 
+// A row that does something instead of opening a page, e.g. "Add RSS Feed".
+public class SidebarAction : GLib.Object {
+    public delegate void Activated();
+
+    public string icon_name;
+    public string label;
+    // Above the section's items instead of below them.
+    public bool on_top = false;
+    private Activated on_activated;
+
+    public SidebarAction(string icon_name, string label, owned Activated on_activated) {
+        this.icon_name = icon_name;
+        this.label = label;
+        this.on_activated = (owned) on_activated;
+    }
+
+    public void run() {
+        on_activated();
+    }
+}
+
 /**
  * SidebarView - Pure UI component for sidebar rendering
  * Consumes data from SidebarManager and builds GTK widgets
@@ -58,12 +79,6 @@ public class SidebarView : GLib.Object {
     // still has to swap its mono/white variant.
     private Gtk.Box? footer_podcast_icon_holder = null;
     private string? currently_selected_item_id = null;
-    private Gtk.Button? add_rss_button = null;
-    private Gtk.Button? add_podcast_button = null;
-    // The "Add a Podcast" row itself (not just its button), so it can be
-    // removed and re-appended after inserting a new subscription row before
-    // it - Adw.ExpanderRow.add_row() only appends, it has no insert-before.
-    private Gtk.ListBoxRow? add_podcast_row = null;
     // Tracks each subscription's own row widget for targeted removal on
     // unsubscribe (see on_podcast_subscription_removed) - keyed by the
     // same "podcastshow:<feed_id>" item id used elsewhere.
@@ -79,6 +94,15 @@ public class SidebarView : GLib.Object {
     
     // Context menu
     private SidebarMenu sidebar_menu;
+
+    // The same sidebar as a strip of icons, and the stack that swaps the two.
+    private CompactSidebar compact_sidebar;
+    private Gtk.Stack modes = new Gtk.Stack();
+    private const string FULL = "full";
+    private const string COMPACT = "compact";
+
+    // Something in the compact sidebar needs the full one.
+    public signal void expand_requested();
     
     public SidebarView(NewsWindow window, SidebarManager manager) {
         this.window = window;
@@ -89,6 +113,7 @@ public class SidebarView : GLib.Object {
         this.live_pill_widgets = new Gee.HashMap<string, Gtk.Widget>();
         this.section_containers = new Gee.HashMap<string, Gtk.Widget>();
         this.sidebar_menu = new SidebarMenu(window);
+        this.compact_sidebar = new CompactSidebar(this);
         
         build_ui();
         connect_signals();
@@ -165,6 +190,7 @@ public class SidebarView : GLib.Object {
     // or the row as a whole (whose center is mostly empty space next to
     // the icon/label, not anywhere the ghost should visually land).
     public Gtk.Widget? get_icon_widget(string item_id) {
+        if (is_compact()) return compact_sidebar.icon_for(item_id);
         if (icon_holders == null) return null;
         return icon_holders.get(item_id);
     }
@@ -174,6 +200,8 @@ public class SidebarView : GLib.Object {
     // `item_id` value stored via `set_data("item_id", ...)` when rows are
     // constructed. Returns the matching widget or null if not found.
     public Gtk.Widget? get_item_widget(string item_id) {
+        if (is_compact()) return compact_sidebar.button_for(item_id);
+
         // Prefer locating the item's badge widget and walking up the parent
         // chain to find the row/button that stores `item_id` via set_data.
         if (badge_widgets != null) {
@@ -222,6 +250,7 @@ public class SidebarView : GLib.Object {
     }
     
     private void build_section(SidebarSectionData section) {
+        var actions = section_actions(section.section_id);
         if (section.is_expandable) {
             // Create the ExpanderRow with flat styling
             var expander = new Adw.ExpanderRow();
@@ -235,6 +264,8 @@ public class SidebarView : GLib.Object {
             // Podcasts only: subscribed shows go in their own collapsible
             // "Shows" list, created on the first show row.
             Adw.ExpanderRow? shows_expander = null;
+
+            add_action_rows(expander, actions, true);
 
             // Add items directly to the expander for smooth native animations
             foreach (var item in section.items) {
@@ -267,51 +298,7 @@ public class SidebarView : GLib.Object {
                 expander.add_row(row);
             }
 
-            Gtk.Button? manage_button = null;
-            if (section.section_id == "local_news_entry") {
-                manage_button = create_manage_button(_("Manage Locations"), () => {
-                    PrefsDialog.show_preferences_dialog(window, false, false, true);
-                });
-            } else if (section.section_id == "popular_categories") {
-                manage_button = create_manage_button(_("Manage Categories"), () => {
-                    PrefsDialog.show_preferences_dialog(window, false, false, false, true);
-                });
-            }
-            if (manage_button != null) {
-                var manage_row = new Gtk.ListBoxRow();
-                manage_row.set_child(manage_button);
-                manage_row.set_activatable(false);
-                manage_row.set_selectable(false);
-                manage_row.add_css_class("sidebar-expander-item");
-                expander.add_row(manage_row);
-            }
-
-            // Optional "Add RSS Feed" button
-            if (section.section_id == "followed_sources") {
-                var add_button = create_add_rss_button();
-                var add_row = new Gtk.ListBoxRow();
-                add_row.set_child(add_button);
-                add_row.set_activatable(false);
-                add_row.set_selectable(false);
-                add_row.add_css_class("sidebar-expander-item");
-                expander.add_row(add_row);
-                add_rss_button = add_button;
-            }
-
-            // Optional "Add a Podcast" button - same idea, but resolves
-            // directly from the podcast's own feed URL (see
-            // PodcastFeedResolver) rather than paperboyBackend/PodcastIndex.
-            if (section.section_id == "podcasts_entry") {
-                var add_button = create_add_podcast_button();
-                var add_row = new Gtk.ListBoxRow();
-                add_row.set_child(add_button);
-                add_row.set_activatable(false);
-                add_row.set_selectable(false);
-                add_row.add_css_class("sidebar-expander-item");
-                expander.add_row(add_row);
-                add_podcast_button = add_button;
-                add_podcast_row = add_row;
-            }
+            add_action_rows(expander, actions, false);
 
             if (section.section_id == "podcasts_entry" || section.section_id == "popular_categories"
                 || section.section_id == "followed_sources") {
@@ -354,6 +341,76 @@ public class SidebarView : GLib.Object {
                 sidebar_list.append(row);
             }
         }
+        compact_sidebar.add_section(section, section_expander(section.section_id), actions);
+    }
+
+    private Gee.List<SidebarAction> section_actions(string section_id) {
+        var actions = new Gee.ArrayList<SidebarAction>();
+        if (section_id == "local_news_entry") {
+            actions.add(new SidebarAction("emblem-system-symbolic", _("Manage Locations"), () => {
+                PrefsDialog.show_preferences_dialog(window, false, false, true);
+            }));
+        } else if (section_id == "popular_categories") {
+            actions.add(new SidebarAction("emblem-system-symbolic", _("Manage Categories"), () => {
+                PrefsDialog.show_preferences_dialog(window, false, false, false, true);
+            }));
+        } else if (section_id == "followed_sources") {
+            var discover = new SidebarAction("system-search-symbolic", _("Discover Feeds"), () => { DiscoverFeedsDialog.show(window); });
+            discover.on_top = true;
+            actions.add(discover);
+            actions.add(new SidebarAction("list-add-symbolic", _("Add RSS Feed"), show_add_rss_dialog));
+        } else if (section_id == "podcasts_entry") {
+            actions.add(new SidebarAction("list-add-symbolic", _("Add a Podcast"), show_add_podcast_dialog));
+        }
+        return actions;
+    }
+
+    // What CompactSidebar's rows share with, or follow from, the full ones.
+
+    internal Adw.ExpanderRow? section_expander(string section_id) {
+        return section_containers.get(section_id) as Adw.ExpanderRow;
+    }
+
+    internal Gtk.Widget? header_dot_for(string section_id) {
+        return section_header_dots.get(section_id);
+    }
+
+    internal Gtk.Widget? new_dot_for(string item_id) {
+        if (item_id == Managers.DailyBriefPage.CATEGORY_ID) return brief_new_dot;
+        return feed_new_dots.get(item_id) ?? category_new_dots.get(item_id) ?? podcast_new_dots.get(item_id);
+    }
+
+    internal Gtk.Widget? live_pill_for(string item_id) {
+        return live_pill_widgets.get(item_id);
+    }
+
+    // 0 when the row shows no count.
+    internal int shown_unread_count(string item_id) {
+        var badge = badge_widgets.get(item_id);
+        return badge != null && badge.get_visible() ? badge.get_data<int>("unread_count") : 0;
+    }
+
+    internal Gtk.Box build_item_icon(SidebarItemData item) {
+        var holder = build_icon_slot(item.item_type == SidebarItemType.RSS_SOURCE);
+        fill_item_icon(holder, item);
+        return holder;
+    }
+
+    internal void fill_item_icon(Gtk.Box holder, SidebarItemData item) {
+        clear_children(holder);
+        Gtk.Widget? icon;
+        if (item.item_type == SidebarItemType.RSS_SOURCE) {
+            icon = create_rss_icon_widget(manager.get_rss_source_data(item.id.substring("rssfeed:".length)));
+        } else if (has_cover(item)) {
+            icon = build_podcast_cover(item.image_url);
+        } else {
+            icon = CategoryIconsUtils.create_category_icon(item.icon_key);
+        }
+        if (icon != null) holder.append(icon);
+    }
+
+    private static bool has_cover(SidebarItemData item) {
+        return item.id.has_prefix("podcastshow:") && item.image_url != null && item.image_url.length > 0;
     }
 
     // A fixed-size, centered icon slot so every row's icon lines up in the
@@ -392,7 +449,12 @@ public class SidebarView : GLib.Object {
             currently_selected_item_id = item.id;
             set_badge_selected(item.id, true);
         }
+        connect_row(btn, item);
+        return btn;
+    }
 
+    // What clicking and right-clicking an item's row does.
+    internal void connect_row(Gtk.Button btn, SidebarItemData item) {
         btn.clicked.connect(() => {
             // Close the article sheet for rows that navigate elsewhere, but
             // not for a podcast subscription row - that just slides the
@@ -432,9 +494,17 @@ public class SidebarView : GLib.Object {
                 if (area != null) sidebar_menu.show_for_local_area(btn, area);
             });
             btn.add_controller(right_click);
+        } else if (item.item_type == SidebarItemType.RSS_SOURCE) {
+            string url = item.id.substring("rssfeed:".length);
+            string title = item.title;
+            var right_click = new Gtk.GestureClick();
+            right_click.set_button(3);
+            right_click.pressed.connect((n_press, x, y) => {
+                var source = manager.get_rss_source_data(url);
+                sidebar_menu.show_for_source(btn, url, source != null ? source.name : title);
+            });
+            btn.add_controller(right_click);
         }
-
-        return btn;
     }
 
     // The active city's row uses the "local_news" routing id instead of its own.
@@ -555,11 +625,7 @@ public class SidebarView : GLib.Object {
         row_box.set_margin_start(ROW_INSET);
         row_box.set_margin_end(ROW_INSET);
 
-        var icon_holder = build_icon_slot();
-        var icon = CategoryIconsUtils.create_category_icon(item.icon_key);
-        if (icon != null) {
-            icon_holder.append(icon);
-        }
+        var icon_holder = build_item_icon(item);
         row_box.append(icon_holder);
         icon_holders.set(item.id, icon_holder);
         icon_keys_by_id.set(item.id, item.icon_key);
@@ -590,16 +656,7 @@ public class SidebarView : GLib.Object {
         row_box.set_margin_start(ROW_INSET);
         row_box.set_margin_end(ROW_INSET);
 
-        bool has_cover = item.id.has_prefix("podcastshow:") && item.image_url != null && item.image_url.length > 0;
-        var icon_holder = build_icon_slot();
-        if (has_cover) {
-            icon_holder.append(build_podcast_cover(item.image_url));
-        } else {
-            var icon = CategoryIconsUtils.create_category_icon(item.icon_key);
-            if (icon != null) {
-                icon_holder.append(icon);
-            }
-        }
+        var icon_holder = build_item_icon(item);
         if (item.id.has_prefix("podcastshow:")) {
             var dot = build_corner_dot(_("New episodes"), item.has_new);
             podcast_new_dots.set(item.id, dot);
@@ -616,7 +673,7 @@ public class SidebarView : GLib.Object {
         }
         // Cover art doesn't change with the theme, so update_icons_for_theme()
         // must not swap it back to a glyph.
-        if (!has_cover) {
+        if (!has_cover(item)) {
             icon_holders.set(item.id, icon_holder);
             icon_keys_by_id.set(item.id, item.icon_key);
         }
@@ -688,12 +745,8 @@ public class SidebarView : GLib.Object {
         feed_box.set_margin_start(ROW_INSET);
         feed_box.set_margin_end(ROW_INSET);
         
-        // Create icon with proper RSS source handling
         var source_data = manager.get_rss_source_data(item.id.has_prefix("rssfeed:") ? item.id.substring(8) : "");
-        Gtk.Widget icon_widget = create_rss_icon_widget(source_data);
-
-        var icon_holder = build_icon_slot(true);
-        icon_holder.append(icon_widget);
+        var icon_holder = build_item_icon(item);
         var dot = build_corner_dot(_("New articles"), item.has_new);
         feed_new_dots.set(item.id, dot);
         feed_box.append(overlay_corner_dot(icon_holder, dot));
@@ -716,15 +769,6 @@ public class SidebarView : GLib.Object {
         var feed_button = finalize_sidebar_button(feed_box, item);
         feed_button.set_data("rss_url", item.id.has_prefix("rssfeed:") ? item.id.substring(8) : "");
 
-        // Add right-click context menu for RSS sources
-        var right_click = new Gtk.GestureClick();
-        right_click.set_button(3);  // Right mouse button
-        right_click.pressed.connect((n_press, x, y) => {
-            string url = item.id.has_prefix("rssfeed:") ? item.id.substring(8) : "";
-            sidebar_menu.show_for_source(feed_button, url, source_data != null ? source_data.name : item.title);
-        });
-        feed_button.add_controller(right_click);
-        
         return feed_button;
     }
     
@@ -796,37 +840,6 @@ public class SidebarView : GLib.Object {
         return fallback;
     }
     
-    private Gtk.Button create_add_rss_button() {
-        var button_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, ROW_SPACING);
-        button_box.add_css_class("sidebar-row-vspace");
-        button_box.set_margin_start(ROW_INSET);
-        button_box.set_margin_end(ROW_INSET);
-        
-        // Same icon slot as the source rows above it, so it's in the same column.
-        var icon_holder = build_icon_slot();
-        var icon = new Gtk.Image.from_icon_name("list-add-symbolic");
-        icon.set_pixel_size(CategoryIconsUtils.SIDEBAR_ICON_SIZE);
-        icon_holder.append(icon);
-        button_box.append(icon_holder);
-        
-        var label = new Gtk.Label(_("Add RSS Feed"));
-        label.set_xalign(0);
-        label.set_hexpand(true);
-        button_box.append(label);
-        
-        var add_button = new Gtk.Button();
-        add_button.set_can_focus(false);
-        add_button.set_child(button_box);
-        add_button.add_css_class("flat");
-        add_button.add_css_class("sidebar-item-row");
-        
-        add_button.clicked.connect(() => {
-            show_add_rss_dialog();
-        });
-        
-        return add_button;
-    }
-    
     private void show_add_rss_dialog() {
         var dialog = new Adw.MessageDialog((Gtk.Window)window, _("Add RSS Feed"), null);
         dialog.set_body(_("Enter the RSS feed URL:"));
@@ -872,76 +885,48 @@ public class SidebarView : GLib.Object {
 
             if (success) {
                 if (window.toast_manager != null) window.toast_manager.show_toast(_("RSS feed added: %s").printf(discovered_name));
-                // The source's own source_added signal already queued a
-                // sidebar rebuild before this callback's enable step ran,
-                // so it can still be filtered out as "not enabled" at that
-                // point. Rebuild once more now that it's enabled.
-                manager.rebuild_sidebar();
             } else {
                 if (window.toast_manager != null) window.toast_manager.show_toast(_("Failed to add RSS feed"));
             }
         });
     }
     
-    private delegate void ManageClickedFunc();
-
-    // A section's trailing "Manage ..." row, e.g. under Local News.
-    private Gtk.Button create_manage_button(string label_text, owned ManageClickedFunc on_click) {
-        var button_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, ROW_SPACING);
-        button_box.add_css_class("sidebar-row-vspace");
-        button_box.set_margin_start(ROW_INSET);
-        button_box.set_margin_end(ROW_INSET);
-
-        var icon_holder = build_icon_slot();
-        var icon = new Gtk.Image.from_icon_name("emblem-system-symbolic");
-        icon.set_pixel_size(CategoryIconsUtils.SIDEBAR_ICON_SIZE);
-        icon_holder.append(icon);
-        button_box.append(icon_holder);
-
-        var label = new Gtk.Label(label_text);
-        label.set_xalign(0);
-        label.set_hexpand(true);
-        button_box.append(label);
-
-        var manage_button = new Gtk.Button();
-        manage_button.set_can_focus(false);
-        manage_button.set_child(button_box);
-        manage_button.add_css_class("flat");
-        manage_button.add_css_class("sidebar-item-row");
-
-        manage_button.clicked.connect(() => on_click());
-
-        return manage_button;
+    private void add_action_rows(Adw.ExpanderRow expander, Gee.List<SidebarAction> actions, bool on_top) {
+        foreach (var action in actions) {
+            if (action.on_top == on_top) expander.add_row(create_action_row(action));
+        }
     }
 
-    private Gtk.Button create_add_podcast_button() {
+    private Gtk.ListBoxRow create_action_row(SidebarAction action) {
         var button_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, ROW_SPACING);
         button_box.add_css_class("sidebar-row-vspace");
         button_box.set_margin_start(ROW_INSET);
         button_box.set_margin_end(ROW_INSET);
 
         var icon_holder = build_icon_slot();
-        var icon = new Gtk.Image.from_icon_name("list-add-symbolic");
+        var icon = new Gtk.Image.from_icon_name(action.icon_name);
         icon.set_pixel_size(CategoryIconsUtils.SIDEBAR_ICON_SIZE);
         icon_holder.append(icon);
         button_box.append(icon_holder);
 
-        var label = new Gtk.Label(_("Add a Podcast"));
+        var label = new Gtk.Label(action.label);
         label.set_xalign(0);
         label.set_hexpand(true);
         button_box.append(label);
 
-        var add_button = new Gtk.Button();
-        add_button.set_can_focus(false);
-        add_button.set_child(button_box);
-        add_button.add_css_class("flat");
-        add_button.add_css_class("sidebar-item-row");
+        var button = new Gtk.Button();
+        button.set_can_focus(false);
+        button.set_child(button_box);
+        button.add_css_class("flat");
+        button.add_css_class("sidebar-item-row");
+        button.clicked.connect(() => action.run());
 
-        add_button.clicked.connect(() => {
-            show_add_podcast_dialog();
-        });
-
-        return add_button;
+        var row = new Gtk.ListBoxRow();
+        row.set_child(button);
+        row.set_activatable(false);
+        row.set_selectable(false);
+        row.add_css_class("sidebar-expander-item");
+        return row;
     }
 
     private void show_add_podcast_dialog() {
@@ -1181,6 +1166,7 @@ public class SidebarView : GLib.Object {
         if (expander != null && row != null) {
             expander.remove(row);
         }
+        compact_sidebar.remove_item(item_id);
         podcast_subscription_rows.unset(item_id);
         icon_holders.unset(item_id);
         icon_keys_by_id.unset(item_id);
@@ -1220,6 +1206,7 @@ public class SidebarView : GLib.Object {
             var new_icon = create_rss_icon_widget(source);
             holder.append(new_icon);
         }
+        compact_sidebar.refresh_icon("rssfeed:" + source.url);
     }
     
     private void on_badge_updated(string item_id, int count, bool is_source) {
@@ -1300,6 +1287,8 @@ public class SidebarView : GLib.Object {
     }
     
     private void on_selection_changed(string? item_id) {
+        compact_sidebar.select(item_id);
+
         // Clear previous selection
         if (currently_selected_widget != null) {
             currently_selected_widget.remove_css_class("selected");
@@ -1351,7 +1340,7 @@ public class SidebarView : GLib.Object {
         }
     }
     
-    public Adw.NavigationPage build_navigation_page(Adw.HeaderBar header, PodcastPlayerBar? podcast_player_bar = null) {
+    public Adw.NavigationPage build_navigation_page(Adw.HeaderBar header, Adw.HeaderBar compact_header, int full_width, PodcastPlayerBar? podcast_player_bar = null) {
         var toolbar = new Adw.ToolbarView();
         toolbar.add_top_bar(header);
         toolbar.set_content(sidebar_scrolled);
@@ -1376,9 +1365,42 @@ public class SidebarView : GLib.Object {
         bottom.append(build_footer(podcast_player_bar));
         toolbar.add_bottom_bar(bottom);
 
-        sidebar_revealer.set_child(toolbar);
+        // Keeps its width while the pane narrows, so nothing reflows or holds the pane open.
+        var full = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+        full.append(toolbar);
+        Paperboy.FixedSizeLayoutUtils.clip_to_width(full, full_width);
+
+        modes.set_hhomogeneous(false);
+        modes.set_transition_type(Gtk.StackTransitionType.CROSSFADE);
+        modes.add_named(full, FULL);
+        modes.add_named(compact_sidebar.build(compact_header), COMPACT);
+        build_compact_footer(podcast_player_bar);
+
+        sidebar_revealer.set_child(modes);
         sidebar_page = new Adw.NavigationPage(sidebar_revealer, "Categories");
         return sidebar_page;
+    }
+
+    public void set_compact(bool compact) {
+        modes.set_visible_child_name(compact ? COMPACT : FULL);
+    }
+
+    private bool is_compact() {
+        return modes.get_visible_child_name() == COMPACT;
+    }
+
+    private void build_compact_footer(PodcastPlayerBar? podcast_player_bar) {
+        var notes = compact_sidebar.add_footer_button(_("Notes"), "document-edit-symbolic", null);
+        notes.clicked.connect(() => { NotesBrowserDialog.show(window); });
+        if (podcast_player_bar == null) return;
+
+        // The player's controls don't fit here, so this opens the full sidebar with them.
+        var now_playing = compact_sidebar.add_footer_button(_("Now Playing"), null, "nowplaying");
+        now_playing.clicked.connect(() => {
+            podcast_player_bar.revealer.set_reveal_child(true);
+            expand_requested();
+        });
+        podcast_player_bar.bind_property("has-episode", now_playing, "sensitive", BindingFlags.SYNC_CREATE);
     }
 
     private static void sync_footer_active(Gtk.Widget button, bool active) {
@@ -1500,6 +1522,8 @@ public class SidebarView : GLib.Object {
     }
     
     public void update_icons_for_theme() {
+        compact_sidebar.refresh_icons();
+
         if (footer_podcast_icon_holder != null) {
             clear_children(footer_podcast_icon_holder);
             var podcast_icon = CategoryIconsUtils.create_category_icon("nowplaying");
@@ -1537,15 +1561,13 @@ public class SidebarView : GLib.Object {
     
     private void clear_sidebar() {
         clear_children(sidebar_list);
+        compact_sidebar.clear();
 
         icon_holders.clear();
         icon_keys_by_id.clear();
         badge_widgets.clear();
         section_containers.clear();
         currently_selected_widget = null;
-        add_rss_button = null;
-        add_podcast_button = null;
-        add_podcast_row = null;
         podcast_subscription_rows.clear();
         podcast_new_dots.clear();
         feed_new_dots.clear();

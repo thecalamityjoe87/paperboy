@@ -19,7 +19,7 @@ using Gtk;
 
 // Podcast show detail dialog: same content/layout as PodcastPane (cover,
 // title/author/description, subscribe toggle, scrollable episode list) but
-// as a modal Adw.Dialog instead of a docked sheet. Used on the Find Podcasts
+// as a modal Adw.Dialog instead of a docked sheet. Used on the Discover Podcasts
 // page, where users are actively comparing search results rather than doing
 // something else alongside a persistent mini-pane.
 //
@@ -287,12 +287,14 @@ public class PodcastDetailDialog : GLib.Object {
             owned VoidFunc update_episode_play_buttons) {
         Gee.ArrayList<Paperboy.PodcastEpisode> episodes;
 
+        bool fresh = true;
         if (show.from_direct_feed && window != null) {
             var resolver = Paperboy.PodcastFeedResolver.get_instance();
             SourceFunc callback = render_episodes.callback;
             Gee.ArrayList<Paperboy.PodcastEpisode>? resolved = null;
-            resolver.fetch_episodes(show.feed_url, show.title, show.image_url, window.session, (result) => {
+            resolver.fetch_episodes(show.feed_url, show.title, show.image_url, window.session, (result, is_fresh) => {
                 resolved = result;
+                fresh = is_fresh;
                 callback();
             });
             yield;
@@ -303,8 +305,9 @@ public class PodcastDetailDialog : GLib.Object {
             var service = Paperboy.PodcastIndexService.get_instance();
             SourceFunc callback = render_episodes.callback;
             Gee.ArrayList<Paperboy.PodcastEpisode>? resolved = null;
-            service.episodes_for_feed(show.feed_id, Paperboy.PodcastIndexService.ALL_EPISODES, (result) => {
+            service.episodes_for_feed(show.feed_id, Paperboy.PodcastIndexService.ALL_EPISODES, (result, is_fresh) => {
                 resolved = result;
+                fresh = is_fresh;
                 callback();
             });
             yield;
@@ -314,6 +317,7 @@ public class PodcastDetailDialog : GLib.Object {
         episode_spinner.set_visible(false);
 
         if (episodes.size == 0) {
+            if (!fresh) episode_empty_label.set_text(Paperboy.PodcastIndexService.get_instance().failure_message());
             episode_empty_label.set_visible(true);
             return;
         }

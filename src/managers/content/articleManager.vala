@@ -193,10 +193,12 @@ namespace Managers {
             if (window.article_sheet != null) window.article_sheet.open(article_url, source_name_encoded);
         }
 
-        // The reader's Previous and Next: whether there's an article `step` cards
-        // from this one on the page (-1 previous, 1 next), in the order they were placed.
-        public bool has_adjacent_article(string article_url, int step) {
-            return page_articles.adjacent(window.normalize_article_url(article_url), step) != null;
+        // The reader's Previous and Next: the article `step` cards from this one on
+        // the page (-1 previous, 1 next), in the order they were placed. Null if there isn't one.
+        public ArticleItem? get_adjacent_article(string article_url, int step) {
+            CardArticle? a = page_articles.adjacent(window.normalize_article_url(article_url), step);
+            if (a == null) return null;
+            return new ArticleItem(a.title, a.url, a.thumbnail_url, a.category_id ?? "", a.source_name, a.published);
         }
 
         // Opens that article in the reader, the same as clicking its card. False if there isn't one.

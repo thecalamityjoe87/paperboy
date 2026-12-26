@@ -84,6 +84,49 @@ void test_rss2_media_content_protocol_relative() {
     assert_cmpstr(it.thumbnail_url, GLib.CompareOperator.EQ, "https://cdn.example.com/photo.jpg");
 }
 
+// A feed's only picture, in one item's `markup`.
+string? thumbnail_from(string markup) {
+    var c = parse("""<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><item>
+        <title>T</title><link>https://x.example/a</link>""" + markup + "</item></channel></rss>");
+    assert_cmpint(c.items.size, GLib.CompareOperator.EQ, 1);
+    return c.items[0].thumbnail_url;
+}
+
+// Sports Illustrated gives no width, which used to drop the picture.
+void test_media_thumbnail_without_width() {
+    assert_cmpstr(thumbnail_from("<media:thumbnail url=\"https://img.example.com/a.jpg\"/>"),
+        GLib.CompareOperator.EQ, "https://img.example.com/a.jpg");
+    // One that does give its width is the better pick, and the first of two that don't.
+    assert_cmpstr(thumbnail_from("<media:thumbnail url=\"https://img.example.com/a.jpg\"/><media:thumbnail width=\"900\" url=\"https://img.example.com/b.jpg\"/>"),
+        GLib.CompareOperator.EQ, "https://img.example.com/b.jpg");
+    assert_cmpstr(thumbnail_from("<media:thumbnail url=\"https://img.example.com/a.jpg\"/><media:thumbnail url=\"https://img.example.com/b.jpg\"/>"),
+        GLib.CompareOperator.EQ, "https://img.example.com/a.jpg");
+}
+
+// The Guardian: no type, a signed query after the file name, and the smallest size first.
+void test_media_content_sizes_with_query() {
+    assert_cmpstr(thumbnail_from("""<media:content width="140" url="https://i.example.com/3572.jpg?width=140&amp;s=aa"/>
+        <media:content width="700" url="https://i.example.com/3572.jpg?width=700&amp;s=bb"/>
+        <media:content width="460" url="https://i.example.com/3572.jpg?width=460&amp;s=cc"/>"""),
+        GLib.CompareOperator.EQ, "https://i.example.com/3572.jpg?width=700&s=bb");
+    assert_null(thumbnail_from("""<media:content type="video/mp4" url="https://i.example.com/clip.mp4?poster=a.jpg"/>"""));
+}
+
+// 9to5Google's photos of Pixel phones were taken for tracking pixels.
+void test_pixel_phone_is_not_a_tracking_pixel() {
+    string photo = "https://9to5google.com/wp-content/uploads/2026/09/pixel-11-blueprint-wallpaper.jpg";
+    assert_cmpstr(thumbnail_from("<description><![CDATA[<img src=\"" + photo + "\" />]]></description>"), GLib.CompareOperator.EQ, photo);
+
+    foreach (string url in new string[] {
+        "https://x.example/2026/08/Pixel-11-vs-Galaxy-S26.jpg", "https://x.example/up/google-pixel.jpg",
+        "https://x.example/aura/tracking-camera.jpg", "https://x.example/Seahawks_Eagles_331x1024.jpg"
+    }) assert_false(Tools.ImageProcessor.is_tracking_pixel(url));
+    foreach (string url in new string[] {
+        "https://media.npr.org/include/images/tracking/npr-rss-pixel.png?story=nx-s1", "https://pixel.wp.com/b.gif",
+        "//pixel.example.com/a.gif", "https://x.example/pixel.gif?id=1", "https://x.example/1x1.png", "https://x.example/my-tracking-pixel.gif"
+    }) assert_true(Tools.ImageProcessor.is_tracking_pixel(url));
+}
+
 void test_rss2_image_from_content_encoded() {
     var it = parse(fixture("rss2.xml")).find("https://news.example.com/encoded");
     assert_cmpstr(it.thumbnail_url, GLib.CompareOperator.EQ, "https://img.example.com/inline.jpg");
@@ -263,6 +306,9 @@ int main(string[] args) {
     GLib.Test.add_func("/rss/rss2/title_entity_and_snippet", test_rss2_title_entity_and_snippet);
     GLib.Test.add_func("/rss/rss2/widest_media_thumbnail", test_rss2_widest_media_thumbnail);
     GLib.Test.add_func("/rss/rss2/media_content", test_rss2_media_content_protocol_relative);
+    GLib.Test.add_func("/rss/media/thumbnail_without_width", test_media_thumbnail_without_width);
+    GLib.Test.add_func("/rss/media/content_sizes_with_query", test_media_content_sizes_with_query);
+    GLib.Test.add_func("/rss/media/pixel_phone_photo", test_pixel_phone_is_not_a_tracking_pixel);
     GLib.Test.add_func("/rss/rss2/content_encoded_image", test_rss2_image_from_content_encoded);
     GLib.Test.add_func("/rss/rss2/comments_url", test_rss2_comments_url_registered);
     GLib.Test.add_func("/rss/rss2/dc_date", test_rss2_dc_date);

@@ -206,7 +206,7 @@ namespace Paperboy {
             source_manager.add_rss_feed_with_discovery(entry.url, entry.name, (success, name) => {
                 if (success) result.feeds_added++;
                 import_next_feed(entries, index + 1, source_manager, feed_updater, result, (owned) done);
-            });
+            }, UrlUtils.is_http_url(entry.html_url) ? entry.html_url : null, UrlUtils.is_http_url(entry.icon_url) ? entry.icon_url : null);
         }
 
         private static void import_next_podcast(

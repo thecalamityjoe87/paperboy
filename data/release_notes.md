@@ -1,3 +1,24 @@
+# v0.17.0b - Discover Feeds, a Compact Sidebar, and a Better Reader
+
+- Discover Feeds, at the top of Feeds in the sidebar, helps you find new sites to follow. Browse feeds picked for Paperboy by subject, see news sites from around the world and in your own language, or search for a site or topic in the language you choose. Each feed shows how often it publishes, and you can look at its latest headlines before you follow it
+- Not sure what to look for? Picture cards for topics like gaming, travel, space, and photography float around at the top of Discover Feeds. Point at one and it holds still while the others move out of its way, then click it to see feeds about that topic
+- Find Podcasts is now called Discover Podcasts, to match Discover Feeds
+- The sidebar can now shrink to a narrow strip of icons, leaving more room for your news. Use the sidebar button or F9 to switch, or choose Full or Compact under Sidebar in Preferences > App. Dots still show what's new, and each list has its own icon and name
+- You can still hide the sidebar completely: right-click the sidebar button, choose "Hide Sidebar" from the main menu, or press Shift+F9
+- Reader view now shows the full text of articles from more sites, and joins articles that are split over several pages
+- The reader's "Previous Article" and "Next Article" buttons are now round arrows at its left and right edges. They stay out of sight while you read and appear when you move the pointer near an edge. Point at one and it opens out to show the article it leads to, with its picture, headline, source, and how old it is
+- The reload button at the top of the window now reloads the article when you have one open in the reader, so the reader no longer has a reload button of its own
+- Feeds that only call themselves "News" or "Politics" are now added with the site's name, such as "HuffPost – Politics". Feeds you already follow keep their names, and a name you type yourself is never changed
+- Feeds you add by address or import from another app now get the site's own logo more often, instead of a generic icon
+- Fixed the second of two feeds from the same site sometimes missing its logo when you added them close together
+- Fixed articles showing without their pictures: those from The Guardian and Sports Illustrated, those about Google's Pixel phones, and any whose pictures were still loading when you reloaded the page, or left it and came back
+- Fixed the New York Times sometimes blocking Paperboy as a bot. Paperboy now only loads a New York Times article's page when you open it, so some of its cards may not show a reading time or picture
+- Fixed Discover Podcasts and your podcast library sometimes staying empty after the podcast server was too busy to answer
+- Podcast lists and episodes are now saved, so they still show when you're offline or the server is busy, and your library's saved episodes show right away
+- If podcasts can't load and nothing is saved yet, Paperboy now tells you why and gives you a "Try Again" button
+- Paperboy now checks your shows for new episodes a little at a time when it starts, instead of all at once, so the podcast server is less likely to turn it away
+- Everything new is translated into all twenty languages Paperboy supports, along with your podcast library, podcast categories, and other text that was still in English
+
 # v0.16.2b - In-App Navigation: Back and Forward, and One Article After Another
 
 - Back and Forward buttons beside the sidebar button take you to the pages you were on before, like in a web browser, and to the same spot you left on each one, showing the same articles without loading the page again. Alt+Left and Alt+Right, and your mouse's back and forward buttons, do the same. Going to a page from the sidebar still starts it at the top

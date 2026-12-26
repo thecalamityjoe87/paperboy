@@ -99,7 +99,7 @@ public class StocksTickerController : GLib.Object {
         if (win.content_view == null || win.content_view.stocks_ticker_container == null) return;
         win.content_view.stocks_ticker_container.set_visible(false);
         if (win.content_view.hero_stocks_separator != null) win.content_view.hero_stocks_separator.set_visible(false);
-        if (win.content_view.stocks_articles_separator != null) win.content_view.stocks_articles_separator.set_visible(false);
+        if (win.content_view.stocks_articles_heading != null) win.content_view.stocks_articles_heading.set_visible(false);
     }
 
     private static void schedule_next_indices_poll() {
@@ -180,7 +180,7 @@ public class StocksTickerController : GLib.Object {
             reset();
             container.set_visible(false);
             if (win.content_view.hero_stocks_separator != null) win.content_view.hero_stocks_separator.set_visible(false);
-            if (win.content_view.stocks_articles_separator != null) win.content_view.stocks_articles_separator.set_visible(false);
+            if (win.content_view.stocks_articles_heading != null) win.content_view.stocks_articles_heading.set_visible(false);
             return;
         }
 
@@ -256,6 +256,6 @@ public class StocksTickerController : GLib.Object {
 
         container.set_visible(true);
         if (win.content_view.hero_stocks_separator != null) win.content_view.hero_stocks_separator.set_visible(true);
-        if (win.content_view.stocks_articles_separator != null) win.content_view.stocks_articles_separator.set_visible(true);
+        if (win.content_view.stocks_articles_heading != null) win.content_view.stocks_articles_heading.set_visible(true);
     }
 }

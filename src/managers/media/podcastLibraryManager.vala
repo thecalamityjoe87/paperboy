@@ -18,7 +18,7 @@
 // Controller for the "My Library" podcasts page - the user's subscribed
 // shows, not discovery. An "Up Next" hero row (in-progress episodes first,
 // then each show's newest unplayed one) over a "Your Shows" grid. Renders
-// into the same ContentView containers as PodcastManager's Find Podcasts
+// into the same ContentView containers as PodcastManager's Discover Podcasts
 // page, so it inherits that page's header, margins and hero layout.
 namespace Managers {
     public class PodcastLibraryManager : GLib.Object {
@@ -58,6 +58,10 @@ namespace Managers {
         // The cards in the Up Next row.
         private Gee.ArrayList<UpNextItem> up_next_items = new Gee.ArrayList<UpNextItem>();
         private bool badges_update_queued = false;
+        // The episodes saved last time have been read.
+        private bool saved_loaded = false;
+        // Some shows couldn't be checked for episodes.
+        private bool load_failed = false;
         // De-dupes SearchEntry's clear icon firing both search-changed and stop-search for one click.
         private string last_search_query = "";
 
@@ -68,7 +72,7 @@ namespace Managers {
             this.content_view = content_view;
             this.playback = playback;
 
-            // Subscribing elsewhere (Find Podcasts, the sidebar's "Add a
+            // Subscribing elsewhere (Discover Podcasts, the sidebar's "Add a
             // Podcast") or removing a show from this page's own menus has to
             // be reflected here - re-render if the page is on screen.
             var store = Paperboy.PodcastSubscriptionStore.get_instance();
@@ -130,6 +134,44 @@ namespace Managers {
                 return;
             }
 
+            if (!saved_loaded) {
+                show_spinner();
+                var ctx = library_ctx;
+                load_saved(subs, () => {
+                    saved_loaded = true;
+                    if (ctx == null || !ctx.still_owns_view()) return;
+                    hide_spinner();
+                    if (last_search_query.length > 0) return;
+                    prepare_containers();
+                    show_library(subs);
+                });
+                return;
+            }
+            show_library(subs);
+        }
+
+        // Starts from the episodes saved last time, so there's something to show
+        // right away, and when the backend can't be reached.
+        private void load_saved(Gee.ArrayList<Paperboy.PodcastSubscription> subs, owned LoadDone done) {
+            int pending = subs.size;
+            foreach (var sub in subs) {
+                var show = sub;
+                Paperboy.PodcastIndexService.EpisodeListCallback on_saved = (episodes) => {
+                    if (episodes.size > 0 && entry_for(show.feed_id) == null) keep_episodes(show, episodes, false);
+                    pending--;
+                    if (pending == 0) done();
+                };
+                if (show.feed_id > 0) {
+                    Paperboy.PodcastIndexService.get_instance().saved_episodes_for_feed(show.feed_id, (owned) on_saved);
+                } else {
+                    Paperboy.PodcastFeedResolver.get_instance().saved_episodes(show.feed_url, show.title, show.image_url, (episodes) => {
+                        on_saved(episodes, false);
+                    });
+                }
+            }
+        }
+
+        private void show_library(Gee.ArrayList<Paperboy.PodcastSubscription> subs) {
             var stale = new Gee.ArrayList<Paperboy.PodcastSubscription>();
             foreach (var sub in subs) {
                 if (episodes_stale(sub.feed_id) || sub.category == null) stale.add(sub);
@@ -142,7 +184,8 @@ namespace Managers {
 
             // Only block on the spinner when nothing is cached at all - with
             // a previous render to show, refresh it in the background.
-            bool any_cached = stale.size < subs.size;
+            bool any_cached = episode_cache.size > 0;
+            load_failed = false;
             if (any_cached) {
                 render();
             } else {
@@ -170,14 +213,31 @@ namespace Managers {
             return entry == null || GLib.get_real_time() / 1000000 - entry.fetched_at > EPISODE_CACHE_SECONDS;
         }
 
+        private void keep_episodes(Paperboy.PodcastSubscription sub, Gee.ArrayList<Paperboy.PodcastEpisode> episodes, bool fresh) {
+            var entry = new ShowEntry();
+            foreach (var ep in episodes) {
+                if (ep.show_title == null || ep.show_title.length == 0) ep.show_title = sub.title;
+                if (ep.image_url == null || ep.image_url.length == 0) ep.image_url = sub.image_url;
+                entry.episodes.add(ep);
+            }
+            entry.episodes.sort((a, b) => {
+                int64 pa = published_unix(a), pb = published_unix(b);
+                return pa > pb ? -1 : (pa < pb ? 1 : 0);
+            });
+            // Older ones are looked for again on the next visit.
+            entry.fetched_at = fresh ? GLib.get_real_time() / 1000000 : 0;
+            episode_cache.set(sub.feed_id, entry);
+            if (window != null && window.sidebar_manager != null) {
+                window.sidebar_manager.update_podcast_episodes(sub.feed_id, entry.episodes);
+            }
+        }
+
         // Fetches whichever of a show's recent episodes (if the cached list
         // is stale) and its category (if it was subscribed before categories
         // were stored) it needs. `done` fires once both have landed,
         // success or not.
         private void refresh_show(Paperboy.PodcastSubscription sub, owned LoadDone done) {
             int64 feed_id = sub.feed_id;
-            string show_title = sub.title;
-            string? show_image = sub.image_url;
             bool needs_episodes = episodes_stale(feed_id);
             bool needs_category = sub.category == null;
             int pending = (needs_episodes ? 1 : 0) + (needs_category ? 1 : 0);
@@ -186,22 +246,10 @@ namespace Managers {
                 return;
             }
 
-            Paperboy.PodcastIndexService.EpisodeListCallback on_episodes = (episodes) => {
-                var entry = new ShowEntry();
-                foreach (var ep in episodes) {
-                    if (ep.show_title == null || ep.show_title.length == 0) ep.show_title = show_title;
-                    if (ep.image_url == null || ep.image_url.length == 0) ep.image_url = show_image;
-                    entry.episodes.add(ep);
-                }
-                entry.episodes.sort((a, b) => {
-                    int64 pa = published_unix(a), pb = published_unix(b);
-                    return pa > pb ? -1 : (pa < pb ? 1 : 0);
-                });
-                entry.fetched_at = GLib.get_real_time() / 1000000;
-                episode_cache.set(feed_id, entry);
-                if (window != null && window.sidebar_manager != null) {
-                    window.sidebar_manager.update_podcast_episodes(feed_id, entry.episodes);
-                }
+            Paperboy.PodcastIndexService.EpisodeListCallback on_episodes = (episodes, fresh) => {
+                if (!fresh) load_failed = true;
+                // An empty list from a failed request says nothing about the show.
+                if (fresh || (episodes.size > 0 && entry_for(feed_id) == null)) keep_episodes(sub, episodes, fresh);
                 pending--;
                 if (pending == 0) done();
             };
@@ -212,11 +260,11 @@ namespace Managers {
                 Paperboy.PodcastIndexService.get_instance().episodes_for_feed(feed_id, Paperboy.PodcastIndexService.ALL_EPISODES, (owned) on_episodes);
             } else if (window != null && window.session != null) {
                 // Added by direct feed URL - no PodcastIndex id to query.
-                Paperboy.PodcastFeedResolver.get_instance().fetch_episodes(sub.feed_url, show_title, show_image, window.session, (episodes) => {
-                    on_episodes(episodes);
+                Paperboy.PodcastFeedResolver.get_instance().fetch_episodes(sub.feed_url, sub.title, sub.image_url, window.session, (episodes, fresh) => {
+                    on_episodes(episodes, fresh);
                 });
             } else {
-                on_episodes(new Gee.ArrayList<Paperboy.PodcastEpisode>());
+                on_episodes(new Gee.ArrayList<Paperboy.PodcastEpisode>(), false);
             }
 
             if (!needs_category) return;
@@ -387,6 +435,7 @@ namespace Managers {
         // card stretched to fill its whole row.
         private void render_shows_grid(Gee.ArrayList<Paperboy.PodcastSubscription> subs) {
             clear_children(content_view.category_sections_container);
+            if (load_failed && episode_cache.size == 0) content_view.category_sections_container.append(build_failed_note());
 
             var shows = new Gee.ArrayList<Paperboy.PodcastSubscription>();
             shows.add_all(subs);
@@ -472,6 +521,22 @@ namespace Managers {
             return card.root;
         }
 
+        // Above the shows, which are known even when their episodes aren't.
+        private Gtk.Widget build_failed_note() {
+            var note = new Gtk.Label(Paperboy.PodcastIndexService.get_instance().failure_message());
+            note.set_wrap(true);
+            note.set_xalign(0);
+            note.set_hexpand(true);
+            note.add_css_class("dim-label");
+            var retry = new Gtk.Button.with_label(_("Try Again"));
+            retry.set_valign(Gtk.Align.CENTER);
+            retry.clicked.connect(() => { show(); });
+            var row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+            row.append(note);
+            row.append(retry);
+            return row;
+        }
+
         // ---- Empty state ----
 
         private void render_empty_state() {
@@ -485,14 +550,14 @@ namespace Managers {
             status.set_description(_("Subscribe to shows and they'll appear here, with new episodes up top."));
             status.set_vexpand(true);
 
-            var find_button = new Gtk.Button.with_label(_("Find Podcasts"));
+            var find_button = new Gtk.Button.with_label(_("Discover Podcasts"));
             find_button.add_css_class("pill");
             find_button.add_css_class("suggested-action");
             find_button.set_halign(Gtk.Align.CENTER);
             // Reference cycle via the closure is harmless - this manager lives for the app's lifetime.
             find_button.clicked.connect(() => {
                 if (window != null && window.sidebar_manager != null) {
-                    window.sidebar_manager.handle_item_activation("podcasts", _("Find Podcasts"));
+                    window.sidebar_manager.handle_item_activation("podcasts", _("Discover Podcasts"));
                 }
             });
             status.set_child(find_button);

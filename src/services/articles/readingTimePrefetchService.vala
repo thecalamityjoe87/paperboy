@@ -77,7 +77,7 @@ public class ReadingTimePrefetchService : GLib.Object {
             ArticleExtractorService.extract_async(url, false, (extracted) => {
                 in_flight--;
                 maybe_start_next();
-            });
+            }, true);
         }
     }
 }
