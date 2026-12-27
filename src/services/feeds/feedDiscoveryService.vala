@@ -38,6 +38,21 @@ public class DiscoveredFeed : GLib.Object {
     }
 }
 
+public class FeedPreviewArticle : GLib.Object {
+    public string title = "";
+    // As the feed has it, null when it gives no date.
+    public string? published;
+}
+
+/**
+ * What a look at the feed itself shows: its newest articles, and what it says
+ * it's about, which is empty when it doesn't say.
+ */
+public class FeedPreview : GLib.Object {
+    public Gee.ArrayList<FeedPreviewArticle> articles = new Gee.ArrayList<FeedPreviewArticle>();
+    public string description = "";
+}
+
 /**
  * Finds feeds to follow through Feedly's public search, which needs no account, or
  * in Paperboy's own list (FeedCatalog) when that doesn't answer. A query is free
@@ -45,7 +60,7 @@ public class DiscoveredFeed : GLib.Object {
  */
 public class FeedDiscoveryService : GLib.Object {
     private const string SEARCH_URL = "https://cloud.feedly.com/v3/search/feeds";
-    private const int MAX_HEADLINES = 5;
+    private const int MAX_PREVIEW_ARTICLES = 5;
     private const uint TOO_MANY_REQUESTS = 429;
     // How long to leave the search alone after it says it's getting too many requests.
     private const int64 BUSY_PAUSE_SECONDS = 60;
@@ -70,8 +85,8 @@ public class FeedDiscoveryService : GLib.Object {
     // search failed, with `busy` set if that's from too many requests.
     public delegate void SearchCallback(Gee.ArrayList<DiscoveredFeed>? feeds, bool busy, Origin origin);
     public delegate void AnswerCallback(string? answer, bool busy);
-    // `headlines` is null when the address isn't a working feed.
-    public delegate void HeadlinesCallback(Gee.ArrayList<string>? headlines);
+    // `preview` is null when the address isn't a working feed.
+    public delegate void PreviewCallback(FeedPreview? preview);
 
     public static string default_language() {
         foreach (string name in GLib.Intl.get_language_names()) {
@@ -237,37 +252,51 @@ public class FeedDiscoveryService : GLib.Object {
         return name;
     }
 
-    public static void load_headlines(string url, owned HeadlinesCallback callback) {
+    public static void load_preview(string url, owned PreviewCallback callback) {
         var options = new Paperboy.HttpClientUtils.RequestOptions().with_browser_headers();
         Paperboy.HttpClientUtils.get_default().fetch_async(url, options, (response) => {
-            callback(response.is_success() && response.body != null ? parse_headlines(response.get_body_string()) : null);
+            callback(response.is_success() && response.body != null ? parse_preview(response.get_body_string()) : null);
         });
     }
 
-    public static Gee.ArrayList<string>? parse_headlines(string xml) {
+    public static FeedPreview? parse_preview(string xml) {
         string? error = null;
         if (!RssValidatorUtils.is_valid_rss(xml, out error)) return null;
         Xml.Doc* doc = RssValidatorUtils.parse_feed_xml(xml);
         if (doc == null) return null;
-        var headlines = new Gee.ArrayList<string>();
-        collect_headlines(doc->get_root_element(), headlines);
+        var preview = new FeedPreview();
+        collect_preview(doc->get_root_element(), preview);
         delete doc;
-        return headlines;
+        return preview;
     }
 
     // Items sit in <channel> in RSS 2.0, and under the root in RSS 1.0 and Atom.
-    private static void collect_headlines(Xml.Node* parent, Gee.ArrayList<string> headlines) {
+    private static void collect_preview(Xml.Node* parent, FeedPreview preview) {
         if (parent == null) return;
-        for (Xml.Node* n = parent->children; n != null && headlines.size < MAX_HEADLINES; n = n->next) {
+        for (Xml.Node* n = parent->children; n != null && preview.articles.size < MAX_PREVIEW_ARTICLES; n = n->next) {
             if (n->type != Xml.ElementType.ELEMENT_NODE) continue;
-            if (n->name == "channel") collect_headlines(n, headlines);
+            if (n->name == "channel") collect_preview(n, preview);
+            // Atom calls it a subtitle.
+            bool describes = parent->name == "channel" ? n->name == "description" : (parent->name == "feed" && n->name == "subtitle");
+            if (describes && preview.description.length == 0) preview.description = stripHtmlUtils.strip_html(n->get_content()).strip();
             if (n->name != "item" && n->name != "entry") continue;
-            for (Xml.Node* t = n->children; t != null; t = t->next) {
-                if (t->type != Xml.ElementType.ELEMENT_NODE || t->name != "title") continue;
-                string title = stripHtmlUtils.strip_html(t->get_content()).strip();
-                if (title.length > 0) headlines.add(title);
-                break;
+            var article = read_article(n);
+            if (article.title.length > 0) preview.articles.add(article);
+        }
+    }
+
+    private static FeedPreviewArticle read_article(Xml.Node* item) {
+        var article = new FeedPreviewArticle();
+        for (Xml.Node* n = item->children; n != null; n = n->next) {
+            if (n->type != Xml.ElementType.ELEMENT_NODE) continue;
+            if (n->name == "title" && article.title.length == 0) {
+                article.title = stripHtmlUtils.strip_html(n->get_content()).strip();
+            } else if (n->name == "pubDate" || n->name == "published" || n->name == "date") {
+                article.published = n->get_content();
+            } else if (n->name == "updated" && article.published == null) {
+                article.published = n->get_content();
             }
         }
+        return article;
     }
 }

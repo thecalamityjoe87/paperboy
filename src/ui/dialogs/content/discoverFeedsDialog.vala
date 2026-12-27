@@ -344,8 +344,8 @@ public class DiscoverFeedsDialog : GLib.Object {
         var feed = card.feed;
         card.show_busy();
         // Some listed feeds are long gone, so look before following one.
-        FeedDiscoveryService.load_headlines(feed.url, (headlines) => {
-            if (headlines == null) {
+        FeedDiscoveryService.load_preview(feed.url, (preview) => {
+            if (preview == null) {
                 card.show_failed();
                 return;
             }

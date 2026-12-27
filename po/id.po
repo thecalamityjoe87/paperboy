@@ -45,6 +45,18 @@ msgstr "Berita Lokal"
 msgid "News"
 msgstr "Berita"
 
+#: src/ui/components/articles/articleSheet.vala:156
+msgid "This article can't be shown in reader view"
+msgstr "Artikel ini tidak dapat ditampilkan di tampilan baca"
+
+#: src/ui/components/articles/articleSheet.vala:157
+msgid "Open in Browser"
+msgstr "Buka di Peramban"
+
+#: src/ui/components/articles/articleSheet.vala:682
+msgid "This page stopped working"
+msgstr "Halaman ini berhenti bekerja"
+
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
 #: src/ui/components/articles/articleSheet.vala:583
@@ -1961,10 +1973,6 @@ msgstr "Sumber berita Anda telah diubah. Apakah Anda ingin menyegarkan konten se
 msgid "Not Now"
 msgstr "Nanti"
 
-#: src/ui/components/feeds/feedCard.vala:79
-msgid "Show latest headlines"
-msgstr "Tampilkan berita utama terbaru"
-
 #: src/ui/components/feeds/feedCard.vala:98
 #, c-format
 msgid "%s follower"
@@ -1999,9 +2007,9 @@ msgstr "Umpan ini tidak dapat dimuat."
 msgid "This feed has no articles."
 msgstr "Umpan ini tidak memiliki artikel."
 
-#: src/ui/components/feeds/feedCard.vala:163
-msgid "Latest headlines"
-msgstr "Berita utama terbaru"
+#: src/ui/components/feeds/feedCard.vala:199
+msgid "Sample articles"
+msgstr "Contoh artikel"
 
 #: src/ui/components/feeds/feedCard.vala:173
 msgid "Following"
@@ -2609,6 +2617,12 @@ msgstr "Sedang Diputar"
 msgid "%s, %d unread"
 msgid_plural "%s, %d unread"
 msgstr[0] "%s, %d belum dibaca"
+
+#: src/ui/compactSidebar.vala:184
+#, c-format
+msgid "%s, %d unplayed"
+msgid_plural "%s, %d unplayed"
+msgstr[0] "%s, %d belum diputar"
 
 #: src/ui/controllers/sidebarModeController.vala:105
 msgid "Full Sidebar"

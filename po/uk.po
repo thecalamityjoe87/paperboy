@@ -45,6 +45,18 @@ msgstr "Місцеві новини"
 msgid "News"
 msgstr "Новини"
 
+#: src/ui/components/articles/articleSheet.vala:156
+msgid "This article can't be shown in reader view"
+msgstr "Цю статтю неможливо показати в режимі читання"
+
+#: src/ui/components/articles/articleSheet.vala:157
+msgid "Open in Browser"
+msgstr "Відкрити в браузері"
+
+#: src/ui/components/articles/articleSheet.vala:682
+msgid "This page stopped working"
+msgstr "Ця сторінка перестала працювати"
+
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
 #: src/ui/components/articles/articleSheet.vala:583
@@ -1991,10 +2003,6 @@ msgstr "Джерела новин змінено. Оновити вміст за
 msgid "Not Now"
 msgstr "Не зараз"
 
-#: src/ui/components/feeds/feedCard.vala:79
-msgid "Show latest headlines"
-msgstr "Показати останні заголовки"
-
 #: src/ui/components/feeds/feedCard.vala:98
 #, c-format
 msgid "%s follower"
@@ -2035,9 +2043,9 @@ msgstr "Не вдалося завантажити цю стрічку."
 msgid "This feed has no articles."
 msgstr "У цій стрічці немає статей."
 
-#: src/ui/components/feeds/feedCard.vala:163
-msgid "Latest headlines"
-msgstr "Останні заголовки"
+#: src/ui/components/feeds/feedCard.vala:199
+msgid "Sample articles"
+msgstr "Приклади статей"
 
 #: src/ui/components/feeds/feedCard.vala:173
 msgid "Following"
@@ -2653,6 +2661,14 @@ msgid_plural "%s, %d unread"
 msgstr[0] "%s, %d непрочитана"
 msgstr[1] "%s, %d непрочитані"
 msgstr[2] "%s, %d непрочитаних"
+
+#: src/ui/compactSidebar.vala:184
+#, c-format
+msgid "%s, %d unplayed"
+msgid_plural "%s, %d unplayed"
+msgstr[0] "%s, %d непрослуханий"
+msgstr[1] "%s, %d непрослухані"
+msgstr[2] "%s, %d непрослуханих"
 
 #: src/ui/controllers/sidebarModeController.vala:105
 msgid "Full Sidebar"

@@ -45,6 +45,18 @@ msgstr "Tin địa phương"
 msgid "News"
 msgstr "Tin tức"
 
+#: src/ui/components/articles/articleSheet.vala:156
+msgid "This article can't be shown in reader view"
+msgstr "Không thể hiển thị bài viết này ở chế độ đọc"
+
+#: src/ui/components/articles/articleSheet.vala:157
+msgid "Open in Browser"
+msgstr "Mở trong trình duyệt"
+
+#: src/ui/components/articles/articleSheet.vala:682
+msgid "This page stopped working"
+msgstr "Trang này đã ngừng hoạt động"
+
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
 #: src/ui/components/articles/articleSheet.vala:583
@@ -1961,10 +1973,6 @@ msgstr "Nguồn tin của bạn đã thay đổi. Bạn có muốn làm mới n�
 msgid "Not Now"
 msgstr "Để sau"
 
-#: src/ui/components/feeds/feedCard.vala:79
-msgid "Show latest headlines"
-msgstr "Hiện các tiêu đề mới nhất"
-
 #: src/ui/components/feeds/feedCard.vala:98
 #, c-format
 msgid "%s follower"
@@ -1999,9 +2007,9 @@ msgstr "Không thể tải nguồn cấp này."
 msgid "This feed has no articles."
 msgstr "Nguồn cấp này không có bài viết nào."
 
-#: src/ui/components/feeds/feedCard.vala:163
-msgid "Latest headlines"
-msgstr "Tiêu đề mới nhất"
+#: src/ui/components/feeds/feedCard.vala:199
+msgid "Sample articles"
+msgstr "Bài viết mẫu"
 
 #: src/ui/components/feeds/feedCard.vala:173
 msgid "Following"
@@ -2609,6 +2617,12 @@ msgstr "Đang phát"
 msgid "%s, %d unread"
 msgid_plural "%s, %d unread"
 msgstr[0] "%s, %d chưa đọc"
+
+#: src/ui/compactSidebar.vala:184
+#, c-format
+msgid "%s, %d unplayed"
+msgid_plural "%s, %d unplayed"
+msgstr[0] "%s, %d chưa nghe"
 
 #: src/ui/controllers/sidebarModeController.vala:105
 msgid "Full Sidebar"

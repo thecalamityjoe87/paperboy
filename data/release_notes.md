@@ -1,3 +1,10 @@
+# v0.17.1b - Get to Know a Feed Before You Follow It, and a Podcast Wording Fix
+
+- Each feed in Discover Feeds now has an info button in its corner that tells you about the feed: what it covers, a link to its site, how often it publishes, when it was last updated, and a few of its latest articles, so it's easier to get to know a feed before you follow it. Before, you had to know to click the feed's logo or name
+- Fixed the compact sidebar calling podcast episodes "unread" when you point at My Library or a show. It now says "unplayed"
+- When an article can't be shown in reader view and you get its webpage instead, a bar at the top now has an "Open in Browser" button. It helps with sites like the New York Times, whose pages can lock behind a sign-in or subscription and stop scrolling
+- If a webpage crashes or uses too much memory, Paperboy now tells you and gives you a "Try Again" button, instead of leaving a page that doesn't respond
+
 # v0.17.0b - Discover Feeds, a Compact Sidebar, and a Better Reader
 
 - Discover Feeds, at the top of Feeds in the sidebar, helps you find new sites to follow. Browse feeds picked for Paperboy by subject, see news sites from around the world and in your own language, or search for a site or topic in the language you choose. Each feed shows how often it publishes, and you can look at its latest headlines before you follow it

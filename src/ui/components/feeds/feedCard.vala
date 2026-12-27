@@ -19,8 +19,8 @@ using Gtk;
 
 /**
  * A feed to follow, in the Discover Feeds dialog: its logo, name and how busy it
- * is, with its follower count or else what it's about. Clicking it shows its
- * latest headlines.
+ * is, with its follower count or else what it's about, and an info button that
+ * shows more about it and some of its articles.
  */
 public class FeedCard : Gtk.Box {
     public const int WIDTH = 190;
@@ -31,6 +31,8 @@ public class FeedCard : Gtk.Box {
 
     private Gtk.Button follow_button = new Gtk.Button();
     private Gtk.Box preview = new Gtk.Box(Gtk.Orientation.VERTICAL, 10);
+    private Gtk.Label about = build_text("", 6, null);
+    private Gtk.Label updated = build_text("", 1, "dim-label");
     private bool preview_loaded = false;
 
     public signal void follow_requested();
@@ -42,7 +44,10 @@ public class FeedCard : Gtk.Box {
         add_css_class("feed-card");
         set_size_request(WIDTH, -1);
 
-        append(build_summary());
+        var overlay = new Gtk.Overlay();
+        overlay.set_child(build_summary());
+        overlay.add_overlay(build_info_button());
+        append(overlay);
 
         follow_button.set_margin_start(12);
         follow_button.set_margin_end(12);
@@ -65,25 +70,36 @@ public class FeedCard : Gtk.Box {
         Paperboy.FixedSizeLayoutUtils.apply(logo_holder, LOGO_SIZE, LOGO_SIZE);
 
         var content = new Gtk.Box(Gtk.Orientation.VERTICAL, 2);
+        content.set_margin_top(16);
+        content.set_margin_bottom(12);
+        content.set_margin_start(12);
+        content.set_margin_end(12);
         content.append(logo_holder);
         var title = build_line(feed.title, "article-card-title");
         feed.bind_property("title", title, "label");
+        // The card may cut the name short.
+        feed.bind_property("title", title, "tooltip-text", BindingFlags.SYNC_CREATE);
         content.append(title);
         content.append(build_line(feed.website, "article-card-time"));
         content.append(build_line(stats(), "article-card-time"));
         // Only Feedly's feeds come with a follower count.
         if (feed.followers < 1 && feed.description.length > 0) content.append(build_description());
+        return content;
+    }
 
-        var summary = new Gtk.MenuButton();
-        summary.set_child(content);
-        summary.add_css_class("flat");
-        summary.set_has_tooltip(true);
-        summary.query_tooltip.connect((x, y, keyboard, tooltip) => {
-            tooltip.set_text(feed.title + "\n" + _("Show latest headlines"));
-            return true;
-        });
-        summary.set_popover(build_preview());
-        return summary;
+    // In the card's top corner, where it takes no room from the rest.
+    private Gtk.Widget build_info_button() {
+        var button = new Gtk.MenuButton();
+        button.set_icon_name("dialog-information-symbolic");
+        button.set_tooltip_text(_("More info"));
+        button.set_popover(build_preview());
+        button.add_css_class("flat");
+        button.add_css_class("feed-card-info");
+        button.set_halign(Gtk.Align.END);
+        button.set_valign(Gtk.Align.START);
+        button.set_margin_top(6);
+        button.set_margin_end(6);
+        return button;
     }
 
     private static Gtk.Label build_line(string text, string css_class) {
@@ -138,12 +154,44 @@ public class FeedCard : Gtk.Box {
         preview.set_margin_top(6);
         preview.set_margin_bottom(6);
         preview.set_size_request(300, -1);
-        if (feed.description.length > 0) preview.append(build_text(feed.description, 3, "dim-label"));
+
+        var name = build_text(feed.title, 2, "title-4");
+        feed.bind_property("title", name, "label");
+        var website = build_text(feed.website, 1, "dim-label");
+        if (feed.site_url != null) {
+            website.set_markup("<a href=\"%s\">%s</a>".printf(GLib.Markup.escape_text(feed.site_url), GLib.Markup.escape_text(feed.website)));
+        }
+        var heading = new Gtk.Box(Gtk.Orientation.VERTICAL, 2);
+        heading.append(name);
+        heading.append(website);
+        preview.append(heading);
+
+        show_about(feed.description);
+        preview.append(about);
+
+        var facts = new Gtk.Box(Gtk.Orientation.VERTICAL, 2);
+        facts.append(build_text(stats(), 2, "dim-label"));
+        show_updated(feed.last_updated > 0 ? new GLib.DateTime.from_unix_utc(feed.last_updated).format_iso8601() : null);
+        facts.append(updated);
+        preview.append(facts);
+
+        preview.append(new Gtk.Separator(Gtk.Orientation.HORIZONTAL));
 
         var popover = new Gtk.Popover();
         popover.set_child(preview);
         popover.map.connect(load_preview);
         return popover;
+    }
+
+    private void show_about(string description) {
+        about.set_text(description);
+        about.set_visible(description.length > 0);
+    }
+
+    private void show_updated(string? date) {
+        string age = DateUtils.time_ago(date);
+        updated.set_text(age.length > 0 ? _("Updated %s").printf(age) : "");
+        updated.set_visible(age.length > 0);
     }
 
     private static Gtk.Label build_text(string text, int lines, string? css_class) {
@@ -163,20 +211,29 @@ public class FeedCard : Gtk.Box {
         preview_loaded = true;
         var spinner = SpinnerUtils.create();
         preview.append(spinner);
-        FeedDiscoveryService.load_headlines(feed.url, (headlines) => {
+        FeedDiscoveryService.load_preview(feed.url, (loaded) => {
             preview.remove(spinner);
-            show_headlines(headlines);
+            // The feed can fill in what its listing left out.
+            if (loaded != null && feed.description.length == 0) show_about(loaded.description);
+            if (loaded != null && feed.last_updated == 0 && loaded.articles.size > 0) show_updated(loaded.articles[0].published);
+            show_articles(loaded != null ? loaded.articles : null);
         });
     }
 
     // Null when the feed didn't load.
-    public void show_headlines(Gee.List<string>? headlines) {
-        if (headlines == null || headlines.size == 0) {
-            preview.append(build_text(headlines == null ? _("This feed couldn't be loaded.") : _("This feed has no articles."), 2, null));
+    private void show_articles(Gee.List<FeedPreviewArticle>? articles) {
+        if (articles == null || articles.size == 0) {
+            preview.append(build_text(articles == null ? _("This feed couldn't be loaded.") : _("This feed has no articles."), 2, null));
             return;
         }
-        preview.append(build_text(_("Latest headlines"), 1, "heading"));
-        foreach (string headline in headlines) preview.append(build_text(headline, 2, null));
+        preview.append(build_text(_("Sample articles"), 1, "heading"));
+        foreach (var article in articles) {
+            var row = new Gtk.Box(Gtk.Orientation.VERTICAL, 2);
+            row.append(build_text(article.title, 2, null));
+            string age = DateUtils.time_ago(article.published);
+            if (age.length > 0) row.append(build_text(age, 1, "article-card-time"));
+            preview.append(row);
+        }
     }
 
     public void show_busy() {
