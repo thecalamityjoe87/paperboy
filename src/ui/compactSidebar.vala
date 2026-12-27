@@ -177,14 +177,25 @@ public class CompactSidebar : GLib.Object {
         var button = build_button(with_dots(holder, view.new_dot_for(id), view.live_pill_for(id)), title);
         button.set_data("item_id", id);
         button.query_tooltip.connect((x, y, keyboard, tooltip) => {
-            int unread = view.shown_unread_count(id);
-            tooltip.set_text(unread > 0 ? ngettext("%s, %d unread", "%s, %d unread", unread).printf(title, unread) : title);
+            int count = view.shown_unread_count(id);
+            if (count <= 0) {
+                tooltip.set_text(title);
+            } else if (counts_episodes(id)) {
+                tooltip.set_text(ngettext("%s, %d unplayed", "%s, %d unplayed", count).printf(title, count));
+            } else {
+                tooltip.set_text(ngettext("%s, %d unread", "%s, %d unread", count).printf(title, count));
+            }
             return true;
         });
         view.connect_row(button, item);
         rows.append(button);
         buttons.set(id, button);
         if (item.is_selected) select(id);
+    }
+
+    // Podcast rows count unplayed episodes, the others unread articles.
+    private bool counts_episodes(string id) {
+        return id == Managers.PodcastLibraryManager.CATEGORY_ID || id.has_prefix("podcastshow:");
     }
 
     // At a fixed size, or a logo takes its image's own and gets squashed into an oval.

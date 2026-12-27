@@ -37,6 +37,9 @@ public class ArticleSheet : GLib.Object {
     // Set once Previous or Next is used, so closing leaves the page at the last article read.
     private bool stepped = false;
     private Gtk.Stack? view_stack;
+    // Above the live page when it's there in place of reader view: sites often lock it
+    // behind a sign-in or subscription, which only works in the browser.
+    private Adw.Banner? browser_banner;
     private ReaderView? reader_view;
     private string? reader_loaded_url = null;
     // The URL reader view is fetching now, if any.
@@ -150,11 +153,19 @@ public class ArticleSheet : GLib.Object {
 
         content_box.append(header);
 
+        browser_banner = new Adw.Banner(_("This article can't be shown in reader view"));
+        browser_banner.set_button_label(_("Open in Browser"));
+        browser_banner.button_clicked.connect(() => {
+            if (!is_destroyed && current_url != null) BrowserUtils.open_url_in_browser(current_url);
+        });
+        content_box.append(browser_banner);
+
         view_stack = new Gtk.Stack();
         view_stack.set_hexpand(true);
         view_stack.set_vexpand(true);
 
         view_stack.add_named(reader_view.get_widget(), "reader");
+        view_stack.add_named(build_stopped_page(), "stopped");
 
         comments_split = new Adw.OverlaySplitView();
         comments_split.set_hexpand(true);
@@ -652,14 +663,43 @@ public class ArticleSheet : GLib.Object {
             return true;
         });
 
+        // It would otherwise sit there as a frozen picture of the page, or a blank one.
+        webview.web_process_terminated.connect((view, reason) => {
+            // Ours to stop when the sheet closes or moves on.
+            if (reason == WebKit.WebProcessTerminationReason.TERMINATED_BY_API) return;
+            if (!is_destroyed && view == webview && showing_web) view_stack.set_visible_child_name("stopped");
+        });
+
         view_stack.add_named(webview, "web");
         if (showing_web) view_stack.set_visible_child_name("web");
+    }
+
+    // Shown when the live page's process crashes or is stopped for using too much
+    // memory (see WebViewUtils).
+    private Gtk.Widget build_stopped_page() {
+        var status = new Adw.StatusPage();
+        status.set_icon_name("dialog-warning-symbolic");
+        status.set_title(_("This page stopped working"));
+        var retry = new Gtk.Button.with_label(_("Try Again"));
+        retry.add_css_class("pill");
+        retry.add_css_class("suggested-action");
+        retry.set_halign(Gtk.Align.CENTER);
+        retry.clicked.connect(() => { if (!is_destroyed) restart_web_view(); });
+        status.set_child(retry);
+        return status;
+    }
+
+    // From scratch, as the old web view has nothing left to reload.
+    private void restart_web_view() {
+        setup_webview();
+        show_web_view();
     }
 
     // Reader view first; the live page only if it can't read the article.
     private void show_reader_view() {
         if (view_stack == null || reader_view == null) return;
         showing_web = false;
+        browser_banner.set_revealed(false);
         view_stack.set_visible_child_name("reader");
         reader_view.get_settings_button().set_visible(true);
 
@@ -678,6 +718,7 @@ public class ArticleSheet : GLib.Object {
                     backfill_card_thumbnail(url_snapshot, extracted.hero_image_url);
                 } else {
                     show_web_view();
+                    browser_banner.set_revealed(true);
                 }
             });
         }
@@ -692,7 +733,8 @@ public class ArticleSheet : GLib.Object {
             return;
         }
         if (showing_web) {
-            if (webview != null) webview.reload();
+            if (view_stack.get_visible_child_name() == "stopped") restart_web_view();
+            else if (webview != null) webview.reload();
         } else if (reader_loading_url != current_url) {
             reader_loaded_url = null;
             show_reader_view();
@@ -1055,6 +1097,7 @@ public class ArticleSheet : GLib.Object {
         if (notes_toggle_btn != null) notes_toggle_btn.set_active(false);
         if (notes_split != null) notes_split.set_show_sidebar(false);
 
+        browser_banner.set_revealed(false);
         if (web_only) show_web_view(); else show_reader_view();
         update_nav_buttons();
     }
@@ -1093,6 +1136,7 @@ public class ArticleSheet : GLib.Object {
         previous_btn = null;
         next_btn = null;
         view_stack = null;
+        browser_banner = null;
         reader_view = null;
         current_url = null;
         reader_loaded_url = null;

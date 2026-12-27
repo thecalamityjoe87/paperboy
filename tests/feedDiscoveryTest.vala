@@ -188,14 +188,19 @@ void test_feed_key() {
     assert_true(FeedDiscoveryService.feed_key("https://example.com/other") != key);
 }
 
-void test_headlines() {
-    var rss = FeedDiscoveryService.parse_headlines("<rss version=\"2.0\"><channel><title>Site</title><link>https://a.example</link><item><title><![CDATA[One & <b>only</b>]]></title><link>https://a.example/1</link></item><item><title>Two</title><link>https://a.example/2</link></item></channel></rss>");
-    assert_cmpint(rss.size, GLib.CompareOperator.EQ, 2);
-    assert_cmpstr(rss[0], GLib.CompareOperator.EQ, "One & only");
-    var atom = FeedDiscoveryService.parse_headlines("<feed xmlns=\"http://www.w3.org/2005/Atom\"><title>Site</title><entry><title>First</title><link href=\"https://a.example/1\"/></entry></feed>");
-    assert_cmpint(atom.size, GLib.CompareOperator.EQ, 1);
-    assert_cmpstr(atom[0], GLib.CompareOperator.EQ, "First");
-    assert_null(FeedDiscoveryService.parse_headlines("<html><body>Gone</body></html>"));
+void test_preview() {
+    var rss = FeedDiscoveryService.parse_preview("<rss version=\"2.0\"><channel><title>Site</title><link>https://a.example</link><description>News &amp;amp; views</description><item><title><![CDATA[One & <b>only</b>]]></title><link>https://a.example/1</link><pubDate>Thu, 03 Sep 2026 07:55:42 -0400</pubDate></item><item><title>Two</title><link>https://a.example/2</link></item></channel></rss>");
+    assert_cmpint(rss.articles.size, GLib.CompareOperator.EQ, 2);
+    assert_cmpstr(rss.articles[0].title, GLib.CompareOperator.EQ, "One & only");
+    assert_cmpstr(rss.description, GLib.CompareOperator.EQ, "News & views");
+    assert_cmpstr(rss.articles[0].published, GLib.CompareOperator.EQ, "Thu, 03 Sep 2026 07:55:42 -0400");
+    assert_null(rss.articles[1].published);
+    var atom = FeedDiscoveryService.parse_preview("<feed xmlns=\"http://www.w3.org/2005/Atom\"><title>Site</title><subtitle>All about it</subtitle><entry><title>First</title><link href=\"https://a.example/1\"/><updated>2026-09-03T11:56:14Z</updated></entry></feed>");
+    assert_cmpint(atom.articles.size, GLib.CompareOperator.EQ, 1);
+    assert_cmpstr(atom.articles[0].title, GLib.CompareOperator.EQ, "First");
+    assert_cmpstr(atom.description, GLib.CompareOperator.EQ, "All about it");
+    assert_cmpstr(atom.articles[0].published, GLib.CompareOperator.EQ, "2026-09-03T11:56:14Z");
+    assert_null(FeedDiscoveryService.parse_preview("<html><body>Gone</body></html>"));
 }
 
 void test_site_url() {
@@ -256,7 +261,7 @@ int main(string[] args) {
     GLib.Test.add_func("/feed-discovery/catalog-languages", test_catalog_languages);
     GLib.Test.add_func("/feed-discovery/catalog-search", test_catalog_search);
     GLib.Test.add_func("/feed-discovery/feed-key", test_feed_key);
-    GLib.Test.add_func("/feed-discovery/headlines", test_headlines);
+    GLib.Test.add_func("/feed-discovery/preview", test_preview);
     GLib.Test.add_func("/feed-discovery/site-url", test_site_url);
     GLib.Test.add_func("/feed-discovery/short-count", test_short_count);
     GLib.Test.add_func("/feed-discovery/titles", test_titles);

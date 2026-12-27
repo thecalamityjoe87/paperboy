@@ -45,6 +45,18 @@ msgstr "الأخبار المحلية"
 msgid "News"
 msgstr "الأخبار"
 
+#: src/ui/components/articles/articleSheet.vala:156
+msgid "This article can't be shown in reader view"
+msgstr "يتعذّر عرض هذه المقالة في وضع القراءة"
+
+#: src/ui/components/articles/articleSheet.vala:157
+msgid "Open in Browser"
+msgstr "فتح في المتصفح"
+
+#: src/ui/components/articles/articleSheet.vala:682
+msgid "This page stopped working"
+msgstr "توقفت هذه الصفحة عن العمل"
+
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
 #: src/ui/components/articles/articleSheet.vala:583
@@ -2036,10 +2048,6 @@ msgstr "أُجريت تغييرات على مصادر أخبارك. هل تري�
 msgid "Not Now"
 msgstr "ليس الآن"
 
-#: src/ui/components/feeds/feedCard.vala:79
-msgid "Show latest headlines"
-msgstr "عرض أحدث العناوين"
-
 #: src/ui/components/feeds/feedCard.vala:98
 #, c-format
 msgid "%s follower"
@@ -2089,9 +2097,9 @@ msgstr "تعذّر تحميل هذه الخلاصة."
 msgid "This feed has no articles."
 msgstr "لا توجد مقالات في هذه الخلاصة."
 
-#: src/ui/components/feeds/feedCard.vala:163
-msgid "Latest headlines"
-msgstr "أحدث العناوين"
+#: src/ui/components/feeds/feedCard.vala:199
+msgid "Sample articles"
+msgstr "نماذج من المقالات"
 
 #: src/ui/components/feeds/feedCard.vala:173
 msgid "Following"
@@ -2719,6 +2727,17 @@ msgstr[2] "%s، %d غير مقروءتين"
 msgstr[3] "%s، %d غير مقروءة"
 msgstr[4] "%s، %d غير مقروءة"
 msgstr[5] "%s، %d غير مقروءة"
+
+#: src/ui/compactSidebar.vala:184
+#, c-format
+msgid "%s, %d unplayed"
+msgid_plural "%s, %d unplayed"
+msgstr[0] "%s، %d لم تُشغَّل"
+msgstr[1] "%s، %d لم تُشغَّل"
+msgstr[2] "%s، %d لم تُشغَّلا"
+msgstr[3] "%s، %d لم تُشغَّل"
+msgstr[4] "%s، %d لم تُشغَّل"
+msgstr[5] "%s، %d لم تُشغَّل"
 
 #: src/ui/controllers/sidebarModeController.vala:105
 msgid "Full Sidebar"

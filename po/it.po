@@ -45,6 +45,18 @@ msgstr "Notizie locali"
 msgid "News"
 msgstr "Notizie"
 
+#: src/ui/components/articles/articleSheet.vala:156
+msgid "This article can't be shown in reader view"
+msgstr "Questo articolo non può essere mostrato in modalità lettura"
+
+#: src/ui/components/articles/articleSheet.vala:157
+msgid "Open in Browser"
+msgstr "Apri nel browser"
+
+#: src/ui/components/articles/articleSheet.vala:682
+msgid "This page stopped working"
+msgstr "Questa pagina ha smesso di funzionare"
+
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
 #: src/ui/components/articles/articleSheet.vala:583
@@ -1976,10 +1988,6 @@ msgstr "Sono state apportate modifiche alle tue fonti di notizie. Vuoi aggiornar
 msgid "Not Now"
 msgstr "Non ora"
 
-#: src/ui/components/feeds/feedCard.vala:79
-msgid "Show latest headlines"
-msgstr "Mostra gli ultimi titoli"
-
 #: src/ui/components/feeds/feedCard.vala:98
 #, c-format
 msgid "%s follower"
@@ -2017,9 +2025,9 @@ msgstr "Impossibile caricare questo feed."
 msgid "This feed has no articles."
 msgstr "Questo feed non contiene articoli."
 
-#: src/ui/components/feeds/feedCard.vala:163
-msgid "Latest headlines"
-msgstr "Ultimi titoli"
+#: src/ui/components/feeds/feedCard.vala:199
+msgid "Sample articles"
+msgstr "Articoli di esempio"
 
 #: src/ui/components/feeds/feedCard.vala:173
 msgid "Following"
@@ -2631,6 +2639,13 @@ msgid "%s, %d unread"
 msgid_plural "%s, %d unread"
 msgstr[0] "%s, %d non letto"
 msgstr[1] "%s, %d non letti"
+
+#: src/ui/compactSidebar.vala:184
+#, c-format
+msgid "%s, %d unplayed"
+msgid_plural "%s, %d unplayed"
+msgstr[0] "%s, %d non ascoltato"
+msgstr[1] "%s, %d non ascoltati"
 
 #: src/ui/controllers/sidebarModeController.vala:105
 msgid "Full Sidebar"

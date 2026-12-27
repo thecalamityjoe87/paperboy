@@ -1,3 +1,13 @@
+paperboy (0.17.1b-1) unstable; urgency=low
+
+  * Discover Feeds: show a feed's description, website, activity, last update and sample articles from an info button in the corner of its card, instead of by clicking the card; use the feed's own description when the listing has none
+  * Compact sidebar: say "unplayed" instead of "unread" in the tooltips of My Library and podcast shows
+  * Reader: show a bar with an "Open in Browser" button above an article's webpage when reader view can't read it
+  * Reader: show a message with a "Try Again" button when the webpage's process crashes or is stopped for using too much memory
+  * Translate the new strings into all 20 languages
+
+ -- Isaac Joseph <calamityjoe87@gmail.com>  Sun, 27 Dec 2026 00:00:00 +0000
+
 paperboy (0.17.0b-1) unstable; urgency=low
 
   * Feeds: add Discover Feeds, with shelves by subject, search, a language choice, follower counts and headline previews, using Feedly's public search

@@ -48,6 +48,18 @@ msgstr ""
 msgid "News"
 msgstr ""
 
+#: src/ui/components/articles/articleSheet.vala:156
+msgid "This article can't be shown in reader view"
+msgstr ""
+
+#: src/ui/components/articles/articleSheet.vala:157
+msgid "Open in Browser"
+msgstr ""
+
+#: src/ui/components/articles/articleSheet.vala:682
+msgid "This page stopped working"
+msgstr ""
+
 #: src/builders/cardBuilder.vala:256
 #: src/ui/components/articles/articlePane.vala:293
 #: src/ui/components/articles/articleSheet.vala:583
@@ -2014,10 +2026,6 @@ msgstr ""
 msgid "Not Now"
 msgstr ""
 
-#: src/ui/components/feeds/feedCard.vala:79
-msgid "Show latest headlines"
-msgstr ""
-
 #: src/ui/components/feeds/feedCard.vala:98
 #, c-format
 msgid "%s follower"
@@ -2055,8 +2063,8 @@ msgstr ""
 msgid "This feed has no articles."
 msgstr ""
 
-#: src/ui/components/feeds/feedCard.vala:163
-msgid "Latest headlines"
+#: src/ui/components/feeds/feedCard.vala:199
+msgid "Sample articles"
 msgstr ""
 
 #: src/ui/components/feeds/feedCard.vala:173
@@ -2672,6 +2680,13 @@ msgstr ""
 #, c-format
 msgid "%s, %d unread"
 msgid_plural "%s, %d unread"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/compactSidebar.vala:184
+#, c-format
+msgid "%s, %d unplayed"
+msgid_plural "%s, %d unplayed"
 msgstr[0] ""
 msgstr[1] ""
 
